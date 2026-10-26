@@ -20,7 +20,7 @@ Everything the Autopsy reports is then measured from these positions:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -161,6 +161,21 @@ class Pins(dict):
         self.soft: set[tuple[int, int]] = set()
 
 
+def rebounds(evs: list[Event]) -> dict[Event, Event]:
+    """Each saved or blocked shot whose rebound a team-mate plays next, as the pass it is for
+    offside: from the shooter to the team-mate, played at the shot, at that team-mate's touch
+    (the event's second ``s`` is his touch; the shot is the key)."""
+    out = {}
+    evs = sorted(evs, key=lambda e: e.s)
+    for k, e in enumerate(evs):
+        if e.type != "shot" or e.outcome not in ("saved", "blocked"):
+            continue
+        nxt = next((n for n in evs[k + 1 :] if n.s > e.s and n.type in ("pass", "shot", "duel")), None)
+        if nxt is not None and nxt.team == e.team and nxt.player != e.player and nxt.s - e.s <= REBOUND_S:
+            out[e] = replace(e, s=nxt.s, type="pass", receiver=nxt.player, end=nxt.origin)
+    return out
+
+
 def touch_pins(src: Source, events: list[Event]) -> Pins:
     """Where the event data puts each player on the ball.
 
@@ -198,6 +213,11 @@ def touch_pins(src: Source, events: list[Event]) -> Pins:
             if math.hypot(*(src.ball[s] - src.ball[s - 1])) > CARRY_MPS:
                 break  # the ball is faster than a man can run with it: an unrecorded pass
             pin(s, e.receiver, src.ball[s])
+
+    # A saved or blocked shot that falls to a team-mate is played to him as much as a pass is: under
+    # the laws he must be onside when his team-mate shoots, so he times his run on that line too.
+    for e, rb in rebounds(evs).items():
+        out.released.setdefault((rb.s, rb.receiver), e.s)
 
     # Someone is always on a ball that is moving no faster than a man can run with it: the last
     # player of the side in possession to receive or play it, or failing that the next to touch it.
@@ -779,6 +799,7 @@ def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_f
     by_s: dict[int, list[Event]] = {}
     for e in evs:
         by_s.setdefault(e.s, []).append(e)
+    rb = rebounds(evs)
     p_orig = {id(e): safety(e.origin, e.end, final[e.s][di[1:]]) for e in evs if e.type == "pass" and e.receiver is not None}
     shot = next((e for e in evs if e.type == "shot" and e.s == goal_s), None)
     q_orig = shot_quality(final[goal_s][shot.player], final[goal_s][di[1:]]) if shot else 1.0
@@ -806,6 +827,9 @@ def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_f
                     if u[0] >= p_new / max(p_orig[id(e)], 1e-9):
                         scored, note, stop_s = False, "intercepted", s
                         break
+                elif e in rb and (o := pass_offside(cur, replace(rb[e], s=e.s), period, final[min(s + 1, len(final) - 1)])) is not None:
+                    scored, note, stop_s, off = False, "offside", s, (rb[e].receiver, round(o, 1))
+                    break
                 elif e.type == "shot" and e.s == goal_s:
                     q_new = shot_quality(cur[e.player], cur[di[1:]])
                     if u[1] >= min(1.0, q_new / max(q_orig, 1e-9)):
@@ -830,9 +854,11 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
     period = int(src.period[gs])
     start = build_up_start(src, att, gs)
     evs = attack_events(events, att, start, gs)
+    # a rebound off the keeper is judged at the shot, like the pass it is
+    played = sorted([*evs, *(replace(r, s=e.s) for e, r in rebounds(evs).items())], key=lambda e: e.s)
     calls = [
         {"second": e.s, "passer": e.player, "receiver": e.receiver, "by_m": round(by, 1)}
-        for e in evs
+        for e in played
         if (by := pass_offside(final[e.s], e, period, final[min(e.s + 1, len(final) - 1)])) is not None
     ]
     if calls:

@@ -184,10 +184,12 @@ describe("Autopsy goal motion", () => {
     const goal = goalsOf(lab, []).find((g) => g.s === 3211)!;
     const a = buildAutopsy(lab, goal, null, {}, analyses)!;
     const replay = teamMotion(a);
-    for (const [t, receiver] of [[3203.7, 18], [3207.7, 19], [3209.7, 18], [3210.6, 21]]) {
+    for (const [t, receiver] of [[3203.7, 18], [3207.7, 19], [3209.98, 18], [3210.6, 21]]) {
       const f = replay(t);
       expect(Math.hypot(f.ball[0] - f.pos[receiver][0], f.ball[1] - f.pos[receiver][1])).toBeLessThan(1);
     }
+    // the 3208 ball is played into space ahead of the runner: it only ever travels forward to meet him
+    for (let t = 3208; t < 3210; t += 0.1) expect(replay(t + 0.1).ball[0]).toBeGreaterThanOrEqual(replay(t).ball[0] - 0.01);
     for (const t of [3204, 3208, 3210, 3210.6, 3211]) {
       const p = replay(t - 0.0001).ball, q = replay(t + 0.0001).ball;
       expect(Math.hypot(q[0] - p[0], q[1] - p[1]), `Ball jumped at ${t}`).toBeLessThan(0.05);
@@ -207,6 +209,9 @@ describe("Autopsy goal motion", () => {
     const a = buildAutopsy(lab, goal, null, {}, analyses)!;
     const replay = teamMotion(a);
     expect(lab.actions.find((e) => e.s === 4403 && e.type === "shot")?.outcome).toBe("saved");
+    // a save falling to a team-mate is judged like a pass: Jaxsen is onside when Gallavan shoots
+    const shotAt = a.frame(4403), line = shotAt.pos.slice(11, 22).map((p) => p[0]).sort((x, y) => y - x)[1];
+    expect(shotAt.pos[8][0]).toBeLessThan(line);
     const start = replay(4403), saved = replay(4403.65), returned = replay(4404.2), touch = replay(4404.6);
     expect(saved.ball[0]).toBeGreaterThan(start.ball[0]);
     expect(returned.ball[0]).toBeLessThan(saved.ball[0]);

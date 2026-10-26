@@ -12,6 +12,8 @@ const HANDOFF_S = 0.6;
  */
 export function possessionBall(a: Play, players: (s: number) => Snap): (s: number) => Snap {
   const contact = a.goalS - 0.4;
+  // events are recorded with the home side attacking right; the replay has the scorers attacking right
+  const M = (p: Pt): Pt => (a.att ? [105 - p[0], 68 - p[1]] : p);
   const foot = (i: number, s: number): Pt => {
     const p = players(s).pos[i];
     return [Math.min(p[0] + 0.45, 104.5), p[1]];
@@ -29,6 +31,12 @@ export function possessionBall(a: Play, players: (s: number) => Snap): (s: numbe
     for (let n = 0; n < 4; n++) {
       const to = foot(e.receiver!, e.s + duration);
       duration = clamp(Math.hypot(to[0] - from[0], to[1] - from[1]) / 18, 0.05, Math.max(0.05, until - e.s));
+    }
+    // A ball played into space ahead of a runner meets him where he gets to it, not where he
+    // stood when it was played: the ball never travels back to him and is then carried forward.
+    const aim = M(e.to), gap = (t: number) => { const p = foot(e.receiver!, t); return Math.hypot(p[0] - aim[0], p[1] - aim[1]); };
+    if (gap(e.s + duration) > 3) {
+      for (let t = e.s + duration; t <= until + 1e-6; t += 0.1) if (gap(t) < gap(e.s + duration) - 0.05) duration = t - e.s;
     }
     return { player: e.player, release: e.s, arrival: e.s + duration, until, receiver: e.receiver!, from, to: foot(e.receiver!, e.s + duration) };
   }).filter((p) => p.release < contact);

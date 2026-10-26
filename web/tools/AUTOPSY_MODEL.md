@@ -41,14 +41,16 @@ rebuilt with the engine's off-ball model (`engine/movement.py`, weights in `conf
   defenders caught upfield sprint back; near goal each defender marks the attacker in his zone,
   goal-side; penalties set up by the laws (only taker and keeper in the area).
 - **Attacking rules**: players off the ball stay onside; a runner waits on the offside line until
-  the pass is played, then goes.
+  the pass is played, then goes. A player who follows up a team-mate's shot waits for the shot
+  the same way: a save or block that falls to him is judged like a pass.
 
 ## Measured (what the site reports)
 
 Everything the Autopsy shows is computed from those positions, never typed in:
 
-- **Offside**: every completed pass in a goal's build-up, with the receiver given the benefit of
-  the doubt inside the second the pass was played (1 Hz data) and a 1 m tolerance.
+- **Offside**: every completed pass in a goal's build-up, and every saved or blocked shot a
+  team-mate follows up (judged when the shot was struck), with the receiver given the benefit of
+  the doubt inside the second the ball was played (1 Hz data) and a 1 m tolerance.
 - **Suspects**: a defender more than 4 m behind his back four's median (`debugger/chain.py`'s
   rule), or the defender responsible for an attacker by zone (the team's shape matched one-to-one
   to the attackers) who is 3 m or more off him when the ball reaches him. A lost runner is timed from when
