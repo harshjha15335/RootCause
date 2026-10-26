@@ -117,6 +117,6 @@ export function honestLines(a: Autopsy, t: TFunction) {
       ? t("autopsy.honest.lineDeflected", { xg: c.xg.toFixed(2), d: c.distance_m.toFixed(1), by: deflected })
       : t("autopsy.honest.line", { xg: c.xg.toFixed(2), d: c.distance_m.toFixed(1) }),
     t("autopsy.honest.x", { n: c.nearest_m.toFixed(1), b: c.blockers }),
-    ...(tested ? [t("autopsy.honest.tested", { base: tested.base })] : []),
+    ...(tested ? [t(tested.base >= tested.trials ? "autopsy.honest.testedAll" : "autopsy.honest.tested", { base: tested.base })] : []),
   ];
 }
