@@ -157,6 +157,8 @@ class Pins(dict):
     def __init__(self) -> None:
         super().__init__()
         self.released: dict[tuple[int, int], int] = {}
+        # carrier pins the events don't record: a player too far to reach one runs to it instead
+        self.soft: set[tuple[int, int]] = set()
 
 
 def touch_pins(src: Source, events: list[Event]) -> Pins:
@@ -196,6 +198,29 @@ def touch_pins(src: Source, events: list[Event]) -> Pins:
             if math.hypot(*(src.ball[s] - src.ball[s - 1])) > CARRY_MPS:
                 break  # the ball is faster than a man can run with it: an unrecorded pass
             pin(s, e.receiver, src.ball[s])
+
+    # Someone is always on a ball that is moving no faster than a man can run with it: the last
+    # player of the side in possession to receive or play it, or failing that the next to touch it.
+    # Without this the ball idles on its own wherever the events skip a carry or a set piece.
+    by_team = {0: [e for e in evs if e.team == 0 and e.type in ("pass", "shot", "duel")],
+               1: [e for e in evs if e.team == 1 and e.type in ("pass", "shot", "duel")]}
+    for s in range(1, S - 1):
+        t = int(src.poss[s])
+        if any(i // 11 == t for i in out.get(s, {})):
+            continue
+        if max(math.hypot(*(src.ball[s] - src.ball[s - 1])), math.hypot(*(src.ball[s + 1] - src.ball[s]))) > CARRY_MPS:
+            continue
+        mine = by_team[t]
+        last = next((e for e in reversed(mine) if e.s <= s), None)
+        if last is not None and np.all(src.poss[last.s : s + 1] == t) and s - last.s <= 20:
+            who = last.receiver if last.type == "pass" and last.receiver is not None and last.receiver // 11 == t else last.player
+        else:
+            nxt = next((e for e in mine if e.s > s), None)
+            if nxt is None or nxt.s - s > 15 or not np.all(src.poss[s : nxt.s] == t):
+                continue
+            who = nxt.player
+        pin(s, who, src.ball[s])
+        out.soft.add((s, who))
     return out
 
 
@@ -496,8 +521,13 @@ def advance(cur, n, src, plans, pins, ahead, overrides, rng, keep=None, known=No
                 spd[i] = SPRINT_MPS
     nxt = step(cur, tgt, spd, rng)
     on_ball = set()
+    soft = pins.soft if isinstance(pins, Pins) else set()
     for i, xy in pins.get(n, {}).items():
         if keep is None or keep[i]:
+            gap = float(np.hypot(xy[0] - cur[i][0], xy[1] - cur[i][1]))
+            if (n, i) in soft and gap > MAX_MPS:
+                nxt[i] = cur[i] + (np.array(xy) - cur[i]) * (MAX_MPS / gap)
+                continue
             nxt[i] = xy
             on_ball.add(i)
     if known is not None:

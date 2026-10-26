@@ -43,6 +43,14 @@ describe("Goal Autopsy", () => {
         if (a.kind === "honest") {
           // the honest answer is built from the real chance
           expect(a.chance).not.toBeNull();
+          // a penalty is told by its foul: the autopsy ends there, fouler and fouled together
+          if (a.chance!.honest?.penalty?.second != null) {
+            expect(a.foul).not.toBeNull();
+            expect(a.endS).toBe(a.foul!.s);
+            expect(a.endS).toBeLessThan(a.goalS);
+            const f = a.frame(a.foul!.s);
+            expect(Math.hypot(f.pos[a.foul!.by][0] - f.pos[a.foul!.on][0], f.pos[a.foul!.by][1] - f.pos[a.foul!.on][1])).toBeLessThan(3);
+          } else expect(a.endS).toBe(a.goalS);
           continue;
         }
         // every suspect in the trace gets a mistake layer, walked from the goal down

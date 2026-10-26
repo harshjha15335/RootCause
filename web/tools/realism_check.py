@@ -27,7 +27,7 @@ RANGES = {
     "back line without the ball, from own goal (m)": (25, 50),
     "outfield distance per 90 min (km)": (9.0, 12.5),
     "mean outfield speed (m/s)": (1.5, 2.3),
-    "players within 2 m of each other, per frame": (0.0, 0.3),
+    "players within 2 m of each other (not the man on the ball), per frame": (0.0, 0.3),
     # beyond a human sprint: only where the source events put consecutive touches too far apart
     "player-seconds faster than 10.5 m/s, whole match": (0, 40),
 }
@@ -60,8 +60,13 @@ def main(mid: str) -> int:
     out["outfield distance per 90 min (km)"] = list(step[:, outfield].sum(axis=0) / 1000 * 90 / minutes)
     out["mean outfield speed (m/s)"] = [float(step[:, outfield].mean())]
     gaps = np.hypot(*(pos[:, :, None] - pos[:, None]).transpose(3, 0, 1, 2))
+    # the man on the ball may be closed down tight; every other pair should keep apart
+    ball = t[:, 0:2] / 10.0
+    on_ball = np.argmin(np.hypot(*(pos - ball[:, None, :]).transpose(2, 0, 1)), axis=1)
+    gaps[np.arange(S), on_ball, :] = np.inf
+    gaps[np.arange(S), :, on_ball] = np.inf
     iu = np.triu_indices(22, 1)
-    out["players within 2 m of each other, per frame"] = [float((gaps[:, iu[0], iu[1]] < 2.0).sum(axis=1).mean())]
+    out["players within 2 m of each other (not the man on the ball), per frame"] = [float((gaps[:, iu[0], iu[1]] < 2.0).sum(axis=1).mean())]
     out["player-seconds faster than 10.5 m/s, whole match"] = [float((step > 10.5).sum())]
 
     bad = 0

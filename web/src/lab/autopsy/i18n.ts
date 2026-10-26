@@ -26,7 +26,7 @@ const en = {
   beats: "Autopsy steps",
   beat: { goal: "The goal", plans: "Two plans", move: "The move", mistakes: "Mistakes", runs: "The test", trial: "200 replays", verdict: "Verdict", fix: "The fix", engine: "The engine", honest: "Verdict" },
   plans: { k: "Two plans", show: "Show one shape at a time", noBall: "without the ball", ball: "with the ball" },
-  move: { k: "The move", title: "The move, and one yellow line.", body: "The yellow line is {{def}}'s back line. Watch who drops behind it as {{att}} build the attack.", bodyHonest: "The yellow line is {{def}}'s back line. Nobody drops far behind it in this move." },
+  move: { k: "The move", title: "The move, and one yellow line.", body: "The yellow line is {{def}}'s back line. Watch who drops behind it as {{att}} build the attack.", bodyHonest: "The yellow line is {{def}}'s back line. Nobody drops far behind it in this move.", bodyPenalty: "{{att}} work the ball into the box. Watch {{by}} as {{on}} gets goal-side of him." },
   runs: { k: "The test", title: "Fix one mistake. Replay the move.", body: "Left, the move as it happened. Right, the engine's replay of the same attack with {{name}} level with his line.", bodyLost: "Left, the move as it happened. Right, the engine's replay of the same attack with {{name}} staying tight on {{runner}}." },
   fix: { k: "The fix", title: "What should have happened.", body: "{{name}} steps up with the line. {{receiver}} is caught {{m}} m offside and the move dies.", bodyOpen: "{{name}} steps up with the line and the move breaks down.", bodyLost: "{{name}} stays tight on {{runner}}. In this replay the move breaks down." },
   s: {
@@ -34,7 +34,7 @@ const en = {
     behind: "#{{num}} {{name}} · {{m}} m behind the line", blame: "{{name}} · {{p}}%", goalWord: "GOAL", planLine: "{{team}} · live back line", planIn: "{{team}} · shape with the ball",
     binGoal: "Goal", binNo: "No goal", count: "{{g}} goals in {{n}}", ghost: "Where {{name}} really was", onLine: "{{name}}, level with the line",
     runOffside: "Offside · no goal", runGoal: "Goal", runGoalAnyway: "Goal anyway", runNoGoal: "No goal", offsideBy: "{{name}} offside by {{m}} m",
-    suspectTag: "suspect · {{p}}% to blame", space: "Space he left",
+    suspectTag: "suspect · {{p}}% to blame", space: "Space he left", foul: "{{name}} fouls {{on}}",
   },
   pre: {
     k: "Before kick-off",
@@ -68,7 +68,7 @@ const en = {
       only: "Back line {{line}} m from goal",
     },
   },
-  goal: { k: "The goal", title: "{{clock}} · {{scorer}} scores.", score: "{{home}} {{h}}–{{a}} {{away}}", traced: "Root Cause traced it to a mistake {{s}} seconds earlier.", slow: "Slow motion" },
+  goal: { k: "The goal", title: "{{clock}} · {{scorer}} scores.", score: "{{home}} {{h}}–{{a}} {{away}}", traced: "Root Cause traced it to a mistake {{s}} seconds earlier.", penalty: "The replay shows the foul at {{clock}} that gave the penalty away, not the kick.", slow: "Slow motion" },
   mistake: {
     k: "Mistake {{n}} of {{of}}",
     title: "{{name}} stood {{m}} m behind his line.",
@@ -122,8 +122,8 @@ const en = {
     tested: "Fixing any one defender still left the goal in at least {{base}} of 200 replays.",
     testedAll: "Fixing any one defender still left the goal in every one of 200 replays.",
     offsideTitle: "Offside. The goal should not have stood.",
-    penaltyTitle: "A penalty, from a foul in the box.",
-    penaltyLine: "{{by}} fouled {{on}}, and {{scorer}} scored from the spot.",
+    penaltyTitle: "The mistake: {{by}} fouled {{on}} in the box.",
+    penaltyLine: "At {{clock}} the chance was worth {{before}} expected goals. The foul made it a penalty, worth {{after}}, and {{scorer}} scored from the spot.",
     offsideLine: "{{receiver}} was {{m}} m beyond the second-last defender when {{passer}} passed at {{clock}}.",
   },
   engine: {
@@ -175,7 +175,7 @@ const hi: Dict = {
   beats: "ऑटोप्सी के चरण",
   beat: { goal: "गोल", plans: "दो योजनाएँ", move: "मूव", mistakes: "गलतियाँ", runs: "परीक्षण", trial: "200 रीप्ले", verdict: "फ़ैसला", fix: "सुधार", engine: "इंजन", honest: "फ़ैसला" },
   plans: { k: "दो योजनाएँ", show: "एक बार में एक टीम का आकार देखें", noBall: "बिना गेंद", ball: "गेंद के साथ" },
-  move: { k: "मूव", title: "मूव, और एक पीली लाइन।", body: "पीली लाइन {{def}} की बैक लाइन है। देखिए कि {{att}} के हमला बनाते समय कौन उसके पीछे छूट जाता है।", bodyHonest: "पीली लाइन {{def}} की बैक लाइन है। इस मूव में कोई उससे बहुत पीछे नहीं छूटता।" },
+  move: { k: "मूव", title: "मूव, और एक पीली लाइन।", body: "पीली लाइन {{def}} की बैक लाइन है। देखिए कि {{att}} के हमला बनाते समय कौन उसके पीछे छूट जाता है।", bodyHonest: "पीली लाइन {{def}} की बैक लाइन है। इस मूव में कोई उससे बहुत पीछे नहीं छूटता।", bodyPenalty: "{{att}} गेंद को बॉक्स में ले जाते हैं। देखिए {{by}} को, जब {{on}} उनसे आगे निकलते हैं।" },
   runs: { k: "परीक्षण", title: "एक गलती सुधारें। मूव दोबारा चलाएँ।", body: "बाईं ओर, मूव जैसा हुआ। दाईं ओर, इंजन का वही हमला, जिसमें {{name}} अपनी लाइन के बराबर हैं।", bodyLost: "बाईं ओर, मूव जैसा हुआ। दाईं ओर, इंजन का वही हमला, जिसमें {{name}} {{runner}} के साथ बने रहते हैं।" },
   fix: { k: "सुधार", title: "क्या होना चाहिए था।", body: "{{name}} लाइन के साथ आगे बढ़ते हैं। {{receiver}} {{m}} मीटर ऑफ़साइड पकड़े जाते हैं और मूव ख़त्म।", bodyOpen: "{{name}} लाइन के साथ आगे बढ़ते हैं और मूव टूट जाता है।", bodyLost: "{{name}} {{runner}} के साथ चिपके रहते हैं। इस रीप्ले में मूव टूट जाता है।" },
   s: {
@@ -183,7 +183,7 @@ const hi: Dict = {
     behind: "#{{num}} {{name}} · लाइन से {{m}} मीटर पीछे", blame: "{{name}} · {{p}}%", goalWord: "गोल", planLine: "{{team}} · चलती रक्षात्मक लाइन", planIn: "{{team}} · गेंद के साथ आकार",
     binGoal: "गोल", binNo: "गोल नहीं", count: "{{n}} में {{g}} गोल", ghost: "{{name}} असल में यहाँ थे", onLine: "{{name}}, लाइन के बराबर",
     runOffside: "ऑफ़साइड · गोल नहीं", runGoal: "गोल", runGoalAnyway: "फिर भी गोल", runNoGoal: "गोल नहीं", offsideBy: "{{name}} {{m}} मीटर ऑफ़साइड",
-    suspectTag: "संदिग्ध · {{p}}% ज़िम्मेदार", space: "उनकी छोड़ी जगह",
+    suspectTag: "संदिग्ध · {{p}}% ज़िम्मेदार", space: "उनकी छोड़ी जगह", foul: "{{name}} का {{on}} पर फ़ाउल",
   },
   pre: {
     k: "मैच से पहले",
@@ -217,7 +217,7 @@ const hi: Dict = {
       only: "बैक लाइन गोल से {{line}} मी",
     },
   },
-  goal: { k: "गोल", title: "{{clock}} · {{scorer}} का गोल।", score: "{{home}} {{h}}–{{a}} {{away}}", traced: "Root Cause ने इसे {{s}} सेकंड पहले की एक गलती तक ट्रेस किया।", slow: "धीमी गति" },
+  goal: { k: "गोल", title: "{{clock}} · {{scorer}} का गोल।", score: "{{home}} {{h}}–{{a}} {{away}}", traced: "Root Cause ने इसे {{s}} सेकंड पहले की एक गलती तक ट्रेस किया।", penalty: "रीप्ले में {{clock}} का वह फ़ाउल है जिससे पेनल्टी मिली, किक नहीं।", slow: "धीमी गति" },
   mistake: {
     k: "गलती {{n}} / {{of}}",
     title: "{{name}} अपनी लाइन से {{m}} मी पीछे खड़े थे।",
@@ -271,8 +271,8 @@ const hi: Dict = {
     tested: "किसी एक डिफ़ेंडर को सुधारने पर भी 200 में से कम से कम {{base}} रीप्ले में गोल हुआ।",
     testedAll: "किसी एक डिफ़ेंडर को सुधारने पर भी सभी 200 रीप्ले में गोल हुआ।",
     offsideTitle: "ऑफ़साइड। यह गोल नहीं होना चाहिए था।",
-    penaltyTitle: "बॉक्स में फ़ाउल से मिली पेनल्टी।",
-    penaltyLine: "{{by}} ने {{on}} पर फ़ाउल किया, और {{scorer}} ने पेनल्टी पर गोल किया।",
+    penaltyTitle: "गलती: {{by}} ने बॉक्स में {{on}} पर फ़ाउल किया।",
+    penaltyLine: "{{clock}} पर इस मौके की कीमत {{before}} अपेक्षित गोल थी। फ़ाउल ने इसे पेनल्टी बना दिया, जिसकी कीमत {{after}} थी, और {{scorer}} ने पेनल्टी पर गोल किया।",
     offsideLine: "{{clock}} पर {{passer}} के पास देते समय {{receiver}} आख़िरी से दूसरे डिफ़ेंडर से {{m}} मी आगे थे।",
   },
   engine: {
@@ -323,7 +323,7 @@ const es: Dict = {
   beats: "Pasos de la autopsia",
   beat: { goal: "El gol", plans: "Dos planes", move: "La jugada", mistakes: "Errores", runs: "La prueba", trial: "200 repeticiones", verdict: "Veredicto", fix: "La corrección", engine: "El motor", honest: "Veredicto" },
   plans: { k: "Dos planes", show: "Una forma cada vez", noBall: "sin balón", ball: "con balón" },
-  move: { k: "La jugada", title: "La jugada, y una línea amarilla.", body: "La línea amarilla es la defensa de {{def}}. Mira quién se queda detrás mientras {{att}} construye el ataque.", bodyHonest: "La línea amarilla es la defensa de {{def}}. Nadie se queda muy atrás en esta jugada." },
+  move: { k: "La jugada", title: "La jugada, y una línea amarilla.", body: "La línea amarilla es la defensa de {{def}}. Mira quién se queda detrás mientras {{att}} construye el ataque.", bodyHonest: "La línea amarilla es la defensa de {{def}}. Nadie se queda muy atrás en esta jugada.", bodyPenalty: "{{att}} llevan el balón al área. Mira a {{by}} cuando {{on}} se le adelanta." },
   runs: { k: "La prueba", title: "Corrige un error. Repite la jugada.", body: "A la izquierda, la jugada tal como fue. A la derecha, la repetición del motor con {{name}} a la altura de su línea.", bodyLost: "A la izquierda, la jugada tal como fue. A la derecha, la repetición del motor con {{name}} pegado a {{runner}}." },
   fix: { k: "La corrección", title: "Lo que debió pasar.", body: "{{name}} sube con la línea. {{receiver}} queda {{m}} m en fuera de juego y la jugada muere.", bodyOpen: "{{name}} sube con la línea y la jugada se rompe.", bodyLost: "{{name}} se queda pegado a {{runner}}. En esta repetición la jugada se rompe." },
   s: {
@@ -331,7 +331,7 @@ const es: Dict = {
     behind: "#{{num}} {{name}} · {{m}} m detrás de la línea", blame: "{{name}} · {{p}}%", goalWord: "GOL", planLine: "{{team}} · línea defensiva en movimiento", planIn: "{{team}} · forma con balón",
     binGoal: "Gol", binNo: "Sin gol", count: "{{g}} goles de {{n}}", ghost: "Donde estaba de verdad {{name}}", onLine: "{{name}}, a la altura de la línea",
     runOffside: "Fuera de juego · sin gol", runGoal: "Gol", runGoalAnyway: "Gol igualmente", runNoGoal: "Sin gol", offsideBy: "{{name}} en fuera de juego por {{m}} m",
-    suspectTag: "sospechoso · {{p}}% de la culpa", space: "Espacio que dejó",
+    suspectTag: "sospechoso · {{p}}% de la culpa", space: "Espacio que dejó", foul: "Falta de {{name}} sobre {{on}}",
   },
   pre: {
     k: "Antes del partido",
@@ -365,7 +365,7 @@ const es: Dict = {
       only: "Línea defensiva a {{line}} m de su portería",
     },
   },
-  goal: { k: "El gol", title: "{{clock}} · marca {{scorer}}.", score: "{{home}} {{h}}–{{a}} {{away}}", traced: "Root Cause lo rastreó hasta un error {{s}} segundos antes.", slow: "Cámara lenta" },
+  goal: { k: "El gol", title: "{{clock}} · marca {{scorer}}.", score: "{{home}} {{h}}–{{a}} {{away}}", traced: "Root Cause lo rastreó hasta un error {{s}} segundos antes.", penalty: "La repetición muestra la falta del {{clock}} que dio el penalti, no el lanzamiento.", slow: "Cámara lenta" },
   mistake: {
     k: "Error {{n}} de {{of}}",
     title: "{{name}} estaba {{m}} m por detrás de su línea.",
@@ -419,8 +419,8 @@ const es: Dict = {
     tested: "Corrigiendo a cualquier defensor, el gol seguía llegando en al menos {{base}} de 200 repeticiones.",
     testedAll: "Corrigiendo a cualquier defensor, el gol llegaba en las 200 repeticiones.",
     offsideTitle: "Fuera de juego. El gol no debió subir al marcador.",
-    penaltyTitle: "Un penalti, por una falta en el área.",
-    penaltyLine: "{{by}} cometió falta sobre {{on}} y {{scorer}} marcó desde los once metros.",
+    penaltyTitle: "El error: {{by}} cometió falta sobre {{on}} en el área.",
+    penaltyLine: "A los {{clock}} la ocasión valía {{before}} goles esperados. La falta la convirtió en penalti, que vale {{after}}, y {{scorer}} marcó desde los once metros.",
     offsideLine: "{{receiver}} estaba {{m}} m por delante del penúltimo defensor cuando {{passer}} le pasó en el {{clock}}.",
   },
   engine: {

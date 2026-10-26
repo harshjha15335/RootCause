@@ -10,6 +10,7 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { formationGroups, type Autopsy, type Pt, type Snap, type Suspect, type Traced } from "./model";
+import { feet } from "../feet";
 import { goalType, teamMotion } from "./motion";
 
 /**
@@ -62,21 +63,21 @@ const median = (a: number[]) => {
 
 // ---------- the timeline ----------
 const GOAL = { lead: 7, fast: 1.2, slow: 3, slowRate: 0.45, hold: 2 };
-const goalStart = (a: Autopsy) => Math.max(a.moveFrom, a.goalS - GOAL.lead);
+const goalStart = (a: Autopsy) => Math.max(a.moveFrom, a.endS - GOAL.lead);
 /** match second shown t seconds into the goal beat: brisk, then slow motion into the net */
 export function goalClock(a: Autopsy, t: number) {
-  const s0 = goalStart(a), sl = a.goalS - GOAL.slow, ta = (sl - s0) / GOAL.fast;
+  const s0 = goalStart(a), sl = a.endS - GOAL.slow, ta = (sl - s0) / GOAL.fast;
   if (t < ta) return s0 + t * GOAL.fast;
-  return Math.min(a.goalS + 0.6, sl + (t - ta) * GOAL.slowRate);
+  return Math.min(a.endS + 0.6, sl + (t - ta) * GOAL.slowRate);
 }
 /** seconds into the goal beat when slow motion starts */
-export const slowAt = (a: Autopsy) => (a.goalS - GOAL.slow - goalStart(a)) / GOAL.fast;
+export const slowAt = (a: Autopsy) => (a.endS - GOAL.slow - goalStart(a)) / GOAL.fast;
 const goalDur = (a: Autopsy) => slowAt(a) + (GOAL.slow + 0.6) / GOAL.slowRate + GOAL.hold;
 
 /** the move: brisk build-up, slow motion through the mistakes, then real time to the goal */
 function moveSpan(a: Autopsy) {
-  const sec = a.kind === "traced" ? a.j.suspects.map((x) => x.second) : [a.goalS - 4];
-  const slowFrom = Math.max(a.moveFrom, Math.min(...sec) - 5), slowTo = Math.min(a.goalS, Math.max(...sec) + 6);
+  const sec = a.kind === "traced" ? a.j.suspects.map((x) => x.second) : [a.endS - 4];
+  const slowFrom = Math.max(a.moveFrom, Math.min(...sec) - 5), slowTo = Math.min(a.endS, Math.max(...sec) + 6);
   return { from: a.moveFrom, slowFrom, slowTo, fast: 1.6, slow: 0.5 };
 }
 export function moveClock(a: Autopsy, t: number) {
@@ -84,11 +85,11 @@ export function moveClock(a: Autopsy, t: number) {
   if (t < ta) return m.from + t * m.fast;
   const tb = ta + (m.slowTo - m.slowFrom) / m.slow;
   if (t < tb) return m.slowFrom + (t - ta) * m.slow;
-  return Math.min(a.goalS + 1.5, m.slowTo + (t - tb));
+  return Math.min(a.endS + 1.5, m.slowTo + (t - tb));
 }
 const moveDur = (a: Autopsy) => {
   const m = moveSpan(a);
-  return (m.slowFrom - m.from) / m.fast + (m.slowTo - m.slowFrom) / m.slow + (a.goalS + 1.5 - m.slowTo) + 1.5;
+  return (m.slowFrom - m.from) / m.fast + (m.slowTo - m.slowFrom) / m.slow + (a.endS + 1.5 - m.slowTo) + 1.5;
 };
 /** the suspects replayed side by side: the culprit first, then the next most to blame with a recorded run */
 export const shownOf = (a: Traced) => [a.j.culprit, ...a.j.suspects.filter((x) => x !== a.j.culprit)].filter((x) => x.frames.length).slice(0, 2);
@@ -434,9 +435,29 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const uA = S1 ? universe(ifFixed(S1), say("replaySub"), GOLD) : null;
   const uB = S2 ? universe(ifFixed(S2), say("replaySub"), 0xf2a093) : null;
   real.head.visible = false;
-  const realAt = (s: number) => a.frame(s);
-  const liveAt = teamMotion(a);
-  const at1 = (s: number) => tr!.j.replay(S1!, s), at2 = (s: number) => tr!.j.replay(S2!, s);
+  // a ball on the ground beside a player is at his feet, ahead of him as he runs, never trailing
+  const onFoot = (at: (s: number) => Snap) => (s: number): Snap => {
+    const f = at(s), b = f.ball;
+    if ((f.ballHeight ?? 0.75) > 1.2) return f;
+    let who = -1, gap = Infinity, next = Infinity;
+    f.pos.forEach((p, i) => {
+      const d = Math.hypot(p[0] - b[0], p[1] - b[1]);
+      if (d < gap) { next = gap; gap = d; who = i; } else if (d < next) next = d;
+    });
+    if (gap >= 1.6) return f;
+    const g = at(s - 0.2), p = f.pos[who], q = g.pos[who];
+    const v: Pt = [(p[0] - q[0]) / 0.2, (p[1] - q[1]) / 0.2];
+    // carried means moving with him: a pass or shot going past a player is left alone
+    const rel = Math.hypot((b[0] - g.ball[0]) / 0.2 - v[0], (b[1] - g.ball[1]) / 0.2 - v[1]);
+    // two players at the ball: it stays where it is rather than flicking between their feet
+    const k = clamp01((1.6 - gap) / 0.6) * clamp01((4 - rel) / 2) * clamp01((next - gap - 0.5) / 1);
+    if (k === 0) return f;
+    const to = feet(p, v, Math.floor(who / 11) === a.att ? 1 : -1, 1.5);
+    return { ...f, ball: [b[0] + (to[0] - b[0]) * k, b[1] + (to[1] - b[1]) * k] };
+  };
+  const realAt = onFoot((s: number) => a.frame(s));
+  const liveAt = onFoot(teamMotion(a));
+  const at1 = onFoot((s: number) => tr!.j.replay(S1!, s)), at2 = onFoot((s: number) => tr!.j.replay(S2!, s));
   const suspects = tr ? tr.j.suspects : [];
   const culprit = tr ? tr.j.culprit : null;
 
@@ -456,6 +477,14 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   });
   const scorerRing = ring(new THREE.Color("#ffffff"));
   real.pieces[a.scorer].t.add(scorerRing);
+  // a penalty's foul: the man fouled ringed on the pitch, the fouler named
+  const pen = a.chance?.honest?.penalty;
+  const foulRing = ring(new THREE.Color("#ffffff"));
+  real.g.add(foulRing);
+  const foulTag = label(a.foul && pen ? say("foul", { name: pen.by, on: pen.on }) : " ", { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
+  foulTag.center.set(0.5, -0.35);
+  foulTag.renderOrder = 40;
+  real.g.add(foulTag);
   const pillars = suspects.map((x) => {
     const h = Math.max(0.5, (x.blame / 100) * 30), top = x === culprit;
     const geo = new THREE.CylinderGeometry(1.25, 1.25, h, 32, 1, true);
@@ -639,7 +668,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     if (b === "goal") return goalDur(a);
     if (b === "plans") return 4;
     if (b === "move") {
-      const target = culprit ? culprit.second : a.goalS;
+      const target = culprit ? culprit.second : a.endS;
       for (let t = 0; t < 60; t += 0.1) if (moveClock(a, t) >= target) return t;
       return 99;
     }
@@ -674,6 +703,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     for (const m of marks) { m.r.visible = false; m.tag.visible = false; }
     for (const p of pillars) p.g.visible = false;
     scorerRing.visible = false;
+    foulRing.visible = foulTag.visible = false;
     cone.visible = false;
     verdictLight.intensity = 0;
     offFlag.visible = offLine.visible = ghost.visible = ghostTag.visible = fixTag.visible = fixArrow.visible = false;
@@ -746,7 +776,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     } else if (b === "plans") {
       // Show the team shapes in motion during the build-up, rather than parking every
       // player on a static formation after the first two seconds.
-      const s = Math.min(a.moveFrom + sx * 0.65, a.goalS - 1);
+      const s = Math.min(a.moveFrom + sx * 0.65, a.endS - 1);
       const f = pose(real, liveAt, s, false), u = ease(clamp01(sx / 1.8));
       const shown = planTeam, defending = shown === a.def;
       // the other side steps back so one shape reads
@@ -793,7 +823,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       planTag.position.set((defending ? depth : mid[0]) - 52.5, 4, defending ? -30 : mid[1] - 34 - 14);
     } else if (b === "move") {
       const s = moveClock(a, sx);
-      const f = pose(real, liveAt, s, !corner);
+      const f = pose(real, liveAt, s, !corner || a.kind === "traced");
       for (const m of marks) {
         const r = m.x.runner;
         const on = m.x.kind === "runner" && r != null
@@ -898,6 +928,18 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
         const at = o ? f.pos[o.player] : f.ball;
         offFlag.position.set(at[0] - 52.5, 6, at[1] - 34);
       }
+    } else if (b === "honest" && a.foul) {
+      // a penalty: hold on the foul that gave it away, the fouler lit, the man he fouled ringed
+      const { s: fs, by, on } = a.foul;
+      const f = pose(real, liveAt, Math.min(fs - 2 + sx * 0.5, fs), false);
+      real.pieces.forEach((q, i) => { if (i !== by && i !== on) { q.body.material.color.copy(q.col).multiplyScalar(0.45); q.body.material.emissiveIntensity = 0.05; } });
+      glow(real, by, BUG);
+      real.pieces[by].t.scale.setScalar(1.2);
+      foulRing.visible = true;
+      foulRing.material.opacity = 0.7 + 0.3 * Math.sin(performance.now() / 200);
+      foulRing.position.set(f.pos[on][0] - 52.5, 0.06, f.pos[on][1] - 34);
+      foulTag.visible = true;
+      foulTag.position.set(f.pos[by][0] - 52.5, 4.4, f.pos[by][1] - 34);
     } else if (b === "honest") {
       // no defender at fault: hold on the finish, the scorer ringed
       pose(real, realAt, Math.min(a.goalS - 2 + sx * 0.4, a.goalS - 0.8), false);

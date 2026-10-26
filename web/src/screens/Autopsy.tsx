@@ -429,17 +429,19 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam,
         <Line>{t("autopsy.goal.score", { home, away, h: a.score[0], a: a.score[1] })}</Line>
         <Line dim>{t("autopsy.reconstruction")}</Line>
         {a.kind === "traced" && <Line>{t("autopsy.goal.traced", { s: Math.round(a.goalS - a.j.culprit.second) })}</Line>}
+        {a.foul && <Line>{t("autopsy.goal.penalty", { clock: clock(a.foul.s) })}</Line>}
         {expert && a.chance && <Line dim>{`${a.chance.xg.toFixed(2)} xG · ${a.chance.distance_m.toFixed(1)} m`}</Line>}
       </>
     );
   }
   if (st.beat === "move") {
-    const v = { att: lab.clubs[a.att].name, def: lab.clubs[a.def].name };
+    const pen = a.chance?.honest?.penalty;
+    const v = { att: lab.clubs[a.att].name, def: lab.clubs[a.def].name, by: pen?.by ?? "", on: pen?.on ?? "" };
     return (
       <>
         <Kicker>{t("autopsy.move.k")}</Kicker>
         <Title>{t("autopsy.move.title")}</Title>
-        <Line>{t(a.kind === "traced" ? "autopsy.move.body" : "autopsy.move.bodyHonest", v)}</Line>
+        <Line>{t(a.kind === "traced" ? "autopsy.move.body" : a.foul ? "autopsy.move.bodyPenalty" : "autopsy.move.bodyHonest", v)}</Line>
       </>
     );
   }

@@ -98,8 +98,11 @@ export function honestLines(a: Autopsy, t: TFunction) {
   const pen = c.honest?.penalty;
   if (pen) {
     return [
-      t("autopsy.honest.penaltyTitle"),
-      t("autopsy.honest.penaltyLine", { by: pen.by, on: pen.on, scorer: a.lab.names[a.scorer].split(" ").slice(-1)[0] }),
+      t("autopsy.honest.penaltyTitle", { by: pen.by, on: pen.on }),
+      t("autopsy.honest.penaltyLine", {
+        clock: clock(pen.second ?? a.goalS), before: (pen.xg_before ?? 0).toFixed(2), after: c.xg.toFixed(2),
+        scorer: a.lab.names[a.scorer].split(" ").slice(-1)[0],
+      }),
     ];
   }
   const off = c.honest?.offside;

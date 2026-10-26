@@ -386,6 +386,8 @@ GOALS_INFO = [
         "assist_name": None,
         "xg": 0.76,
         "kind": "penalty",
+        # The events record no fouls: who fouled whom is from the real match's account; when and
+        # where comes from the fixture's own play before the long stoppage that precedes the kick.
         "foul": {"by": "H3", "on": "A11"},
         "traced": False,
         "reason": f"{MATCH_ID}-g1: Penalty kick conceded under isolated individual contact in the box; no systemic tracking counterfactual simulated.",
@@ -406,6 +408,9 @@ GOALS_INFO = [
         "assist_name": "C. Gallavan",
         "xg": 0.085,
         "kind": "corner_header",
+        # The fixture has no corner kick (the ball idles in the six-yard box before the header);
+        # it is reconstructed from the real account: Gallavan's corner from the right, headed in.
+        "corner": {"taker": "H8", "flag": (104.5, 67.3), "from": -14, "kick": -2},
         "traced": True,
         # planted scenario: the mistake the fixture says happened. Every number the site shows
         # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
@@ -529,7 +534,8 @@ GOALS_INFO = [
         "assist_name": None,
         "xg": 0.76,
         "kind": "penalty",
-        "foul": {"by": "A3", "on": "H14"},
+        # The substitute plays in the H6 slot from 89:00.
+        "foul": {"by": "A3", "on": "H14", "on_slot": "H6"},
         "traced": False,
         "reason": f"{MATCH_ID}-g8: 95th-minute penalty kick following foul inside box; deterministic set-piece.",
         "window": {"from_s": 6010, "to_s": 6093},
@@ -847,6 +853,52 @@ def surname(pid: str) -> str:
     return next(p["name"] for p in ALL_PLAYERS if p["id"] == pid).split()[-1]
 
 
+def reconstruct_fouls(tracking: np.ndarray, events: list) -> None:
+    """Record each penalty's foul, which the events leave out. The fixture's play before the kick
+    ends with a pass to the fouled player in the box; the ball comes to rest at him and the long
+    stoppage (the VAR check) follows. The foul is that moment: a duel between him and the fouler.
+    Records the foul's second on the goal. Also reconstructs corners the events leave out."""
+    ball = tracking[:, 0:2] / 10.0
+    still = np.r_[0, np.hypot(*np.diff(ball, axis=0).T)] < 0.5
+    for g in GOALS_INFO:
+        foul = g.get("foul")
+        if not foul:
+            continue
+        on = idx_of(foul.get("on_slot", foul["on"]))
+        last = max((e for e in events if e[0] < g["second"] and e[1] == "pass" and e[4] == on), key=lambda e: e[0])
+        f = last[0] + 1
+        while f < g["second"] and not still[f]:
+            f += 1
+        foul["second"] = f
+        x, y = ball[f]
+        team = on // 11
+        flip = dm.attack_dir(team, int(tracking[f, 48])) < 0
+        fx, fy = (105.0 - x, 68.0 - y) if flip else (x, y)
+        events.append([f, "duel", team, on, idx_of(foul["by"]), round(fx, 1), round(fy, 1), round(fx, 1), round(fy, 1),
+                       "lost", 0.05, 1.6])
+    for g in GOALS_INFO:
+        corner = g.get("corner")
+        if not corner:
+            continue
+        gs = g["second"]
+        shot = next(e for e in events if e[0] == gs and e[1] == "shot")
+        team = shot[2]
+        period = int(tracking[gs, 48])
+        flip = dm.attack_dir(team, period) < 0
+        head = (105.0 - shot[5], 68.0 - shot[6]) if flip else (shot[5], shot[6])
+        flag = np.array(corner["flag"])
+        kick = gs + corner["kick"]
+        for s in range(gs + corner["from"], kick + 1):
+            tracking[s, 0:2] = np.round(flag * 10)
+        for s in range(kick, gs + 1):
+            u = (s - kick) / max(gs - kick, 1)
+            tracking[s, 0:2] = np.round((flag + (np.array(head) - flag) * u) * 10)
+        fr = (105.0 - flag[0], 68.0 - flag[1]) if flip else tuple(flag)
+        events.append([kick, "pass", team, idx_of(corner["taker"]), shot[3], round(fr[0], 1), round(fr[1], 1),
+                       shot[5], shot[6], "complete", 0.05, 1.6])
+    events.sort(key=lambda e: e[0])
+
+
 def rebuild_movement(tracking: np.ndarray, events: list) -> tuple[np.ndarray, "dm.World"]:
     """Replace the fixture's standing players with the off-ball model (see defence_model)."""
     print("Rebuilding off-ball movement (defensive lines, marking, pressing, onside runs)...")
@@ -1050,10 +1102,25 @@ def refresh_positional_analysis(analysis: dict, world: "dm.World", results: dict
         if g.get("deflected_off"):
             honest["deflected_off"] = surname(g["deflected_off"])
         if g.get("foul"):
-            # who gave the penalty away: the events record no fouls, so the fixture's goal list does
+            # who gave the penalty away and when; and what the chance was worth before the foul,
+            # by the engine's own goal model at the fouled player's spot, against the defence
+            from engine import goal_model
+            from engine.config import load_weights
+
+            foul = g["foul"]
+            fs = foul.get("second", s)
+            on = idx_of(foul.get("on_slot", foul["on"]))
+            att = on // 11
+            feats = goal_model.shot_features(
+                final[fs][on], dm.attack_dir(att, int(src.period[fs])), final[fs][(1 - att) * 11 : (1 - att) * 11 + 11]
+            )
             honest["penalty"] = {
-                "by": surname(g["foul"]["by"]),
-                "on": surname(g["foul"]["on"]),
+                "by": surname(foul["by"]),
+                "on": surname(foul["on"]),
+                "second": fs,
+                "by_slot": foul["by"],
+                "on_slot": foul.get("on_slot", foul["on"]),
+                "xg_before": round(float(goal_model.goal_probability(feats, load_weights()["goal_model"])), 2),
             }
         if g.get("offside"):
             honest["offside"] = g["offside"]
@@ -1801,6 +1868,7 @@ def main():
 
     # 1. Tracking & events: the fixture, with the standing players rebuilt by the off-ball model
     tracking, events = build_tracking_and_events()
+    reconstruct_fouls(tracking, events)
     tracking, world = rebuild_movement(tracking, events)
     (TARGET_DIR / "tracking.bin").write_bytes(tracking.tobytes())
     dump_json(TARGET_DIR / "events.json", events)

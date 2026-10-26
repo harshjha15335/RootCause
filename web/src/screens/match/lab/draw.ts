@@ -1,4 +1,5 @@
 import { PX, PY, fwdX, type Action, type Frame, type Lab } from "../../../lab/data";
+import { feet } from "../../../lab/feet";
 import { lanes, pressure, race, shape, teamOf, type Lane, type Unit } from "./model";
 
 /** Everything drawn over the grass, on a 2D canvas in pitch metres (y = 0 at the top). */
@@ -473,10 +474,9 @@ function drawPlayers(g: CanvasRenderingContext2D, k: number, sc: Scene) {
   }
   if (sc.solid) return;
   let [bx, by] = f.ball;
-  // keep the ball off the carrier's shirt number: at their feet, toward the goal they attack
+  // keep the ball off the carrier's shirt number: at their feet, ahead of them as they run
   if (f.carrier >= 0 && f.carrier < 22 && Math.hypot(f.pos[f.carrier][0] - bx, f.pos[f.carrier][1] - by) < 1.2) {
-    bx = f.pos[f.carrier][0] + (teamOf(f.carrier) === 0 ? 1.5 : -1.5);
-    by = f.pos[f.carrier][1] + 1;
+    [bx, by] = feet(f.pos[f.carrier], f.vel?.[f.carrier] ?? [0, 0], teamOf(f.carrier) === 0 ? 1 : -1, 1.8);
   }
   g.fillStyle = INK.dark(0.5);
   g.beginPath();

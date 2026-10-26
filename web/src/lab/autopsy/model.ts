@@ -50,6 +50,10 @@ type Base = {
   att: 0 | 1;
   def: 0 | 1;
   goalS: number;
+  /** the last second the autopsy plays: the goal, or for a penalty the foul that gave it away */
+  endS: number;
+  /** a penalty's foul: when, by whom, on whom (player indices) */
+  foul: { s: number; by: number; on: number } | null;
   scorer: number;
   /** score straight after the goal, home first */
   score: [number, number];
@@ -240,20 +244,24 @@ export function buildAutopsy(
         // walking down the stack from the goal: the latest mistake lights up first
         .sort((a, b) => b.x.second - a.x.second || a.x.blame - b.x.blame);
       return {
-        kind: "traced", id: goal.id, lab, att, def, goalS: goal.s, scorer: goal.scorer, score,
+        kind: "traced", id: goal.id, lab, att, def, goalS: goal.s, endS: goal.s, foul: null, scorer: goal.scorer, score,
         frame: j.frame, moveFrom: j.moveFrom, slowFrom: Math.max(j.moveFrom, goal.s - 6), plan, dossier, chance,
         j, mistakes, total: mistakes.reduce((n, m) => n + m.prevented, 0),
       };
     }
   }
   const { frame } = goalFrame(lab, goal.s, att, chance?.honest?.kind.includes("header"));
-  // the move: from the start of this possession, at most 16 s before the goal, inside one half
-  const half = periodAt(lab, goal.s);
-  let from = Math.max(lab.possStart[Math.max(goal.s - 1, 0)] - 2, goal.s - 16, 0);
+  // a penalty is told by the foul that gave it away, not the kick
+  const pen = chance?.honest?.penalty;
+  const foul = pen?.second != null && pen.by_slot && pen.on_slot ? { s: pen.second, by: indexOf(pen.by_slot), on: indexOf(pen.on_slot) } : null;
+  const endS = foul ? foul.s : goal.s;
+  // the move: from the start of this possession, at most 16 s before the end, inside one half
+  const half = periodAt(lab, endS);
+  let from = Math.max(lab.possStart[Math.max(endS - 1, 0)] - 2, endS - 16, 0);
   while (periodAt(lab, from) !== half) from++;
   return {
-    kind: "honest", id: goal.id, lab, att, def, goalS: goal.s, scorer: goal.scorer, score,
-    frame, moveFrom: from, slowFrom: Math.max(from, goal.s - 5), plan, dossier, chance,
+    kind: "honest", id: goal.id, lab, att, def, goalS: goal.s, endS, foul, scorer: goal.scorer, score,
+    frame, moveFrom: from, slowFrom: Math.max(from, endS - 5), plan, dossier, chance,
   };
 }
 

@@ -21,8 +21,10 @@ The fixture's own player tracks stand still on placeholder spots, so every playe
 rebuilt with the engine's off-ball model (`engine/movement.py`, weights in `config/weights.yaml`):
 
 - **Players on the ball** are placed from the events: the passer, shooter or dueller at the event
-  spot, the receiver where the pass ends, a carrier on the ball until his next touch. They set off
-  in time to get there at a human pace.
+  spot, the receiver where the pass ends, a carrier on the ball until his next touch (or, between
+  events, the last receiver or the next passer). They set off in time to get there at a human pace;
+  one too far to reach the ball runs to it instead of jumping. On screen the ball sits at the
+  carrier's feet, ahead of him in the direction he runs.
 - **Possession** comes from the events (last pass or shot, turning over on misplaced passes; a
   save that falls straight back to the attackers stays their attack).
 - **Team shapes** follow public tactical analysis of the real match, as coaches draw them (depth
@@ -62,7 +64,7 @@ Everything the Autopsy shows is computed from those positions, never typed in:
 | Team length with / without the ball | 36 m / 29 m | 35–55 / 25–42 |
 | Team width with / without the ball | 48 m / 35 m | 40–62 / 30–50 |
 | Back line without the ball, from own goal | 38 m | 25–50 |
-| Distance per outfield player per 90 min | 10.9 km | 9–12.5 |
+| Distance per outfield player per 90 min | 10.6 km | 9–12.5 |
 | Mean outfield speed | 2.0 m/s | 1.5–2.3 |
 | Possession, home / away | 42 / 58 % | real match: 44 / 56 |
 | Shots, home / away (events) | 16 / 14 | real match: 17 / 15 |
@@ -75,18 +77,20 @@ where the fixture's events put consecutive touches further apart than anyone can
 
 | Goal | Published analysis (real match) | Debugger (synthetic names) |
 |---|---|---|
-| 24:04 penalty | Foul by the left-back on the striker | Penalty: Cucarena fouled Haalviken |
+| 24:04 penalty | Foul by the left-back on the striker | The foul: Cucarena on Haalviken (0.10 xG chance became a 0.76 penalty) |
 | 28:24 corner header | Corner defending and the keeper; no single defender | No single fix stops it (196+ of 200 still score) |
 | 36:24 far-post tap-in | Left-back's mistake in transition; right-back tracking the scorer | Wallaro lost Sterlino 69%, Gvardello behind his line 31% |
-| 45:27 header from a recycled corner | Scorer unmarked | Silven lost Akendo |
+| 45:27 header from a recycled corner | Scorer unmarked | Gallavan lost Akendo 52%, Disaro behind his line 29%, Silven 19% |
 | 53:31 far-post finish | Left-back too narrow; keeper palmed the cross | Cucarena lost Haalviken 96% |
 | 73:25 rebound | Keeper parried a long shot into the striker's path | Diales let Gallavan shoot from his zone (keepers are not modelled) |
 | 92:34 deflected strike | Deflected in off a centre-back | No defender at fault; deflected off Silven |
-| 101:25 penalty | Foul by a centre-back on a substitute | Penalty: Diales fouled Brojano |
+| 101:25 penalty | Foul by a centre-back on a substitute | The foul: Diales on Brojano (0.03 xG chance became a 0.76 penalty) |
 
 ## Limits worth knowing
 
 - Positions are 1 Hz, so offside calls under about a metre are not made.
-- Keepers, fouls and deflections are not modelled as mistakes; they are reported from the goal list.
+- Keepers and deflections are not modelled as mistakes; they are reported from the goal list.
+- A penalty's autopsy replays the move up to the foul (the fixture's duel event), not the kick, and
+  names the fouler as the mistake. Fouls are not put through the 200 replays.
 - Shapes are hand-calibrated from published analysis, not fitted to tracking. With real tracking
   data the same debugger runs on the recorded positions and none of the modelling above is needed.

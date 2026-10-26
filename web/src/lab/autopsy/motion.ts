@@ -13,7 +13,7 @@ export function goalType(kind?: string): GoalType {
   if (k.includes("corner")) return "corner";
   if (k.includes("free_kick") || k.includes("freekick")) return "freeKick";
   if (k.includes("set_piece")) return "setPiece";
-  if (["open_play", "open_play_tap_in", "counter_tap_in", "sliding_finish", "rebound_tap_in", "deflected_long_shot", "header", "long_shot"].includes(k)) return "openPlay";
+  if (["open_play", "open_play_tap_in", "counter_tap_in", "sliding_finish", "rebound_tap_in", "rebound", "deflected_long_shot", "deflected_strike", "header", "long_shot"].includes(k)) return "openPlay";
   return "unknown";
 }
 
