@@ -359,7 +359,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-turf-edge/60 bg-turf-deep/85 backdrop-blur-md">
       <div className="mx-auto flex h-[var(--header-h)] max-w-[1600px] items-center gap-2 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] sm:gap-4 lg:px-10">
         <Wordmark />
-        <div className="ml-auto min-w-0 overflow-x-auto [scrollbar-width:none] sm:ml-6 sm:mr-auto">
+        <div className="ml-auto min-w-0 overflow-x-auto [mask-image:linear-gradient(to_right,black_82%,transparent)] [scrollbar-width:none] sm:ml-6 sm:mr-auto sm:[mask-image:none]">
           <NavLinks />
         </div>
         <div className="flex items-center gap-2">

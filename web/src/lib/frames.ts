@@ -13,6 +13,10 @@ export type Frame = {
   kind: string | null;
 };
 
+/** The tracking has the 22 on-pitch slots (H1-H11, A1-A11; a substitute takes his team-mate's
+ * slot). Listing the bench too left those ids at (0, 0) in every frame, drawn in a pitch corner. */
+export const onPitch = (id: string) => Number(id.slice(1)) <= 11;
+
 export class Track {
   order: string[] = [];
   private index = new Map<string, number>();

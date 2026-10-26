@@ -572,10 +572,11 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   // from where he really was to where the fix puts him
   const fixArrow = fat(3, { order: 6 });
   const ghostTag = label(S1 ? say("ghost", { name: sur(S1.player) }) : " ", { color: "#f4f1e8", bg: "rgba(150,40,40,.92)", size: 30, h: 2.2 });
-  ghostTag.center.set(-0.08, 0.5);
+  // the ghost's label hangs below it, the fixed player's sits above him: never on a marker or each other
+  ghostTag.center.set(0.5, 1.25);
   ghostTag.renderOrder = 40;
   const fixTag = label(S1 ? say(S1.kind === "runner" ? "onRunner" : "onLine", { name: sur(S1.player), runner: runnerSur(S1) }) : " ", { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
-  fixTag.center.set(1.08, 0.5);
+  fixTag.center.set(0.5, -0.35);
   fixTag.renderOrder = 40;
   uA?.g.add(offFlag, offLine, ghost, ghostTag, fixTag, fixArrow);
 
@@ -814,7 +815,8 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       real.line.visible = m.x.kind === "line";
       const u = ease(clamp01((sx - MISTAKE.lead) / 1.4));
       const mk = marks.find((q) => q.x === m.x);
-      if (mk) { mk.r.visible = true; mk.tag.visible = sx > MISTAKE.lead * 0.6; mk.r.material.opacity = 0.7 + 0.3 * Math.sin(performance.now() / 160); }
+      // his tag names the mistake until the fixed spot appears beside him; then the ghost's label takes over
+      if (mk) { mk.r.visible = true; mk.tag.visible = sx > MISTAKE.lead * 0.6 && u < 0.05; mk.r.material.opacity = 0.7 + 0.3 * Math.sin(performance.now() / 160); }
       glow(real, who, BUG);
       // everyone else steps back so the one mistake reads
       real.pieces.forEach((q, i) => { if (i !== who && i !== a.scorer) { q.body.material.color.copy(q.col).multiplyScalar(1 - 0.45 * u); q.body.material.emissiveIntensity = 0.18 * (1 - u); } });
@@ -883,7 +885,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const [rx, rz] = [r.pos[S1.player][0] - 52.5, r.pos[S1.player][1] - 34], [fx, fz] = [f.pos[S1.player][0] - 52.5, f.pos[S1.player][1] - 34];
       ghost.position.set(rx, 0, rz);
       // labels stacked apart so the two spots never share one place on screen
-      ghostTag.position.set(rx, 1.6, rz);
+      ghostTag.position.set(rx, 0.2, rz);
       fixTag.position.set(fx, 4.4, fz);
       setLine(fixArrow, [rx, 0.5, rz, fx, 0.5, fz], [0.82, 0.28, 0.28, 0.776, 1, 0.302]);
       if (S1.note === "offside" && s >= S1.end - 0.5) {

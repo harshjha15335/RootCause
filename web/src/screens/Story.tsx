@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { EngineMatchEvent, Evidence, MatchMeta, RecordedReplay } from "../api/types";
-import { Track } from "../lib/frames";
+import { Track, onPitch } from "../lib/frames";
 import { loadGsap } from "../lib/motion";
 import { go, pageHref } from "../lib/nav";
 import { useUi } from "../store/uiStore";
@@ -12,7 +12,8 @@ import "./landingCopy";
 import { buildStack } from "./TimestackStory";
 
 /** The example: the traced 36th-minute goal of West London Blue vs Man Sky Blue. */
-const EXAMPLE = { match: "wlb-msb-2023-11-12", goal: "wlb-msb-2023-11-12-g3" };
+// 53:31: the clearest verdict in the match, and the one the real match's analysts gave too
+const EXAMPLE = { match: "wlb-msb-2023-11-12", goal: "wlb-msb-2023-11-12-g5" };
 const STEPS = 5;
 
 // The camera stays level, beside the stack: time reads bottom to top, the goal at the far end.
@@ -32,7 +33,7 @@ const storyFree: FreeArea = (w, h) => {
   return { x0: -0.94, x1: 0.94, y0: -1 + (2 * bottom) / h, y1: 1 - (2 * top) / h };
 };
 
-async function loadExample(): Promise<StackData> {
+async function loadExample(): Promise<StackData & { lost: boolean }> {
   const base = `${import.meta.env.BASE_URL}showcase/${EXAMPLE.match}/`;
   const get = async <T,>(f: string): Promise<T> => {
     const r = await fetch(base + f);
@@ -45,11 +46,13 @@ async function loadExample(): Promise<StackData> {
     get<Record<string, Record<string, RecordedReplay>>>("replays.json"),
     get<Evidence>(`traces/${EXAMPLE.goal}.json`),
   ]);
-  const track = new Track([...meta.home.players, ...meta.away.players].map((p) => p.id));
+  const track = new Track([...meta.home.players, ...meta.away.players].map((p) => p.id).filter(onPitch));
   for (const e of ticks) track.addEngine(e);
   const data = buildStack(track, ev, replays, meta);
   if (!data) throw new Error("the example goal has no stack");
-  return data;
+  // the copy follows the example's mistake: out of line, or off his runner
+  const root = ev.links.find((l) => l.evidence_id === ev.root_cause_evidence_id);
+  return { ...data, lost: root?.bug_type === "MARKING_LOST" };
 }
 
 /** What each step shows. Step 1 also runs the scan sheet down the layers. */
@@ -73,6 +76,7 @@ export function Story() {
   const labels = useRef<HTMLDivElement>(null);
   const engine = useRef<{ stack: Timestack; data: StackData; gsap: typeof import("gsap").gsap | null } | null>(null);
   const [step, setStep] = useState(0);
+  const [lost, setLost] = useState(false);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
 
   useEffect(() => {
@@ -82,6 +86,7 @@ export function Story() {
     Promise.all([loadExample(), import("../three/timestack"), reduced ? Promise.resolve(null) : loadGsap()])
       .then(([data, { Timestack, stackPoint }, g]) => {
         if (off || !canvas.current || !labels.current) return;
+        setLost(data.lost);
         const N = data.seconds.length;
         const iFault = data.seconds.indexOf(data.faultSecond);
         const cj = data.ids.indexOf(data.culprit);
@@ -230,7 +235,7 @@ export function Story() {
                   <h1 id="story-h" className="font-display text-[clamp(32px,4.6vw,64px)] leading-[0.95] text-chalk [text-wrap:balance]">
                     {t(`storyx.t${step + 1}`)}
                   </h1>
-                  <p className="mt-3 max-w-[46ch] text-[16px] leading-[1.5] text-chalk-dim sm:text-[18px]">{status === "loading" && step === 0 ? t("storyx.loading") : t(`storyx.l${step + 1}`)}</p>
+                  <p className="mt-3 max-w-[46ch] text-[16px] leading-[1.5] text-chalk-dim sm:text-[18px]">{status === "loading" && step === 0 ? t("storyx.loading") : t(lost && (step === 2 || step === 3) ? `storyx.l${step + 1}Lost` : `storyx.l${step + 1}`)}</p>
                 </motion.div>
               </AnimatePresence>
             )}

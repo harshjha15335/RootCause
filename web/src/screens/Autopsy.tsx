@@ -448,7 +448,9 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam,
       <>
         <Kicker>{t("autopsy.runs.k")}</Kicker>
         <Title>{t("autopsy.runs.title")}</Title>
-        <Line>{t("autopsy.runs.body")}</Line>
+        <Line>{a.kind === "traced"
+          ? t(a.j.culprit.kind === "runner" ? "autopsy.runs.bodyLost" : "autopsy.runs.body", { name: surname(lab.names[a.j.culprit.player]), runner: runnerOf(a, a.j.culprit) })
+          : t("autopsy.runs.body", { name: "" })}</Line>
       </>
     );
   }

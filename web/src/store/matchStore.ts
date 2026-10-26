@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { AgentStep, Evidence, Explanation, MatchEvent, MatchMeta, RecordedReplay, WsMessage } from "../api/types";
-import { Track } from "../lib/frames";
+import { Track, onPitch } from "../lib/frames";
 
 export type GoalInfo = {
   eventId: string;
@@ -55,7 +55,9 @@ export const useMatch = create<MatchState>((set, get) => ({
   untraced: {},
 
   reset(matchId, meta) {
-    const order = meta ? [...meta.home.players, ...meta.away.players].map((p) => p.id) : undefined;
+    // the tracking has the 22 on-pitch slots (H1-H11, A1-A11; a substitute takes his team-mate's
+    // slot): listing the bench too left them at (0, 0) in every frame, drawn in a pitch corner
+    const order = meta ? [...meta.home.players, ...meta.away.players].map((p) => p.id).filter(onPitch) : undefined;
     set({
       matchId,
       meta,

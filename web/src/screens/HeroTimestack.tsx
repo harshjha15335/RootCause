@@ -73,6 +73,8 @@ export function TimestackStory({ ev }: { ev: Evidence | null }) {
   const [second, setSecond] = useState<number | null>(null);
   const [chapter, setChapter] = useState(0);
   const root = ev ? rootLink(ev) : null;
+  // the copy follows the example goal's mistake: out of line, or off his runner
+  const lost = root?.bug_type === "MARKING_LOST";
   const culprit = root ? playerInfo(meta, root.player_id) : null;
   const scorer = ev ? playerInfo(meta, ev.goal.player_id) : null;
 
@@ -200,7 +202,7 @@ export function TimestackStory({ ev }: { ev: Evidence | null }) {
           <ol className="mt-6 space-y-1 border-l border-turf-edge pl-4 font-trace text-[13px] leading-[1.8] text-chalk-dim" aria-label={t("stack.traceLabel")}>
             {(["goal", "shot", "pass", "run", "bug", "pass2"] as const).map((k) => (
               <li key={k} className={k === "bug" ? "font-semibold text-flare" : ""}>
-                {t(`stackp.trace.${k}`)}
+                {t(k === "bug" && lost ? "stackp.trace.bugLost" : `stackp.trace.${k}`)}
               </li>
             ))}
           </ol>
@@ -210,7 +212,7 @@ export function TimestackStory({ ev }: { ev: Evidence | null }) {
           <H2>
             {t("stackp.ch3Title")} <span className="text-flare">{t("stackp.ch3TitleY")}</span>
           </H2>
-          <P>{t("stackp.ch3Body")}</P>
+          <P>{t(lost ? "stackp.ch3BodyLost" : "stackp.ch3Body")}</P>
           <P>{t("stackp.ch3Space")}</P>
         </Chapter>
         <Chapter i={4}>
