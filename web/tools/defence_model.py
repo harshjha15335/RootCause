@@ -38,6 +38,10 @@ SPRINT_MPS = 7.5  # a marker tracking a runner
 MAX_MPS = 9.5  # no displayed player covers more than this in one second
 LEAD_S = 10  # a player due on the ball sets off for his touch this many seconds ahead
 CARRY_MPS = 8.0  # a ball moving faster than this between touches is a pass, not a carry
+MARK_GAP_M = 2.5  # a marker stands this far goal-side of his man
+PRESS_GAP_M = 1.5  # the first presser stops this far goal-side of the ball; the next covers further back
+COVER_GAP_M = 5.0
+MIN_GAP_M = 2.6  # no two players closer than this (centre to centre), except two in a recorded duel
 TRIALS = 200
 OFFSIDE_TOL_M = 1.0  # 1 Hz positions with ~0.35 m noise: smaller margins are too close to call
 LATE_GAP_M = 4.0  # deeper than this behind his back four's median = out of line (debugger/chain.py)
@@ -138,7 +142,7 @@ def touch_pins(src: Source, events: list[Event]) -> Pins:
     for k, e in enumerate(evs):
         pin(e.s, e.player, e.origin)
         if e.type == "duel" and e.receiver is not None:
-            pin(e.s, e.receiver, (e.origin[0] + 0.8, e.origin[1]))
+            pin(e.s, e.receiver, (e.origin[0] + 1.8, e.origin[1]))
         if e.type != "pass" or e.receiver is None or e.receiver // 11 != e.team:
             continue
         nxt = next((n for n in evs[k + 1 :] if n.s > e.s), None)
@@ -241,7 +245,7 @@ def targets(pos, ball, poss, period, slots, overrides=()) -> tuple[np.ndarray, n
                 k = m % 11
                 if any(o.player == m for o in mine):
                     continue  # his mistake or fix below decides where he goes
-                mark = pos[a] - np.array([d * W["mark_goal_side_m"], 0.0])
+                mark = pos[a] - np.array([d * MARK_GAP_M, 0.0])
                 g[k] += (mark - g[k]) * W["mark_pull"]
                 spd[t * 11 + k] = SPRINT_MPS
         for o in mine:
@@ -258,7 +262,7 @@ def targets(pos, ball, poss, period, slots, overrides=()) -> tuple[np.ndarray, n
                 if d * g[k, 0] < d * level:  # level with the line, never pulled deeper
                     g[k, 0] = level
             elif o.kind == "FORCE_MARK" and o.target is not None:
-                g[k] = pos[o.target] - np.array([d * W["mark_goal_side_m"], 0.0])
+                g[k] = pos[o.target] - np.array([d * MARK_GAP_M, 0.0])
                 spd[o.player] = SPRINT_MPS
         tgt[t * 11 : t * 11 + 11] = g
 
@@ -271,6 +275,10 @@ def targets(pos, ball, poss, period, slots, overrides=()) -> tuple[np.ndarray, n
     planted = {o.player for o in overrides}
     dist = np.hypot(*(pos[idx] - ball).T)
     n_press = PRESSERS + (W["own_third_extra_pressers"] if own_third else 0)
+    # the nearest closes the ball down, goal-side of it; the others cover behind him, fanned out
+    own_goal = np.array([0.0 if attack_dir(defending, period) > 0 else PX, PY / 2])
+    back = (own_goal - ball) / max(float(np.hypot(*(own_goal - ball))), 1e-9)
+    side = np.array([-back[1], back[0]])
     n = 0
     for j in np.argsort(dist):
         if n == n_press or dist[j] > PRESS_RADIUS_M:
@@ -278,9 +286,39 @@ def targets(pos, ball, poss, period, slots, overrides=()) -> tuple[np.ndarray, n
         n += 1
         if idx[j] in planted:
             continue
-        tgt[idx[j]] = ball
+        gap = PRESS_GAP_M if n == 1 else COVER_GAP_M
+        fan = 0.0 if n == 1 else (n - 2.5) * 2 * MIN_GAP_M
+        tgt[idx[j]] = ball + back * gap + side * fan
         spd[idx[j]] = W["press_speed_mps"]
     return tgt, spd
+
+
+def spread(pos: np.ndarray, fixed: set[int], rounds: int = 4) -> np.ndarray:
+    """Push players apart to at least MIN_GAP_M; players in `fixed` (on the ball) do not move."""
+    out = pos.copy()
+    for _ in range(rounds):
+        moved = False
+        diff = out[:, None, :] - out[None, :, :]
+        dist = np.hypot(diff[..., 0], diff[..., 1])
+        for i, j in zip(*np.nonzero(np.triu(dist < MIN_GAP_M, 1))):
+            if i in fixed and j in fixed:
+                continue  # two players contesting the ball
+            d = dist[i, j]
+            v = diff[i, j] / d if d > 1e-6 else np.array([1.0, 0.0])
+            push = MIN_GAP_M - d
+            if i in fixed:
+                out[j] -= v * push
+            elif j in fixed:
+                out[i] += v * push
+            else:
+                out[i] += v * push / 2
+                out[j] -= v * push / 2
+            moved = True
+        if not moved:
+            break
+    out[:, 0] = np.clip(out[:, 0], 0.3, PX - 0.3)
+    out[:, 1] = np.clip(out[:, 1], 0.3, PY - 0.3)
+    return out
 
 
 def step(cur, tgt, spd, rng, noise=W["noise_m"]) -> np.ndarray:
@@ -314,10 +352,12 @@ def advance(cur, n, src, slots, pins, ahead, overrides, rng, keep=None) -> np.nd
             tgt[i] = pins[sp][i]
             spd[i] = min(MAX_MPS, math.hypot(*(np.array(pins[sp][i]) - cur[i])) / (sp - n + 1))
     nxt = step(cur, tgt, spd, rng)
+    on_ball = set()
     for i, xy in pins.get(n, {}).items():
         if keep is None or keep[i]:
             nxt[i] = xy
-    return nxt
+            on_ball.add(i)
+    return spread(nxt, on_ball)
 
 
 def simulate(src: Source, events: list[Event], plants: list[Override], seed: int = 20231112) -> tuple[np.ndarray, Pins]:

@@ -187,6 +187,11 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [a, say, reduced]);
 
+  // Two plans: one team's shape at a time, the defending side's first (reset for each goal)
+  const [planTeam, setPlanTeam] = useState<0 | 1>(a.def);
+  useEffect(() => setPlanTeam(a.def), [a]);
+  useEffect(() => stage.current?.setPlanTeam(planTeam), [planTeam, a]);
+
   const goTo = useCallback((i: number, play = true) => {
     const k = Math.max(0, Math.min(steps.length - 1, i));
     setN(k);
@@ -309,7 +314,7 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
           wide ? "bottom-[84px] left-6 max-h-[calc(100%-200px)] w-[420px] px-6 pb-6 pt-5" : "bottom-[68px] left-3 right-3 max-h-[40%] px-4 pb-4 pt-3.5"
         }`}
       >
-        <Copy a={a} st={st} t={t} expert={expert} elapsed={reduced ? 1e3 : elapsed} download={download} openEngine={() => setEngine(true)} wide={wide} />
+        <Copy a={a} st={st} t={t} expert={expert} elapsed={reduced ? 1e3 : elapsed} download={download} openEngine={() => setEngine(true)} wide={wide} planTeam={planTeam} setPlanTeam={setPlanTeam} />
         {st.beat !== "goal" && <p className="mt-3 text-[12px] leading-relaxed text-chalk-dim">{t("autopsy.contextMotion")}</p>}
         {!wide && <DepthSwitch className="mt-3" />}
       </article>
@@ -354,7 +359,7 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
 
 type T = ReturnType<typeof useTranslation>["t"];
 
-function Copy({ a, st, t, expert, elapsed, download, openEngine, wide }: { a: Data; st: Step; t: T; expert: boolean; elapsed: number; download: () => void; openEngine: () => void; wide: boolean }) {
+function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam, setPlanTeam }: { a: Data; st: Step; t: T; expert: boolean; elapsed: number; download: () => void; openEngine: () => void; wide: boolean; planTeam: 0 | 1; setPlanTeam: (team: 0 | 1) => void }) {
   const { lab } = a;
   const [home, away] = [lab.clubs[0].name, lab.clubs[1].name];
   const Kicker = ({ children }: { children: React.ReactNode }) => <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#c6ff4d]">{children}</p>;
@@ -379,8 +384,22 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide }: { a: Da
     return (
       <>
         <Kicker>{t("autopsy.plans.k")}</Kicker>
-        <Title>{fact(a.def)}</Title>
-        <Line>{fact(a.att)}</Line>
+        <Title>{fact(planTeam)}</Title>
+        <Line>{fact(planTeam === a.def ? a.att : a.def)}</Line>
+        <div role="group" aria-label={t("autopsy.plans.show")} className="mt-3 flex flex-wrap gap-2">
+          {([a.def, a.att] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={planTeam === k}
+              onClick={() => setPlanTeam(k)}
+              className={`rc-press inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3 text-[13px] font-semibold ${planTeam === k ? "border-white bg-white text-[#0b1028]" : "border-white/25 text-chalk-dim"}`}
+            >
+              <i aria-hidden className="block h-2.5 w-2.5 rounded-full ring-1 ring-black/20" style={{ background: lab.clubs[k].kit_primary }} />
+              {lab.clubs[k].short_name} · {t(k === a.def ? "autopsy.plans.noBall" : "autopsy.plans.ball")}
+            </button>
+          ))}
+        </div>
         <Line dim>{a.dossier.prev ? t("autopsy.pre.prev", { home, away, h: a.dossier.prev[0], a: a.dossier.prev[1] }) : t("autopsy.pre.first")}</Line>
         {expert && (
           <ul className="mt-3 flex flex-wrap gap-1.5">

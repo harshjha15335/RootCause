@@ -28,17 +28,6 @@
   },
   {
     "in_s": 1698,
-    "out_s": 1703,
-    "kind": "sprint",
-    "text": "SPRINT: P. Fordan accelerates to 6.1 m/s",
-    "data": {
-      "player_id": "A9",
-      "player_name": "P. Fordan",
-      "speed_mps": 6.1
-    }
-  },
-  {
-    "in_s": 1698,
     "out_s": 1714,
     "kind": "goal",
     "text": "GOAL! Tiago Silven scores (28') for WLB (1 - 1)",
@@ -52,20 +41,6 @@
         1,
         1
       ]
-    }
-  },
-  {
-    "in_s": 2176,
-    "out_s": 2186,
-    "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: A5 (J. Gvardello) · LATE_STEP_UP (100.0% blame)",
-    "data": {
-      "goal_id": "wlb-msb-2023-11-12-g3",
-      "evidence_id": "wlb-msb-2023-11-12-g3-l1",
-      "culprit_id": "A5",
-      "culprit_name": "J. Gvardello",
-      "bug_type": "LATE_STEP_UP",
-      "blame_percent": 100.0
     }
   },
   {
@@ -113,8 +88,8 @@
     }
   },
   {
-    "in_s": 3205,
-    "out_s": 3215,
+    "in_s": 3204,
+    "out_s": 3214,
     "kind": "root_cause",
     "text": "ROOT CAUSE DETECTED: H2 (R. Jamezzi) · LATE_STEP_UP (100.0% blame)",
     "data": {
@@ -144,17 +119,28 @@
     }
   },
   {
+    "in_s": 4098,
+    "out_s": 4103,
+    "kind": "sprint",
+    "text": "SPRINT: C. Palmaro accelerates to 6.5 m/s",
+    "data": {
+      "player_id": "H7",
+      "player_name": "C. Palmaro",
+      "speed_mps": 6.5
+    }
+  },
+  {
     "in_s": 4397,
     "out_s": 4407,
     "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: A6 (Roderico) · MARKING_LOST (64.9% blame)",
+    "text": "ROOT CAUSE DETECTED: A6 (Roderico) · MARKING_LOST (100.0% blame)",
     "data": {
       "goal_id": "wlb-msb-2023-11-12-g6",
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "culprit_id": "A6",
       "culprit_name": "Roderico",
       "bug_type": "MARKING_LOST",
-      "blame_percent": 64.9
+      "blame_percent": 100.0
     }
   },
   {

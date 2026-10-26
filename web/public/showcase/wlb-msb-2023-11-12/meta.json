@@ -13,6 +13,8 @@
     "short_name": "WLB",
     "score": 4,
     "color": "#001489",
+    "kit_primary": "#1B3FBF",
+    "kit_secondary": "#FFFFFF",
     "crest": "crest-wlb.svg",
     "lineup": [
       {
@@ -280,6 +282,8 @@
     "short_name": "MSB",
     "score": 4,
     "color": "#6CABDD",
+    "kit_primary": "#6CABDD",
+    "kit_secondary": "#1C2C5B",
     "crest": "crest-msb.svg",
     "lineup": [
       {

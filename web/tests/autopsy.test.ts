@@ -135,11 +135,12 @@ describe("Goal Autopsy", () => {
       expect(tracedGoals).toHaveLength(traced);
       expect(untracedGoals).toHaveLength(8 - traced);
 
-      // Direct Goal 3 navigation resolves cleanly to Goal 3
-      const goal3 = goals.find((g) => g.id === "wlb-msb-2023-11-12-g3");
-      expect(goal3).toBeDefined();
-      expect(goal3?.traced).toBe(true);
-      expect(goal3?.s).toBe(2184);
+      // Direct navigation to a traced goal resolves cleanly to that goal
+      const tracedId = validTraces[0].goal_id;
+      const direct = goals.find((g) => g.id === tracedId);
+      expect(direct).toBeDefined();
+      expect(direct?.traced).toBe(true);
+      expect(direct?.s).toBe(validTraces[0].goal.second);
 
       // Untraced goal navigation resolves cleanly to honest autopsy
       const goal1 = goals.find((g) => g.id === "wlb-msb-2023-11-12-s1444");

@@ -5,37 +5,8 @@
   "source": "evidence-only",
   "goals": [
     {
-      "goal_id": "wlb-msb-2023-11-12-g3",
-      "text": "La causa raíz es el error de A5, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g3-l1]\nA5: Salida tardía: Gvardello quedó 7.3 m por detrás del resto de su línea de cuatro en el 36:19, dejando en posición legal a Sterlino. [wlb-msb-2023-11-12-g3-l1]\nA5: (metros detrás de la línea: 7.3) [wlb-msb-2023-11-12-g3-l1]",
-      "sentences": [
-        {
-          "text": "La causa raíz es el error de A5, clasificado primero por la reducción medida de goles del Debugger.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l1"
-          ],
-          "kind": "root"
-        },
-        {
-          "text": "A5: Salida tardía: Gvardello quedó 7.3 m por detrás del resto de su línea de cuatro en el 36:19, dejando en posición legal a Sterlino.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l1"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A5: (metros detrás de la línea: 7.3)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l1"
-          ],
-          "kind": "description"
-        }
-      ],
-      "lang": "es",
-      "translation_warning": null
-    },
-    {
       "goal_id": "wlb-msb-2023-11-12-g5",
-      "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo. [wlb-msb-2023-11-12-g5-l1]\nH2: (metros detrás de la línea: 5.9) [wlb-msb-2023-11-12-g5-l1]",
+      "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH2: Salida tardía: Jamezzi quedó 4.8 m por detrás del resto de su línea de cuatro en el 53:27, dejando en posición legal a Alvaredo. [wlb-msb-2023-11-12-g5-l1]\nH2: (metros detrás de la línea: 4.8) [wlb-msb-2023-11-12-g5-l1]",
       "sentences": [
         {
           "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger.",
@@ -45,14 +16,14 @@
           "kind": "root"
         },
         {
-          "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
+          "text": "H2: Salida tardía: Jamezzi quedó 4.8 m por detrás del resto de su línea de cuatro en el 53:27, dejando en posición legal a Alvaredo.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "H2: (metros detrás de la línea: 5.9)",
+          "text": "H2: (metros detrás de la línea: 4.8)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
@@ -64,7 +35,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g6",
-      "text": "La causa raíz es el error de A6, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g6-l1]\nA6: Perdió a su marca: Roderico estaba a 3.5 m de Caisero en el 73:20. [wlb-msb-2023-11-12-g6-l1]\nA6: (metros del rival: 3.5) [wlb-msb-2023-11-12-g6-l1]\nA2: Salida tardía: Wallaro quedó 4.9 m por detrás del resto de su línea de cuatro en el 73:22. [wlb-msb-2023-11-12-g6-l2]\nA2: (metros detrás de la línea: 4.9) [wlb-msb-2023-11-12-g6-l2]",
+      "text": "La causa raíz es el error de A6, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g6-l1]\nA6: Perdió a su marca: Roderico estaba a 3.8 m de Caisero en el 73:20. [wlb-msb-2023-11-12-g6-l1]\nA6: (metros del rival: 3.8) [wlb-msb-2023-11-12-g6-l1]",
       "sentences": [
         {
           "text": "La causa raíz es el error de A6, clasificado primero por la reducción medida de goles del Debugger.",
@@ -74,30 +45,16 @@
           "kind": "root"
         },
         {
-          "text": "A6: Perdió a su marca: Roderico estaba a 3.5 m de Caisero en el 73:20.",
+          "text": "A6: Perdió a su marca: Roderico estaba a 3.8 m de Caisero en el 73:20.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A6: (metros del rival: 3.5)",
+          "text": "A6: (metros del rival: 3.8)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A2: Salida tardía: Wallaro quedó 4.9 m por detrás del resto de su línea de cuatro en el 73:22.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A2: (metros detrás de la línea: 4.9)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
           ],
           "kind": "description"
         }
@@ -107,7 +64,7 @@
     }
   ],
   "patterns": {
-    "LATE_STEP_UP": 3,
+    "LATE_STEP_UP": 1,
     "MARKING_LOST": 1
   },
   "top_causes": [
@@ -116,7 +73,6 @@
   ],
   "provisional": false,
   "highlight_order": [
-    "wlb-msb-2023-11-12-g3",
     "wlb-msb-2023-11-12-g5",
     "wlb-msb-2023-11-12-g6"
   ],

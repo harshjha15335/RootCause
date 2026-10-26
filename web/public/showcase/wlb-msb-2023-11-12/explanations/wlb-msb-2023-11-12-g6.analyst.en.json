@@ -9,63 +9,30 @@
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "sentences": [
         {
-          "text": "A6: Lost his runner: Roderico was 3.5 m from Caisero at 73:20.",
+          "text": "A6: Lost his runner: Roderico was 3.8 m from Caisero at 73:20.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A6: (metres from runner: 3.5)",
+          "text": "A6: (metres from runner: 3.8)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "The engine attributes 64.8649% of the blame to A6.",
+          "text": "The engine attributes 100% of the blame to A6.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "attribution"
         },
         {
-          "text": "Fixing this mistake changed goals from 136/200 to 112/200 in the supplied replays.",
+          "text": "Fixing this mistake changed goals from 184/200 to 64/200 in the supplied replays.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
-          ],
-          "kind": "counterfactual"
-        }
-      ]
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "sentences": [
-        {
-          "text": "A2: Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A2: (metres behind line: 4.9)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "The engine attributes 35.1351% of the blame to A2.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "attribution"
-        },
-        {
-          "text": "Fixing this mistake changed goals from 136/200 to 123/200 in the supplied replays.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
           ],
           "kind": "counterfactual"
         }
@@ -87,21 +54,9 @@
       "start_second": 4400,
       "end_second": 4400,
       "caption": {
-        "text": "A6: Lost his runner: Roderico was 3.5 m from Caisero at 73:20.",
+        "text": "A6: Lost his runner: Roderico was 3.8 m from Caisero at 73:20.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "description"
-      }
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "start_second": 4402,
-      "end_second": 4402,
-      "caption": {
-        "text": "A2: Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "description"
       }
@@ -117,44 +72,23 @@
         "kind": "root"
       },
       {
-        "text": "A6: Lost his runner: Roderico was 3.5 m from Caisero at 73:20.",
+        "text": "A6: Lost his runner: Roderico was 3.8 m from Caisero at 73:20.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (metres from runner: 3.5)",
+        "text": "A6: (metres from runner: 3.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "The engine attributes 64.8649% of the blame to A6.",
+        "text": "The engine attributes 100% of the blame to A6.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "A2: Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (metres behind line: 4.9)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "The engine attributes 35.1351% of the blame to A2.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "attribution"
       }
@@ -168,58 +102,30 @@
         "kind": "root"
       },
       {
-        "text": "A6: Lost his runner: Roderico was 3.5 m from Caisero at 73:20.",
+        "text": "A6: Lost his runner: Roderico was 3.8 m from Caisero at 73:20.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (metres from runner: 3.5)",
+        "text": "A6: (metres from runner: 3.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "The engine attributes 64.8649% of the blame to A6.",
+        "text": "The engine attributes 100% of the blame to A6.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "attribution"
       },
       {
-        "text": "Fixing this mistake changed goals from 136/200 to 112/200 in the supplied replays.",
+        "text": "Fixing this mistake changed goals from 184/200 to 64/200 in the supplied replays.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "counterfactual"
-      },
-      {
-        "text": "A2: Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (metres behind line: 4.9)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "The engine attributes 35.1351% of the blame to A2.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "Fixing this mistake changed goals from 136/200 to 123/200 in the supplied replays.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "counterfactual"
       }
@@ -233,30 +139,16 @@
         "kind": "root"
       },
       {
-        "text": "A6: Lost his runner: Roderico was 3.5 m from Caisero at 73:20.",
+        "text": "A6: Lost his runner: Roderico was 3.8 m from Caisero at 73:20.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (metres from runner: 3.5)",
+        "text": "A6: (metres from runner: 3.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (metres behind line: 4.9)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "description"
       }
@@ -268,21 +160,10 @@
       "player_id": "A6",
       "second": 4400,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Roderico was 3.5 m from Caisero at 73:20. (metres from runner: 3.5)",
-      "blame_percent": 64.86486486486487,
-      "baseline_goals": 136,
-      "fixed_goals": 112,
-      "trials": 200
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "player_id": "A2",
-      "second": 4402,
-      "bug_type": "LATE_STEP_UP",
-      "description": "Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22. (metres behind line: 4.9)",
-      "blame_percent": 35.13513513513514,
-      "baseline_goals": 136,
-      "fixed_goals": 123,
+      "description": "Lost his runner: Roderico was 3.8 m from Caisero at 73:20. (metres from runner: 3.8)",
+      "blame_percent": 100.0,
+      "baseline_goals": 184,
+      "fixed_goals": 64,
       "trials": 200
     }
   ],
@@ -291,7 +172,7 @@
   "mode": "analyst",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by A6, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g6-l1]\nA6: Lost his runner: Roderico was 3.5 m from Caisero at 73:20. [wlb-msb-2023-11-12-g6-l1]\nA6: (metres from runner: 3.5) [wlb-msb-2023-11-12-g6-l1]\nThe engine attributes 64.8649% of the blame to A6. [wlb-msb-2023-11-12-g6-l1]\nFixing this mistake changed goals from 136/200 to 112/200 in the supplied replays. [wlb-msb-2023-11-12-g6-l1]\nA2: Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22. [wlb-msb-2023-11-12-g6-l2]\nA2: (metres behind line: 4.9) [wlb-msb-2023-11-12-g6-l2]\nThe engine attributes 35.1351% of the blame to A2. [wlb-msb-2023-11-12-g6-l2]\nFixing this mistake changed goals from 136/200 to 123/200 in the supplied replays. [wlb-msb-2023-11-12-g6-l2]",
+  "text": "The root cause is the mistake by A6, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g6-l1]\nA6: Lost his runner: Roderico was 3.8 m from Caisero at 73:20. [wlb-msb-2023-11-12-g6-l1]\nA6: (metres from runner: 3.8) [wlb-msb-2023-11-12-g6-l1]\nThe engine attributes 100% of the blame to A6. [wlb-msb-2023-11-12-g6-l1]\nFixing this mistake changed goals from 184/200 to 64/200 in the supplied replays. [wlb-msb-2023-11-12-g6-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -303,58 +184,30 @@
       "kind": "root"
     },
     {
-      "text": "A6: Lost his runner: Roderico was 3.5 m from Caisero at 73:20.",
+      "text": "A6: Lost his runner: Roderico was 3.8 m from Caisero at 73:20.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "A6: (metres from runner: 3.5)",
+      "text": "A6: (metres from runner: 3.8)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "The engine attributes 64.8649% of the blame to A6.",
+      "text": "The engine attributes 100% of the blame to A6.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "attribution"
     },
     {
-      "text": "Fixing this mistake changed goals from 136/200 to 112/200 in the supplied replays.",
+      "text": "Fixing this mistake changed goals from 184/200 to 64/200 in the supplied replays.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
-      ],
-      "kind": "counterfactual"
-    },
-    {
-      "text": "A2: Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "A2: (metres behind line: 4.9)",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "The engine attributes 35.1351% of the blame to A2.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
-      ],
-      "kind": "attribution"
-    },
-    {
-      "text": "Fixing this mistake changed goals from 136/200 to 123/200 in the supplied replays.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
       ],
       "kind": "counterfactual"
     }

@@ -9,63 +9,30 @@
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "sentences": [
         {
-          "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.5 मीटर दूर थे।",
+          "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A6: (खिलाड़ी से मीटर: 3.5)",
+          "text": "A6: (खिलाड़ी से मीटर: 3.8)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "इंजन ने 64.8649% दोष A6 को दिया।",
+          "text": "इंजन ने 100% दोष A6 को दिया।",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "attribution"
         },
         {
-          "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 136/200 से घटकर 112/200 हो गए।",
+          "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 184/200 से घटकर 64/200 हो गए।",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
-          ],
-          "kind": "counterfactual"
-        }
-      ]
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "sentences": [
-        {
-          "text": "A2: देर से आगे बढ़ना: 73:22 पर Wallaro अपनी बैक फ़ोर से 4.9 मीटर पीछे रहे।",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A2: (लाइन के पीछे मीटर: 4.9)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "इंजन ने 35.1351% दोष A2 को दिया।",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "attribution"
-        },
-        {
-          "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 136/200 से घटकर 123/200 हो गए।",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
           ],
           "kind": "counterfactual"
         }
@@ -87,21 +54,9 @@
       "start_second": 4400,
       "end_second": 4400,
       "caption": {
-        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.5 मीटर दूर थे।",
+        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "description"
-      }
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "start_second": 4402,
-      "end_second": 4402,
-      "caption": {
-        "text": "A2: देर से आगे बढ़ना: 73:22 पर Wallaro अपनी बैक फ़ोर से 4.9 मीटर पीछे रहे।",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "description"
       }
@@ -117,44 +72,23 @@
         "kind": "root"
       },
       {
-        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.5 मीटर दूर थे।",
+        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (खिलाड़ी से मीटर: 3.5)",
+        "text": "A6: (खिलाड़ी से मीटर: 3.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "इंजन ने 64.8649% दोष A6 को दिया।",
+        "text": "इंजन ने 100% दोष A6 को दिया।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "A2: देर से आगे बढ़ना: 73:22 पर Wallaro अपनी बैक फ़ोर से 4.9 मीटर पीछे रहे।",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (लाइन के पीछे मीटर: 4.9)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "इंजन ने 35.1351% दोष A2 को दिया।",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "attribution"
       }
@@ -168,58 +102,30 @@
         "kind": "root"
       },
       {
-        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.5 मीटर दूर थे।",
+        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (खिलाड़ी से मीटर: 3.5)",
+        "text": "A6: (खिलाड़ी से मीटर: 3.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "इंजन ने 64.8649% दोष A6 को दिया।",
+        "text": "इंजन ने 100% दोष A6 को दिया।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "attribution"
       },
       {
-        "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 136/200 से घटकर 112/200 हो गए।",
+        "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 184/200 से घटकर 64/200 हो गए।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "counterfactual"
-      },
-      {
-        "text": "A2: देर से आगे बढ़ना: 73:22 पर Wallaro अपनी बैक फ़ोर से 4.9 मीटर पीछे रहे।",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (लाइन के पीछे मीटर: 4.9)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "इंजन ने 35.1351% दोष A2 को दिया।",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 136/200 से घटकर 123/200 हो गए।",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "counterfactual"
       }
@@ -233,30 +139,16 @@
         "kind": "root"
       },
       {
-        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.5 मीटर दूर थे।",
+        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (खिलाड़ी से मीटर: 3.5)",
+        "text": "A6: (खिलाड़ी से मीटर: 3.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: देर से आगे बढ़ना: 73:22 पर Wallaro अपनी बैक फ़ोर से 4.9 मीटर पीछे रहे।",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (लाइन के पीछे मीटर: 4.9)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "description"
       }
@@ -268,21 +160,10 @@
       "player_id": "A6",
       "second": 4400,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Roderico was 3.5 m from Caisero at 73:20. (metres from runner: 3.5)",
-      "blame_percent": 64.86486486486487,
-      "baseline_goals": 136,
-      "fixed_goals": 112,
-      "trials": 200
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "player_id": "A2",
-      "second": 4402,
-      "bug_type": "LATE_STEP_UP",
-      "description": "Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22. (metres behind line: 4.9)",
-      "blame_percent": 35.13513513513514,
-      "baseline_goals": 136,
-      "fixed_goals": 123,
+      "description": "Lost his runner: Roderico was 3.8 m from Caisero at 73:20. (metres from runner: 3.8)",
+      "blame_percent": 100.0,
+      "baseline_goals": 184,
+      "fixed_goals": 64,
       "trials": 200
     }
   ],
@@ -291,7 +172,7 @@
   "mode": "fan",
   "lang": "hi",
   "requested_lang": "hi",
-  "text": "मूल कारण A6 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g6-l1]\nA6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.5 मीटर दूर थे। [wlb-msb-2023-11-12-g6-l1]\nA6: (खिलाड़ी से मीटर: 3.5) [wlb-msb-2023-11-12-g6-l1]\nइंजन ने 64.8649% दोष A6 को दिया। [wlb-msb-2023-11-12-g6-l1]\nA2: देर से आगे बढ़ना: 73:22 पर Wallaro अपनी बैक फ़ोर से 4.9 मीटर पीछे रहे। [wlb-msb-2023-11-12-g6-l2]\nA2: (लाइन के पीछे मीटर: 4.9) [wlb-msb-2023-11-12-g6-l2]\nइंजन ने 35.1351% दोष A2 को दिया। [wlb-msb-2023-11-12-g6-l2]",
+  "text": "मूल कारण A6 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g6-l1]\nA6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे। [wlb-msb-2023-11-12-g6-l1]\nA6: (खिलाड़ी से मीटर: 3.8) [wlb-msb-2023-11-12-g6-l1]\nइंजन ने 100% दोष A6 को दिया। [wlb-msb-2023-11-12-g6-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -303,44 +184,23 @@
       "kind": "root"
     },
     {
-      "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.5 मीटर दूर थे।",
+      "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "A6: (खिलाड़ी से मीटर: 3.5)",
+      "text": "A6: (खिलाड़ी से मीटर: 3.8)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "इंजन ने 64.8649% दोष A6 को दिया।",
+      "text": "इंजन ने 100% दोष A6 को दिया।",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
-      ],
-      "kind": "attribution"
-    },
-    {
-      "text": "A2: देर से आगे बढ़ना: 73:22 पर Wallaro अपनी बैक फ़ोर से 4.9 मीटर पीछे रहे।",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "A2: (लाइन के पीछे मीटर: 4.9)",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "इंजन ने 35.1351% दोष A2 को दिया।",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
       ],
       "kind": "attribution"
     }

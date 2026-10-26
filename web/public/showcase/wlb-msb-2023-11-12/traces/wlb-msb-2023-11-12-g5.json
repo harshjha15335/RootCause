@@ -18,31 +18,31 @@
         "player_id": "H1",
         "team": "home",
         "position": {
-          "x": 103.11,
-          "y": 32.54
+          "x": 102.79,
+          "y": 33.65
         }
       },
       {
         "player_id": "H2",
         "team": "home",
         "position": {
-          "x": 97.64,
-          "y": 27.14
+          "x": 98.48,
+          "y": 27.56
         }
       },
       {
         "player_id": "H3",
         "team": "home",
         "position": {
-          "x": 93.37,
-          "y": 32.94
+          "x": 93.22,
+          "y": 32.93
         }
       },
       {
         "player_id": "H4",
         "team": "home",
         "position": {
-          "x": 99.58,
+          "x": 100.28,
           "y": 49.14
         }
       },
@@ -50,15 +50,15 @@
         "player_id": "H5",
         "team": "home",
         "position": {
-          "x": 101.08,
-          "y": 30.52
+          "x": 101.1,
+          "y": 31.18
         }
       },
       {
         "player_id": "H6",
         "team": "home",
         "position": {
-          "x": 65.39,
+          "x": 66.09,
           "y": 22.62
         }
       },
@@ -66,15 +66,15 @@
         "player_id": "H7",
         "team": "home",
         "position": {
-          "x": 76.93,
-          "y": 38.17
+          "x": 77.42,
+          "y": 38.19
         }
       },
       {
         "player_id": "H8",
         "team": "home",
         "position": {
-          "x": 57.43,
+          "x": 58.13,
           "y": 30.93
         }
       },
@@ -82,24 +82,24 @@
         "player_id": "H9",
         "team": "home",
         "position": {
-          "x": 83.52,
-          "y": 26.99
+          "x": 83.11,
+          "y": 26.65
         }
       },
       {
         "player_id": "H10",
         "team": "home",
         "position": {
-          "x": 59.73,
-          "y": 51.01
+          "x": 60.81,
+          "y": 51.08
         }
       },
       {
         "player_id": "H11",
         "team": "home",
         "position": {
-          "x": 54.43,
-          "y": 42.14
+          "x": 55.74,
+          "y": 42.46
         }
       },
       {
@@ -114,16 +114,16 @@
         "player_id": "A2",
         "team": "away",
         "position": {
-          "x": 58.64,
-          "y": 50.66
+          "x": 58.26,
+          "y": 50.58
         }
       },
       {
         "player_id": "A3",
         "team": "away",
         "position": {
-          "x": 54.04,
-          "y": 41.56
+          "x": 53.44,
+          "y": 41.24
         }
       },
       {
@@ -146,16 +146,16 @@
         "player_id": "A6",
         "team": "away",
         "position": {
-          "x": 73.49,
-          "y": 34.29
+          "x": 73.32,
+          "y": 34.44
         }
       },
       {
         "player_id": "A7",
         "team": "away",
         "position": {
-          "x": 83.95,
-          "y": 23.82
+          "x": 82.77,
+          "y": 23.92
         }
       },
       {
@@ -178,8 +178,8 @@
         "player_id": "A10",
         "team": "away",
         "position": {
-          "x": 98.35,
-          "y": 19.35
+          "x": 98.99,
+          "y": 19.22
         }
       },
       {
@@ -196,12 +196,12 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
       "player_id": "H2",
-      "second": 3208,
+      "second": 3207,
       "bug_type": "LATE_STEP_UP",
-      "description": "Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside. (metres behind line: 5.9)",
+      "description": "Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside. (metres behind line: 4.8)",
       "blame_percent": 100.0,
-      "baseline_goals": 178,
-      "fixed_goals": 0,
+      "baseline_goals": 197,
+      "fixed_goals": 1,
       "trials": 200
     }
   ],

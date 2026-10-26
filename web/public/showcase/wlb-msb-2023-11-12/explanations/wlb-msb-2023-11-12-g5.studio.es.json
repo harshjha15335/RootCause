@@ -9,14 +9,14 @@
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
       "sentences": [
         {
-          "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
+          "text": "H2: Salida tardía: Jamezzi quedó 4.8 m por detrás del resto de su línea de cuatro en el 53:27, dejando en posición legal a Alvaredo.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "H2: (metros detrás de la línea: 5.9)",
+          "text": "H2: (metros detrás de la línea: 4.8)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
@@ -30,7 +30,7 @@
           "kind": "attribution"
         },
         {
-          "text": "Corregir este error cambió los goles de 178/200 a 0/200 en las repeticiones suministradas.",
+          "text": "Corregir este error cambió los goles de 197/200 a 1/200 en las repeticiones suministradas.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
@@ -51,10 +51,10 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
-      "start_second": 3208,
-      "end_second": 3208,
+      "start_second": 3207,
+      "end_second": 3207,
       "caption": {
-        "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
+        "text": "H2: Salida tardía: Jamezzi quedó 4.8 m por detrás del resto de su línea de cuatro en el 53:27, dejando en posición legal a Alvaredo.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -72,14 +72,14 @@
         "kind": "root"
       },
       {
-        "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
+        "text": "H2: Salida tardía: Jamezzi quedó 4.8 m por detrás del resto de su línea de cuatro en el 53:27, dejando en posición legal a Alvaredo.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H2: (metros detrás de la línea: 5.9)",
+        "text": "H2: (metros detrás de la línea: 4.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -102,14 +102,14 @@
         "kind": "root"
       },
       {
-        "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
+        "text": "H2: Salida tardía: Jamezzi quedó 4.8 m por detrás del resto de su línea de cuatro en el 53:27, dejando en posición legal a Alvaredo.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H2: (metros detrás de la línea: 5.9)",
+        "text": "H2: (metros detrás de la línea: 4.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -123,7 +123,7 @@
         "kind": "attribution"
       },
       {
-        "text": "Corregir este error cambió los goles de 178/200 a 0/200 en las repeticiones suministradas.",
+        "text": "Corregir este error cambió los goles de 197/200 a 1/200 en las repeticiones suministradas.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -139,14 +139,14 @@
         "kind": "root"
       },
       {
-        "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
+        "text": "H2: Salida tardía: Jamezzi quedó 4.8 m por detrás del resto de su línea de cuatro en el 53:27, dejando en posición legal a Alvaredo.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H2: (metros detrás de la línea: 5.9)",
+        "text": "H2: (metros detrás de la línea: 4.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -158,12 +158,12 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
       "player_id": "H2",
-      "second": 3208,
+      "second": 3207,
       "bug_type": "LATE_STEP_UP",
-      "description": "Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside. (metres behind line: 5.9)",
+      "description": "Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside. (metres behind line: 4.8)",
       "blame_percent": 100.0,
-      "baseline_goals": 178,
-      "fixed_goals": 0,
+      "baseline_goals": 197,
+      "fixed_goals": 1,
       "trials": 200
     }
   ],
@@ -172,7 +172,7 @@
   "mode": "studio",
   "lang": "es",
   "requested_lang": "es",
-  "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo. [wlb-msb-2023-11-12-g5-l1]\nH2: (metros detrás de la línea: 5.9) [wlb-msb-2023-11-12-g5-l1]",
+  "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH2: Salida tardía: Jamezzi quedó 4.8 m por detrás del resto de su línea de cuatro en el 53:27, dejando en posición legal a Alvaredo. [wlb-msb-2023-11-12-g5-l1]\nH2: (metros detrás de la línea: 4.8) [wlb-msb-2023-11-12-g5-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -184,14 +184,14 @@
       "kind": "root"
     },
     {
-      "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
+      "text": "H2: Salida tardía: Jamezzi quedó 4.8 m por detrás del resto de su línea de cuatro en el 53:27, dejando en posición legal a Alvaredo.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "H2: (metros detrás de la línea: 5.9)",
+      "text": "H2: (metros detrás de la línea: 4.8)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l1"
       ],

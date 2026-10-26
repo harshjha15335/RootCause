@@ -39,12 +39,19 @@ export type StageOpts = {
 export type AutopsyStage = {
   show(step: number, t?: number): void;
   setPlaying(p: boolean): void;
+  /** Two plans: whose shape to draw (one team at a time) */
+  setPlanTeam(team: 0 | 1): void;
   time(): number;
   resize(w: number, h: number, inset: Inset): void;
   dispose(): void;
 };
 
 const GOLD = new THREE.Color("#e9c46a");
+/** centre of a team's outfield players in a frame */
+const shapeCentre = (f: Snap, team: 0 | 1): Pt => {
+  const ps = f.pos.slice(team * 11 + 1, team * 11 + 11);
+  return [ps.reduce((n, p) => n + p[0], 0) / ps.length, ps.reduce((n, p) => n + p[1], 0) / ps.length];
+};
 const BUG = new THREE.Color("#c6ff4d");
 const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const clamp01 = (u: number) => Math.min(Math.max(u, 0), 1);
@@ -233,6 +240,12 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const lineOf = (p: Snap, without = tr ? tr.j.culprit.player : -1) => median(backFour.filter((i) => i !== without).map((i) => p.pos[i][0]));
   const kit = (team: number) => new THREE.Color(lab.clubs[team].kit_primary);
   const trim = (team: number) => new THREE.Color(lab.clubs[team].kit_secondary);
+  // shirt-number badge in the team's kit: dark text on a light kit, white on a dark one
+  const badge = (team: number) => {
+    const c = kit(team), hsl = { h: 0, s: 0, l: 0 };
+    c.getHSL(hsl);
+    return { bg: `#${c.getHexString()}`, color: hsl.l > 0.5 ? "#0b1028" : "#ffffff" };
+  };
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(opts.dpr);
@@ -361,13 +374,14 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const ring = new THREE.Mesh(band, new THREE.MeshStandardMaterial({ color: trim(team), metalness: 0.85, roughness: 0.25, transparent: true }));
       const h = new THREE.Mesh(halo, new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color("#ffffff"), 0.35), transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
       h.position.y = 0.04;
-      const num = label(String(lab.numbers[i]), { color: team ? "#2a0707" : "#06122a", bg: team ? "#f2b8b0" : "#cfe0ff", size: 30, h: 1.7 });
+      const num = label(String(lab.numbers[i]), { ...badge(team), size: 30, h: 1.7 });
       num.position.y = 2.2;
       t.add(body, ring, h, num);
       g.add(t);
       return { t, body, ring, halo: h, num, col };
     });
-    const ball = new THREE.Mesh(ballGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, emissive: 0xffffff, emissiveIntensity: 0.35, transparent: true }));
+    // black, so it reads against the white-lit player markers
+    const ball = new THREE.Mesh(ballGeo, new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.3, metalness: 0.1, transparent: true }));
     ball.castShadow = true;
     g.add(ball);
     const trail = fat(4, { order: 4 });
@@ -486,6 +500,8 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     return m;
   });
   const planTag = label(say("planLine", { team: lab.clubs[a.def].name }), { color: "#0b1028", bg: "#c6ff4d", size: 32, h: 2.4 });
+  // the two plans show one team's shape at a time, the defending side's first
+  let planTeam: 0 | 1 = a.def, planTagFor: 0 | 1 | null = null;
   real.g.add(planTag);
 
   // each mistake: a ghost where he should have been, an arrow to it, and the grass he left to an attacker
@@ -555,14 +571,16 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   // the fix: the culprit's universe, with a ghost where he really was and the offside line
   const offFlag = label(" ", { color: "#0b1028", bg: "#c6ff4d", size: 36, h: 3 });
   const offLine = fat(3, { dashed: true, order: 6 });
-  const ghost = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ color: kit(a.def), transparent: true, opacity: 0.3, depthWrite: false }));
+  const ghost = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ color: 0xd04848, transparent: true, opacity: 0.6, depthWrite: false }));
+  // from where he really was to where the fix puts him
+  const fixArrow = fat(3, { order: 6 });
   const ghostTag = label(S1 ? say("ghost", { name: sur(S1.player) }) : " ", { color: "#f4f1e8", bg: "rgba(150,40,40,.92)", size: 30, h: 2.2 });
   ghostTag.center.set(-0.08, 0.5);
   ghostTag.renderOrder = 40;
   const fixTag = label(S1 ? say(S1.kind === "runner" ? "onRunner" : "onLine", { name: sur(S1.player), runner: runnerSur(S1) }) : " ", { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
   fixTag.center.set(1.08, 0.5);
   fixTag.renderOrder = 40;
-  uA?.g.add(offFlag, offLine, ghost, ghostTag, fixTag);
+  uA?.g.add(offFlag, offLine, ghost, ghostTag, fixTag, fixArrow);
 
   // ---------- steps: camera shots and where the universes stand ----------
   const steps = stepsOf(a);
@@ -572,16 +590,20 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const MULTI: Layout = { real: [0, 0, 0, 0, 1], a: [-122, 0, -30, 0.34, 1], b: [122, 0, -30, -0.34, uB ? 1 : 0] };
   const COLUMN: Layout = { real: [0, 0, 0, 0, 1], a: [0, 0, -96, 0, 1], b: [0, 0, 96, 0, uB ? 1 : 0] };
   const FIX: Layout = { real: [140, 0, -30, -0.32, 0], a: [0, 0, 0, 0, 1], b: [260, 0, -40, -0.4, 0] };
+  // the test: what happened and the culprit's fix, flat and side by side (stacked on phones)
+  const PAIR: Layout = { real: [-57, 0, 0, 0, 1], a: [57, 0, 0, 0, 1], b: [180, 0, 0, 0, 0] };
+  const PAIR_COLUMN: Layout = { real: [0, 0, -38, 0, 1], a: [0, 0, 38, 0, 1], b: [0, 0, 150, 0, 0] };
   let w = 1, h = 1, inset = { left: 0, top: 0, bottom: 0 };
   const phone = () => w < 720;
   const beatOf = (i: number) => steps[i].beat;
   const multi = (b: Beat) => b === "runs" || b === "trial";
-  const layoutOf = (b: Beat) => (multi(b) ? (phone() ? COLUMN : MULTI) : b === "fix" ? FIX : SOLO);
+  const layoutOf = (b: Beat) =>
+    b === "runs" ? (phone() ? PAIR_COLUMN : PAIR) : multi(b) ? (phone() ? COLUMN : MULTI) : b === "fix" ? FIX : SOLO;
   const SHOTS: Partial<Record<Beat, { pos: number[]; at: number[] }>> = {
     goal: { pos: [-4, 46, 68], at: [34, 0, 0] },
     plans: { pos: [0, 118, 60], at: [0, 0, 4] },
     move: { pos: [-46, 50, 82], at: [22, 0, 2] },
-    runs: { pos: [0, 285, 290], at: [0, 0, -6] },
+    runs: { pos: [0, 248, 52], at: [0, 0, 0] },
     trial: { pos: [0, 225, 335], at: [0, 16, -10] },
     verdict: { pos: [-8, 40, 70], at: [34, 6, 2] },
     fix: { pos: [-12, 34, 58], at: [30, 0, 2] },
@@ -591,7 +613,14 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const shotOf = (i: number) => {
     const b = beatOf(i);
     if (corner && (b === "plans" || b === "move")) return { pos: [18, 95, 95], at: [40, 0, 0] };
+    if (phone() && b === "runs") return { pos: [0, 295, 40], at: [0, 0, 0] };
     if (phone() && multi(b)) return { pos: [0, 330, 150], at: [0, 0, 14] };
+    if (b === "fix" && tr) {
+      const m = tr.mistakes.find((q) => q.x === tr.j.culprit) ?? tr.mistakes[0];
+      const px = (m.real[0] + m.ghost[0]) / 2 - 52.5, pz = (m.real[1] + m.ghost[1]) / 2 - 34;
+      const z = phone() ? 1.7 : 1;
+      return { pos: [px - 30 * z, 46 * z, pz + 52 * z], at: [px + 4, 0, pz] };
+    }
     if (b === "mistake" && tr) {
       // close on the defender, from behind the attack, high enough to see the line he broke
       const m = tr.mistakes[steps[i].k], px = (m.real[0] + m.ghost[0]) / 2 - 52.5, pz = m.real[1] - 34;
@@ -637,7 +666,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       if (T >= 1) from = null;
     }
     // keep the picture clear of the card: right on wide screens, up on phones
-    shift += ((multi(b) && !phone() ? 0 : 1) - shift) * (opts.reduced ? 1 : Math.min(1, dt * 3));
+    shift += ((b === "trial" && !phone() ? 0 : 1) - shift) * (opts.reduced ? 1 : Math.min(1, dt * 3));
     if (w >= 900) camera.setViewOffset(w, h, (-inset.left / 2) * shift, ((inset.bottom - inset.top) / 2) * 0.4 * shift, w, h);
     else camera.setViewOffset(w, h, 0, ((inset.bottom - inset.top) / 2) * shift, w, h);
     place(real, lay.real);
@@ -650,7 +679,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     scorerRing.visible = false;
     cone.visible = false;
     verdictLight.intensity = 0;
-    offFlag.visible = offLine.visible = ghost.visible = ghostTag.visible = fixTag.visible = false;
+    offFlag.visible = offLine.visible = ghost.visible = ghostTag.visible = fixTag.visible = fixArrow.visible = false;
     mGhost.visible = mGhostTag.visible = mArrow.visible = spaceTag.visible = false;
     cells.count = 0;
     shapeLines.forEach((l) => (l.visible = false));
@@ -720,8 +749,15 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       // player on a static formation after the first two seconds.
       const s = Math.min(a.moveFrom + sx * 0.65, a.goalS - 1);
       const f = pose(real, contextAt(liveAt, sx), s, false), u = ease(clamp01(sx / 1.8));
-      for (const team of [0, 1] as const) {
-        const col = kit(team).lerp(new THREE.Color("#ffffff"), 0.45);
+      const shown = planTeam, defending = shown === a.def;
+      // the other side steps back so one shape reads
+      real.pieces.forEach((q, i) => {
+        if (Math.floor(i / 11) === shown) return;
+        q.body.material.color.copy(q.col).multiplyScalar(0.3);
+        q.body.material.emissiveIntensity = 0.03;
+      });
+      for (const team of [shown] as const) {
+        const col = kit(team).lerp(new THREE.Color("#ffffff"), 0.2);
         (corner ? [] : formationGroups(a.plan, team)).forEach((ps, unit) => {
           const pts: number[] = [], cols: number[] = [];
           ps.forEach((i) => {
@@ -735,6 +771,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
         });
       }
       blocks.forEach((m, team) => {
+        if (team !== shown) return;
         const xs = Array.from({ length: 11 }, (_, n) => team * 11 + n).filter((i) => a.plan.unit[i] !== "gk").map((i) => f.pos[i]);
         if (!xs.length) return;
         const x0 = Math.min(...xs.map((p) => p[0])), x1 = Math.max(...xs.map((p) => p[0]));
@@ -746,9 +783,15 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const depth = lineOf(f);
       const [p, cl] = yellowLine(depth - 52.5);
       setLine(real.line, [...p], cl.map((v) => v * u));
-      real.line.visible = !corner;
+      // the yellow back line belongs to the side without the ball
+      real.line.visible = !corner && defending;
+      if (planTagFor !== shown) {
+        planTagFor = shown;
+        relabel(planTag, defending ? say("planLine", { team: lab.clubs[shown].name }) : say("planIn", { team: lab.clubs[shown].name }), { color: "#0b1028", bg: "#c6ff4d", size: 32, h: 2.4 });
+      }
       planTag.visible = !corner && u > 0.6;
-      planTag.position.set(depth - 52.5, 4, -30);
+      const mid = shapeCentre(f, shown);
+      planTag.position.set((defending ? depth : mid[0]) - 52.5, 4, defending ? -30 : mid[1] - 34 - 14);
     } else if (b === "move") {
       const s = moveClock(a, sx);
       const f = pose(real, contextAt(liveAt, sx), s, !corner);
@@ -836,10 +879,13 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const r = realAt(Math.min(s, S1.end));
       uA.head.visible = false;
       glow(uA, S1.player, BUG, 0.7);
-      ghost.visible = ghostTag.visible = fixTag.visible = s > S1.start;
-      ghost.position.set(r.pos[S1.player][0] - 52.5, 0, r.pos[S1.player][1] - 34);
-      ghostTag.position.set(r.pos[S1.player][0] - 52.5, 1.6, r.pos[S1.player][1] - 34);
-      fixTag.position.set(f.pos[S1.player][0] - 52.5, 1.6, f.pos[S1.player][1] - 34);
+      ghost.visible = ghostTag.visible = fixTag.visible = fixArrow.visible = s > S1.start;
+      const [rx, rz] = [r.pos[S1.player][0] - 52.5, r.pos[S1.player][1] - 34], [fx, fz] = [f.pos[S1.player][0] - 52.5, f.pos[S1.player][1] - 34];
+      ghost.position.set(rx, 0, rz);
+      // labels stacked apart so the two spots never share one place on screen
+      ghostTag.position.set(rx, 1.6, rz);
+      fixTag.position.set(fx, 4.4, fz);
+      setLine(fixArrow, [rx, 0.5, rz, fx, 0.5, fz], [0.82, 0.28, 0.28, 0.776, 1, 0.302]);
       if (S1.note === "offside" && s >= S1.end - 0.5) {
         const [p, cl] = yellowLine(tr!.j.offsideLine(f) - 52.5, 0.4);
         setLine(offLine, [...p], [...cl]);
@@ -946,6 +992,9 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       // otherwise the old renderer said "Pause" while permanently holding a still image.
       if (p && opts.reduced && !motionRequested) { motionRequested = true; since = 0; }
       playing = p;
+    },
+    setPlanTeam(team) {
+      planTeam = team;
     },
     time: () => since,
     resize(width, height, ins) {

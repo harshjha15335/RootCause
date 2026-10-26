@@ -9,14 +9,14 @@
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
       "sentences": [
         {
-          "text": "H2: Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside.",
+          "text": "H2: Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "H2: (metres behind line: 5.9)",
+          "text": "H2: (metres behind line: 4.8)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
@@ -30,7 +30,7 @@
           "kind": "attribution"
         },
         {
-          "text": "Fixing this mistake changed goals from 178/200 to 0/200 in the supplied replays.",
+          "text": "Fixing this mistake changed goals from 197/200 to 1/200 in the supplied replays.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
@@ -51,10 +51,10 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
-      "start_second": 3208,
-      "end_second": 3208,
+      "start_second": 3207,
+      "end_second": 3207,
       "caption": {
-        "text": "H2: Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside.",
+        "text": "H2: Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -72,14 +72,14 @@
         "kind": "root"
       },
       {
-        "text": "H2: Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside.",
+        "text": "H2: Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H2: (metres behind line: 5.9)",
+        "text": "H2: (metres behind line: 4.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -102,14 +102,14 @@
         "kind": "root"
       },
       {
-        "text": "H2: Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside.",
+        "text": "H2: Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H2: (metres behind line: 5.9)",
+        "text": "H2: (metres behind line: 4.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -123,7 +123,7 @@
         "kind": "attribution"
       },
       {
-        "text": "Fixing this mistake changed goals from 178/200 to 0/200 in the supplied replays.",
+        "text": "Fixing this mistake changed goals from 197/200 to 1/200 in the supplied replays.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -139,14 +139,14 @@
         "kind": "root"
       },
       {
-        "text": "H2: Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside.",
+        "text": "H2: Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H2: (metres behind line: 5.9)",
+        "text": "H2: (metres behind line: 4.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
@@ -158,12 +158,12 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
       "player_id": "H2",
-      "second": 3208,
+      "second": 3207,
       "bug_type": "LATE_STEP_UP",
-      "description": "Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside. (metres behind line: 5.9)",
+      "description": "Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside. (metres behind line: 4.8)",
       "blame_percent": 100.0,
-      "baseline_goals": 178,
-      "fixed_goals": 0,
+      "baseline_goals": 197,
+      "fixed_goals": 1,
       "trials": 200
     }
   ],
@@ -172,7 +172,7 @@
   "mode": "fan",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by H2, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g5-l1]\nH2: Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside. [wlb-msb-2023-11-12-g5-l1]\nH2: (metres behind line: 5.9) [wlb-msb-2023-11-12-g5-l1]\nThe engine attributes 100% of the blame to H2. [wlb-msb-2023-11-12-g5-l1]",
+  "text": "The root cause is the mistake by H2, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g5-l1]\nH2: Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside. [wlb-msb-2023-11-12-g5-l1]\nH2: (metres behind line: 4.8) [wlb-msb-2023-11-12-g5-l1]\nThe engine attributes 100% of the blame to H2. [wlb-msb-2023-11-12-g5-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -184,14 +184,14 @@
       "kind": "root"
     },
     {
-      "text": "H2: Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside.",
+      "text": "H2: Late step-up: Jamezzi stood 4.8 m behind the rest of his back four at 53:27, keeping Alvaredo onside.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "H2: (metres behind line: 5.9)",
+      "text": "H2: (metres behind line: 4.8)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l1"
       ],
