@@ -206,10 +206,10 @@
     },
     {
       "evidence_id": "wlb-msb-2023-11-12-g5-l2",
-      "player_id": "H4",
+      "player_id": "H10",
       "second": 3208,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Disaro was 8.8 m from Alvaredo at 53:28. (metres from runner: 8.8)",
+      "description": "Lost his runner: Fernadero was 4.9 m from Alvaredo at 53:28. (metres from runner: 4.9)",
       "blame_percent": 3.5294117647058822,
       "baseline_goals": 159,
       "fixed_goals": 156,

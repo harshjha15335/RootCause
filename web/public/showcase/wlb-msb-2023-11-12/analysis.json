@@ -16908,7 +16908,11 @@
       "honest": {
         "kind": "penalty",
         "xg": 0.76,
-        "distance_m": 10.5
+        "distance_m": 10.5,
+        "penalty": {
+          "by": "Cucarena",
+          "on": "Haalviken"
+        }
       }
     },
     {
@@ -31030,6 +31034,7 @@
         "kind": "deflected_strike",
         "xg": 0.085,
         "distance_m": 23.1,
+        "deflected_off": "Silven",
         "tested": {
           "base": 200,
           "trials": 200
@@ -31647,7 +31652,11 @@
       "honest": {
         "kind": "penalty",
         "xg": 0.76,
-        "distance_m": 10.5
+        "distance_m": 10.5,
+        "penalty": {
+          "by": "Diales",
+          "on": "Brojano"
+        }
       }
     }
   ],

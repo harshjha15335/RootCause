@@ -42,21 +42,21 @@
       "evidence_id": "wlb-msb-2023-11-12-g5-l2",
       "sentences": [
         {
-          "text": "H4: Lost his runner: Disaro was 8.8 m from Alvaredo at 53:28.",
+          "text": "H10: Lost his runner: Fernadero was 4.9 m from Alvaredo at 53:28.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l2"
           ],
           "kind": "description"
         },
         {
-          "text": "H4: (metres from runner: 8.8)",
+          "text": "H10: (metres from runner: 4.9)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l2"
           ],
           "kind": "description"
         },
         {
-          "text": "The engine attributes 3.52941% of the blame to H4.",
+          "text": "The engine attributes 3.52941% of the blame to H10.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l2"
           ],
@@ -99,7 +99,7 @@
       "start_second": 3208,
       "end_second": 3208,
       "caption": {
-        "text": "H4: Lost his runner: Disaro was 8.8 m from Alvaredo at 53:28.",
+        "text": "H10: Lost his runner: Fernadero was 4.9 m from Alvaredo at 53:28.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l2"
         ],
@@ -138,21 +138,21 @@
         "kind": "attribution"
       },
       {
-        "text": "H4: Lost his runner: Disaro was 8.8 m from Alvaredo at 53:28.",
+        "text": "H10: Lost his runner: Fernadero was 4.9 m from Alvaredo at 53:28.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l2"
         ],
         "kind": "description"
       },
       {
-        "text": "H4: (metres from runner: 8.8)",
+        "text": "H10: (metres from runner: 4.9)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l2"
         ],
         "kind": "description"
       },
       {
-        "text": "The engine attributes 3.52941% of the blame to H4.",
+        "text": "The engine attributes 3.52941% of the blame to H10.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l2"
         ],
@@ -196,21 +196,21 @@
         "kind": "counterfactual"
       },
       {
-        "text": "H4: Lost his runner: Disaro was 8.8 m from Alvaredo at 53:28.",
+        "text": "H10: Lost his runner: Fernadero was 4.9 m from Alvaredo at 53:28.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l2"
         ],
         "kind": "description"
       },
       {
-        "text": "H4: (metres from runner: 8.8)",
+        "text": "H10: (metres from runner: 4.9)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l2"
         ],
         "kind": "description"
       },
       {
-        "text": "The engine attributes 3.52941% of the blame to H4.",
+        "text": "The engine attributes 3.52941% of the blame to H10.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l2"
         ],
@@ -247,14 +247,14 @@
         "kind": "description"
       },
       {
-        "text": "H4: Lost his runner: Disaro was 8.8 m from Alvaredo at 53:28.",
+        "text": "H10: Lost his runner: Fernadero was 4.9 m from Alvaredo at 53:28.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l2"
         ],
         "kind": "description"
       },
       {
-        "text": "H4: (metres from runner: 8.8)",
+        "text": "H10: (metres from runner: 4.9)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l2"
         ],
@@ -276,10 +276,10 @@
     },
     {
       "evidence_id": "wlb-msb-2023-11-12-g5-l2",
-      "player_id": "H4",
+      "player_id": "H10",
       "second": 3208,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Disaro was 8.8 m from Alvaredo at 53:28. (metres from runner: 8.8)",
+      "description": "Lost his runner: Fernadero was 4.9 m from Alvaredo at 53:28. (metres from runner: 4.9)",
       "blame_percent": 3.5294117647058822,
       "baseline_goals": 159,
       "fixed_goals": 156,
@@ -291,7 +291,7 @@
   "mode": "studio",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by H3, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g5-l1]\nH3: Lost his runner: Cucarena was 5.4 m from Haalviken at 53:31. [wlb-msb-2023-11-12-g5-l1]\nH3: (metres from runner: 5.4) [wlb-msb-2023-11-12-g5-l1]\nH4: Lost his runner: Disaro was 8.8 m from Alvaredo at 53:28. [wlb-msb-2023-11-12-g5-l2]\nH4: (metres from runner: 8.8) [wlb-msb-2023-11-12-g5-l2]",
+  "text": "The root cause is the mistake by H3, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g5-l1]\nH3: Lost his runner: Cucarena was 5.4 m from Haalviken at 53:31. [wlb-msb-2023-11-12-g5-l1]\nH3: (metres from runner: 5.4) [wlb-msb-2023-11-12-g5-l1]\nH10: Lost his runner: Fernadero was 4.9 m from Alvaredo at 53:28. [wlb-msb-2023-11-12-g5-l2]\nH10: (metres from runner: 4.9) [wlb-msb-2023-11-12-g5-l2]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -317,14 +317,14 @@
       "kind": "description"
     },
     {
-      "text": "H4: Lost his runner: Disaro was 8.8 m from Alvaredo at 53:28.",
+      "text": "H10: Lost his runner: Fernadero was 4.9 m from Alvaredo at 53:28.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l2"
       ],
       "kind": "description"
     },
     {
-      "text": "H4: (metres from runner: 8.8)",
+      "text": "H10: (metres from runner: 4.9)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l2"
       ],

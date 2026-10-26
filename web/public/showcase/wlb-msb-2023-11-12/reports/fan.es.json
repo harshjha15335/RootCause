@@ -99,7 +99,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g5",
-      "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH3: Perdió a su marca: Cucarena estaba a 5.4 m de Haalviken en el 53:31. [wlb-msb-2023-11-12-g5-l1]\nH3: (metros del rival: 5.4) [wlb-msb-2023-11-12-g5-l1]\nEl motor atribuye el 96.4706% de la culpa a H3. [wlb-msb-2023-11-12-g5-l1]\nH4: Perdió a su marca: Disaro estaba a 8.8 m de Alvaredo en el 53:28. [wlb-msb-2023-11-12-g5-l2]\nH4: (metros del rival: 8.8) [wlb-msb-2023-11-12-g5-l2]\nEl motor atribuye el 3.52941% de la culpa a H4. [wlb-msb-2023-11-12-g5-l2]",
+      "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH3: Perdió a su marca: Cucarena estaba a 5.4 m de Haalviken en el 53:31. [wlb-msb-2023-11-12-g5-l1]\nH3: (metros del rival: 5.4) [wlb-msb-2023-11-12-g5-l1]\nEl motor atribuye el 96.4706% de la culpa a H3. [wlb-msb-2023-11-12-g5-l1]\nH10: Perdió a su marca: Fernadero estaba a 4.9 m de Alvaredo en el 53:28. [wlb-msb-2023-11-12-g5-l2]\nH10: (metros del rival: 4.9) [wlb-msb-2023-11-12-g5-l2]\nEl motor atribuye el 3.52941% de la culpa a H10. [wlb-msb-2023-11-12-g5-l2]",
       "sentences": [
         {
           "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger.",
@@ -130,21 +130,21 @@
           "kind": "attribution"
         },
         {
-          "text": "H4: Perdió a su marca: Disaro estaba a 8.8 m de Alvaredo en el 53:28.",
+          "text": "H10: Perdió a su marca: Fernadero estaba a 4.9 m de Alvaredo en el 53:28.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l2"
           ],
           "kind": "description"
         },
         {
-          "text": "H4: (metros del rival: 8.8)",
+          "text": "H10: (metros del rival: 4.9)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l2"
           ],
           "kind": "description"
         },
         {
-          "text": "El motor atribuye el 3.52941% de la culpa a H4.",
+          "text": "El motor atribuye el 3.52941% de la culpa a H10.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l2"
           ],

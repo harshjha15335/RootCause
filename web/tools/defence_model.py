@@ -251,6 +251,42 @@ def offside_depth(pos: np.ndarray, att: int, period: int, ball_x: float) -> floa
     return max(float(np.partition(u, -2)[-2]), depth(ball_x, d), 0.5)
 
 
+def assign(cost: np.ndarray) -> list[int]:
+    """Minimum-cost one-to-one assignment of rows to columns (Hungarian algorithm, square matrix)."""
+    n = len(cost)
+    u, v, p, way = np.zeros(n + 1), np.zeros(n + 1), np.zeros(n + 1, dtype=int), np.zeros(n + 1, dtype=int)
+    for i in range(1, n + 1):
+        p[0], j0 = i, 0
+        minv, used = np.full(n + 1, np.inf), np.zeros(n + 1, dtype=bool)
+        while True:
+            used[j0] = True
+            i0, delta, j1 = p[j0], np.inf, 0
+            for j in range(1, n + 1):
+                if not used[j]:
+                    cur = cost[i0 - 1, j - 1] - u[i0] - v[j]
+                    if cur < minv[j]:
+                        minv[j], way[j] = cur, j0
+                    if minv[j] < delta:
+                        delta, j1 = minv[j], j
+            for j in range(n + 1):
+                if used[j]:
+                    u[p[j]] += delta
+                    v[j] -= delta
+                else:
+                    minv[j] -= delta
+            j0 = j1
+            if p[j0] == 0:
+                break
+        while j0:
+            j1 = way[j0]
+            p[j0] = p[j1]
+            j0 = j1
+    rows = [0] * n
+    for j in range(1, n + 1):
+        rows[p[j] - 1] = j - 1
+    return rows
+
+
 def pairs(pos: np.ndarray, defending: int) -> dict[int, int]:
     """Greedy nearest marker for each attacking outfield player: {attacker: defender}."""
     di = np.arange(defending * 11 + 1, defending * 11 + 11)
@@ -618,6 +654,18 @@ class Suspect:
     replay: dict = field(default_factory=dict)
 
 
+def responsible(w: "World", s: int, defending: int) -> dict[int, int]:
+    """Who should be marking whom at second s, by the team's plan: the defenders' zones (the spots
+    their shape puts them in) matched one-to-one to the attackers so the whole team covers the most
+    with the least distance, not whoever happens to be closest."""
+    f = w.final[s]
+    spots, _ = targets(f, w.src.ball[s], 1 - defending, int(w.src.period[s]), w.plans)
+    di = np.arange(defending * 11 + 1, defending * 11 + 11)
+    ai = np.arange((1 - defending) * 11 + 1, (1 - defending) * 11 + 11)
+    cost = np.hypot(*(spots[di][:, None, :] - f[ai][None, :, :]).transpose(2, 0, 1))
+    return {int(ai[a]): int(di[k]) for k, a in enumerate(assign(cost))}
+
+
 def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: int, top: int = 4) -> list[Suspect]:
     """Defenders out of line (every second, as debugger/chain.py) or off their runner (at a pass or the shot)."""
     pos, src = w.final, w.src
@@ -654,7 +702,7 @@ def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: in
             continue
         # off his runner: the marker paired with the receiver / shooter is far from him
         if float(depth(f[target, 0], attack_dir(att, period))) > 0.66:
-            m = pairs(f, dfd).get(target)
+            m = responsible(w, e.s, dfd).get(target)
             if m is not None and m % 11 != 0:
                 gap = float(np.hypot(*(f[m] - f[target])))
                 # the man responsible is the one assigned to him when the ball reaches him last

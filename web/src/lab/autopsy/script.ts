@@ -95,6 +95,13 @@ export function betterLine(a: Autopsy & { kind: "traced" }, k: number, t: TFunct
 export function honestLines(a: Autopsy, t: TFunction) {
   const c = a.chance;
   if (!c) return [t("autopsy.honest.title"), t("autopsy.honest.lineNoChance")];
+  const pen = c.honest?.penalty;
+  if (pen) {
+    return [
+      t("autopsy.honest.penaltyTitle"),
+      t("autopsy.honest.penaltyLine", { by: pen.by, on: pen.on, scorer: a.lab.names[a.scorer].split(" ").slice(-1)[0] }),
+    ];
+  }
   const off = c.honest?.offside;
   if (off) {
     const sur = (id: string) => a.lab.names[(id[0] === "H" ? 0 : 11) + Number(id.slice(1)) - 1].split(" ").slice(-1)[0];
@@ -103,10 +110,12 @@ export function honestLines(a: Autopsy, t: TFunction) {
       t("autopsy.honest.offsideLine", { receiver: sur(off.receiver_id), passer: sur(off.passer_id), m: off.by_m.toFixed(1), clock: clock(off.second) }),
     ];
   }
-  const tested = c.honest?.tested;
+  const tested = c.honest?.tested, deflected = c.honest?.deflected_off;
   return [
     t("autopsy.honest.title"),
-    t("autopsy.honest.line", { xg: c.xg.toFixed(2), d: c.distance_m.toFixed(1) }),
+    deflected
+      ? t("autopsy.honest.lineDeflected", { xg: c.xg.toFixed(2), d: c.distance_m.toFixed(1), by: deflected })
+      : t("autopsy.honest.line", { xg: c.xg.toFixed(2), d: c.distance_m.toFixed(1) }),
     t("autopsy.honest.x", { n: c.nearest_m.toFixed(1), b: c.blockers }),
     ...(tested ? [t("autopsy.honest.tested", { base: tested.base })] : []),
   ];

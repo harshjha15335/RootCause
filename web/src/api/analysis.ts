@@ -84,6 +84,10 @@ export type Chance = {
     xg?: number;
     /** the build-up had an offside pass the officials missed (measured on the rebuilt positions) */
     offside?: { second: number; passer_id: string; receiver_id: string; by_m: number };
+    /** a penalty: who gave it away, and on whom */
+    penalty?: { by: string; on: string };
+    /** a shot that went in off a defender */
+    deflected_off?: string;
     /** no single defender's fix stopped it: the fewest goals any fix left, of `trials` replays */
     tested?: { base: number; trials: number };
   };

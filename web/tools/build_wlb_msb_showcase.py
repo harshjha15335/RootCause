@@ -31,6 +31,7 @@ DATA_DIR_DEFAULT = Path(r"C:\Users\ranja\.gemini\antigravity-ide\scratch\RootCau
 DATA_DIR = Path(os.environ.get("ROOTCAUSE_DATA_DIR", DATA_DIR_DEFAULT))
 SHOWCASE_DIR = ROOT / "web" / "public" / "showcase"
 MATCH_ID = "wlb-msb-2023-11-12"
+STADIUM = "Westbridge Park, London"  # synthetic, like the clubs and players
 TARGET_DIR = SHOWCASE_DIR / MATCH_ID
 # the imported fixture as it arrived (1 Hz tracking, events, and the analysis/ticks/messages
 # templates whose non-positional fields are kept); the builder never reads its own output
@@ -385,6 +386,7 @@ GOALS_INFO = [
         "assist_name": None,
         "xg": 0.76,
         "kind": "penalty",
+        "foul": {"by": "H3", "on": "A11"},
         "traced": False,
         "reason": f"{MATCH_ID}-g1: Penalty kick conceded under isolated individual contact in the box; no systemic tracking counterfactual simulated.",
         "window": {"from_s": 1369, "to_s": 1452},
@@ -507,6 +509,7 @@ GOALS_INFO = [
         "assist_name": None,
         "xg": 0.085,
         "kind": "deflected_long_shot",
+        "deflected_off": "H5",
         "traced": False,
         "reason": f"{MATCH_ID}-g7: Wicked double deflection off defensive block changed ball trajectory beyond physical simulation.",
         "window": {"from_s": 5479, "to_s": 5562},
@@ -526,6 +529,7 @@ GOALS_INFO = [
         "assist_name": None,
         "xg": 0.76,
         "kind": "penalty",
+        "foul": {"by": "A3", "on": "H14"},
         "traced": False,
         "reason": f"{MATCH_ID}-g8: 95th-minute penalty kick following foul inside box; deterministic set-piece.",
         "window": {"from_s": 6010, "to_s": 6093},
@@ -546,7 +550,7 @@ def build_meta() -> dict:
         "name": "West London Blues v Manchester Sky Blues",
         "date": "2023-11-12",
         "competition": "Premier League 2023/24",
-        "stadium": "Stamford Bridge, London",
+        "stadium": STADIUM,
         "duration_s": DURATION_S,
         "event_coordinate_frame": "attacking-right",
         "home": {
@@ -1037,6 +1041,14 @@ def refresh_positional_analysis(analysis: dict, world: "dm.World", results: dict
         honest = c["honest"]
         honest["distance_m"] = c["distance_m"]
         r = results[g["goal_id"]]
+        if g.get("deflected_off"):
+            honest["deflected_off"] = surname(g["deflected_off"])
+        if g.get("foul"):
+            # who gave the penalty away: the events record no fouls, so the fixture's goal list does
+            honest["penalty"] = {
+                "by": surname(g["foul"]["by"]),
+                "on": surname(g["foul"]["on"]),
+            }
         if g.get("offside"):
             honest["offside"] = g["offside"]
         elif not r.get("suspects") and r.get("baseline") is not None:
@@ -1662,7 +1674,7 @@ def build_overlays(events: list, tracking: np.ndarray, traces: dict) -> list[dic
             "in_s": 0,
             "out_s": 15,
             "kind": "milestone",
-            "text": "KICK-OFF: Chelsea v Manchester City at Stamford Bridge",
+            "text": f"KICK-OFF: West London Blues v Manchester Sky Blues at {STADIUM}",
             "data": {"type": "kickoff", "period": 1},
         }
     )
