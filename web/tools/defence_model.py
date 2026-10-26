@@ -651,6 +651,7 @@ class Suspect:
     keeps_onside: bool = False
     fixed_goals: int = 0
     prevented: int = 0
+    seen: int | None = None  # a lost runner: when the ball reached his man (``second`` is when he let him go)
     replay: dict = field(default_factory=dict)
 
 
@@ -706,8 +707,17 @@ def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: in
             if m is not None and m % 11 != 0:
                 gap = float(np.hypot(*(f[m] - f[target])))
                 # the man responsible is the one assigned to him when the ball reaches him last
-                if gap >= LOST_MARK_M and (target not in lost or e.s >= lost[target].second):
-                    lost[target] = Suspect(m, "MARKING_LOST", e.s, round(gap, 1), target)
+                if gap >= LOST_MARK_M and (target not in lost or e.s >= (lost[target].seen or 0)):
+                    # the mistake starts when he let his man go in the final third, not when the ball arrived
+                    ad = attack_dir(att, period)
+                    onset = e.s
+                    while (
+                        onset - 1 >= max(start, e.s - 15)
+                        and float(depth(pos[onset - 1][target][0], ad)) > 0.66
+                        and float(np.hypot(*(pos[onset - 1][m] - pos[onset - 1][target]))) >= LOST_MARK_M
+                    ):
+                        onset -= 1
+                    lost[target] = Suspect(m, "MARKING_LOST", onset, round(gap, 1), target, seen=e.s)
     ranked = sorted([*best.values(), *lost.values()], key=lambda x: (x.keeps_onside, x.metres), reverse=True)
     return ranked[:top]
 
@@ -800,7 +810,7 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
     if goal.get("kind") == "penalty":
         return {"start": start, "suspects": []}
     sus = find_suspects(w, evs, att, start, gs)
-    t0 = max(start, min((x.second - (TRACK_FROM_S if x.kind == "MARKING_LOST" else 3) for x in sus), default=gs) - 1)
+    t0 = max(start, min(((x.seen or x.second) - (TRACK_FROM_S if x.kind == "MARKING_LOST" else 3) for x in sus), default=gs) - 1)
     seed = 1000 + goal["n"]
     base, *_ = replay_attack(w, att, gs, t0, plants, None, TRIALS, seed)
     kept = []
@@ -809,7 +819,7 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
             Override(x.player, "HOLD_LINE", x.second - 3, gs)
             if x.kind == "LATE_STEP_UP"
             # a lost runner is lost long before the shot: the fix tracks him from the start of the attack
-            else Override(x.player, "FORCE_MARK", max(start, x.second - TRACK_FROM_S), gs, target=x.runner)
+            else Override(x.player, "FORCE_MARK", max(start, (x.seen or x.second) - TRACK_FROM_S), gs, target=x.runner)
         )
         ov = [o for o in plants if o.player != x.player]
         x.fixed_goals, frames, note, stop_s, off, run = replay_attack(w, att, gs, t0, ov, fix, TRIALS, seed, True)

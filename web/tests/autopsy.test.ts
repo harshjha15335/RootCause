@@ -62,7 +62,8 @@ describe("Goal Autopsy", () => {
           expect(Math.hypot(m.ghost[0] - r[0], m.ghost[1] - r[1])).toBeLessThan(2.5);
           expect(Math.hypot(m.real[0] - r[0], m.real[1] - r[1])).toBeGreaterThan(2.5);
         }
-        expect(m.cells.length).toBeGreaterThan(0);
+        // a line mistake always opens space behind it; a marker who has only just let his man go may not yet
+        if (c.kind === "line") expect(m.cells.length).toBeGreaterThan(0);
       }
     });
   }

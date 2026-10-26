@@ -9,7 +9,7 @@
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
       "sentences": [
         {
-          "text": "H5: Perdió a su marca: Silven estaba a 4.1 m de Akendo en el 45:26.",
+          "text": "H5: Perdió a su marca: Silven dejó ir a Akendo en el 45:20 y estaba a 4.1 m de él en el 45:26.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
           ],
@@ -51,10 +51,10 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
-      "start_second": 2726,
-      "end_second": 2726,
+      "start_second": 2720,
+      "end_second": 2720,
       "caption": {
-        "text": "H5: Perdió a su marca: Silven estaba a 4.1 m de Akendo en el 45:26.",
+        "text": "H5: Perdió a su marca: Silven dejó ir a Akendo en el 45:20 y estaba a 4.1 m de él en el 45:26.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
@@ -72,7 +72,7 @@
         "kind": "root"
       },
       {
-        "text": "H5: Perdió a su marca: Silven estaba a 4.1 m de Akendo en el 45:26.",
+        "text": "H5: Perdió a su marca: Silven dejó ir a Akendo en el 45:20 y estaba a 4.1 m de él en el 45:26.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
@@ -102,7 +102,7 @@
         "kind": "root"
       },
       {
-        "text": "H5: Perdió a su marca: Silven estaba a 4.1 m de Akendo en el 45:26.",
+        "text": "H5: Perdió a su marca: Silven dejó ir a Akendo en el 45:20 y estaba a 4.1 m de él en el 45:26.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
@@ -139,7 +139,7 @@
         "kind": "root"
       },
       {
-        "text": "H5: Perdió a su marca: Silven estaba a 4.1 m de Akendo en el 45:26.",
+        "text": "H5: Perdió a su marca: Silven dejó ir a Akendo en el 45:20 y estaba a 4.1 m de él en el 45:26.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
@@ -158,9 +158,9 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
       "player_id": "H5",
-      "second": 2726,
+      "second": 2720,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Silven was 4.1 m from Akendo at 45:26. (metres from runner: 4.1)",
+      "description": "Lost his runner: Silven let Akendo go at 45:20 and was 4.1 m off him at 45:26. (metres from runner: 4.1)",
       "blame_percent": 100.0,
       "baseline_goals": 197,
       "fixed_goals": 124,
@@ -172,7 +172,7 @@
   "mode": "analyst",
   "lang": "es",
   "requested_lang": "es",
-  "text": "La causa raíz es el error de H5, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g4-l1]\nH5: Perdió a su marca: Silven estaba a 4.1 m de Akendo en el 45:26. [wlb-msb-2023-11-12-g4-l1]\nH5: (metros del rival: 4.1) [wlb-msb-2023-11-12-g4-l1]\nEl motor atribuye el 100% de la culpa a H5. [wlb-msb-2023-11-12-g4-l1]\nCorregir este error cambió los goles de 197/200 a 124/200 en las repeticiones suministradas. [wlb-msb-2023-11-12-g4-l1]",
+  "text": "La causa raíz es el error de H5, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g4-l1]\nH5: Perdió a su marca: Silven dejó ir a Akendo en el 45:20 y estaba a 4.1 m de él en el 45:26. [wlb-msb-2023-11-12-g4-l1]\nH5: (metros del rival: 4.1) [wlb-msb-2023-11-12-g4-l1]\nEl motor atribuye el 100% de la culpa a H5. [wlb-msb-2023-11-12-g4-l1]\nCorregir este error cambió los goles de 197/200 a 124/200 en las repeticiones suministradas. [wlb-msb-2023-11-12-g4-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -184,7 +184,7 @@
       "kind": "root"
     },
     {
-      "text": "H5: Perdió a su marca: Silven estaba a 4.1 m de Akendo en el 45:26.",
+      "text": "H5: Perdió a su marca: Silven dejó ir a Akendo en el 45:20 y estaba a 4.1 m de él en el 45:26.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g4-l1"
       ],

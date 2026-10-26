@@ -9,7 +9,7 @@
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "sentences": [
         {
-          "text": "A3: Lost his runner: Diales was 8.3 m from Gallavan at 73:21.",
+          "text": "A3: Lost his runner: Diales let Gallavan go at 73:19 and was 8.3 m off him at 73:21.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
@@ -51,10 +51,10 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
-      "start_second": 4401,
-      "end_second": 4401,
+      "start_second": 4399,
+      "end_second": 4399,
       "caption": {
-        "text": "A3: Lost his runner: Diales was 8.3 m from Gallavan at 73:21.",
+        "text": "A3: Lost his runner: Diales let Gallavan go at 73:19 and was 8.3 m off him at 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -72,7 +72,7 @@
         "kind": "root"
       },
       {
-        "text": "A3: Lost his runner: Diales was 8.3 m from Gallavan at 73:21.",
+        "text": "A3: Lost his runner: Diales let Gallavan go at 73:19 and was 8.3 m off him at 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -102,7 +102,7 @@
         "kind": "root"
       },
       {
-        "text": "A3: Lost his runner: Diales was 8.3 m from Gallavan at 73:21.",
+        "text": "A3: Lost his runner: Diales let Gallavan go at 73:19 and was 8.3 m off him at 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -139,7 +139,7 @@
         "kind": "root"
       },
       {
-        "text": "A3: Lost his runner: Diales was 8.3 m from Gallavan at 73:21.",
+        "text": "A3: Lost his runner: Diales let Gallavan go at 73:19 and was 8.3 m off him at 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -158,9 +158,9 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "player_id": "A3",
-      "second": 4401,
+      "second": 4399,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Diales was 8.3 m from Gallavan at 73:21. (metres from runner: 8.3)",
+      "description": "Lost his runner: Diales let Gallavan go at 73:19 and was 8.3 m off him at 73:21. (metres from runner: 8.3)",
       "blame_percent": 100.0,
       "baseline_goals": 126,
       "fixed_goals": 30,
@@ -172,7 +172,7 @@
   "mode": "studio",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by A3, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g6-l1]\nA3: Lost his runner: Diales was 8.3 m from Gallavan at 73:21. [wlb-msb-2023-11-12-g6-l1]\nA3: (metres from runner: 8.3) [wlb-msb-2023-11-12-g6-l1]",
+  "text": "The root cause is the mistake by A3, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g6-l1]\nA3: Lost his runner: Diales let Gallavan go at 73:19 and was 8.3 m off him at 73:21. [wlb-msb-2023-11-12-g6-l1]\nA3: (metres from runner: 8.3) [wlb-msb-2023-11-12-g6-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -184,7 +184,7 @@
       "kind": "root"
     },
     {
-      "text": "A3: Lost his runner: Diales was 8.3 m from Gallavan at 73:21.",
+      "text": "A3: Lost his runner: Diales let Gallavan go at 73:19 and was 8.3 m off him at 73:21.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],

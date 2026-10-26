@@ -31735,7 +31735,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g4",
-      "second": 2726,
+      "second": 2720,
       "goal_second": 2727,
       "player_id": "H5",
       "bug": "MARKING_LOST",
@@ -31745,7 +31745,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g5",
-      "second": 3211,
+      "second": 3206,
       "goal_second": 3211,
       "player_id": "H3",
       "bug": "MARKING_LOST",
@@ -31755,7 +31755,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g6",
-      "second": 4401,
+      "second": 4399,
       "goal_second": 4405,
       "player_id": "A3",
       "bug": "MARKING_LOST",

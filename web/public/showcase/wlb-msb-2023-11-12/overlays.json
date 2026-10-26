@@ -96,6 +96,20 @@
     }
   },
   {
+    "in_s": 2717,
+    "out_s": 2727,
+    "kind": "root_cause",
+    "text": "ROOT CAUSE DETECTED: H5 (Tiago Silven) · MARKING_LOST (100.0% blame)",
+    "data": {
+      "goal_id": "wlb-msb-2023-11-12-g4",
+      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
+      "culprit_id": "H5",
+      "culprit_name": "Tiago Silven",
+      "bug_type": "MARKING_LOST",
+      "blame_percent": 100.0
+    }
+  },
+  {
     "in_s": 2721,
     "out_s": 2737,
     "kind": "goal",
@@ -113,17 +127,17 @@
     }
   },
   {
-    "in_s": 2723,
-    "out_s": 2733,
+    "in_s": 3203,
+    "out_s": 3213,
     "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: H5 (Tiago Silven) · MARKING_LOST (100.0% blame)",
+    "text": "ROOT CAUSE DETECTED: H3 (Marco Cucarena) · MARKING_LOST (96.5% blame)",
     "data": {
-      "goal_id": "wlb-msb-2023-11-12-g4",
-      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
-      "culprit_id": "H5",
-      "culprit_name": "Tiago Silven",
+      "goal_id": "wlb-msb-2023-11-12-g5",
+      "evidence_id": "wlb-msb-2023-11-12-g5-l1",
+      "culprit_id": "H3",
+      "culprit_name": "Marco Cucarena",
       "bug_type": "MARKING_LOST",
-      "blame_percent": 100.0
+      "blame_percent": 96.5
     }
   },
   {
@@ -144,22 +158,8 @@
     }
   },
   {
-    "in_s": 3208,
-    "out_s": 3218,
-    "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: H3 (Marco Cucarena) · MARKING_LOST (96.5% blame)",
-    "data": {
-      "goal_id": "wlb-msb-2023-11-12-g5",
-      "evidence_id": "wlb-msb-2023-11-12-g5-l1",
-      "culprit_id": "H3",
-      "culprit_name": "Marco Cucarena",
-      "bug_type": "MARKING_LOST",
-      "blame_percent": 96.5
-    }
-  },
-  {
-    "in_s": 4398,
-    "out_s": 4408,
+    "in_s": 4396,
+    "out_s": 4406,
     "kind": "root_cause",
     "text": "ROOT CAUSE DETECTED: A3 (Ruben Diales) · MARKING_LOST (100.0% blame)",
     "data": {

@@ -49,7 +49,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g4",
-      "text": "La causa raíz es el error de H5, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g4-l1]\nH5: Perdió a su marca: Silven estaba a 4.1 m de Akendo en el 45:26. [wlb-msb-2023-11-12-g4-l1]\nH5: (metros del rival: 4.1) [wlb-msb-2023-11-12-g4-l1]",
+      "text": "La causa raíz es el error de H5, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g4-l1]\nH5: Perdió a su marca: Silven dejó ir a Akendo en el 45:20 y estaba a 4.1 m de él en el 45:26. [wlb-msb-2023-11-12-g4-l1]\nH5: (metros del rival: 4.1) [wlb-msb-2023-11-12-g4-l1]",
       "sentences": [
         {
           "text": "La causa raíz es el error de H5, clasificado primero por la reducción medida de goles del Debugger.",
@@ -59,7 +59,7 @@
           "kind": "root"
         },
         {
-          "text": "H5: Perdió a su marca: Silven estaba a 4.1 m de Akendo en el 45:26.",
+          "text": "H5: Perdió a su marca: Silven dejó ir a Akendo en el 45:20 y estaba a 4.1 m de él en el 45:26.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
           ],
@@ -78,7 +78,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g5",
-      "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH3: Perdió a su marca: Cucarena estaba a 5.4 m de Haalviken en el 53:31. [wlb-msb-2023-11-12-g5-l1]\nH3: (metros del rival: 5.4) [wlb-msb-2023-11-12-g5-l1]\nH10: Perdió a su marca: Fernadero estaba a 4.9 m de Alvaredo en el 53:28. [wlb-msb-2023-11-12-g5-l2]\nH10: (metros del rival: 4.9) [wlb-msb-2023-11-12-g5-l2]",
+      "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH3: Perdió a su marca: Cucarena dejó ir a Haalviken en el 53:26 y estaba a 5.4 m de él en el 53:31. [wlb-msb-2023-11-12-g5-l1]\nH3: (metros del rival: 5.4) [wlb-msb-2023-11-12-g5-l1]\nH10: Perdió a su marca: Fernadero dejó ir a Alvaredo en el 53:27 y estaba a 4.9 m de él en el 53:28. [wlb-msb-2023-11-12-g5-l2]\nH10: (metros del rival: 4.9) [wlb-msb-2023-11-12-g5-l2]",
       "sentences": [
         {
           "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger.",
@@ -88,7 +88,7 @@
           "kind": "root"
         },
         {
-          "text": "H3: Perdió a su marca: Cucarena estaba a 5.4 m de Haalviken en el 53:31.",
+          "text": "H3: Perdió a su marca: Cucarena dejó ir a Haalviken en el 53:26 y estaba a 5.4 m de él en el 53:31.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
@@ -102,7 +102,7 @@
           "kind": "description"
         },
         {
-          "text": "H10: Perdió a su marca: Fernadero estaba a 4.9 m de Alvaredo en el 53:28.",
+          "text": "H10: Perdió a su marca: Fernadero dejó ir a Alvaredo en el 53:27 y estaba a 4.9 m de él en el 53:28.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l2"
           ],
@@ -121,7 +121,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g6",
-      "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g6-l1]\nA3: Perdió a su marca: Diales estaba a 8.3 m de Gallavan en el 73:21. [wlb-msb-2023-11-12-g6-l1]\nA3: (metros del rival: 8.3) [wlb-msb-2023-11-12-g6-l1]",
+      "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g6-l1]\nA3: Perdió a su marca: Diales dejó ir a Gallavan en el 73:19 y estaba a 8.3 m de él en el 73:21. [wlb-msb-2023-11-12-g6-l1]\nA3: (metros del rival: 8.3) [wlb-msb-2023-11-12-g6-l1]",
       "sentences": [
         {
           "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger.",
@@ -131,7 +131,7 @@
           "kind": "root"
         },
         {
-          "text": "A3: Perdió a su marca: Diales estaba a 8.3 m de Gallavan en el 73:21.",
+          "text": "A3: Perdió a su marca: Diales dejó ir a Gallavan en el 73:19 y estaba a 8.3 m de él en el 73:21.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],

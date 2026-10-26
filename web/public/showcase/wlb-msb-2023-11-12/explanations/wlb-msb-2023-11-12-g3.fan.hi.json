@@ -268,7 +268,7 @@
       "player_id": "A2",
       "second": 2183,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Wallaro was 4.2 m from Sterlino at 36:23. (metres from runner: 4.2)",
+      "description": "Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23. (metres from runner: 4.2)",
       "blame_percent": 68.96551724137932,
       "baseline_goals": 190,
       "fixed_goals": 10,

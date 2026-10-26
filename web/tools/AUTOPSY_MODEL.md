@@ -49,7 +49,8 @@ Everything the Autopsy shows is computed from those positions, never typed in:
   the doubt inside the second the pass was played (1 Hz data) and a 1 m tolerance.
 - **Suspects**: a defender more than 4 m behind his back four's median (`debugger/chain.py`'s
   rule), or the defender responsible for an attacker by zone (the team's shape matched one-to-one
-  to the attackers) who is 3 m or more off him when the ball reaches him.
+  to the attackers) who is 3 m or more off him when the ball reaches him. A lost runner is timed from when
+  the gap opened in the final third, not from the moment the ball arrived.
 - **Blame**: each suspect's fix (level with his line, or goal-side of his man from the start of
   the attack) is replayed 200 times against the recorded attack, with fresh noise in the defence;
   blame is each fix's share of the goals prevented.

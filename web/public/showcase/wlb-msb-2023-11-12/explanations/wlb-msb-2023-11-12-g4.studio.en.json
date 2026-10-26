@@ -9,7 +9,7 @@
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
       "sentences": [
         {
-          "text": "H5: Lost his runner: Silven was 4.1 m from Akendo at 45:26.",
+          "text": "H5: Lost his runner: Silven let Akendo go at 45:20 and was 4.1 m off him at 45:26.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
           ],
@@ -51,10 +51,10 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
-      "start_second": 2726,
-      "end_second": 2726,
+      "start_second": 2720,
+      "end_second": 2720,
       "caption": {
-        "text": "H5: Lost his runner: Silven was 4.1 m from Akendo at 45:26.",
+        "text": "H5: Lost his runner: Silven let Akendo go at 45:20 and was 4.1 m off him at 45:26.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
@@ -72,7 +72,7 @@
         "kind": "root"
       },
       {
-        "text": "H5: Lost his runner: Silven was 4.1 m from Akendo at 45:26.",
+        "text": "H5: Lost his runner: Silven let Akendo go at 45:20 and was 4.1 m off him at 45:26.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
@@ -102,7 +102,7 @@
         "kind": "root"
       },
       {
-        "text": "H5: Lost his runner: Silven was 4.1 m from Akendo at 45:26.",
+        "text": "H5: Lost his runner: Silven let Akendo go at 45:20 and was 4.1 m off him at 45:26.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
@@ -139,7 +139,7 @@
         "kind": "root"
       },
       {
-        "text": "H5: Lost his runner: Silven was 4.1 m from Akendo at 45:26.",
+        "text": "H5: Lost his runner: Silven let Akendo go at 45:20 and was 4.1 m off him at 45:26.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
@@ -158,9 +158,9 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
       "player_id": "H5",
-      "second": 2726,
+      "second": 2720,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Silven was 4.1 m from Akendo at 45:26. (metres from runner: 4.1)",
+      "description": "Lost his runner: Silven let Akendo go at 45:20 and was 4.1 m off him at 45:26. (metres from runner: 4.1)",
       "blame_percent": 100.0,
       "baseline_goals": 197,
       "fixed_goals": 124,
@@ -172,7 +172,7 @@
   "mode": "studio",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g4-l1]\nH5: Lost his runner: Silven was 4.1 m from Akendo at 45:26. [wlb-msb-2023-11-12-g4-l1]\nH5: (metres from runner: 4.1) [wlb-msb-2023-11-12-g4-l1]",
+  "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g4-l1]\nH5: Lost his runner: Silven let Akendo go at 45:20 and was 4.1 m off him at 45:26. [wlb-msb-2023-11-12-g4-l1]\nH5: (metres from runner: 4.1) [wlb-msb-2023-11-12-g4-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -184,7 +184,7 @@
       "kind": "root"
     },
     {
-      "text": "H5: Lost his runner: Silven was 4.1 m from Akendo at 45:26.",
+      "text": "H5: Lost his runner: Silven let Akendo go at 45:20 and was 4.1 m off him at 45:26.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g4-l1"
       ],

@@ -9,7 +9,7 @@
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
       "sentences": [
         {
-          "text": "A2: Lost his runner: Wallaro was 4.2 m from Sterlino at 36:23.",
+          "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
@@ -87,7 +87,7 @@
       "start_second": 2183,
       "end_second": 2183,
       "caption": {
-        "text": "A2: Lost his runner: Wallaro was 4.2 m from Sterlino at 36:23.",
+        "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
@@ -117,7 +117,7 @@
         "kind": "root"
       },
       {
-        "text": "A2: Lost his runner: Wallaro was 4.2 m from Sterlino at 36:23.",
+        "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
@@ -168,7 +168,7 @@
         "kind": "root"
       },
       {
-        "text": "A2: Lost his runner: Wallaro was 4.2 m from Sterlino at 36:23.",
+        "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
@@ -233,7 +233,7 @@
         "kind": "root"
       },
       {
-        "text": "A2: Lost his runner: Wallaro was 4.2 m from Sterlino at 36:23.",
+        "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
@@ -268,7 +268,7 @@
       "player_id": "A2",
       "second": 2183,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Wallaro was 4.2 m from Sterlino at 36:23. (metres from runner: 4.2)",
+      "description": "Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23. (metres from runner: 4.2)",
       "blame_percent": 68.96551724137932,
       "baseline_goals": 190,
       "fixed_goals": 10,
@@ -291,7 +291,7 @@
   "mode": "studio",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by A2, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA2: Lost his runner: Wallaro was 4.2 m from Sterlino at 36:23. [wlb-msb-2023-11-12-g3-l1]\nA2: (metres from runner: 4.2) [wlb-msb-2023-11-12-g3-l1]\nA5: Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside. [wlb-msb-2023-11-12-g3-l2]\nA5: (metres behind line: 5.6) [wlb-msb-2023-11-12-g3-l2]",
+  "text": "The root cause is the mistake by A2, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23. [wlb-msb-2023-11-12-g3-l1]\nA2: (metres from runner: 4.2) [wlb-msb-2023-11-12-g3-l1]\nA5: Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside. [wlb-msb-2023-11-12-g3-l2]\nA5: (metres behind line: 5.6) [wlb-msb-2023-11-12-g3-l2]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -303,7 +303,7 @@
       "kind": "root"
     },
     {
-      "text": "A2: Lost his runner: Wallaro was 4.2 m from Sterlino at 36:23.",
+      "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l1"
       ],

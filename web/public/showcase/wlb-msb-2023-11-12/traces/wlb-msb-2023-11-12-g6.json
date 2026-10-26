@@ -196,9 +196,9 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "player_id": "A3",
-      "second": 4401,
+      "second": 4399,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Diales was 8.3 m from Gallavan at 73:21. (metres from runner: 8.3)",
+      "description": "Lost his runner: Diales let Gallavan go at 73:19 and was 8.3 m off him at 73:21. (metres from runner: 8.3)",
       "blame_percent": 100.0,
       "baseline_goals": 126,
       "fixed_goals": 30,

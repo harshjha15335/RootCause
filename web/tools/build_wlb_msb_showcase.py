@@ -931,7 +931,13 @@ def describe(x: "dm.Suspect") -> str:
             f"(metres behind line: {x.metres})"
         )
     runner = surname(pid_of(x.runner)) if x.runner is not None else "his runner"
-    return f"Lost his runner: {name} was {x.metres} m from {runner} at {at}. (metres from runner: {x.metres})"
+    seen = dm.clock(x.seen if x.seen is not None else x.second)
+    if seen == at:
+        return f"Lost his runner: {name} was {x.metres} m off {runner} at {at}. (metres from runner: {x.metres})"
+    return (
+        f"Lost his runner: {name} let {runner} go at {at} and was {x.metres} m off him at {seen}. "
+        f"(metres from runner: {x.metres})"
+    )
 
 
 def unit_lines(pts: np.ndarray, units: list[str], d: float) -> dict:
@@ -1544,14 +1550,23 @@ def build_explanations_and_reports(traces: dict) -> tuple[dict, dict]:
                 keep = f", जिससे {runner} ऑनसाइड रहे" if runner else ""
                 return f"{pid}: देर से आगे बढ़ना: {at} पर {name} अपनी बैक फ़ोर से {m} मीटर पीछे रहे{keep}।"
 
-        # PID: Lost his runner: NAME was M m from R at T.
-        m_lost = re.match(r"^([A-Z0-9]+): Lost his runner: (\S+) was ([0-9.]+) m from (.+) at ([0-9:]+)\.$", txt)
-        if m_lost:
-            pid, name, m, runner, at = m_lost.groups()
+        # PID: Lost his runner: NAME was M m off R at T.
+        m_one = re.match(r"^([A-Z0-9]+): Lost his runner: (\S+) was ([0-9.]+) m off (.+) at ([0-9:]+)\.$", txt)
+        if m_one:
+            pid, name, m, runner, at = m_one.groups()
             if lang == "es":
                 return f"{pid}: Perdió a su marca: {name} estaba a {m} m de {runner} en el {at}."
             if lang == "hi":
                 return f"{pid}: अपने खिलाड़ी को छोड़ा: {at} पर {name} {runner} से {m} मीटर दूर थे।"
+
+        # PID: Lost his runner: NAME let R go at T and was M m off him at T2.
+        m_lost = re.match(r"^([A-Z0-9]+): Lost his runner: (\S+) let (.+) go at ([0-9:]+) and was ([0-9.]+) m off him at ([0-9:]+)\.$", txt)
+        if m_lost:
+            pid, name, runner, at, m, seen = m_lost.groups()
+            if lang == "es":
+                return f"{pid}: Perdió a su marca: {name} dejó ir a {runner} en el {at} y estaba a {m} m de él en el {seen}."
+            if lang == "hi":
+                return f"{pid}: अपने खिलाड़ी को छोड़ा: {name} ने {at} पर {runner} को जाने दिया और {seen} पर उनसे {m} मीटर दूर थे।"
 
         # PID: (metres behind line: M) / (metres from runner: M)
         m_num = re.match(r"^([A-Z0-9]+): \(metres (behind line|from runner): ([0-9.]+)\)$", txt)
