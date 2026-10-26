@@ -10,6 +10,17 @@
     }
   },
   {
+    "in_s": 498,
+    "out_s": 503,
+    "kind": "sprint",
+    "text": "SPRINT: E. Haalviken accelerates to 7.9 m/s",
+    "data": {
+      "player_id": "A11",
+      "player_name": "E. Haalviken",
+      "speed_mps": 7.9
+    }
+  },
+  {
     "in_s": 1438,
     "out_s": 1454,
     "kind": "goal",
@@ -61,6 +72,20 @@
     }
   },
   {
+    "in_s": 2180,
+    "out_s": 2190,
+    "kind": "root_cause",
+    "text": "ROOT CAUSE DETECTED: A2 (K. Wallaro) · MARKING_LOST (69.0% blame)",
+    "data": {
+      "goal_id": "wlb-msb-2023-11-12-g3",
+      "evidence_id": "wlb-msb-2023-11-12-g3-l1",
+      "culprit_id": "A2",
+      "culprit_name": "K. Wallaro",
+      "bug_type": "MARKING_LOST",
+      "blame_percent": 69.0
+    }
+  },
+  {
     "in_s": 2700,
     "out_s": 2715,
     "kind": "milestone",
@@ -88,16 +113,16 @@
     }
   },
   {
-    "in_s": 3204,
-    "out_s": 3214,
+    "in_s": 2723,
+    "out_s": 2733,
     "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: H2 (R. Jamezzi) · LATE_STEP_UP (100.0% blame)",
+    "text": "ROOT CAUSE DETECTED: H5 (Tiago Silven) · MARKING_LOST (100.0% blame)",
     "data": {
-      "goal_id": "wlb-msb-2023-11-12-g5",
-      "evidence_id": "wlb-msb-2023-11-12-g5-l1",
-      "culprit_id": "H2",
-      "culprit_name": "R. Jamezzi",
-      "bug_type": "LATE_STEP_UP",
+      "goal_id": "wlb-msb-2023-11-12-g4",
+      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
+      "culprit_id": "H5",
+      "culprit_name": "Tiago Silven",
+      "bug_type": "MARKING_LOST",
       "blame_percent": 100.0
     }
   },
@@ -119,26 +144,29 @@
     }
   },
   {
-    "in_s": 4098,
-    "out_s": 4103,
-    "kind": "sprint",
-    "text": "SPRINT: C. Palmaro accelerates to 6.5 m/s",
+    "in_s": 3208,
+    "out_s": 3218,
+    "kind": "root_cause",
+    "text": "ROOT CAUSE DETECTED: H3 (Marco Cucarena) · MARKING_LOST (96.5% blame)",
     "data": {
-      "player_id": "H7",
-      "player_name": "C. Palmaro",
-      "speed_mps": 6.5
+      "goal_id": "wlb-msb-2023-11-12-g5",
+      "evidence_id": "wlb-msb-2023-11-12-g5-l1",
+      "culprit_id": "H3",
+      "culprit_name": "Marco Cucarena",
+      "bug_type": "MARKING_LOST",
+      "blame_percent": 96.5
     }
   },
   {
-    "in_s": 4397,
-    "out_s": 4407,
+    "in_s": 4398,
+    "out_s": 4408,
     "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: A6 (Roderico) · MARKING_LOST (100.0% blame)",
+    "text": "ROOT CAUSE DETECTED: A3 (Ruben Diales) · MARKING_LOST (100.0% blame)",
     "data": {
       "goal_id": "wlb-msb-2023-11-12-g6",
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
-      "culprit_id": "A6",
-      "culprit_name": "Roderico",
+      "culprit_id": "A3",
+      "culprit_name": "Ruben Diales",
       "bug_type": "MARKING_LOST",
       "blame_percent": 100.0
     }
@@ -158,6 +186,17 @@
         3,
         3
       ]
+    }
+  },
+  {
+    "in_s": 5298,
+    "out_s": 5303,
+    "kind": "sprint",
+    "text": "SPRINT: C. Palmaro accelerates to 7.8 m/s",
+    "data": {
+      "player_id": "H7",
+      "player_name": "C. Palmaro",
+      "speed_mps": 7.8
     }
   },
   {

@@ -9,28 +9,28 @@
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "sentences": [
         {
-          "text": "A6: Perdió a su marca: Roderico estaba a 3.8 m de Caisero en el 73:20.",
+          "text": "A3: Perdió a su marca: Diales estaba a 8.3 m de Gallavan en el 73:21.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A6: (metros del rival: 3.8)",
+          "text": "A3: (metros del rival: 8.3)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "El motor atribuye el 100% de la culpa a A6.",
+          "text": "El motor atribuye el 100% de la culpa a A3.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "attribution"
         },
         {
-          "text": "Corregir este error cambió los goles de 184/200 a 64/200 en las repeticiones suministradas.",
+          "text": "Corregir este error cambió los goles de 126/200 a 30/200 en las repeticiones suministradas.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
@@ -41,7 +41,7 @@
   ],
   "root_summary": [
     {
-      "text": "La causa raíz es el error de A6, clasificado primero por la reducción medida de goles del Debugger.",
+      "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
@@ -51,10 +51,10 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
-      "start_second": 4400,
-      "end_second": 4400,
+      "start_second": 4401,
+      "end_second": 4401,
       "caption": {
-        "text": "A6: Perdió a su marca: Roderico estaba a 3.8 m de Caisero en el 73:20.",
+        "text": "A3: Perdió a su marca: Diales estaba a 8.3 m de Gallavan en el 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -65,28 +65,28 @@
   "recaps": {
     "fan": [
       {
-        "text": "La causa raíz es el error de A6, clasificado primero por la reducción medida de goles del Debugger.",
+        "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "A6: Perdió a su marca: Roderico estaba a 3.8 m de Caisero en el 73:20.",
+        "text": "A3: Perdió a su marca: Diales estaba a 8.3 m de Gallavan en el 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (metros del rival: 3.8)",
+        "text": "A3: (metros del rival: 8.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "El motor atribuye el 100% de la culpa a A6.",
+        "text": "El motor atribuye el 100% de la culpa a A3.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -95,35 +95,35 @@
     ],
     "analyst": [
       {
-        "text": "La causa raíz es el error de A6, clasificado primero por la reducción medida de goles del Debugger.",
+        "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "A6: Perdió a su marca: Roderico estaba a 3.8 m de Caisero en el 73:20.",
+        "text": "A3: Perdió a su marca: Diales estaba a 8.3 m de Gallavan en el 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (metros del rival: 3.8)",
+        "text": "A3: (metros del rival: 8.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "El motor atribuye el 100% de la culpa a A6.",
+        "text": "El motor atribuye el 100% de la culpa a A3.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "attribution"
       },
       {
-        "text": "Corregir este error cambió los goles de 184/200 a 64/200 en las repeticiones suministradas.",
+        "text": "Corregir este error cambió los goles de 126/200 a 30/200 en las repeticiones suministradas.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -132,21 +132,21 @@
     ],
     "studio": [
       {
-        "text": "La causa raíz es el error de A6, clasificado primero por la reducción medida de goles del Debugger.",
+        "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "A6: Perdió a su marca: Roderico estaba a 3.8 m de Caisero en el 73:20.",
+        "text": "A3: Perdió a su marca: Diales estaba a 8.3 m de Gallavan en el 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (metros del rival: 3.8)",
+        "text": "A3: (metros del rival: 8.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -157,13 +157,13 @@
   "blame_order": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
-      "player_id": "A6",
-      "second": 4400,
+      "player_id": "A3",
+      "second": 4401,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Roderico was 3.8 m from Caisero at 73:20. (metres from runner: 3.8)",
+      "description": "Lost his runner: Diales was 8.3 m from Gallavan at 73:21. (metres from runner: 8.3)",
       "blame_percent": 100.0,
-      "baseline_goals": 184,
-      "fixed_goals": 64,
+      "baseline_goals": 126,
+      "fixed_goals": 30,
       "trials": 200
     }
   ],
@@ -172,33 +172,33 @@
   "mode": "fan",
   "lang": "es",
   "requested_lang": "es",
-  "text": "La causa raíz es el error de A6, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g6-l1]\nA6: Perdió a su marca: Roderico estaba a 3.8 m de Caisero en el 73:20. [wlb-msb-2023-11-12-g6-l1]\nA6: (metros del rival: 3.8) [wlb-msb-2023-11-12-g6-l1]\nEl motor atribuye el 100% de la culpa a A6. [wlb-msb-2023-11-12-g6-l1]",
+  "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g6-l1]\nA3: Perdió a su marca: Diales estaba a 8.3 m de Gallavan en el 73:21. [wlb-msb-2023-11-12-g6-l1]\nA3: (metros del rival: 8.3) [wlb-msb-2023-11-12-g6-l1]\nEl motor atribuye el 100% de la culpa a A3. [wlb-msb-2023-11-12-g6-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
     {
-      "text": "La causa raíz es el error de A6, clasificado primero por la reducción medida de goles del Debugger.",
+      "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "root"
     },
     {
-      "text": "A6: Perdió a su marca: Roderico estaba a 3.8 m de Caisero en el 73:20.",
+      "text": "A3: Perdió a su marca: Diales estaba a 8.3 m de Gallavan en el 73:21.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "A6: (metros del rival: 3.8)",
+      "text": "A3: (metros del rival: 8.3)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "El motor atribuye el 100% de la culpa a A6.",
+      "text": "El motor atribuye el 100% de la culpa a A3.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],

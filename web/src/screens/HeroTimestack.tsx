@@ -253,7 +253,7 @@ function Hero({ second }: { second: number | null }) {
   );
 }
 
-/** The four demo matches, right in the hero: picking one rebuilds the stack from its goal. */
+/** The demo matches, right in the hero: picking one rebuilds the stack from its goal. */
 function DemoSwitch() {
   const { t } = useTranslation();
   const demos = useDemos();

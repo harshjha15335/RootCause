@@ -141,7 +141,10 @@ export function dossierOf(lab: Lab, analyses: Record<string, Analysis>): Dossier
     // passes allowed per defensive action: fewer means a harder press
     const ppda = cmp((a) => a.teams[side].ppda);
     if (ppda && Math.abs(ppda.d) / ppda.u >= 0.15) out.push({ key: ppda.d < 0 ? "pressMore" : "pressLess", params: { now: ppda.now.toFixed(2), usual: ppda.u.toFixed(2) } });
-    if (!out.length) out.push({ key: "same", params: { line: line ? line.now.toFixed(1) : "" } });
+    // with no other meeting to compare against, say what the line was rather than "as usual"
+    if (!out.length) out.push(others.length
+      ? { key: "same", params: { line: line ? line.now.toFixed(1) : "" } }
+      : { key: "only", params: { line: here.shapes[side].out.lines.def.toFixed(1) } });
     return out;
   }) as [Fact[], Fact[]];
   return { meeting, prev, facts };

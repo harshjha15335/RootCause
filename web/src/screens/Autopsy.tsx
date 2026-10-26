@@ -310,7 +310,7 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
       <article
         key={`${n}-${expert}`}
         aria-live="polite"
-        className={`autopsy-card absolute overflow-y-auto rounded-[18px] border border-[#2a3160] bg-[#05070f]/80 backdrop-blur-md ${
+        className={`autopsy-card absolute overflow-y-auto rounded-[18px] border border-[#2a3160] bg-[#05070f]/95 backdrop-blur-md ${
           wide ? "bottom-[84px] left-6 max-h-[calc(100%-200px)] w-[420px] px-6 pb-6 pt-5" : "bottom-[68px] left-3 right-3 max-h-[40%] px-4 pb-4 pt-3.5"
         }`}
       >

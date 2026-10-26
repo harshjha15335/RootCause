@@ -79,7 +79,8 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
   const [overlays, setOverlays] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch(`/showcase/${an.match_id ?? "wlb-msb-2023-11-12"}/overlays.json`)
+    // relative to the app's base: on GitHub Pages the site lives under /RootCause/
+    fetch(`${import.meta.env.BASE_URL}showcase/${an.match_id ?? "wlb-msb-2023-11-12"}/overlays.json`)
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => Array.isArray(data) && setOverlays(data))
       .catch(() => {});

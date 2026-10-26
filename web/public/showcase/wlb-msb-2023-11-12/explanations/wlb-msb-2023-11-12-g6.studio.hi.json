@@ -9,28 +9,28 @@
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "sentences": [
         {
-          "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
+          "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 8.3 मीटर दूर थे।",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A6: (खिलाड़ी से मीटर: 3.8)",
+          "text": "A3: (खिलाड़ी से मीटर: 8.3)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "इंजन ने 100% दोष A6 को दिया।",
+          "text": "इंजन ने 100% दोष A3 को दिया।",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "attribution"
         },
         {
-          "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 184/200 से घटकर 64/200 हो गए।",
+          "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 126/200 से घटकर 30/200 हो गए।",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
@@ -41,7 +41,7 @@
   ],
   "root_summary": [
     {
-      "text": "मूल कारण A6 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+      "text": "मूल कारण A3 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
@@ -51,10 +51,10 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
-      "start_second": 4400,
-      "end_second": 4400,
+      "start_second": 4401,
+      "end_second": 4401,
       "caption": {
-        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
+        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 8.3 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -65,28 +65,28 @@
   "recaps": {
     "fan": [
       {
-        "text": "मूल कारण A6 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+        "text": "मूल कारण A3 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
+        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 8.3 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (खिलाड़ी से मीटर: 3.8)",
+        "text": "A3: (खिलाड़ी से मीटर: 8.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "इंजन ने 100% दोष A6 को दिया।",
+        "text": "इंजन ने 100% दोष A3 को दिया।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -95,35 +95,35 @@
     ],
     "analyst": [
       {
-        "text": "मूल कारण A6 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+        "text": "मूल कारण A3 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
+        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 8.3 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (खिलाड़ी से मीटर: 3.8)",
+        "text": "A3: (खिलाड़ी से मीटर: 8.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "इंजन ने 100% दोष A6 को दिया।",
+        "text": "इंजन ने 100% दोष A3 को दिया।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "attribution"
       },
       {
-        "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 184/200 से घटकर 64/200 हो गए।",
+        "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 126/200 से घटकर 30/200 हो गए।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -132,21 +132,21 @@
     ],
     "studio": [
       {
-        "text": "मूल कारण A6 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+        "text": "मूल कारण A3 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
+        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 8.3 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A6: (खिलाड़ी से मीटर: 3.8)",
+        "text": "A3: (खिलाड़ी से मीटर: 8.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -157,13 +157,13 @@
   "blame_order": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
-      "player_id": "A6",
-      "second": 4400,
+      "player_id": "A3",
+      "second": 4401,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Roderico was 3.8 m from Caisero at 73:20. (metres from runner: 3.8)",
+      "description": "Lost his runner: Diales was 8.3 m from Gallavan at 73:21. (metres from runner: 8.3)",
       "blame_percent": 100.0,
-      "baseline_goals": 184,
-      "fixed_goals": 64,
+      "baseline_goals": 126,
+      "fixed_goals": 30,
       "trials": 200
     }
   ],
@@ -172,26 +172,26 @@
   "mode": "studio",
   "lang": "hi",
   "requested_lang": "hi",
-  "text": "मूल कारण A6 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g6-l1]\nA6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे। [wlb-msb-2023-11-12-g6-l1]\nA6: (खिलाड़ी से मीटर: 3.8) [wlb-msb-2023-11-12-g6-l1]",
+  "text": "मूल कारण A3 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g6-l1]\nA3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 8.3 मीटर दूर थे। [wlb-msb-2023-11-12-g6-l1]\nA3: (खिलाड़ी से मीटर: 8.3) [wlb-msb-2023-11-12-g6-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
     {
-      "text": "मूल कारण A6 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+      "text": "मूल कारण A3 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "root"
     },
     {
-      "text": "A6: अपने खिलाड़ी को छोड़ा: 73:20 पर Roderico Caisero से 3.8 मीटर दूर थे।",
+      "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 8.3 मीटर दूर थे।",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "A6: (खिलाड़ी से मीटर: 3.8)",
+      "text": "A3: (खिलाड़ी से मीटर: 8.3)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],

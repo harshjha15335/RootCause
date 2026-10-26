@@ -51,7 +51,7 @@ const en = {
     verdict: "The centre-back stepped up late and played the scorer onside.",
     storyCta: "See it step by step",
     libraryTitle: "Match library",
-    libraryLede: "Four meetings of the same two clubs. Pick one to see the whole match.",
+    libraryLede: "Meetings of the same two clubs. Pick one to see the whole match.",
     footer: "Synthetic matches made for the Microsoft × Premier League “Inside the Game” hackathon.",
   },
   storyx: {
@@ -139,7 +139,7 @@ const hi: typeof en = {
     verdict: "सेंटर-बैक देर से आगे बढ़ा और स्कोरर को ऑनसाइड कर दिया।",
     storyCta: "कदम दर कदम देखें",
     libraryTitle: "मैच लाइब्रेरी",
-    libraryLede: "एक ही दो क्लबों की चार भिड़ंत। पूरा मैच देखने के लिए एक चुनें।",
+    libraryLede: "एक ही दो क्लबों की भिड़ंत। पूरा मैच देखने के लिए एक चुनें।",
     footer: "Microsoft × Premier League “Inside the Game” हैकथॉन के लिए बनाए गए सिंथेटिक मैच।",
   },
   storyx: {
@@ -227,7 +227,7 @@ const es: typeof en = {
     verdict: "El central subió tarde y habilitó al goleador.",
     storyCta: "Míralo paso a paso",
     libraryTitle: "Biblioteca de partidos",
-    libraryLede: "Cuatro duelos entre los mismos dos clubes. Elige uno para ver el partido entero.",
+    libraryLede: "Duelos entre los mismos dos clubes. Elige uno para ver el partido entero.",
     footer: "Partidos sintéticos creados para el hackathon “Inside the Game” de Microsoft × Premier League.",
   },
   storyx: {

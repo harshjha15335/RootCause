@@ -465,7 +465,7 @@ const en = {
   },
   library: {
     title: "Matches",
-    lede: "Four meetings of the same two clubs. Pick one.",
+    lede: "Meetings of the same two clubs. Pick one.",
     failed: "The match list didn't load. Reloading usually fixes it.",
     meeting: "Meeting {{n}}",
     traced_one: "{{count}} goal · {{traced}} traced",

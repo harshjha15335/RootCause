@@ -780,6 +780,56 @@ def build_tracking_and_events() -> tuple[np.ndarray, list]:
     return tracking_out, events
 
 
+# How the two sides played, from public match analysis of the real game this fixture is modelled
+# on (Premier League and Coaches' Voice tactical reviews; names here stay synthetic). Depth is metres
+# ahead of the team's own back line, width 0 = left touchline .. 1 = right, attacking direction.
+# Slot order: GK, RB, LB, RCB, LCB, then shirts 6-11 as in the line-ups above.
+PLANS = (
+    # West London Blues: a narrow 4-2-3-1 with the ball (Caisero and Fernadero the double pivot,
+    # Palmaro rolling inside from the right, Jamezzi overlapping, Cucarena narrow); a 4-4-2
+    # mid-block without it, Gallavan up beside Jaxsen to screen the opposing pivot.
+    dm.TeamPlan(
+        shape_in={
+            1: dm.Shape(
+                (0, 14, 4, 0, 0, 11, 28, 27, 37, 12, 31),
+                (0.5, 0.88, 0.30, 0.64, 0.38, 0.56, 0.68, 0.50, 0.48, 0.42, 0.16),
+            )
+        },
+        shape_out=dm.Shape(
+            (0, 0, 0, 0, 0, 11, 13, 24, 27, 11, 13),
+            (0.5, 0.82, 0.18, 0.61, 0.39, 0.57, 0.75, 0.42, 0.58, 0.43, 0.25),
+        ),
+        line_out=0.36,
+        line_in=0.48,
+        pressers=2,
+        press_radius_m=14.0,
+    ),
+    # Manchester Sky Blues: a 3-2-4-1 with the ball in the first half (Akendo stepping in beside
+    # Roderico, Bernaro and Alvaredo between the lines, Fordan and Dokari wide), a 4-3-3 after the
+    # break; a 4-4-2 high press without it, Alvaredo up with Haalviken.
+    dm.TeamPlan(
+        shape_in={
+            1: dm.Shape(
+                (0, 2, 2, 0, 12, 12, 27, 28, 31, 31, 38),
+                (0.5, 0.80, 0.24, 0.52, 0.42, 0.56, 0.64, 0.38, 0.92, 0.08, 0.50),
+            ),
+            2: dm.Shape(
+                (0, 6, 6, 0, 0, 13, 24, 25, 32, 32, 37),
+                (0.5, 0.88, 0.12, 0.62, 0.38, 0.50, 0.66, 0.36, 0.90, 0.10, 0.50),
+            ),
+        },
+        shape_out=dm.Shape(
+            (0, 0, 0, 0, 0, 10, 11, 24, 12, 12, 25),
+            (0.5, 0.84, 0.16, 0.61, 0.39, 0.56, 0.42, 0.42, 0.82, 0.18, 0.56),
+        ),
+        line_out=0.42,
+        line_in=0.55,
+        pressers=2,
+        press_radius_m=18.0,
+    ),
+)
+
+
 def pid_of(i: int) -> str:
     return f"H{i + 1}" if i < 11 else f"A{i - 10}"
 
@@ -798,6 +848,8 @@ def rebuild_movement(tracking: np.ndarray, events: list) -> tuple[np.ndarray, "d
     print("Rebuilding off-ball movement (defensive lines, marking, pressing, onside runs)...")
     src = dm.Source.decode(tracking)
     evs = dm.read_events(events, src)
+    # the fixture's possession column defaults to the home side whenever nobody is near the ball
+    src.poss = dm.event_possession(evs, len(src.ball))
     plants = [
         dm.Override(
             idx_of(g["plant"]["player"]),
@@ -810,12 +862,18 @@ def rebuild_movement(tracking: np.ndarray, events: list) -> tuple[np.ndarray, "d
         for g in GOALS_INFO
         if g.get("plant")
     ]
-    final, pins = dm.simulate(src, evs, plants)
+    shots = {e.s: e for e in evs if e.type == "shot"}
+    penalties = tuple(
+        dm.Penalty(g["second"], shots[g["second"]].player, shots[g["second"]].origin)
+        for g in GOALS_INFO
+        if g["kind"] == "penalty" and g["second"] in shots
+    )
+    final, pins = dm.simulate(src, evs, plants, penalties=penalties, plans=PLANS)
     # the carrier column follows the new positions: nearest player within 4 m of the ball (as before)
     gap = np.hypot(*(final - src.ball[:, None, :]).transpose(2, 0, 1))
     near = gap.argmin(axis=1)
     src.carrier = np.where(gap[np.arange(len(near)), near] < 4.0, near, 0)
-    world = dm.World(src, final, evs, pins)
+    world = dm.World(src, final, evs, pins, plans=PLANS)
     world.plants = plants
     return src.encode(final), world
 

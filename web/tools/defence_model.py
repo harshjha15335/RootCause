@@ -32,16 +32,25 @@ W = yaml.safe_load((ROOT / "config" / "weights.yaml").read_text(encoding="utf-8"
 PX, PY = 105.0, 68.0
 STRIDE = 49
 DEF = (1, 2, 3, 4)  # RB, LB, RCB, LCB: the back four, as in engine/pitch.py
-LINE_HEIGHT = (0.42, 0.40)  # highest line each side holds (fraction of pitch from own goal)
-PRESSERS, PRESS_RADIUS_M = 2, 15.0
 SPRINT_MPS = 7.5  # a marker tracking a runner
 MAX_MPS = 9.5  # no displayed player covers more than this in one second
 LEAD_S = 10  # a player due on the ball sets off for his touch this many seconds ahead
 CARRY_MPS = 8.0  # a ball moving faster than this between touches is a pass, not a carry
 MARK_GAP_M = 2.5  # a marker stands this far goal-side of his man
+BALL_SHIFT_IN = 0.1  # how far a side in possession slides toward the ball's flank
+RUNNER_MARGIN_M = 2.5  # a runner waiting for a pass stays this far onside
+REBOUND_S = 3  # a save or block followed this soon by the same side is still its attack
+OPEN_BALL_M = 4.0
+CROSS_ZONE = 0.3  # ball this close to a team's own goal line (fraction of the pitch)...
+WIDE_M = 13.0  # ...and this far from the middle is a crossing position
+CROSS_LINE = 11.5 / PX  # where the back line defends a cross from: about the penalty spot  # no defender this close to the ball: the carrier can play forward, the line drops
 PRESS_GAP_M = 1.5  # the first presser stops this far goal-side of the ball; the next covers further back
 COVER_GAP_M = 5.0
 MIN_GAP_M = 2.6  # no two players closer than this (centre to centre), except two in a recorded duel
+TRACK_FROM_S = 8  # a marker's fix starts this long before the moment he was caught off his man
+CONTEST_GAP_M = 1.6  # a defender may close the man on the ball down to this
+SHADOW_M = 6.0  # outside the box a marker stays within this of his man, goal-side
+BOX_DEPTH = 16.5 / PX  # inside the area markers go touch-tight
 TRIALS = 200
 OFFSIDE_TOL_M = 1.0  # 1 Hz positions with ~0.35 m noise: smaller margins are too close to call
 LATE_GAP_M = 4.0  # deeper than this behind his back four's median = out of line (debugger/chain.py)
@@ -119,7 +128,35 @@ def read_events(rows: list, src: Source) -> list[Event]:
     return out
 
 
-Pins = dict[int, dict[int, tuple[float, float]]]  # second -> {player: where he must be}
+def event_possession(events: list[Event], S: int) -> np.ndarray:
+    """Which team has the ball each second, from the events: the side of the last pass or shot,
+    turning over on a misplaced pass and after a shot (keeper, goal kick or kick-off). Duels are
+    left out: the fixture records every one as lost."""
+    poss = np.full(S, -1)
+    evs = sorted((e for e in events if e.type in ("pass", "shot")), key=lambda e: e.s)
+    for k, e in enumerate(evs):
+        poss[e.s :] = e.team
+        nxt = evs[k + 1] if k + 1 < len(evs) else None
+        if e.type == "pass" and e.outcome == "incomplete":
+            poss[e.s + 1 :] = 1 - e.team
+        elif e.type == "shot":
+            # a save or block that falls straight back to the attackers is the same attack
+            rebound = e.outcome in ("saved", "blocked") and nxt is not None and nxt.team == e.team and nxt.s - e.s <= REBOUND_S
+            if not rebound:
+                poss[e.s + 1 :] = 1 - e.team
+    known = np.flatnonzero(poss >= 0)
+    if len(known):
+        poss[: known[0]] = poss[known[0]]
+    return np.where(poss < 0, 0, poss)
+
+
+class Pins(dict):
+    """second -> {player: where he must be}. `released[(s, i)]` is the second the pass player i
+    collects at second s was played: until then he times his run on the offside line."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.released: dict[tuple[int, int], int] = {}
 
 
 def touch_pins(src: Source, events: list[Event]) -> Pins:
@@ -132,7 +169,7 @@ def touch_pins(src: Source, events: list[Event]) -> Pins:
     until his next touch. Everyone else is left to the off-ball model.
     """
     S = len(src.ball)
-    out: Pins = {}
+    out = Pins()
 
     def pin(s: int, i: int, xy) -> None:
         if 0 <= s < S:
@@ -152,6 +189,7 @@ def touch_pins(src: Source, events: list[Event]) -> Pins:
             min(e.s + 1, stop),
         )
         pin(arrive, e.receiver, e.end)
+        out.released[arrive, e.receiver] = e.s
         # he runs with the ball until the next recorded touch (his own, a team-mate's he lays it
         # off to, or the opponent who wins it); the events don't record every carry
         for s in range(arrive + 1, stop):
@@ -173,21 +211,37 @@ class Override:
     target: int | None = None  # FORCE_MARK / MARKING_LOST: the attacker
 
 
-def formation_slots(src: Source) -> dict[tuple[int, int], np.ndarray]:
-    """Each player's slot in his team's frame (u depth, v width), from the fixture's resting positions."""
-    out = {}
-    for p in (1, 2):
-        m = src.period == p
-        for t in (0, 1):
-            d = attack_dir(t, p)
-            xy = np.median(src.pos[m][:, t * 11 : t * 11 + 11], axis=0)
-            u = depth(xy[:, 0], d)
-            v = xy[:, 1] / PY if d > 0 else 1.0 - xy[:, 1] / PY
-            o = u[1:]
-            u = u.copy()
-            u[1:] = 0.45 + (o - o.mean()) * (0.7 / max(float(o.max() - o.min()), 1e-6))
-            out[t, p] = np.stack([u, v], axis=1)
-    return out
+@dataclass(frozen=True)
+class Shape:
+    """A team's shape as coaches draw it: each player's depth in metres ahead of his own back line,
+    and his width (0 = left touchline, 1 = right, facing the way the team attacks). The keeper's
+    entries are ignored."""
+
+    rel: tuple[float, ...]
+    v: tuple[float, ...]
+
+
+@dataclass(frozen=True)
+class TeamPlan:
+    """How a team plays: its shape with the ball (per half, so a side can change at half-time),
+    without it, how high each back line goes, and how it presses."""
+
+    shape_in: dict[int, Shape]
+    shape_out: Shape
+    line_out: float  # highest back line without the ball (fraction of the pitch from own goal)
+    line_in: float  # highest back line with the ball
+    pressers: int = 2
+    press_radius_m: float = 15.0
+
+    def shape(self, in_poss: bool, period: int) -> Shape:
+        return (self.shape_in.get(period) or self.shape_in[min(self.shape_in)]) if in_poss else self.shape_out
+
+
+def default_plan() -> TeamPlan:
+    """A plain 4-3-3 / 4-4-2 for a match with no plan of its own."""
+    shape_in = Shape((0, 8, 8, 0, 0, 12, 30, 22, 37, 22, 30), (0.5, 0.86, 0.14, 0.62, 0.38, 0.5, 0.86, 0.62, 0.5, 0.38, 0.14))
+    shape_out = Shape((0, 0, 0, 0, 0, 10, 12, 11, 25, 11, 12), (0.5, 0.82, 0.18, 0.61, 0.39, 0.56, 0.82, 0.44, 0.5, 0.44, 0.18))
+    return TeamPlan({1: shape_in}, shape_out, line_out=0.38, line_in=0.5)
 
 
 def offside_depth(pos: np.ndarray, att: int, period: int, ball_x: float) -> float:
@@ -212,26 +266,41 @@ def pairs(pos: np.ndarray, defending: int) -> dict[int, int]:
     return out
 
 
-def targets(pos, ball, poss, period, slots, overrides=()) -> tuple[np.ndarray, np.ndarray]:
-    """Where every player heads this second, and how fast he may get there (engine/movement.py)."""
+def targets(pos, ball, poss, period, plans, overrides=()) -> tuple[np.ndarray, np.ndarray]:
+    """Where every player heads this second, and how fast he may get there (engine/movement.py),
+    with each team in its own plan's shape around a back line that moves with the ball."""
     tgt = np.empty((22, 2))
     spd = np.full(22, W["speed_mps"])
     for t in (0, 1):
         d = attack_dir(t, period)
-        sl = slots[t, period]
+        plan: TeamPlan = plans[t]
         in_poss = poss == t
+        shape = plan.shape(in_poss, period)
         bu = float(depth(ball[0], d))
         bv = ball[1] / PY if d > 0 else 1.0 - ball[1] / PY
-        center = W["center_base"] + W["center_ball"] * bu + (W["poss_push"] if in_poss else -W["def_drop"])
-        compact = W["compact_in"] if in_poss else W["compact_out"]
-        u = (sl[:, 0] - 0.45) * compact + center
-        v = sl[:, 1] * (1 - W["ball_shift"]) + bv * W["ball_shift"]
+        if in_poss:
+            # the back line climbs as the ball goes forward, up to the plan's height
+            anchor = min(plan.line_in, max(W["line_min"], 0.12 + 0.5 * bu))
+        else:
+            # without the ball it steps up with the ball to the plan's height, always goal-side of it
+            anchor = min(plan.line_out, max(W["line_min"], min(0.14 + 0.5 * bu, bu - W["line_gap"])))
+            # a cross coming in from wide near the box: the line drops to protect it (penalty-spot depth)
+            if bu < CROSS_ZONE and abs(ball[1] - PY / 2) > WIDE_M:
+                anchor = min(anchor, CROSS_LINE)
+            # "closed ball, step up; open ball, drop": when nobody is pressing the man on the ball
+            # he can play in behind, so the line drops to the deepest runner instead of holding
+            mine_out = pos[t * 11 + 1 : t * 11 + 11]
+            if float(np.min(np.hypot(*(mine_out - ball).T))) > OPEN_BALL_M:
+                runners = pos[(1 - t) * 11 + 1 : (1 - t) * 11 + 11]
+                deepest = float(np.min(depth(runners[:, 0], d)))
+                anchor = max(W["line_min"], min(anchor, deepest - 1.0 / PX))
+        u = anchor + np.array(shape.rel) / PX
+        # a side with the ball keeps its width; without it, the block slides across to the ball
+        shift = BALL_SHIFT_IN if in_poss else W["ball_shift"]
+        v = np.array(shape.v) * (1 - shift) + bv * shift
         u[0] = 0.02 + W["gk_ball"] * bu
         v[0] = 0.5 + (bv - 0.5) * 0.15
-        if not in_poss:
-            line = min(center - 0.2, bu - W["line_gap"])
-            u[list(DEF)] = min(max(line, W["line_min"]), LINE_HEIGHT[t])
-        else:
+        if in_poss:
             cap = offside_depth(pos, t, period, ball[0]) - W["onside_margin_m"] / PX
             u[1:] = np.minimum(u[1:], cap)
         g = to_pitch(np.clip(u, 0.01, 0.99), np.clip(v, 0.02, 0.98), d)
@@ -262,26 +331,36 @@ def targets(pos, ball, poss, period, slots, overrides=()) -> tuple[np.ndarray, n
                 if d * g[k, 0] < d * level:  # level with the line, never pulled deeper
                     g[k, 0] = level
             elif o.kind == "FORCE_MARK" and o.target is not None:
-                g[k] = pos[o.target] - np.array([d * MARK_GAP_M, 0.0])
+                g[k] = goal_side(pos[o.player], pos[o.target], d)
                 spd[o.player] = SPRINT_MPS
         tgt[t * 11 : t * 11 + 11] = g
 
+    # recovery runs: a defender caught upfield of the ball, or of the attacker he must track, sprints back
+    defending = 1 - poss
+    dd = attack_dir(defending, period)
+    attackers = pos[(1 - defending) * 11 + 1 : (1 - defending) * 11 + 11]
+    deepest_attacker = float(np.min(depth(attackers[:, 0], dd)))
+    for i in range(defending * 11 + 1, defending * 11 + 11):
+        me = float(depth(pos[i, 0], dd))
+        if me > float(depth(ball[0], dd)) + 0.02 or me > deepest_attacker + 0.02:
+            spd[i] = max(spd[i], SPRINT_MPS)
+
     # pressing: the defending side's nearest outfield players close the ball down; the back four
     # only leave the line to press in their own third
-    defending = 1 - poss
     own_third = depth(ball[0], attack_dir(defending, period)) < 1 / 3
     first = 1 if own_third else 1 + len(DEF)
     idx = np.arange(defending * 11 + first, defending * 11 + 11)
     planted = {o.player for o in overrides}
     dist = np.hypot(*(pos[idx] - ball).T)
-    n_press = PRESSERS + (W["own_third_extra_pressers"] if own_third else 0)
+    press: TeamPlan = plans[defending]
+    n_press = press.pressers + (W["own_third_extra_pressers"] if own_third else 0)
     # the nearest closes the ball down, goal-side of it; the others cover behind him, fanned out
     own_goal = np.array([0.0 if attack_dir(defending, period) > 0 else PX, PY / 2])
     back = (own_goal - ball) / max(float(np.hypot(*(own_goal - ball))), 1e-9)
     side = np.array([-back[1], back[0]])
     n = 0
     for j in np.argsort(dist):
-        if n == n_press or dist[j] > PRESS_RADIUS_M:
+        if n == n_press or dist[j] > press.press_radius_m:
             break
         n += 1
         if idx[j] in planted:
@@ -291,6 +370,19 @@ def targets(pos, ball, poss, period, slots, overrides=()) -> tuple[np.ndarray, n
         tgt[idx[j]] = ball + back * gap + side * fan
         spd[idx[j]] = W["press_speed_mps"]
     return tgt, spd
+
+
+def goal_side(me: np.ndarray, man: np.ndarray, d: float) -> np.ndarray:
+    """Where a marker goes to track his man: always between him and the goal. Far from goal he
+    holds his depth (never chasing upfield past his man), staying within a few metres as the man
+    comes on; in the box he is touch-tight."""
+    um, ua = float(depth(me[0], d)), float(depth(man[0], d))
+    if ua < BOX_DEPTH:
+        u = ua - CONTEST_GAP_M / PX
+    else:
+        u = max(min(um, ua - CONTEST_GAP_M / PX), ua - SHADOW_M / PX)
+    x = u * PX if d > 0 else PX - u * PX
+    return np.array([x, man[1]])
 
 
 def spread(pos: np.ndarray, fixed: set[int], rounds: int = 4) -> np.ndarray:
@@ -303,9 +395,13 @@ def spread(pos: np.ndarray, fixed: set[int], rounds: int = 4) -> np.ndarray:
         for i, j in zip(*np.nonzero(np.triu(dist < MIN_GAP_M, 1))):
             if i in fixed and j in fixed:
                 continue  # two players contesting the ball
+            # an opponent may close the man on the ball down to a body's width; team-mates keep apart
+            gap = CONTEST_GAP_M if (i in fixed or j in fixed) and i // 11 != j // 11 else MIN_GAP_M
             d = dist[i, j]
+            if d >= gap:
+                continue
             v = diff[i, j] / d if d > 1e-6 else np.array([1.0, 0.0])
-            push = MIN_GAP_M - d
+            push = gap - d
             if i in fixed:
                 out[j] -= v * push
             elif j in fixed:
@@ -343,27 +439,94 @@ def next_pins(pins: Pins, S: int) -> list[dict[int, int]]:
     return ahead
 
 
-def advance(cur, n, src, slots, pins, ahead, overrides, rng, keep=None) -> np.ndarray:
+def advance(cur, n, src, plans, pins, ahead, overrides, rng, keep=None, known=None) -> np.ndarray:
     """Positions at second n from positions at n - 1: the off-ball model, with players due on the
     ball running to their touch in time and exactly there at it."""
-    tgt, spd = targets(cur, src.ball[n], src.poss[n], src.period[n], slots, overrides)
+    tgt, spd = targets(cur, src.ball[n], src.poss[n], src.period[n], plans, overrides)
     for i, sp in ahead[n - 1].items():
-        if sp > n:
-            tgt[i] = pins[sp][i]
-            spd[i] = min(MAX_MPS, math.hypot(*(np.array(pins[sp][i]) - cur[i])) / (sp - n + 1))
+        if sp <= n:
+            continue
+        tgt[i] = pins[sp][i]
+        spd[i] = min(MAX_MPS, math.hypot(*(np.array(pins[sp][i]) - cur[i])) / (sp - n + 1))
+        played = pins.released.get((sp, i)) if isinstance(pins, Pins) else None
+        if played is not None and n <= played:
+            # a runner waits on the offside line until the pass is played, then goes
+            t = i // 11
+            d = attack_dir(t, int(src.period[n]))
+            # a stride or two of margin: the line may still be dropping while he waits
+            cap = offside_depth(cur, t, int(src.period[n]), src.ball[n][0]) - RUNNER_MARGIN_M / PX
+            if float(depth(tgt[i][0], d)) > cap:
+                tgt[i][0] = cap * PX if d > 0 else PX - cap * PX
+                spd[i] = SPRINT_MPS
     nxt = step(cur, tgt, spd, rng)
     on_ball = set()
     for i, xy in pins.get(n, {}).items():
         if keep is None or keep[i]:
             nxt[i] = xy
             on_ball.add(i)
+    if known is not None:
+        # replaying a recorded attack: the side on the ball is where it really was
+        att = slice(int(src.poss[n]) * 11, int(src.poss[n]) * 11 + 11)
+        nxt[att] = known[att]
+    # a tight marker runs with his man within the second, not a second behind him
+    for o in overrides:
+        if o.kind == "FORCE_MARK" and o.target is not None and int(src.poss[n]) != o.player // 11:
+            d = attack_dir(o.player // 11, int(src.period[n]))
+            move = goal_side(cur[o.player], nxt[o.target], d) - cur[o.player]
+            length = float(np.hypot(*move))
+            nxt[o.player] = cur[o.player] + move * min(1.0, SPRINT_MPS / max(length, 1e-9))
     return spread(nxt, on_ball)
 
 
-def simulate(src: Source, events: list[Event], plants: list[Override], seed: int = 20231112) -> tuple[np.ndarray, Pins]:
+@dataclass(frozen=True)
+class Penalty:
+    """A penalty kick: for `lead` seconds before it, the laws' set-up holds."""
+
+    s: int
+    taker: int
+    spot: tuple[float, float]
+    lead: int = 8
+
+
+def penalty_setup(pos: np.ndarray, pk: Penalty, period: int) -> np.ndarray:
+    """Everyone but the taker and the defending keeper outside the area and the arc (9.15 m from
+    the spot); the keeper on his line; the taker just behind the ball."""
+    out = pos.copy()
+    gx = 0.0 if pk.spot[0] < PX / 2 else PX  # the goal line the kick is taken at
+    inward = 1.0 if gx == 0.0 else -1.0
+    keeper = (1 - pk.taker // 11) * 11
+    spot = np.array(pk.spot)
+    for i in range(22):
+        if i == pk.taker:
+            out[i] = spot - np.array([inward * 1.5, 0.0])
+        elif i == keeper:
+            out[i] = (gx + inward * 0.4, PY / 2)
+        else:
+            p = out[i]
+            in_area = inward * (p[0] - gx) < 16.5 + 0.8 and abs(p[1] - PY / 2) < 20.16 + 0.8
+            if in_area:
+                p = np.array([gx + inward * (16.5 + 1.5), p[1]])
+            gap = p - spot
+            dist = float(np.hypot(*gap))
+            if dist < 9.15 + 0.8:
+                p = spot + (gap / max(dist, 1e-9) if dist > 1e-6 else np.array([inward, 0.0])) * (9.15 + 0.8)
+                if inward * (p[0] - gx) < 16.5 + 1.0:  # the arc is outside the area only
+                    p[0] = gx + inward * (16.5 + 1.5)
+            out[i] = p
+    return spread(out, {pk.taker, keeper})
+
+
+def simulate(
+    src: Source,
+    events: list[Event],
+    plants: list[Override],
+    seed: int = 20231112,
+    penalties: tuple[Penalty, ...] = (),
+    plans: tuple[TeamPlan, TeamPlan] | None = None,
+) -> tuple[np.ndarray, Pins]:
     """New (S, 22, 2) positions for the whole match, and the touch pins they honour."""
     S = len(src.ball)
-    slots = formation_slots(src)
+    plans = plans or (default_plan(), default_plan())
     pins = touch_pins(src, events)
     ahead = next_pins(pins, S)
     rng = np.random.default_rng(seed)
@@ -374,7 +537,12 @@ def simulate(src: Source, events: list[Event], plants: list[Override], seed: int
             out[n] = src.pos[n]  # half-time: both sides line up again
             continue
         ov = [o for o in plants if o.from_s <= n <= o.to_s]
-        out[n] = advance(out[n - 1], n, src, slots, pins, ahead, ov, rng)
+        out[n] = advance(out[n - 1], n, src, plans, pins, ahead, ov, rng)
+        for pk in penalties:
+            if pk.s - pk.lead <= n <= pk.s:
+                # walk into the set-up, then hold it until the kick
+                t = min(1.0, (n - (pk.s - pk.lead)) / 3)
+                out[n] = out[n] + (penalty_setup(out[n], pk, int(src.period[n])) - out[n]) * t
     return out, pins
 
 
@@ -431,9 +599,10 @@ def safety(a, b, defenders: np.ndarray) -> float:
 
 
 def shot_quality(shooter, defenders: np.ndarray) -> float:
-    """How clean a finish is: 1 unpressed, lower with a defender close to the shooter."""
+    """How likely a finish is to beat the nearest defender: a man touch-tight to the scorer blocks
+    or wins it most of the time, one 4 m away hardly ever."""
     near = float(np.min(np.hypot(*(defenders - shooter).T)))
-    return 1.0 - 0.6 * math.exp(-near / 2.0)
+    return 1.0 - 0.85 * math.exp(-near / 1.5)
 
 
 @dataclass
@@ -457,7 +626,8 @@ def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: in
     d = attack_dir(dfd, period)
     back = [dfd * 11 + k for k in DEF]
     passes = [e for e in evs if e.type == "pass" and e.receiver is not None and e.receiver // 11 == att]
-    best: dict[int, Suspect] = {}
+    best: dict[int, Suspect] = {}  # late step-ups, by defender
+    lost: dict[int, Suspect] = {}  # lost runners, by the runner: only his marker at the latest touch
     for s in range(max(start - 2, 0), goal_s + 1):
         if src.poss[s] == dfd:
             continue
@@ -487,9 +657,10 @@ def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: in
             m = pairs(f, dfd).get(target)
             if m is not None and m % 11 != 0:
                 gap = float(np.hypot(*(f[m] - f[target])))
-                if gap >= LOST_MARK_M and (m not in best or best[m].kind == "MARKING_LOST" and gap > best[m].metres):
-                    best[m] = Suspect(m, "MARKING_LOST", e.s, round(gap, 1), target)
-    ranked = sorted(best.values(), key=lambda x: (x.keeps_onside, x.metres), reverse=True)
+                # the man responsible is the one assigned to him when the ball reaches him last
+                if gap >= LOST_MARK_M and (target not in lost or e.s >= lost[target].second):
+                    lost[target] = Suspect(m, "MARKING_LOST", e.s, round(gap, 1), target)
+    ranked = sorted([*best.values(), *lost.values()], key=lambda x: (x.keeps_onside, x.metres), reverse=True)
     return ranked[:top]
 
 
@@ -502,11 +673,11 @@ class World:
     events: list[Event]
     pins: Pins
     ahead: list[dict[int, int]] = field(default_factory=list)
-    slots: dict = field(default_factory=dict)
+    plans: tuple = ()
 
     def __post_init__(self) -> None:
         self.ahead = self.ahead or next_pins(self.pins, len(self.src.ball))
-        self.slots = self.slots or formation_slots(self.src)
+        self.plans = self.plans or (default_plan(), default_plan())
 
 
 def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_frames=False):
@@ -532,7 +703,7 @@ def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_f
             rng = np.random.default_rng([seed, r, s])
             if s > start:
                 ov = [o for o in ov_base if o.from_s <= s <= o.to_s] + ([fix] if fix and fix.from_s <= s else [])
-                nxt = advance(cur, s, src, w.slots, w.pins, w.ahead, ov, rng)
+                nxt = advance(cur, s, src, w.plans, w.pins, w.ahead, ov, rng, known=final[s])
                 cur = final[s].copy()  # the attack keeps its recorded runs
                 cur[di] = nxt[di]
                 run_frames.append((s, cur.copy()))
@@ -581,7 +752,7 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
     if goal.get("kind") == "penalty":
         return {"start": start, "suspects": []}
     sus = find_suspects(w, evs, att, start, gs)
-    t0 = max(start, min((x.second for x in sus), default=gs) - 4)
+    t0 = max(start, min((x.second - (TRACK_FROM_S if x.kind == "MARKING_LOST" else 3) for x in sus), default=gs) - 1)
     seed = 1000 + goal["n"]
     base, *_ = replay_attack(w, att, gs, t0, plants, None, TRIALS, seed)
     kept = []
@@ -589,7 +760,8 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
         fix = (
             Override(x.player, "HOLD_LINE", x.second - 3, gs)
             if x.kind == "LATE_STEP_UP"
-            else Override(x.player, "FORCE_MARK", x.second - 3, gs, target=x.runner)
+            # a lost runner is lost long before the shot: the fix tracks him from the start of the attack
+            else Override(x.player, "FORCE_MARK", max(start, x.second - TRACK_FROM_S), gs, target=x.runner)
         )
         ov = [o for o in plants if o.player != x.player]
         x.fixed_goals, frames, note, stop_s, off, run = replay_attack(w, att, gs, t0, ov, fix, TRIALS, seed, True)
@@ -599,4 +771,7 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
         x.replay = {"frames": frames, "note": note, "stop_s": stop_s, "offside": off, "fix": fix.kind, "run": run}
         kept.append(x)
     kept.sort(key=lambda x: x.prevented, reverse=True)
+    # one entry per defender: his mistake whose fix matters most
+    seen: set[int] = set()
+    kept = [x for x in kept if not (x.player in seen or seen.add(x.player))]
     return {"start": start, "t0": t0, "baseline": base, "suspects": kept, "considered": sus}

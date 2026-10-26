@@ -466,7 +466,7 @@ const es: Dict = {
   },
   library: {
     title: "Partidos",
-    lede: "Cuatro duelos entre los mismos dos clubes. Elige uno.",
+    lede: "Duelos entre los mismos dos clubes. Elige uno.",
     failed: "La lista de partidos no cargó. Recargar suele arreglarlo.",
     meeting: "Duelo {{n}}",
     traced_one: "{{count}} gol · {{traced}} rastreado",
