@@ -51,9 +51,17 @@ describe("Goal Autopsy", () => {
         // blame is his prevented goals over all prevented
         const c = a.j.culprit;
         expect(Math.round((100 * Math.max(0, c.base - c.fixed)) / a.total)).toBe(Math.round(c.blame));
-        // the culprit's ghost is up the pitch from where he stood (he was too deep), and he left space
+        // the culprit's ghost is where the fix puts him, and he left space
         const m = a.mistakes.find((x) => x.x === c)!;
-        expect(m.ghost[0]).toBeLessThan(m.real[0] - 1);
+        if (c.kind === "line") {
+          // up the pitch from where he stood (he was too deep)
+          expect(m.ghost[0]).toBeLessThan(m.real[0] - 1);
+        } else {
+          // tight on the runner he lost, goal-side of him
+          const r = a.frame(c.second).pos[c.runner!];
+          expect(Math.hypot(m.ghost[0] - r[0], m.ghost[1] - r[1])).toBeLessThan(2.5);
+          expect(Math.hypot(m.real[0] - r[0], m.real[1] - r[1])).toBeGreaterThan(2.5);
+        }
         expect(m.cells.length).toBeGreaterThan(0);
       }
     });
@@ -92,8 +100,10 @@ describe("Goal Autopsy", () => {
       }
     });
 
-    it("loads eight goals with only four traces, keeping all goals visible and preserving valid traces", async () => {
+    it("loads all eight goals, with traces only where the Debugger found a cause, keeping all goals visible", async () => {
       const match = read(`${root}/wlb-msb-2023-11-12/match.json`);
+      const traced = (read(`${root}/wlb-msb-2023-11-12/manifest.json`).traced as string[]).length;
+      expect(traced).toBeGreaterThan(0);
       const lab = await loadLab("wlb-msb-2023-11-12", `${root}/wlb-msb-2023-11-12/`, fsFetch);
       const goalIds = match.goal_ids as string[];
       expect(goalIds).toHaveLength(8);
@@ -116,14 +126,14 @@ describe("Goal Autopsy", () => {
         else unexpectedErrors.push(res.reason);
       }
       expect(unexpectedErrors).toHaveLength(0);
-      expect(validTraces).toHaveLength(4);
+      expect(validTraces).toHaveLength(traced);
 
       const goals = goalsOf(lab, validTraces);
       expect(goals).toHaveLength(8);
       const tracedGoals = goals.filter((g) => g.traced);
       const untracedGoals = goals.filter((g) => !g.traced);
-      expect(tracedGoals).toHaveLength(4);
-      expect(untracedGoals).toHaveLength(4);
+      expect(tracedGoals).toHaveLength(traced);
+      expect(untracedGoals).toHaveLength(8 - traced);
 
       // Direct Goal 3 navigation resolves cleanly to Goal 3
       const goal3 = goals.find((g) => g.id === "wlb-msb-2023-11-12-g3");

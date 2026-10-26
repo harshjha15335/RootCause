@@ -193,6 +193,8 @@ export type RecordedReplay = {
   scored: boolean;
   chain_start_s: number;
   frames: ReplayFrame[];
+  /** the marker's runner, for a MARKING_LOST fix */
+  runner_id?: string | null;
 };
 
 export type GroundTruth = {

@@ -79,7 +79,14 @@ export type Reason = "better_pass" | "better_assist" | "earlier" | "crowded" | "
 
 export type Chance = {
   /** Optional event classification supplied by the showcase, not inferred from the animation. */
-  honest?: { kind: string; xg?: number };
+  honest?: {
+    kind: string;
+    xg?: number;
+    /** the build-up had an offside pass the officials missed (measured on the rebuilt positions) */
+    offside?: { second: number; passer_id: string; receiver_id: string; by_m: number };
+    /** no single defender's fix stopped it: the fewest goals any fix left, of `trials` replays */
+    tested?: { base: number; trials: number };
+  };
   seq: number;
   second: number;
   period: number;

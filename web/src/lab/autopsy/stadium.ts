@@ -416,8 +416,10 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const shown = tr ? shownOf(tr) : [];
   const [S1, S2] = shown as (Suspect | undefined)[];
   const real = universe(say("real"), say("realSub"), 0x8ea2ff);
-  const uA = S1 ? universe(say("ifHeld", { name: sur(S1.player) }), say("replaySub"), GOLD) : null;
-  const uB = S2 ? universe(say("ifHeld", { name: sur(S2.player) }), say("replaySub"), 0xf2a093) : null;
+  const ifFixed = (x: Suspect) => say(x.kind === "runner" ? "ifTight" : "ifHeld", { name: sur(x.player) });
+  const runnerSur = (x: Suspect) => (x.runner == null ? "" : sur(x.runner));
+  const uA = S1 ? universe(ifFixed(S1), say("replaySub"), GOLD) : null;
+  const uB = S2 ? universe(ifFixed(S2), say("replaySub"), 0xf2a093) : null;
   real.head.visible = false;
   const realAt = (s: number) => a.frame(s);
   const liveAt = teamMotion(a);
@@ -436,7 +438,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const marks = suspects.map((x) => {
     const r = ring(BUG);
     real.pieces[x.player].t.add(r);
-    const tag = label(say("behind", { num: lab.numbers[x.player], name: sur(x.player), m: x.behind.toFixed(1) }), { color: "#0b1028", bg: "#c6ff4d", size: 32, h: 2.4 });
+    const tag = label(say(x.kind === "runner" ? "lost" : "behind", { num: lab.numbers[x.player], name: sur(x.player), m: x.behind.toFixed(1) }), { color: "#0b1028", bg: "#c6ff4d", size: 32, h: 2.4 });
     tag.position.y = 5;
     real.pieces[x.player].t.add(tag);
     return { x, r, tag };
@@ -557,7 +559,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const ghostTag = label(S1 ? say("ghost", { name: sur(S1.player) }) : " ", { color: "#f4f1e8", bg: "rgba(150,40,40,.92)", size: 30, h: 2.2 });
   ghostTag.center.set(-0.08, 0.5);
   ghostTag.renderOrder = 40;
-  const fixTag = label(S1 ? say("onLine", { name: sur(S1.player) }) : " ", { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
+  const fixTag = label(S1 ? say(S1.kind === "runner" ? "onRunner" : "onLine", { name: sur(S1.player), runner: runnerSur(S1) }) : " ", { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
   fixTag.center.set(1.08, 0.5);
   fixTag.renderOrder = 40;
   uA?.g.add(offFlag, offLine, ghost, ghostTag, fixTag);
@@ -751,8 +753,10 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const s = moveClock(a, sx);
       const f = pose(real, contextAt(liveAt, sx), s, !corner);
       for (const m of marks) {
-        const behind = f.pos[m.x.player][0] - lineOf(f, m.x.player);
-        const on = behind > 2.5;
+        const r = m.x.runner;
+        const on = m.x.kind === "runner" && r != null
+          ? Math.hypot(f.pos[m.x.player][0] - f.pos[r][0], f.pos[m.x.player][1] - f.pos[r][1]) > 3
+          : f.pos[m.x.player][0] - lineOf(f, m.x.player) > 2.5;
         m.r.visible = on;
         m.r.material.opacity = 0.6 + 0.4 * Math.sin(performance.now() / 160);
         m.tag.visible = on && Math.abs(s - m.x.second) < 4;
@@ -766,22 +770,22 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const line = lineOf(f, who);
       const [p, cl] = yellowLine(line - 52.5);
       setLine(real.line, [...p], [...cl]);
-      real.line.visible = true;
+      real.line.visible = m.x.kind === "line";
       const u = ease(clamp01((sx - MISTAKE.lead) / 1.4));
       const mk = marks.find((q) => q.x === m.x);
       if (mk) { mk.r.visible = true; mk.tag.visible = sx > MISTAKE.lead * 0.6; mk.r.material.opacity = 0.7 + 0.3 * Math.sin(performance.now() / 160); }
       glow(real, who, BUG);
       // everyone else steps back so the one mistake reads
       real.pieces.forEach((q, i) => { if (i !== who && i !== a.scorer) { q.body.material.color.copy(q.col).multiplyScalar(1 - 0.45 * u); q.body.material.emissiveIntensity = 0.18 * (1 - u); } });
-      const [rx, ry] = f.pos[who], [gx, gy] = [m.ghost[0], ry];
+      const [rx, ry] = f.pos[who], [gx, gy] = m.ghost;
       mGhost.visible = mGhostTag.visible = mArrow.visible = u > 0.01;
       (mGhost.material as THREE.MeshBasicMaterial).opacity = 0.5 * u;
       mGhost.position.set(gx - 52.5, 0, gy - 34);
-      relabel(mGhostTag, say("onLine", { name: sur(who) }), { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
+      relabel(mGhostTag, say(m.x.kind === "runner" ? "onRunner" : "onLine", { name: sur(who), runner: runnerSur(m.x) }), { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
       mGhostTag.position.set(gx - 53.5, 1.6, gy - 34);
       mGhostTag.material.opacity = u;
       const yy = 0.5;
-      setLine(mArrow, [rx - 52.5, yy, ry - 34, rx + (gx - rx) * u - 52.5, yy, ry - 34], [0.776, 1, 0.302, 0.776, 1, 0.302]);
+      setLine(mArrow, [rx - 52.5, yy, ry - 34, rx + (gx - rx) * u - 52.5, yy, ry + (gy - ry) * u - 34], [0.776, 1, 0.302, 0.776, 1, 0.302]);
       // the space he left: cells an attacker reaches first as played, that he would reach first if fixed
       const cu = clamp01((sx - MISTAKE.lead - 1.2) / 1.6);
       if (cu > 0 && m.cells.length) {

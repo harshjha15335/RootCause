@@ -9,63 +9,30 @@
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
       "sentences": [
         {
-          "text": "A5: Late recovery run: Left defensive channel exposed on overlapping transition.",
+          "text": "A5: Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A5: (metres behind line: 6.3)",
+          "text": "A5: (metres behind line: 7.3)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "The engine attributes 74.1176% of the blame to A5.",
+          "text": "The engine attributes 100% of the blame to A5.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
           "kind": "attribution"
         },
         {
-          "text": "Fixing this mistake changed goals from 138/200 to 12/200 in the supplied replays.",
+          "text": "Fixing this mistake changed goals from 188/200 to 107/200 in the supplied replays.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
-          ],
-          "kind": "counterfactual"
-        }
-      ]
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
-      "sentences": [
-        {
-          "text": "A2: Delayed tracking: Recovery run halted before central cross delivery.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A2: (metres behind line: 3.1)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "The engine attributes 25.8824% of the blame to A2.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l2"
-          ],
-          "kind": "attribution"
-        },
-        {
-          "text": "Fixing this mistake changed goals from 138/200 to 94/200 in the supplied replays.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l2"
           ],
           "kind": "counterfactual"
         }
@@ -84,24 +51,12 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
-      "start_second": 2176,
-      "end_second": 2176,
+      "start_second": 2179,
+      "end_second": 2179,
       "caption": {
-        "text": "A5: Late recovery run: Left defensive channel exposed on overlapping transition.",
+        "text": "A5: Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
-        ],
-        "kind": "description"
-      }
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
-      "start_second": 2174,
-      "end_second": 2174,
-      "caption": {
-        "text": "A2: Delayed tracking: Recovery run halted before central cross delivery.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
         ],
         "kind": "description"
       }
@@ -117,44 +72,23 @@
         "kind": "root"
       },
       {
-        "text": "A5: Late recovery run: Left defensive channel exposed on overlapping transition.",
+        "text": "A5: Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A5: (metres behind line: 6.3)",
+        "text": "A5: (metres behind line: 7.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "The engine attributes 74.1176% of the blame to A5.",
+        "text": "The engine attributes 100% of the blame to A5.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "A2: Delayed tracking: Recovery run halted before central cross delivery.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (metres behind line: 3.1)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "The engine attributes 25.8824% of the blame to A2.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
         ],
         "kind": "attribution"
       }
@@ -168,58 +102,30 @@
         "kind": "root"
       },
       {
-        "text": "A5: Late recovery run: Left defensive channel exposed on overlapping transition.",
+        "text": "A5: Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A5: (metres behind line: 6.3)",
+        "text": "A5: (metres behind line: 7.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "The engine attributes 74.1176% of the blame to A5.",
+        "text": "The engine attributes 100% of the blame to A5.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "attribution"
       },
       {
-        "text": "Fixing this mistake changed goals from 138/200 to 12/200 in the supplied replays.",
+        "text": "Fixing this mistake changed goals from 188/200 to 107/200 in the supplied replays.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
-        ],
-        "kind": "counterfactual"
-      },
-      {
-        "text": "A2: Delayed tracking: Recovery run halted before central cross delivery.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (metres behind line: 3.1)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "The engine attributes 25.8824% of the blame to A2.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "Fixing this mistake changed goals from 138/200 to 94/200 in the supplied replays.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
         ],
         "kind": "counterfactual"
       }
@@ -233,30 +139,16 @@
         "kind": "root"
       },
       {
-        "text": "A5: Late recovery run: Left defensive channel exposed on overlapping transition.",
+        "text": "A5: Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A5: (metres behind line: 6.3)",
+        "text": "A5: (metres behind line: 7.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: Delayed tracking: Recovery run halted before central cross delivery.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (metres behind line: 3.1)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
         ],
         "kind": "description"
       }
@@ -266,23 +158,12 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
       "player_id": "A5",
-      "second": 2176,
+      "second": 2179,
       "bug_type": "LATE_STEP_UP",
-      "description": "Late recovery run: Left defensive channel exposed on overlapping transition. (metres behind line: 6.3)",
-      "blame_percent": 74.11764705882354,
-      "baseline_goals": 138,
-      "fixed_goals": 12,
-      "trials": 200
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
-      "player_id": "A2",
-      "second": 2174,
-      "bug_type": "LATE_STEP_UP",
-      "description": "Delayed tracking: Recovery run halted before central cross delivery. (metres behind line: 3.1)",
-      "blame_percent": 25.88235294117647,
-      "baseline_goals": 138,
-      "fixed_goals": 94,
+      "description": "Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside. (metres behind line: 7.3)",
+      "blame_percent": 100.0,
+      "baseline_goals": 188,
+      "fixed_goals": 107,
       "trials": 200
     }
   ],
@@ -291,7 +172,7 @@
   "mode": "analyst",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA5: Late recovery run: Left defensive channel exposed on overlapping transition. [wlb-msb-2023-11-12-g3-l1]\nA5: (metres behind line: 6.3) [wlb-msb-2023-11-12-g3-l1]\nThe engine attributes 74.1176% of the blame to A5. [wlb-msb-2023-11-12-g3-l1]\nFixing this mistake changed goals from 138/200 to 12/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l1]\nA2: Delayed tracking: Recovery run halted before central cross delivery. [wlb-msb-2023-11-12-g3-l2]\nA2: (metres behind line: 3.1) [wlb-msb-2023-11-12-g3-l2]\nThe engine attributes 25.8824% of the blame to A2. [wlb-msb-2023-11-12-g3-l2]\nFixing this mistake changed goals from 138/200 to 94/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l2]",
+  "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA5: Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside. [wlb-msb-2023-11-12-g3-l1]\nA5: (metres behind line: 7.3) [wlb-msb-2023-11-12-g3-l1]\nThe engine attributes 100% of the blame to A5. [wlb-msb-2023-11-12-g3-l1]\nFixing this mistake changed goals from 188/200 to 107/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -303,58 +184,30 @@
       "kind": "root"
     },
     {
-      "text": "A5: Late recovery run: Left defensive channel exposed on overlapping transition.",
+      "text": "A5: Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "A5: (metres behind line: 6.3)",
+      "text": "A5: (metres behind line: 7.3)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "The engine attributes 74.1176% of the blame to A5.",
+      "text": "The engine attributes 100% of the blame to A5.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l1"
       ],
       "kind": "attribution"
     },
     {
-      "text": "Fixing this mistake changed goals from 138/200 to 12/200 in the supplied replays.",
+      "text": "Fixing this mistake changed goals from 188/200 to 107/200 in the supplied replays.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l1"
-      ],
-      "kind": "counterfactual"
-    },
-    {
-      "text": "A2: Delayed tracking: Recovery run halted before central cross delivery.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g3-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "A2: (metres behind line: 3.1)",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g3-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "The engine attributes 25.8824% of the blame to A2.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g3-l2"
-      ],
-      "kind": "attribution"
-    },
-    {
-      "text": "Fixing this mistake changed goals from 138/200 to 94/200 in the supplied replays.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g3-l2"
       ],
       "kind": "counterfactual"
     }

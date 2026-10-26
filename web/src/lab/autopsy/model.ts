@@ -221,7 +221,10 @@ export function buildAutopsy(
           // number: level with the line, that many metres up the pitch (the defenders defend x = 105)
           const f = j.frame(x.second);
           const real = f.pos[x.player];
-          const ghost: Pt = [real[0] - x.behind, real[1]];
+          // a lost runner: the fix is tight on him, goal-side (the defenders defend x = 105)
+          const ghost: Pt = x.kind === "runner" && x.runner != null
+            ? [Math.min(f.pos[x.runner][0] + 1.5, PX - 0.5), f.pos[x.runner][1]]
+            : [real[0] - x.behind, real[1]];
           return {
             x,
             real,

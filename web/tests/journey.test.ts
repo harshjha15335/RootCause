@@ -42,9 +42,13 @@ describe("Tactics Lab journey", () => {
         expect(j.culprit.frames.length).toBeGreaterThan(1);
         // the scorer attacks right in the journey's frame: the ball ends near x = 105
         expect(j.frame(j.c.goalS).ball[0]).toBeGreaterThan(90);
-        // during the mistake the culprit really is behind the line drawn for him
+        // during the mistake the culprit really is behind the line drawn for him, or off his runner
         const f = j.frame(j.culprit.second);
-        expect(f.pos[j.culprit.player][0] - j.lineOf(f)).toBeGreaterThan(2);
+        if (j.culprit.kind === "line") expect(f.pos[j.culprit.player][0] - j.lineOf(f)).toBeGreaterThan(2);
+        else {
+          const me = f.pos[j.culprit.player], r = f.pos[j.culprit.runner!];
+          expect(Math.hypot(me[0] - r[0], me[1] - r[1])).toBeGreaterThan(2.5);
+        }
         // the score after the goal never runs past the final score
         expect(j.score[0]).toBeLessThanOrEqual(score.home);
         expect(j.score[1]).toBeLessThanOrEqual(score.away);

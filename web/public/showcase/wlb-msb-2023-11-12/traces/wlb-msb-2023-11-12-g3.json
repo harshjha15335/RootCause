@@ -18,76 +18,84 @@
         "player_id": "H1",
         "team": "home",
         "position": {
-          "x": 6.4,
-          "y": 34.0
+          "x": 10.11,
+          "y": 33.82
         }
       },
       {
         "player_id": "H2",
         "team": "home",
         "position": {
-          "x": 94.7,
-          "y": 52.4
+          "x": 91.05,
+          "y": 52.31
         }
       },
       {
         "player_id": "H3",
         "team": "home",
         "position": {
-          "x": 24.2,
-          "y": 44.9
+          "x": 57.56,
+          "y": 43.21
         }
       },
       {
         "player_id": "H4",
         "team": "home",
         "position": {
-          "x": 24.2,
-          "y": 23.1
+          "x": 58.27,
+          "y": 25.84
         }
       },
       {
         "player_id": "H5",
         "team": "home",
         "position": {
-          "x": 29.4,
-          "y": 12.2
+          "x": 61.8,
+          "y": 18.82
         }
       },
       {
         "player_id": "H6",
         "team": "home",
         "position": {
-          "x": 41.0,
-          "y": 44.2
+          "x": 75.38,
+          "y": 42.47
         }
       },
       {
         "player_id": "H7",
         "team": "home",
         "position": {
-          "x": 48.0,
-          "y": 27.2
+          "x": 74.92,
+          "y": 26.64
         }
       },
       {
         "player_id": "H8",
         "team": "home",
         "position": {
-          "x": 64.4,
-          "y": 45.1
+          "x": 97.57,
+          "y": 45.87
         }
       },
       {
         "player_id": "H9",
         "team": "home",
         "position": {
-          "x": 41.0,
-          "y": 44.2
+          "x": 76.46,
+          "y": 41.42
         }
       },
       {
         "player_id": "H10",
+        "team": "home",
+        "position": {
+          "x": 95.9,
+          "y": 26.24
+        }
+      },
+      {
+        "player_id": "H11",
         "team": "home",
         "position": {
           "x": 99.8,
@@ -95,99 +103,91 @@
         }
       },
       {
-        "player_id": "H11",
-        "team": "home",
-        "position": {
-          "x": 81.9,
-          "y": 34.0
-        }
-      },
-      {
         "player_id": "A1",
         "team": "away",
         "position": {
-          "x": 98.7,
-          "y": 34.0
+          "x": 103.14,
+          "y": 34.18
         }
       },
       {
         "player_id": "A2",
         "team": "away",
         "position": {
-          "x": 74.0,
-          "y": 14.5
+          "x": 95.45,
+          "y": 30.64
         }
       },
       {
         "player_id": "A3",
         "team": "away",
         "position": {
-          "x": 74.8,
-          "y": 22.7
+          "x": 99.81,
+          "y": 33.6
         }
       },
       {
         "player_id": "A4",
         "team": "away",
         "position": {
-          "x": 80.9,
-          "y": 44.9
+          "x": 97.62,
+          "y": 49.33
         }
       },
       {
         "player_id": "A5",
         "team": "away",
         "position": {
-          "x": 75.6,
-          "y": 55.8
+          "x": 103.58,
+          "y": 51.18
         }
       },
       {
         "player_id": "A6",
         "team": "away",
         "position": {
-          "x": 64.0,
-          "y": 34.0
+          "x": 77.89,
+          "y": 42.1
         }
       },
       {
         "player_id": "A7",
         "team": "away",
         "position": {
-          "x": 53.6,
-          "y": 48.3
+          "x": 76.66,
+          "y": 45.74
         }
       },
       {
         "player_id": "A8",
         "team": "away",
         "position": {
-          "x": 53.6,
-          "y": 19.7
+          "x": 76.18,
+          "y": 28.89
         }
       },
       {
         "player_id": "A9",
         "team": "away",
         "position": {
-          "x": 31.5,
-          "y": 11.6
+          "x": 61.32,
+          "y": 20.34
         }
       },
       {
         "player_id": "A10",
         "team": "away",
         "position": {
-          "x": 31.5,
-          "y": 56.4
+          "x": 58.31,
+          "y": 48.2
         }
       },
       {
         "player_id": "A11",
         "team": "away",
         "position": {
-          "x": 23.1,
-          "y": 34.0
+          "x": 58.16,
+          "y": 30.85
         }
       }
     ]
@@ -196,23 +196,12 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
       "player_id": "A5",
-      "second": 2176,
+      "second": 2179,
       "bug_type": "LATE_STEP_UP",
-      "description": "Late recovery run: Left defensive channel exposed on overlapping transition. (metres behind line: 6.3)",
-      "blame_percent": 74.11764705882354,
-      "baseline_goals": 138,
-      "fixed_goals": 12,
-      "trials": 200
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
-      "player_id": "A2",
-      "second": 2174,
-      "bug_type": "LATE_STEP_UP",
-      "description": "Delayed tracking: Recovery run halted before central cross delivery. (metres behind line: 3.1)",
-      "blame_percent": 25.88235294117647,
-      "baseline_goals": 138,
-      "fixed_goals": 94,
+      "description": "Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside. (metres behind line: 7.3)",
+      "blame_percent": 100.0,
+      "baseline_goals": 188,
+      "fixed_goals": 107,
       "trials": 200
     }
   ],

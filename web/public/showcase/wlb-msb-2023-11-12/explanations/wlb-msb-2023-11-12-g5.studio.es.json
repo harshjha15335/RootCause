@@ -9,63 +9,30 @@
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
       "sentences": [
         {
-          "text": "H3: Cierre fallido al segundo palo: Marco Cucarena deja desmarcado a Erling Haalviken en el segundo palo.",
+          "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "H3: (metros detrás de la línea: 5.3)",
+          "text": "H2: (metros detrás de la línea: 5.9)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "El motor atribuye el 77.4566% de la culpa a H3.",
+          "text": "El motor atribuye el 100% de la culpa a H2.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
           ],
           "kind": "attribution"
         },
         {
-          "text": "Corregir este error cambió los goles de 152/200 a 18/200 en las repeticiones suministradas.",
+          "text": "Corregir este error cambió los goles de 178/200 a 0/200 en las repeticiones suministradas.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g5-l1"
-          ],
-          "kind": "counterfactual"
-        }
-      ]
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g5-l2",
-      "sentences": [
-        {
-          "text": "H5: Salida defensiva tardía: Tiago Silven no acompaña la subida de la línea defensiva.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g5-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "H5: (metros detrás de la línea: 2.8)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g5-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "El motor atribuye el 22.5434% de la culpa a H5.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g5-l2"
-          ],
-          "kind": "attribution"
-        },
-        {
-          "text": "Corregir este error cambió los goles de 152/200 a 113/200 en las repeticiones suministradas.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g5-l2"
           ],
           "kind": "counterfactual"
         }
@@ -74,7 +41,7 @@
   ],
   "root_summary": [
     {
-      "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger.",
+      "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l1"
       ],
@@ -84,24 +51,12 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
-      "start_second": 3203,
-      "end_second": 3203,
+      "start_second": 3208,
+      "end_second": 3208,
       "caption": {
-        "text": "H3: Cierre fallido al segundo palo: Marco Cucarena deja desmarcado a Erling Haalviken en el segundo palo.",
+        "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
-        ],
-        "kind": "description"
-      }
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g5-l2",
-      "start_second": 3200,
-      "end_second": 3200,
-      "caption": {
-        "text": "H5: Salida defensiva tardía: Tiago Silven no acompaña la subida de la línea defensiva.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
         ],
         "kind": "description"
       }
@@ -110,153 +65,90 @@
   "recaps": {
     "fan": [
       {
-        "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger.",
+        "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "H3: Cierre fallido al segundo palo: Marco Cucarena deja desmarcado a Erling Haalviken en el segundo palo.",
+        "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H3: (metros detrás de la línea: 5.3)",
+        "text": "H2: (metros detrás de la línea: 5.9)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "El motor atribuye el 77.4566% de la culpa a H3.",
+        "text": "El motor atribuye el 100% de la culpa a H2.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "H5: Salida defensiva tardía: Tiago Silven no acompaña la subida de la línea defensiva.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "H5: (metros detrás de la línea: 2.8)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "El motor atribuye el 22.5434% de la culpa a H5.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
         ],
         "kind": "attribution"
       }
     ],
     "analyst": [
       {
-        "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger.",
+        "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "H3: Cierre fallido al segundo palo: Marco Cucarena deja desmarcado a Erling Haalviken en el segundo palo.",
+        "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H3: (metros detrás de la línea: 5.3)",
+        "text": "H2: (metros detrás de la línea: 5.9)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "El motor atribuye el 77.4566% de la culpa a H3.",
+        "text": "El motor atribuye el 100% de la culpa a H2.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "attribution"
       },
       {
-        "text": "Corregir este error cambió los goles de 152/200 a 18/200 en las repeticiones suministradas.",
+        "text": "Corregir este error cambió los goles de 178/200 a 0/200 en las repeticiones suministradas.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
-        ],
-        "kind": "counterfactual"
-      },
-      {
-        "text": "H5: Salida defensiva tardía: Tiago Silven no acompaña la subida de la línea defensiva.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "H5: (metros detrás de la línea: 2.8)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "El motor atribuye el 22.5434% de la culpa a H5.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "Corregir este error cambió los goles de 152/200 a 113/200 en las repeticiones suministradas.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
         ],
         "kind": "counterfactual"
       }
     ],
     "studio": [
       {
-        "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger.",
+        "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "H3: Cierre fallido al segundo palo: Marco Cucarena deja desmarcado a Erling Haalviken en el segundo palo.",
+        "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H3: (metros detrás de la línea: 5.3)",
+        "text": "H2: (metros detrás de la línea: 5.9)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g5-l1"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "H5: Salida defensiva tardía: Tiago Silven no acompaña la subida de la línea defensiva.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "H5: (metros detrás de la línea: 2.8)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g5-l2"
         ],
         "kind": "description"
       }
@@ -265,24 +157,13 @@
   "blame_order": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
-      "player_id": "H3",
-      "second": 3203,
-      "bug_type": "BACK_POST_EXPOSURE",
-      "description": "Failed back-post tuck-in: Marco Cucarena leaves Erling Haalviken unmarked at the back post. (metres behind line: 5.3)",
-      "blame_percent": 77.45664739884393,
-      "baseline_goals": 152,
-      "fixed_goals": 18,
-      "trials": 200
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g5-l2",
-      "player_id": "H5",
-      "second": 3200,
-      "bug_type": "BACK_POST_EXPOSURE",
-      "description": "Late defensive step-up: Tiago Silven fails to step up with the defensive line. (metres behind line: 2.8)",
-      "blame_percent": 22.54335260115607,
-      "baseline_goals": 152,
-      "fixed_goals": 113,
+      "player_id": "H2",
+      "second": 3208,
+      "bug_type": "LATE_STEP_UP",
+      "description": "Late step-up: Jamezzi stood 5.9 m behind the rest of his back four at 53:28, keeping Alvaredo onside. (metres behind line: 5.9)",
+      "blame_percent": 100.0,
+      "baseline_goals": 178,
+      "fixed_goals": 0,
       "trials": 200
     }
   ],
@@ -291,42 +172,28 @@
   "mode": "studio",
   "lang": "es",
   "requested_lang": "es",
-  "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH3: Cierre fallido al segundo palo: Marco Cucarena deja desmarcado a Erling Haalviken en el segundo palo. [wlb-msb-2023-11-12-g5-l1]\nH3: (metros detrás de la línea: 5.3) [wlb-msb-2023-11-12-g5-l1]\nH5: Salida defensiva tardía: Tiago Silven no acompaña la subida de la línea defensiva. [wlb-msb-2023-11-12-g5-l2]\nH5: (metros detrás de la línea: 2.8) [wlb-msb-2023-11-12-g5-l2]",
+  "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g5-l1]\nH2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo. [wlb-msb-2023-11-12-g5-l1]\nH2: (metros detrás de la línea: 5.9) [wlb-msb-2023-11-12-g5-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
     {
-      "text": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger.",
+      "text": "La causa raíz es el error de H2, clasificado primero por la reducción medida de goles del Debugger.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l1"
       ],
       "kind": "root"
     },
     {
-      "text": "H3: Cierre fallido al segundo palo: Marco Cucarena deja desmarcado a Erling Haalviken en el segundo palo.",
+      "text": "H2: Salida tardía: Jamezzi quedó 5.9 m por detrás del resto de su línea de cuatro en el 53:28, dejando en posición legal a Alvaredo.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "H3: (metros detrás de la línea: 5.3)",
+      "text": "H2: (metros detrás de la línea: 5.9)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g5-l1"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "H5: Salida defensiva tardía: Tiago Silven no acompaña la subida de la línea defensiva.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g5-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "H5: (metros detrás de la línea: 2.8)",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g5-l2"
       ],
       "kind": "description"
     }

@@ -27,17 +27,14 @@
     }
   },
   {
-    "in_s": 1694,
-    "out_s": 1704,
-    "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: A4 (M. Akendo) · ZONAL_LEAK (83.7% blame)",
+    "in_s": 1698,
+    "out_s": 1703,
+    "kind": "sprint",
+    "text": "SPRINT: P. Fordan accelerates to 6.1 m/s",
     "data": {
-      "goal_id": "wlb-msb-2023-11-12-g2",
-      "evidence_id": "wlb-msb-2023-11-12-g2-l1",
-      "culprit_id": "A4",
-      "culprit_name": "M. Akendo",
-      "bug_type": "ZONAL_LEAK",
-      "blame_percent": 83.7
+      "player_id": "A9",
+      "player_name": "P. Fordan",
+      "speed_mps": 6.1
     }
   },
   {
@@ -58,17 +55,17 @@
     }
   },
   {
-    "in_s": 2173,
-    "out_s": 2183,
+    "in_s": 2176,
+    "out_s": 2186,
     "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: A5 (J. Gvardello) · LATE_STEP_UP (74.1% blame)",
+    "text": "ROOT CAUSE DETECTED: A5 (J. Gvardello) · LATE_STEP_UP (100.0% blame)",
     "data": {
       "goal_id": "wlb-msb-2023-11-12-g3",
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
       "culprit_id": "A5",
       "culprit_name": "J. Gvardello",
       "bug_type": "LATE_STEP_UP",
-      "blame_percent": 74.1
+      "blame_percent": 100.0
     }
   },
   {
@@ -116,17 +113,17 @@
     }
   },
   {
-    "in_s": 3200,
-    "out_s": 3210,
+    "in_s": 3205,
+    "out_s": 3215,
     "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: H3 (Marco Cucarena) · BACK_POST_EXPOSURE (77.5% blame)",
+    "text": "ROOT CAUSE DETECTED: H2 (R. Jamezzi) · LATE_STEP_UP (100.0% blame)",
     "data": {
       "goal_id": "wlb-msb-2023-11-12-g5",
       "evidence_id": "wlb-msb-2023-11-12-g5-l1",
-      "culprit_id": "H3",
-      "culprit_name": "Marco Cucarena",
-      "bug_type": "BACK_POST_EXPOSURE",
-      "blame_percent": 77.5
+      "culprit_id": "H2",
+      "culprit_name": "R. Jamezzi",
+      "bug_type": "LATE_STEP_UP",
+      "blame_percent": 100.0
     }
   },
   {
@@ -147,17 +144,17 @@
     }
   },
   {
-    "in_s": 4394,
-    "out_s": 4404,
+    "in_s": 4397,
+    "out_s": 4407,
     "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: A3 (Ruben Diales) · REBOUND_UNCHECKED (81.4% blame)",
+    "text": "ROOT CAUSE DETECTED: A6 (Roderico) · MARKING_LOST (64.9% blame)",
     "data": {
       "goal_id": "wlb-msb-2023-11-12-g6",
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
-      "culprit_id": "A3",
-      "culprit_name": "Ruben Diales",
-      "bug_type": "REBOUND_UNCHECKED",
-      "blame_percent": 81.4
+      "culprit_id": "A6",
+      "culprit_name": "Roderico",
+      "bug_type": "MARKING_LOST",
+      "blame_percent": 64.9
     }
   },
   {

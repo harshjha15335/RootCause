@@ -18,64 +18,64 @@
         "player_id": "H1",
         "team": "home",
         "position": {
-          "x": 98.7,
-          "y": 34.0
+          "x": 95.33,
+          "y": 34.42
         }
       },
       {
         "player_id": "H2",
         "team": "home",
         "position": {
-          "x": 80.9,
-          "y": 23.1
+          "x": 48.89,
+          "y": 26.3
         }
       },
       {
         "player_id": "H3",
         "team": "home",
         "position": {
-          "x": 80.9,
-          "y": 44.9
+          "x": 49.35,
+          "y": 42.27
         }
       },
       {
         "player_id": "H4",
         "team": "home",
         "position": {
-          "x": 75.6,
-          "y": 55.8
+          "x": 43.82,
+          "y": 50.52
         }
       },
       {
         "player_id": "H5",
         "team": "home",
         "position": {
-          "x": 35.5,
-          "y": 45.1
+          "x": 31.84,
+          "y": 26.4
         }
       },
       {
         "player_id": "H6",
         "team": "home",
         "position": {
-          "x": 37.8,
-          "y": 20.4
+          "x": 32.59,
+          "y": 31.1
         }
       },
       {
         "player_id": "H7",
         "team": "home",
         "position": {
-          "x": 27.1,
-          "y": 34.8
+          "x": 31.3,
+          "y": 40.73
         }
       },
       {
         "player_id": "H8",
         "team": "home",
         "position": {
-          "x": 37.8,
-          "y": 47.6
+          "x": 15.35,
+          "y": 34.26
         }
       },
       {
@@ -90,104 +90,104 @@
         "player_id": "H10",
         "team": "home",
         "position": {
-          "x": 75.6,
-          "y": 12.2
+          "x": 8.27,
+          "y": 44.38
         }
       },
       {
         "player_id": "H11",
         "team": "home",
         "position": {
-          "x": 28.5,
-          "y": 56.2
+          "x": 6.61,
+          "y": 34.56
         }
       },
       {
         "player_id": "A1",
         "team": "away",
         "position": {
-          "x": 6.3,
-          "y": 34.0
+          "x": 3.44,
+          "y": 33.95
         }
       },
       {
         "player_id": "A2",
         "team": "away",
         "position": {
-          "x": 29.4,
-          "y": 55.8
+          "x": 10.62,
+          "y": 41.89
         }
       },
       {
         "player_id": "A3",
         "team": "away",
         "position": {
-          "x": 24.2,
-          "y": 44.9
+          "x": 15.27,
+          "y": 35.27
         }
       },
       {
         "player_id": "A4",
         "team": "away",
         "position": {
-          "x": 24.2,
-          "y": 23.1
+          "x": 9.51,
+          "y": 35.47
         }
       },
       {
         "player_id": "A5",
         "team": "away",
         "position": {
-          "x": 29.4,
-          "y": 12.2
+          "x": 12.6,
+          "y": 34.48
         }
       },
       {
         "player_id": "A6",
         "team": "away",
         "position": {
-          "x": 41.0,
-          "y": 34.0
+          "x": 26.96,
+          "y": 35.69
         }
       },
       {
         "player_id": "A7",
         "team": "away",
         "position": {
-          "x": 51.4,
-          "y": 19.7
+          "x": 31.67,
+          "y": 33.43
         }
       },
       {
         "player_id": "A8",
         "team": "away",
         "position": {
-          "x": 51.4,
-          "y": 48.3
+          "x": 31.52,
+          "y": 42.06
         }
       },
       {
         "player_id": "A9",
         "team": "away",
         "position": {
-          "x": 73.5,
-          "y": 56.4
+          "x": 46.7,
+          "y": 50.52
         }
       },
       {
         "player_id": "A10",
         "team": "away",
         "position": {
-          "x": 81.9,
-          "y": 34.0
+          "x": 37.7,
+          "y": 24.2
         }
       },
       {
         "player_id": "A11",
         "team": "away",
         "position": {
-          "x": 73.5,
-          "y": 11.6
+          "x": 49.92,
+          "y": 25.72
         }
       }
     ]
@@ -195,24 +195,24 @@
   "links": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
-      "player_id": "A3",
-      "second": 4397,
-      "bug_type": "REBOUND_UNCHECKED",
-      "description": "Hesitation on rebound box clearance: Ruben Diales fails to clear parried strike. (metres behind line: 5.2)",
-      "blame_percent": 81.37931034482759,
-      "baseline_goals": 140,
-      "fixed_goals": 22,
+      "player_id": "A6",
+      "second": 4400,
+      "bug_type": "MARKING_LOST",
+      "description": "Lost his runner: Roderico was 3.5 m from Caisero at 73:20. (metres from runner: 3.5)",
+      "blame_percent": 64.86486486486487,
+      "baseline_goals": 136,
+      "fixed_goals": 112,
       "trials": 200
     },
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "player_id": "A4",
-      "second": 4394,
-      "bug_type": "REBOUND_UNCHECKED",
-      "description": "Secondary clearance delay: Manuel Akendo caught flat-footed on secondary rebound. (metres behind line: 3.8)",
-      "blame_percent": 18.620689655172413,
-      "baseline_goals": 140,
-      "fixed_goals": 113,
+      "player_id": "A2",
+      "second": 4402,
+      "bug_type": "LATE_STEP_UP",
+      "description": "Late step-up: Wallaro stood 4.9 m behind the rest of his back four at 73:22. (metres behind line: 4.9)",
+      "blame_percent": 35.13513513513514,
+      "baseline_goals": 136,
+      "fixed_goals": 123,
       "trials": 200
     }
   ],

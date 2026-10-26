@@ -19,7 +19,11 @@ export type Suspect = {
   base: number;
   fixed: number;
   trials: number;
-  /** metres behind the line the trace reports */
+  /** "line": out of line (late step-up); "runner": off the attacker he was marking */
+  kind: "line" | "runner";
+  /** the attacker he lost (runner mistakes), from the recorded replay */
+  runner: number | null;
+  /** metres the trace reports: behind his line, or away from his runner */
   behind: number;
   start: number;
   end: number;
@@ -84,6 +88,12 @@ export function goalFrame(lab: Lab, goalS: number, att: 0 | 1, aerial = false) {
     // Resolve the final delivery and finish continuously. Starting the shot at the previous
     // whole second teleports the ball away from the passer and creates a long stray trail.
     const t = Math.min(Math.max(s - (goalS - 1), 0), 1);
+    // the finisher meets the ball where the event records the contact (positions are 1 Hz,
+    // contact is at 0.6 of the last second), and strikes it from there
+    if (shot) {
+      const before = M(frameAt(lab, goalS - 1).pos[shot.player]), k = Math.min(t / 0.6, 1);
+      pos[shot.player] = [before[0] + (shotFrom[0] - before[0]) * k, before[1] + (shotFrom[1] - before[1]) * k];
+    }
     const from = t < 0.6 ? delivery : shotFrom, to = t < 0.6 ? shotFrom : net;
     const u = t < 0.6 ? t / 0.6 : (t - 0.6) / 0.4;
     // Heights are illustrative: tracking contains x/y only. A recorded header gets an arc,
@@ -134,6 +144,8 @@ export function buildJourney(
     const behind = Number(/([\d.]+)\)?\s*$/.exec(l.description ?? "")?.[1] ?? 0);
     return {
       player: indexOf(l.player_id),
+      kind: l.bug_type === "MARKING_LOST" ? "runner" : "line",
+      runner: rec?.runner_id ? indexOf(rec.runner_id) : null,
       second: l.second,
       blame: l.blame_percent,
       base: l.baseline_goals,

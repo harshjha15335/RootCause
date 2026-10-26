@@ -9,63 +9,30 @@
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
       "sentences": [
         {
-          "text": "A5: Carrera de recuperación tardía: Canal defensivo izquierdo expuesto en transición con desdoble.",
+          "text": "A5: Salida tardía: Gvardello quedó 7.3 m por detrás del resto de su línea de cuatro en el 36:19, dejando en posición legal a Sterlino.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A5: (metros detrás de la línea: 6.3)",
+          "text": "A5: (metros detrás de la línea: 7.3)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "El motor atribuye el 74.1176% de la culpa a A5.",
+          "text": "El motor atribuye el 100% de la culpa a A5.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
           "kind": "attribution"
         },
         {
-          "text": "Corregir este error cambió los goles de 138/200 a 12/200 en las repeticiones suministradas.",
+          "text": "Corregir este error cambió los goles de 188/200 a 107/200 en las repeticiones suministradas.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
-          ],
-          "kind": "counterfactual"
-        }
-      ]
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
-      "sentences": [
-        {
-          "text": "A2: Seguimiento demorado: La carrera de repliegue se frenó antes del centro al área.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A2: (metros detrás de la línea: 3.1)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "El motor atribuye el 25.8824% de la culpa a A2.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l2"
-          ],
-          "kind": "attribution"
-        },
-        {
-          "text": "Corregir este error cambió los goles de 138/200 a 94/200 en las repeticiones suministradas.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g3-l2"
           ],
           "kind": "counterfactual"
         }
@@ -84,24 +51,12 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
-      "start_second": 2176,
-      "end_second": 2176,
+      "start_second": 2179,
+      "end_second": 2179,
       "caption": {
-        "text": "A5: Carrera de recuperación tardía: Canal defensivo izquierdo expuesto en transición con desdoble.",
+        "text": "A5: Salida tardía: Gvardello quedó 7.3 m por detrás del resto de su línea de cuatro en el 36:19, dejando en posición legal a Sterlino.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
-        ],
-        "kind": "description"
-      }
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
-      "start_second": 2174,
-      "end_second": 2174,
-      "caption": {
-        "text": "A2: Seguimiento demorado: La carrera de repliegue se frenó antes del centro al área.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
         ],
         "kind": "description"
       }
@@ -117,44 +72,23 @@
         "kind": "root"
       },
       {
-        "text": "A5: Carrera de recuperación tardía: Canal defensivo izquierdo expuesto en transición con desdoble.",
+        "text": "A5: Salida tardía: Gvardello quedó 7.3 m por detrás del resto de su línea de cuatro en el 36:19, dejando en posición legal a Sterlino.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A5: (metros detrás de la línea: 6.3)",
+        "text": "A5: (metros detrás de la línea: 7.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "El motor atribuye el 74.1176% de la culpa a A5.",
+        "text": "El motor atribuye el 100% de la culpa a A5.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "A2: Seguimiento demorado: La carrera de repliegue se frenó antes del centro al área.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (metros detrás de la línea: 3.1)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "El motor atribuye el 25.8824% de la culpa a A2.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
         ],
         "kind": "attribution"
       }
@@ -168,58 +102,30 @@
         "kind": "root"
       },
       {
-        "text": "A5: Carrera de recuperación tardía: Canal defensivo izquierdo expuesto en transición con desdoble.",
+        "text": "A5: Salida tardía: Gvardello quedó 7.3 m por detrás del resto de su línea de cuatro en el 36:19, dejando en posición legal a Sterlino.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A5: (metros detrás de la línea: 6.3)",
+        "text": "A5: (metros detrás de la línea: 7.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "El motor atribuye el 74.1176% de la culpa a A5.",
+        "text": "El motor atribuye el 100% de la culpa a A5.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "attribution"
       },
       {
-        "text": "Corregir este error cambió los goles de 138/200 a 12/200 en las repeticiones suministradas.",
+        "text": "Corregir este error cambió los goles de 188/200 a 107/200 en las repeticiones suministradas.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
-        ],
-        "kind": "counterfactual"
-      },
-      {
-        "text": "A2: Seguimiento demorado: La carrera de repliegue se frenó antes del centro al área.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (metros detrás de la línea: 3.1)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "El motor atribuye el 25.8824% de la culpa a A2.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "Corregir este error cambió los goles de 138/200 a 94/200 en las repeticiones suministradas.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
         ],
         "kind": "counterfactual"
       }
@@ -233,30 +139,16 @@
         "kind": "root"
       },
       {
-        "text": "A5: Carrera de recuperación tardía: Canal defensivo izquierdo expuesto en transición con desdoble.",
+        "text": "A5: Salida tardía: Gvardello quedó 7.3 m por detrás del resto de su línea de cuatro en el 36:19, dejando en posición legal a Sterlino.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A5: (metros detrás de la línea: 6.3)",
+        "text": "A5: (metros detrás de la línea: 7.3)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: Seguimiento demorado: La carrera de repliegue se frenó antes del centro al área.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A2: (metros detrás de la línea: 3.1)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g3-l2"
         ],
         "kind": "description"
       }
@@ -266,23 +158,12 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
       "player_id": "A5",
-      "second": 2176,
+      "second": 2179,
       "bug_type": "LATE_STEP_UP",
-      "description": "Late recovery run: Left defensive channel exposed on overlapping transition. (metres behind line: 6.3)",
-      "blame_percent": 74.11764705882354,
-      "baseline_goals": 138,
-      "fixed_goals": 12,
-      "trials": 200
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
-      "player_id": "A2",
-      "second": 2174,
-      "bug_type": "LATE_STEP_UP",
-      "description": "Delayed tracking: Recovery run halted before central cross delivery. (metres behind line: 3.1)",
-      "blame_percent": 25.88235294117647,
-      "baseline_goals": 138,
-      "fixed_goals": 94,
+      "description": "Late step-up: Gvardello stood 7.3 m behind the rest of his back four at 36:19, keeping Sterlino onside. (metres behind line: 7.3)",
+      "blame_percent": 100.0,
+      "baseline_goals": 188,
+      "fixed_goals": 107,
       "trials": 200
     }
   ],
@@ -291,7 +172,7 @@
   "mode": "fan",
   "lang": "es",
   "requested_lang": "es",
-  "text": "La causa raíz es el error de A5, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g3-l1]\nA5: Carrera de recuperación tardía: Canal defensivo izquierdo expuesto en transición con desdoble. [wlb-msb-2023-11-12-g3-l1]\nA5: (metros detrás de la línea: 6.3) [wlb-msb-2023-11-12-g3-l1]\nEl motor atribuye el 74.1176% de la culpa a A5. [wlb-msb-2023-11-12-g3-l1]\nA2: Seguimiento demorado: La carrera de repliegue se frenó antes del centro al área. [wlb-msb-2023-11-12-g3-l2]\nA2: (metros detrás de la línea: 3.1) [wlb-msb-2023-11-12-g3-l2]\nEl motor atribuye el 25.8824% de la culpa a A2. [wlb-msb-2023-11-12-g3-l2]",
+  "text": "La causa raíz es el error de A5, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g3-l1]\nA5: Salida tardía: Gvardello quedó 7.3 m por detrás del resto de su línea de cuatro en el 36:19, dejando en posición legal a Sterlino. [wlb-msb-2023-11-12-g3-l1]\nA5: (metros detrás de la línea: 7.3) [wlb-msb-2023-11-12-g3-l1]\nEl motor atribuye el 100% de la culpa a A5. [wlb-msb-2023-11-12-g3-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -303,44 +184,23 @@
       "kind": "root"
     },
     {
-      "text": "A5: Carrera de recuperación tardía: Canal defensivo izquierdo expuesto en transición con desdoble.",
+      "text": "A5: Salida tardía: Gvardello quedó 7.3 m por detrás del resto de su línea de cuatro en el 36:19, dejando en posición legal a Sterlino.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "A5: (metros detrás de la línea: 6.3)",
+      "text": "A5: (metros detrás de la línea: 7.3)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "El motor atribuye el 74.1176% de la culpa a A5.",
+      "text": "El motor atribuye el 100% de la culpa a A5.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l1"
-      ],
-      "kind": "attribution"
-    },
-    {
-      "text": "A2: Seguimiento demorado: La carrera de repliegue se frenó antes del centro al área.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g3-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "A2: (metros detrás de la línea: 3.1)",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g3-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "El motor atribuye el 25.8824% de la culpa a A2.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g3-l2"
       ],
       "kind": "attribution"
     }

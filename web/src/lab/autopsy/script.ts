@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { prevented, type Autopsy } from "./model";
+import { prevented, type Autopsy, type Suspect } from "./model";
 import { clock, stepsOf, trialRows, type Step } from "./stadium";
 
 /**
@@ -39,26 +39,26 @@ export function broadcastScript(a: Autopsy, t: TFunction): string {
       ]);
     } else if (st.beat === "mistake" && a.kind === "traced") {
       const m = a.mistakes[st.k];
-      seg(st, "mistake", [t("autopsy.mistake.title", { name: lab.names[m.x.player], m: m.x.behind.toFixed(1) }), betterLine(a, st.k, t), t("autopsy.mistake.x", { base: m.x.base, fixed: m.x.fixed })]);
+      seg(st, "mistake", [t(byKind(m.x, "autopsy.mistake.title"), { name: lab.names[m.x.player], m: m.x.behind.toFixed(1), runner: runnerOf(a, m.x) }), betterLine(a, st.k, t), t(byKind(m.x, "autopsy.mistake.x"), { base: m.x.base, fixed: m.x.fixed })]);
     } else if (st.beat === "trial" && a.kind === "traced") {
       const c = a.j.culprit;
       seg(st, "trial", [
         t("autopsy.trial.title"),
         `${t("autopsy.trial.asPlayed")}: ${t("autopsy.trial.count", { g: c.base, n: c.trials })}`,
-        ...trialRows(a).map((x) => `${t("autopsy.trial.fixed", { name: sur(x.player) })}: ${t("autopsy.trial.count", { g: x.fixed, n: x.trials })}`),
+        ...trialRows(a).map((x) => `${t(byKind(x, "autopsy.trial.fixed"), { name: sur(x.player) })}: ${t("autopsy.trial.count", { g: x.fixed, n: x.trials })}`),
         t("autopsy.trial.line"),
       ]);
     } else if (st.beat === "verdict" && a.kind === "traced") {
       const c = a.j.culprit, v = verdictVars(a);
       seg(st, "verdict", [
         t("autopsy.verdict.title", v),
-        t("autopsy.verdict.why1", v),
-        t(c.offside ? "autopsy.verdict.why2" : "autopsy.verdict.why2Count", v),
+        t(byKind(c, "autopsy.verdict.why1"), v),
+        t(c.offside && c.fixed === 0 ? "autopsy.verdict.why2" : byKind(c, "autopsy.verdict.why2Count"), v),
         `${t("autopsy.verdict.formula")}: ${t("autopsy.verdict.formulaX", v)}`,
       ]);
     } else if (st.beat === "fix" && a.kind === "traced") {
       const v = verdictVars(a);
-      seg(st, "fix", [a.j.culprit.offside ? t("autopsy.verdict.fix", v) : t("autopsy.verdict.fixOpen")]);
+      seg(st, "fix", [a.j.culprit.offside ? t("autopsy.verdict.fix", v) : a.j.culprit.kind === "runner" ? t("autopsy.fix.bodyLost", v) : t("autopsy.verdict.fixOpen")]);
     } else if (st.beat === "honest") {
       seg(st, "verdict", honestLines(a, t));
     } else at += st.dur;
@@ -66,10 +66,18 @@ export function broadcastScript(a: Autopsy, t: TFunction): string {
   return out.join("\n");
 }
 
+/** the i18n key for this kind of mistake: a lost runner has its own wording ("...Lost") */
+export const byKind = (x: Suspect, key: string) => (x.kind === "runner" ? `${key}Lost` : key);
+
+/** surname of the attacker a marker lost, or "" for a line mistake */
+export function runnerOf(a: Autopsy, x: Suspect) {
+  return x.runner == null ? "" : a.lab.names[x.runner].split(" ").slice(-1)[0];
+}
+
 export function verdictVars(a: Autopsy & { kind: "traced" }) {
   const c = a.j.culprit, sur = (i: number) => a.lab.names[i].split(" ").slice(-1)[0];
   return {
-    name: sur(c.player), p: Math.round(c.blame), m: c.behind.toFixed(1), clock: clock(c.second),
+    name: sur(c.player), p: Math.round(c.blame), m: c.behind.toFixed(1), clock: clock(c.second), runner: runnerOf(a, c),
     receiver: c.offside ? sur(c.offside.player) : sur(a.scorer), base: c.base, fixed: c.fixed,
     mine: prevented(c), total: a.total,
     by: c.offside ? c.offside.by.toFixed(1) : "",
@@ -81,15 +89,25 @@ export function betterLine(a: Autopsy & { kind: "traced" }, k: number, t: TFunct
   const x = a.mistakes[k].x, sur = (i: number) => a.lab.names[i].split(" ").slice(-1)[0];
   if (x === a.j.culprit && x.offside && x.fixed === 0) return t("autopsy.mistake.offside", { receiver: sur(x.offside.player) });
   const p = prevented(x);
-  return p > 0 ? t("autopsy.mistake.stops", { p, base: x.base }) : t("autopsy.mistake.nothing");
+  return p > 0 ? t(byKind(x, "autopsy.mistake.stops"), { p, base: x.base, runner: runnerOf(a, x) }) : t(byKind(x, "autopsy.mistake.nothing"), { runner: runnerOf(a, x) });
 }
 
 export function honestLines(a: Autopsy, t: TFunction) {
   const c = a.chance;
   if (!c) return [t("autopsy.honest.title"), t("autopsy.honest.lineNoChance")];
+  const off = c.honest?.offside;
+  if (off) {
+    const sur = (id: string) => a.lab.names[(id[0] === "H" ? 0 : 11) + Number(id.slice(1)) - 1].split(" ").slice(-1)[0];
+    return [
+      t("autopsy.honest.offsideTitle"),
+      t("autopsy.honest.offsideLine", { receiver: sur(off.receiver_id), passer: sur(off.passer_id), m: off.by_m.toFixed(1), clock: clock(off.second) }),
+    ];
+  }
+  const tested = c.honest?.tested;
   return [
     t("autopsy.honest.title"),
     t("autopsy.honest.line", { xg: c.xg.toFixed(2), d: c.distance_m.toFixed(1) }),
     t("autopsy.honest.x", { n: c.nearest_m.toFixed(1), b: c.blockers }),
+    ...(tested ? [t("autopsy.honest.tested", { base: tested.base })] : []),
   ];
 }

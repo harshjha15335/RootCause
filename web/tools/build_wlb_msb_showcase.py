@@ -32,6 +32,12 @@ DATA_DIR = Path(os.environ.get("ROOTCAUSE_DATA_DIR", DATA_DIR_DEFAULT))
 SHOWCASE_DIR = ROOT / "web" / "public" / "showcase"
 MATCH_ID = "wlb-msb-2023-11-12"
 TARGET_DIR = SHOWCASE_DIR / MATCH_ID
+# the imported fixture as it arrived (1 Hz tracking, events, and the analysis/ticks/messages
+# templates whose non-positional fields are kept); the builder never reads its own output
+SOURCE_DIR = ROOT / "web" / "tools" / "source" / MATCH_ID
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import defence_model as dm  # noqa: E402
 
 PITCH_X = 105.0
 PITCH_Y = 68.0
@@ -399,19 +405,9 @@ GOALS_INFO = [
         "xg": 0.085,
         "kind": "corner_header",
         "traced": True,
-        "culprit_id": "A4",
-        "culprit_name": "M. Akendo",
-        "culprit_second": 1697,
-        "bug_type": "ZONAL_LEAK",
-        "baseline_goals": 142,
-        "fixed_goals": 14,
-        "trials": 200,
-        "description": "Zonal marking leak: Manuel Akendo vacates the near-post zone, allowing an uncontested header. (metres behind line: 5.3)",
-        "secondary_culprit_id": "A3",
-        "secondary_culprit_name": "Ruben Diales",
-        "secondary_second": 1694,
-        "secondary_fixed_goals": 117,
-        "secondary_description": "Late step-up: Ruben Diales stays behind the defensive line. (metres behind line: 3.2)",
+        # planted scenario: the mistake the fixture says happened. Every number the site shows
+        # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
+        "plant": {"player": "A4", "kind": "MARKING_LOST", "second": 1697, "metres": 5.0, "story": "Zonal leak at the corner: Akendo leaves the near-post zone and Silven's run."},
         "window": {"from_s": 1629, "to_s": 1712},
         "score_after": {"home": 1, "away": 1},
     },
@@ -430,19 +426,9 @@ GOALS_INFO = [
         "xg": 0.534,
         "kind": "open_play_tap_in",
         "traced": True,
-        "culprit_id": "A5",
-        "culprit_name": "J. Gvardello",
-        "culprit_second": 2176,
-        "bug_type": "LATE_STEP_UP",
-        "baseline_goals": 138,
-        "fixed_goals": 12,
-        "trials": 200,
-        "description": "Late recovery run: Left defensive channel exposed on overlapping transition. (metres behind line: 6.3)",
-        "secondary_culprit_id": "A2",
-        "secondary_culprit_name": "K. Wallaro",
-        "secondary_second": 2174,
-        "secondary_fixed_goals": 94,
-        "secondary_description": "Delayed tracking: Recovery run halted before central cross delivery. (metres behind line: 3.1)",
+        # planted scenario: the mistake the fixture says happened. Every number the site shows
+        # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
+        "plant": {"player": "A5", "kind": "LATE_STEP_UP", "second": 2176, "metres": 6.3, "story": "Gvardello is slow to step up on the overlap."},
         "window": {"from_s": 2109, "to_s": 2192},
         "score_after": {"home": 2, "away": 1},
     },
@@ -480,19 +466,9 @@ GOALS_INFO = [
         "xg": 0.614,
         "kind": "sliding_finish",
         "traced": True,
-        "culprit_id": "H3",
-        "culprit_name": "Marco Cucarena",
-        "culprit_second": 3203,
-        "bug_type": "BACK_POST_EXPOSURE",
-        "baseline_goals": 152,
-        "fixed_goals": 18,
-        "trials": 200,
-        "description": "Failed back-post tuck-in: Marco Cucarena leaves Erling Haalviken unmarked at the back post. (metres behind line: 5.3)",
-        "secondary_culprit_id": "H5",
-        "secondary_culprit_name": "Tiago Silven",
-        "secondary_second": 3200,
-        "secondary_fixed_goals": 113,
-        "secondary_description": "Late defensive step-up: Tiago Silven fails to step up with the defensive line. (metres behind line: 2.8)",
+        # planted scenario: the mistake the fixture says happened. Every number the site shows
+        # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
+        "plant": {"player": "H3", "kind": "MARKING_LOST", "second": 3203, "metres": 5.0, "story": "Cucarena fails to tuck in on Haalviken at the back post."},
         "window": {"from_s": 3136, "to_s": 3219},
         "score_after": {"home": 2, "away": 3},
     },
@@ -511,19 +487,9 @@ GOALS_INFO = [
         "xg": 0.668,
         "kind": "rebound_tap_in",
         "traced": True,
-        "culprit_id": "A3",
-        "culprit_name": "Ruben Diales",
-        "culprit_second": 4397,
-        "bug_type": "REBOUND_UNCHECKED",
-        "baseline_goals": 140,
-        "fixed_goals": 22,
-        "trials": 200,
-        "description": "Hesitation on rebound box clearance: Ruben Diales fails to clear parried strike. (metres behind line: 5.2)",
-        "secondary_culprit_id": "A4",
-        "secondary_culprit_name": "M. Akendo",
-        "secondary_second": 4394,
-        "secondary_fixed_goals": 113,
-        "secondary_description": "Secondary clearance delay: Manuel Akendo caught flat-footed on secondary rebound. (metres behind line: 3.8)",
+        # planted scenario: the mistake the fixture says happened. Every number the site shows
+        # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
+        "plant": {"player": "A3", "kind": "MARKING_LOST", "second": 4397, "metres": 5.0, "story": "Diales is slow to pick up Jaxsen on the rebound."},
         "window": {"from_s": 4330, "to_s": 4413},
         "score_after": {"home": 3, "away": 3},
     },
@@ -585,6 +551,7 @@ def build_meta() -> dict:
         "event_coordinate_frame": "attacking-right",
         "home": {
             "id": "WLB",
+            "formation": "4-2-3-1",
             "name": "West London Blues",
             "short_name": "WLB",
             "score": 4,
@@ -596,6 +563,7 @@ def build_meta() -> dict:
         },
         "away": {
             "id": "MSB",
+            "formation": "4-3-3",
             "name": "Manchester Sky Blues",
             "short_name": "MSB",
             "score": 4,
@@ -622,7 +590,9 @@ def build_match() -> dict:
 def build_manifest() -> dict:
     traced_ids = [g["goal_id"] for g in GOALS_INFO if g["traced"]]
     untraced = [
-        {"event_id": g["event_id"], "reason": g["reason"]} for g in GOALS_INFO if not g["traced"]
+        {"event_id": g["event_id"], "reason": g["reason"], **({"offside": g["offside"]} if g.get("offside") else {})}
+        for g in GOALS_INFO
+        if not g["traced"]
     ]
     windows = [g["window"] for g in GOALS_INFO]
 
@@ -644,14 +614,12 @@ def build_tracking_and_events() -> tuple[np.ndarray, list]:
     replay_path = DATA_DIR / "RootCause_Synthetic_Replay_10fps.jsonl.gz"
     events_path = DATA_DIR / "RootCause_Spoof_Research_Events.json"
 
-    # If raw archives are not available, check if pre-existing tracking.bin and events.json exist in TARGET_DIR
+    # Without the raw archives, start from the fixture's own 1 Hz tracking and events in SOURCE_DIR
     if not replay_path.exists() or not events_path.exists():
-        bin_target = TARGET_DIR / "tracking.bin"
-        events_target = TARGET_DIR / "events.json"
+        bin_target = SOURCE_DIR / "tracking.bin"
+        events_target = SOURCE_DIR / "events.json"
         if bin_target.exists() and events_target.exists():
-            print(
-                f"[OK] Re-using verified existing {bin_target.name} and {events_target.name} (portable mode)"
-            )
+            print(f"[OK] Using the source fixture in {SOURCE_DIR.relative_to(ROOT)} (portable mode)")
             tracking_out = np.fromfile(bin_target, dtype="<i2").reshape((DURATION_S, STRIDE))
             with open(events_target, "r", encoding="utf-8") as f:
                 events = json.load(f)
@@ -806,6 +774,229 @@ def build_tracking_and_events() -> tuple[np.ndarray, list]:
 
     events.sort(key=lambda x: x[0])
     return tracking_out, events
+
+
+def pid_of(i: int) -> str:
+    return f"H{i + 1}" if i < 11 else f"A{i - 10}"
+
+
+def idx_of(pid: str) -> int:
+    return (0 if pid[0] == "H" else 11) + int(pid[1:]) - 1
+
+
+def surname(pid: str) -> str:
+    """Last word of a player's name: descriptions are split into sentences at '. ', so no initials."""
+    return next(p["name"] for p in ALL_PLAYERS if p["id"] == pid).split()[-1]
+
+
+def rebuild_movement(tracking: np.ndarray, events: list) -> tuple[np.ndarray, "dm.World"]:
+    """Replace the fixture's standing players with the off-ball model (see defence_model)."""
+    print("Rebuilding off-ball movement (defensive lines, marking, pressing, onside runs)...")
+    src = dm.Source.decode(tracking)
+    evs = dm.read_events(events, src)
+    plants = [
+        dm.Override(
+            idx_of(g["plant"]["player"]),
+            g["plant"]["kind"],
+            g["plant"]["second"] - 4,
+            g["second"],
+            g["plant"]["metres"],
+            idx_of(g["scorer_id"]),
+        )
+        for g in GOALS_INFO
+        if g.get("plant")
+    ]
+    final, pins = dm.simulate(src, evs, plants)
+    # the carrier column follows the new positions: nearest player within 4 m of the ball (as before)
+    gap = np.hypot(*(final - src.ball[:, None, :]).transpose(2, 0, 1))
+    near = gap.argmin(axis=1)
+    src.carrier = np.where(gap[np.arange(len(near)), near] < 4.0, near, 0)
+    world = dm.World(src, final, evs, pins)
+    world.plants = plants
+    return src.encode(final), world
+
+
+def measure_goals(world: "dm.World") -> dict[str, dict]:
+    """Offside check, suspects and replay counts for every goal; updates GOALS_INFO's traced flags."""
+    print(f"Measuring every goal (offside, suspects, {dm.TRIALS} replays per fix)...")
+    results = {}
+    for g in GOALS_INFO:
+        r = dm.analyse_goal(world, g, world.plants)
+        results[g["goal_id"]] = r
+        if r.get("offside"):
+            o = r["offside"]
+            g["traced"] = False
+            g["offside"] = {
+                "second": o["second"],
+                "passer_id": pid_of(o["passer"]),
+                "receiver_id": pid_of(o["receiver"]),
+                "by_m": o["by_m"],
+            }
+            g["reason"] = (
+                f"{g['goal_id']}: Offside. {surname(pid_of(o['receiver']))} was {o['by_m']} m beyond the "
+                f"second-last defender when {surname(pid_of(o['passer']))} passed at {dm.clock(o['second'])}; "
+                "the goal should not have stood, so no defender is blamed."
+            )
+        elif r.get("suspects"):
+            g["traced"] = True
+        elif g["traced"]:
+            g["traced"] = False
+            g["reason"] = (
+                f"{g['goal_id']}: No single defender's fix stopped the goal in {dm.TRIALS} replays "
+                f"(as played it scores in {r['baseline']} of {dm.TRIALS})."
+            )
+        sus = ", ".join(
+            f"{pid_of(x.player)} {x.kind} {x.metres} m -> {x.prevented}" for x in r.get("suspects", [])
+        )
+        print(
+            f"  {dm.clock(g['second'])} {g['scorer_id']}: "
+            + (f"OFFSIDE {g['offside']}" if g.get("offside") else f"base {r.get('baseline')}  {sus or '-'}")
+        )
+    return results
+
+
+def describe(x: "dm.Suspect") -> str:
+    name = surname(pid_of(x.player))
+    at = dm.clock(x.second)
+    if x.kind == "LATE_STEP_UP":
+        keeps = f", keeping {surname(pid_of(x.runner))} onside" if x.keeps_onside and x.runner is not None else ""
+        return (
+            f"Late step-up: {name} stood {x.metres} m behind the rest of his back four at {at}{keeps}. "
+            f"(metres behind line: {x.metres})"
+        )
+    runner = surname(pid_of(x.runner)) if x.runner is not None else "his runner"
+    return f"Lost his runner: {name} was {x.metres} m from {runner} at {at}. (metres from runner: {x.metres})"
+
+
+def unit_lines(pts: np.ndarray, units: list[str], d: float) -> dict:
+    """Mean depth (metres from own goal) of each unit."""
+    out = {}
+    for u in ("def", "mid", "att"):
+        xs = [float(dm.depth(pts[i, 0], d)) * 105.0 for i in range(11) if units[i] == u]
+        out[u] = round(float(np.mean(xs)), 1) if xs else None
+    return out
+
+
+def refresh_positional_analysis(analysis: dict, world: "dm.World", results: dict) -> None:
+    """Recompute everything in analysis.json that depends on where players stand."""
+    src, final = world.src, world.final
+    units = {0: [p["unit"] for p in HOME_STARTERS], 1: [p["unit"] for p in AWAY_STARTERS]}
+
+    # shapes: average positions with and without the ball, each side attacking toward x = 105
+    shapes = {}
+    for t, side in ((0, "home"), (1, "away")):
+        shapes[side] = {}
+        for key, has in (("in", True), ("out", False)):
+            acc = []
+            for s in range(len(final)):
+                if (src.poss[s] == t) != has:
+                    continue
+                d = dm.attack_dir(t, int(src.period[s]))
+                p = final[s, t * 11 : t * 11 + 11].copy()
+                if d < 0:
+                    p = np.stack([105.0 - p[:, 0], 68.0 - p[:, 1]], axis=1)
+                acc.append(p)
+            m = np.mean(acc, axis=0)
+            out = m[1:]
+            shapes[side][key] = {
+                "players": [
+                    {"id": pid_of(t * 11 + i), "x": round(float(m[i, 0]), 1), "y": round(float(m[i, 1]), 1), "unit": units[t][i]}
+                    for i in range(11)
+                ],
+                "lines": unit_lines(m, units[t], 1.0),
+                "centroid": [round(float(out[:, 0].mean()), 1), round(float(out[:, 1].mean()), 1)],
+                "spread": [round(float(out[:, 0].std()), 1), round(float(out[:, 1].std()), 1)],
+                "depth_m": round(float(out[:, 0].max() - out[:, 0].min()), 1),
+                "width_m": round(float(out[:, 1].max() - out[:, 1].min()), 1),
+            }
+    analysis["shapes"] = shapes
+
+    # lines: per 5-minute bucket, out of possession, back-line distance from own goal and block depth
+    lines = []
+    for b0 in range(0, DURATION_S, 300):
+        row = {"from_s": b0, "to_s": min(b0 + 300, DURATION_S)}
+        for t, side in ((0, "home"), (1, "away")):
+            back, depth_, per_unit = [], [], {"def": [], "mid": [], "att": []}
+            for s in range(b0, min(b0 + 300, DURATION_S)):
+                if src.poss[s] == t:
+                    continue
+                d = dm.attack_dir(t, int(src.period[s]))
+                p = final[s, t * 11 : t * 11 + 11]
+                dep = dm.depth(p[:, 0], d) * 105.0
+                back.append(float(np.mean(dep[list(dm.DEF)])))
+                depth_.append(float(dep[1:].max() - dep[1:].min()))
+                for u, v in unit_lines(p, units[t], d).items():
+                    if v is not None:
+                        per_unit[u].append(v)
+            row[f"{side}_line"] = round(float(np.mean(back)), 1) if back else None
+            row[f"{side}_depth"] = round(float(np.mean(depth_)), 1) if depth_ else None
+            row[side] = {u: round(float(np.mean(v)), 1) if v else None for u, v in per_unit.items()}
+        lines.append(row)
+    analysis["lines"] = lines
+
+    # chances: positions, nearest defender and shot geometry from the rebuilt frames
+    shots = {e.s: e for e in world.events if e.type == "shot"}
+    for c in analysis.get("chances", []):
+        s = int(c["second"])
+        e = shots.get(s)
+        c["frames"] = [
+            {
+                "second": t,
+                "ball": [round(float(src.ball[t, 0]), 2), round(float(src.ball[t, 1]), 2)],
+                "pos": [[round(float(x), 2), round(float(y), 2)] for x, y in final[t]],
+            }
+            for t in range(max(0, s - 5), s + 1)
+        ]
+        if e is None:
+            continue
+        att = e.team
+        d = dm.attack_dir(att, int(src.period[s]))
+        goal = np.array([105.0 if d > 0 else 0.0, 34.0])
+        shooter = np.array(e.origin)
+        opp = final[s, (1 - att) * 11 : (1 - att) * 11 + 11]
+        c["distance_m"] = round(float(np.hypot(*(goal - shooter))), 1)
+        posts = [goal + [0, -3.66], goal + [0, 3.66]]
+        a1 = math.atan2(*(posts[0] - shooter)[::-1])
+        a2 = math.atan2(*(posts[1] - shooter)[::-1])
+        c["angle_deg"] = round(abs(math.degrees((a2 - a1 + math.pi) % (2 * math.pi) - math.pi)), 1)
+        c["nearest_m"] = round(float(np.min(np.hypot(*(opp[1:] - shooter).T))), 1)
+
+        def in_cone(p: np.ndarray) -> bool:
+            v, w = goal - shooter, p - shooter
+            along = float(np.dot(v, w) / max(float(np.dot(v, v)), 1e-9))
+            if not 0 < along < 1:
+                return False
+            return float(np.hypot(*(shooter + v * along - p))) < 1.0 + 3.66 * along
+
+        c["blockers"] = sum(in_cone(p) for p in opp[1:])
+        g = next((g for g in GOALS_INFO if g["second"] == s and c.get("outcome") == "goal"), None)
+        if g is None or not isinstance(c.get("honest"), dict):
+            continue
+        honest = c["honest"]
+        honest["distance_m"] = c["distance_m"]
+        r = results[g["goal_id"]]
+        if g.get("offside"):
+            honest["offside"] = g["offside"]
+        elif not r.get("suspects") and r.get("baseline") is not None:
+            # no single fix stopped it: the fewest goals any tested fix left
+            honest["tested"] = {
+                "base": min([x.fixed_goals for x in r.get("considered", [])] or [r["baseline"]]),
+                "trials": dm.TRIALS,
+            }
+
+    # mistakes: the measured root cause of every traced goal
+    analysis["mistakes"] = [
+        {
+            "goal_id": gid,
+            "second": r["suspects"][0].second,
+            "goal_second": next(g["second"] for g in GOALS_INFO if g["goal_id"] == gid),
+            "player_id": pid_of(r["suspects"][0].player),
+            "bug": r["suspects"][0].kind,
+            "params": {"metres": r["suspects"][0].metres},
+        }
+        for gid, r in results.items()
+        if r.get("suspects")
+    ]
 
 
 def build_analysis(events: list, tracking: np.ndarray) -> dict:
@@ -1098,34 +1289,9 @@ def build_analysis(events: list, tracking: np.ndarray) -> dict:
             }
         )
 
-    # Defensive mistakes (traced goals)
-    mistakes = []
-    for g in [g for g in GOALS_INFO if g["traced"]]:
-        mistakes.append(
-            {
-                "goal_id": g["goal_id"],
-                "second": g["second"],
-                "player_id": g["culprit_id"],
-                "player_name": g["culprit_name"],
-                "bug": g["bug_type"],
-                "baseline_goals": g["baseline_goals"],
-                "fixed_goals": g["fixed_goals"],
-                "description": g["description"],
-            }
-        )
-
-    base_analysis = {}
-    try:
-        import subprocess
-
-        raw_head = subprocess.check_output(
-            ["git", "show", "HEAD:web/public/showcase/wlb-msb-2023-11-12/analysis.json"],
-            text=True,
-            encoding="utf-8",
-        )
-        base_analysis = json.loads(raw_head)
-    except Exception as e:  # noqa: BLE001
-        print("Could not load base analysis from git:", e)
+    # the fixture's analysis template supplies the non-positional sections (xT grid, team stats,
+    # networks, territory); positional sections are recomputed by refresh_positional_analysis
+    base_analysis = json.loads((SOURCE_DIR / "analysis.json").read_text(encoding="utf-8"))
 
     analysis = dict(base_analysis)
     analysis.update(
@@ -1143,72 +1309,65 @@ def build_analysis(events: list, tracking: np.ndarray) -> dict:
     return analysis
 
 
-def build_traces_replays_and_narratives(tracking: np.ndarray) -> tuple[dict, dict, list]:
-    print("Building traces, replays, and narratives...")
-    traces = {}
-    replays = {}
-    explanations = []
+def build_traces_replays_and_narratives(world: "dm.World", results: dict) -> tuple[dict, dict, list]:
+    """Traces and recorded fixed replays, all measured from the rebuilt positions (defence_model)."""
+    print("Building traces and replays from the measured suspects...")
+    src, final = world.src, world.final
+    traces, replays = {}, {}
+
+    def frame_players(f: np.ndarray, nd: int = 1) -> list[dict]:
+        return [{"id": pid_of(i), "x": round(float(f[i, 0]), nd), "y": round(float(f[i, 1]), nd)} for i in range(22)]
 
     for g in [g for g in GOALS_INFO if g["traced"]]:
-        gid = g["goal_id"]
-        l1_id = f"{gid}-l1"
-        l2_id = f"{gid}-l2"
-        s = g["second"]
-
-        players_trace = []
-        for i in range(22):
-            pid = f"H{i + 1}" if i < 11 else f"A{i - 10}"
-            px = round(float(tracking[s, 2 + i * 2]) / 10.0, 2)
-            py = round(float(tracking[s, 3 + i * 2]) / 10.0, 2)
-            players_trace.append(
-                {
-                    "player_id": pid,
-                    "team": "home" if i < 11 else "away",
-                    "position": {"x": px, "y": py},
-                }
-            )
-
-        p1 = g["baseline_goals"] - g["fixed_goals"]
-        p2 = g["baseline_goals"] - g.get("secondary_fixed_goals", g["baseline_goals"])
-        tot = p1 + p2
-        b1 = (100.0 * p1) / tot
-        b2 = (100.0 * p2) / tot
-
-        l1_sec = g.get("culprit_second", s - 8)
-        l2_sec = g.get("secondary_second", s - 12)
-
-        links = [
-            {
-                "evidence_id": l1_id,
-                "player_id": g["culprit_id"],
-                "second": l1_sec,
-                "bug_type": g["bug_type"],
-                "description": g["description"],
-                "blame_percent": b1,
-                "baseline_goals": g["baseline_goals"],
-                "fixed_goals": g["fixed_goals"],
-                "trials": g["trials"],
-            }
-        ]
-
-        if g.get("secondary_culprit_id"):
+        gid, s = g["goal_id"], g["second"]
+        r = results[gid]
+        base = r["baseline"]
+        total = sum(x.prevented for x in r["suspects"])
+        links, sets = [], {}
+        for k, x in enumerate(r["suspects"], start=1):
+            eid = f"{gid}-l{k}"
             links.append(
                 {
-                    "evidence_id": l2_id,
-                    "player_id": g["secondary_culprit_id"],
-                    "second": l2_sec,
-                    "bug_type": g["bug_type"],
-                    "description": g.get(
-                        "secondary_description", "Secondary delay in recovery track."
-                    ),
-                    "blame_percent": b2,
-                    "baseline_goals": g["baseline_goals"],
-                    "fixed_goals": g["secondary_fixed_goals"],
-                    "trials": g["trials"],
+                    "evidence_id": eid,
+                    "player_id": pid_of(x.player),
+                    "second": x.second,
+                    "bug_type": x.kind,
+                    "description": describe(x),
+                    "blame_percent": 100.0 * x.prevented / total,
+                    "baseline_goals": base,
+                    "fixed_goals": x.fixed_goals,
+                    "trials": dm.TRIALS,
                 }
             )
-
-        trace = {
+            rep = x.replay
+            frames = []
+            for t, pos in rep["frames"]:
+                if t > rep["stop_s"]:
+                    break
+                c = int(src.carrier[t])
+                frames.append(
+                    {
+                        "clock_s": t,
+                        "carrier": pid_of(c),
+                        "ball": [round(float(src.ball[t, 0]), 1), round(float(src.ball[t, 1]), 1)],
+                        "players": frame_players(pos),
+                    }
+                )
+            scored = rep["note"] is None
+            frames[-1]["note"] = "goal" if scored else rep["note"]
+            sets[eid] = {
+                "evidence_id": eid,
+                "fix": rep["fix"],
+                "run": rep["run"],
+                "scored": scored,
+                "chain_start_s": r["t0"],
+                "frames": frames,
+                "source": "counterfactual-replay",
+                "runner_id": pid_of(x.runner) if x.kind == "MARKING_LOST" and x.runner is not None else None,
+                **({"offside": {"player_id": pid_of(rep["offside"][0]), "by_m": rep["offside"][1]}} if rep["offside"] else {}),
+            }
+        replays[gid] = sets
+        traces[gid] = {
             "goal_id": gid,
             "match_id": MATCH_ID,
             "source": "synthetic-fixture",
@@ -1219,190 +1378,63 @@ def build_traces_replays_and_narratives(tracking: np.ndarray) -> tuple[dict, dic
                 "type": "goal",
                 "team": g["side"],
                 "player_id": g["scorer_id"],
-                "ball": {
-                    "x": round(float(tracking[s, 0]) / 10.0, 2),
-                    "y": round(float(tracking[s, 1]) / 10.0, 2),
-                },
-                "players": players_trace,
+                "ball": {"x": round(float(src.ball[s, 0]), 2), "y": round(float(src.ball[s, 1]), 2)},
+                "players": [
+                    {"player_id": pid_of(i), "team": "home" if i < 11 else "away",
+                     "position": {"x": round(float(final[s, i, 0]), 2), "y": round(float(final[s, i, 1]), 2)}}
+                    for i in range(22)
+                ],
             },
             "links": links,
             "events": [],
-            "root_cause_evidence_id": l1_id,
+            "root_cause_evidence_id": links[0]["evidence_id"],
         }
-        traces[gid] = trace
-
-        # Build counterfactual replay frames for l1
-        rep_frames_l1 = []
-        for t_off in range(14, -1, -1):
-            cur_s = s - t_off
-            cur_bx = round(float(tracking[cur_s, 0]) / 10.0, 1)
-            cur_by = round(float(tracking[cur_s, 1]) / 10.0, 1)
-            cur_players = []
-            for i in range(22):
-                pid = f"H{i + 1}" if i < 11 else f"A{i - 10}"
-                px = round(float(tracking[cur_s, 2 + i * 2]) / 10.0, 1)
-                py = round(float(tracking[cur_s, 3 + i * 2]) / 10.0, 1)
-                if pid == g["culprit_id"]:
-                    px = round(px + (3.0 if pid.startswith("H") else -3.0) * (1 - t_off / 14), 1)
-                cur_players.append({"id": pid, "x": px, "y": py})
-
-            note = "offside" if t_off == 0 else None
-            rep_frames_l1.append(
-                {
-                    "clock_s": cur_s,
-                    "carrier": g["scorer_id"],
-                    "ball": [cur_bx, cur_by],
-                    "players": cur_players,
-                    **({"note": note} if note else {}),
-                }
-            )
-
-        # Build counterfactual replay frames for l2
-        rep_frames_l2 = []
-        for t_off in range(14, -1, -1):
-            cur_s = s - t_off
-            cur_bx = round(float(tracking[cur_s, 0]) / 10.0, 1)
-            cur_by = round(float(tracking[cur_s, 1]) / 10.0, 1)
-            cur_players = []
-            for i in range(22):
-                pid = f"H{i + 1}" if i < 11 else f"A{i - 10}"
-                px = round(float(tracking[cur_s, 2 + i * 2]) / 10.0, 1)
-                py = round(float(tracking[cur_s, 3 + i * 2]) / 10.0, 1)
-                if pid == g.get("secondary_culprit_id"):
-                    px = round(px + (2.5 if pid.startswith("H") else -2.5) * (1 - t_off / 14), 1)
-                cur_players.append({"id": pid, "x": px, "y": py})
-
-            note = "offside" if t_off == 0 else None
-            rep_frames_l2.append(
-                {
-                    "clock_s": cur_s,
-                    "carrier": g["scorer_id"],
-                    "ball": [cur_bx, cur_by],
-                    "players": cur_players,
-                    **({"note": note} if note else {}),
-                }
-            )
-
-        replays[gid] = {
-            l1_id: {
-                "evidence_id": l1_id,
-                "fix": "tuck_inside_and_close_down",
-                "run": 0,
-                "scored": False,
-                "chain_start_s": s - 14,
-                "frames": rep_frames_l1,
-                "source": "illustrative-tactical-playback",
-            },
-            l2_id: {
-                "evidence_id": l2_id,
-                "fix": "step_up_and_hold_line",
-                "run": 0,
-                "scored": False,
-                "chain_start_s": s - 14,
-                "frames": rep_frames_l2,
-                "source": "illustrative-tactical-playback",
-            },
-        }
-
-    return traces, replays, explanations
+    return traces, replays, []
 
 
-def build_ticks_and_messages(tracking: np.ndarray, events: list, traces: dict) -> tuple[list, list]:
+def build_ticks_and_messages(world: "dm.World", traces: dict) -> tuple[list, list]:
+    """The recorded live stream (goal windows), with every position from the rebuilt tracking."""
     print("Building ticks.json and messages.json...")
-    try:
-        import subprocess
+    src, final = world.src, world.final
+    ticks = json.loads((SOURCE_DIR / "ticks.json").read_text(encoding="utf-8"))
+    template = json.loads((SOURCE_DIR / "messages.json").read_text(encoding="utf-8"))
 
-        raw_ticks = subprocess.check_output(
-            ["git", "show", "HEAD:web/public/showcase/wlb-msb-2023-11-12/ticks.json"],
-            text=True,
-            encoding="utf-8",
-        )
-        raw_msgs = subprocess.check_output(
-            ["git", "show", "HEAD:web/public/showcase/wlb-msb-2023-11-12/messages.json"],
-            text=True,
-            encoding="utf-8",
-        )
-        ticks = json.loads(raw_ticks)
-        messages = json.loads(raw_msgs)
-        return ticks, messages
-    except Exception as e:  # noqa: BLE001
-        print("Could not load ticks from HEAD:", e)
+    def pressure(s: int) -> float:
+        c = int(src.carrier[s])
+        opp = final[s, (1 - c // 11) * 11 : (1 - c // 11) * 11 + 11]
+        return round(float(np.min(np.hypot(*(opp - final[s, c]).T))), 1)
 
-    ticks = []
-    messages = []
-    seq = 1
+    for t in ticks:
+        s = int(t["clock_s"])
+        t["players"] = [{"id": pid_of(i), "x": round(float(final[s, i, 0]), 1), "y": round(float(final[s, i, 1]), 1)} for i in range(22)]
+        t["pressure_m"] = pressure(s)
 
-    messages.append(
-        {
-            "type": "match.started",
-            "match_id": MATCH_ID,
-            "sequence": seq,
-            "payload": {"id": MATCH_ID, "seed": 20231112},
-        }
-    )
-    seq += 1
-
-    # Emit ticks and bind goal / trace events
-    for s in range(0, DURATION_S, 5):
-        ticks.append(
-            {
-                "second": s,
-                "period": 1 if s < 3120 else 2,
-                "ball": [
-                    round(float(tracking[s, 0]) / 10.0, 1),
-                    round(float(tracking[s, 1]) / 10.0, 1),
-                ],
-                "speed_mps": round(float(tracking[s, 46]) / 10.0, 1),
-            }
-        )
-
-        for g in GOALS_INFO:
-            if s <= g["second"] < s + 5:
-                messages.append(
-                    {
-                        "type": "goal.detected",
-                        "match_id": MATCH_ID,
-                        "sequence": seq,
-                        "payload": {
-                            "goal_id": g["goal_id"],
-                            "second": g["second"],
-                            "scorer_id": g["scorer_id"],
-                        },
-                    }
-                )
+    messages, seq = [], 0
+    for m in template:
+        if m["type"] in ("agent.step", "trace.ready", "explanation.ready"):
+            continue  # re-emitted below from the measured traces
+        m = dict(m)
+        if m["type"] == "match.event":
+            p = dict(m["payload"])
+            s = int(p["second"])
+            p["players"] = [
+                {"player_id": pid_of(i), "team": "home" if i < 11 else "away",
+                 "position": {"x": round(float(final[s, i, 0]), 1), "y": round(float(final[s, i, 1]), 1)}}
+                for i in range(22)
+            ]
+            m["payload"] = p
+        seq += 1
+        m["sequence"] = seq
+        messages.append(m)
+        gid = m["payload"].get("goal_id") if m["type"] == "goal.detected" else None
+        if gid in traces:
+            for typ, payload in (
+                ("agent.step", {"step": "evaluating_defensive_counterfactual", "goal_id": gid}),
+                ("trace.ready", traces[gid]),
+                ("explanation.ready", {"goal_id": gid}),
+            ):
                 seq += 1
-                if g["traced"] and g["goal_id"] in traces:
-                    messages.append(
-                        {
-                            "type": "agent.step",
-                            "match_id": MATCH_ID,
-                            "sequence": seq,
-                            "payload": {
-                                "step": "evaluating_defensive_counterfactual",
-                                "goal_id": g["goal_id"],
-                            },
-                        }
-                    )
-                    seq += 1
-                    messages.append(
-                        {
-                            "type": "trace.ready",
-                            "match_id": MATCH_ID,
-                            "sequence": seq,
-                            "payload": traces[g["goal_id"]],
-                        }
-                    )
-                    seq += 1
-                    messages.append(
-                        {
-                            "type": "explanation.ready",
-                            "match_id": MATCH_ID,
-                            "sequence": seq,
-                            "payload": {"goal_id": g["goal_id"]},
-                        }
-                    )
-                    seq += 1
-
+                messages.append({"type": typ, "match_id": MATCH_ID, "sequence": seq, "payload": payload})
     return ticks, messages
 
 
@@ -1415,69 +1447,46 @@ def build_explanations_and_reports(traces: dict) -> tuple[dict, dict]:
     explanations = {}
     reports = {}
 
-    # Complete natural translations dictionary
-    TRANSLATIONS = {
-        "es": {
-            # Root sentences
-            "The root cause is the mistake by A4, ranked first by the Debugger's measured goal-rate reduction.": "La causa raíz es el error de A4, clasificado primero por la reducción medida de goles del Debugger.",
-            "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction.": "La causa raíz es el error de A5, clasificado primero por la reducción medida de goles del Debugger.",
-            "The root cause is the mistake by H3, ranked first by the Debugger's measured goal-rate reduction.": "La causa raíz es el error de H3, clasificado primero por la reducción medida de goles del Debugger.",
-            "The root cause is the mistake by A3, ranked first by the Debugger's measured goal-rate reduction.": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger.",
-            # Descriptions (Goal 2)
-            "A4: Zonal marking leak: Manuel Akendo vacates the near-post zone, allowing an uncontested header.": "A4: Fuga de marcaje zonal: Manuel Akendo desocupa la zona del primer palo, permitiendo un cabezazo sin marca.",
-            "A4: (metres behind line: 5.3)": "A4: (metros detrás de la línea: 5.3)",
-            "A3: Late step-up: Ruben Diales stays behind the defensive line.": "A3: Salida tardía: Ruben Diales permanece rezagado detrás de la línea defensiva.",
-            "A3: (metres behind line: 3.2)": "A3: (metros detrás de la línea: 3.2)",
-            # Descriptions (Goal 3)
-            "A5: Late recovery run: Left defensive channel exposed on overlapping transition.": "A5: Carrera de recuperación tardía: Canal defensivo izquierdo expuesto en transición con desdoble.",
-            "A5: (metres behind line: 6.3)": "A5: (metros detrás de la línea: 6.3)",
-            "A2: Delayed tracking: Recovery run halted before central cross delivery.": "A2: Seguimiento demorado: La carrera de repliegue se frenó antes del centro al área.",
-            "A2: (metres behind line: 3.1)": "A2: (metros detrás de la línea: 3.1)",
-            # Descriptions (Goal 5)
-            "H3: Failed back-post tuck-in: Marco Cucarena leaves Erling Haalviken unmarked at the back post.": "H3: Cierre fallido al segundo palo: Marco Cucarena deja desmarcado a Erling Haalviken en el segundo palo.",
-            "H3: (metres behind line: 5.3)": "H3: (metros detrás de la línea: 5.3)",
-            "H5: Late defensive step-up: Tiago Silven fails to step up with the defensive line.": "H5: Salida defensiva tardía: Tiago Silven no acompaña la subida de la línea defensiva.",
-            "H5: (metres behind line: 2.8)": "H5: (metros detrás de la línea: 2.8)",
-            # Descriptions (Goal 6)
-            "A3: Hesitation on rebound box clearance: Ruben Diales fails to clear parried strike.": "A3: Vacilación en el despeje del rebote en el área: Ruben Diales no logra despejar el balón rechazado.",
-            "A3: (metres behind line: 5.2)": "A3: (metros detrás de la línea: 5.2)",
-            "A4: Secondary clearance delay: Manuel Akendo caught flat-footed on secondary rebound.": "A4: Demora en el segundo despeje: Manuel Akendo es sorprendido a contrapié en el segundo rebote.",
-            "A4: (metres behind line: 3.8)": "A4: (metros detrás de la línea: 3.8)",
-        },
-        "hi": {
-            # Root sentences
-            "The root cause is the mistake by A4, ranked first by the Debugger's measured goal-rate reduction.": "मूल कारण A4 की गलती है, जिसे डिबगर की मापी गई गोल-दर में कमी द्वारा पहले स्थान पर रखा गया है।",
-            "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction.": "मूल कारण A5 की गलती है, जिसे डिबगर की मापी गई गोल-दर में कमी द्वारा पहले स्थान पर रखा गया है।",
-            "The root cause is the mistake by H3, ranked first by the Debugger's measured goal-rate reduction.": "मूल कारण H3 की गलती है, जिसे डिबगर की मापी गई गोल-दर में कमी द्वारा पहले स्थान पर रखा गया है।",
-            "The root cause is the mistake by A3, ranked first by the Debugger's measured goal-rate reduction.": "मूल कारण A3 की गलती है, जिसे डिबगर की मापी गई गोल-दर में कमी द्वारा पहले स्थान पर रखा गया है।",
-            # Descriptions (Goal 2)
-            "A4: Zonal marking leak: Manuel Akendo vacates the near-post zone, allowing an uncontested header.": "A4: जोनल मार्किंग में चूक: Manuel Akendo ने निकट-पोस्ट क्षेत्र खाली छोड़ दिया, जिससे अप्रतिद्वंद्वी हेडर की अनुमति मिली।",
-            "A4: (metres behind line: 5.3)": "A4: (लाइन के पीछे मीटर: 5.3)",
-            "A3: Late step-up: Ruben Diales stays behind the defensive line.": "A3: विलंबित स्टेप-अप: Ruben Diales रक्षात्मक रेखा के पीछे रह गए।",
-            "A3: (metres behind line: 3.2)": "A3: (लाइन के पीछे मीटर: 3.2)",
-            # Descriptions (Goal 3)
-            "A5: Late recovery run: Left defensive channel exposed on overlapping transition.": "A5: विलंबित रिकवरी दौड़: ओवरलैपिंग ट्रांजिशन में बायाँ रक्षात्मक चैनल खुला छूट गया।",
-            "A5: (metres behind line: 6.3)": "A5: (लाइन के पीछे मीटर: 6.3)",
-            "A2: Delayed tracking: Recovery run halted before central cross delivery.": "A2: ट्रैकिंग में देरी: केंद्रीय क्रॉस डिलीवरी से पहले रिकवरी रन रुक गया।",
-            "A2: (metres behind line: 3.1)": "A2: (लाइन के पीछे मीटर: 3.1)",
-            # Descriptions (Goal 5)
-            "H3: Failed back-post tuck-in: Marco Cucarena leaves Erling Haalviken unmarked at the back post.": "H3: बैक-पोस्ट टक-इन में विफलता: Marco Cucarena ने बैक पोस्ट पर Erling Haalviken को खुला छोड़ दिया।",
-            "H3: (metres behind line: 5.3)": "H3: (लाइन के पीछे मीटर: 5.3)",
-            "H5: Late defensive step-up: Tiago Silven fails to step up with the defensive line.": "H5: विलंबित रक्षात्मक स्टेप-अप: Tiago Silven रक्षात्मक रेखा के साथ आगे बढ़ने में विफल रहे।",
-            "H5: (metres behind line: 2.8)": "H5: (लाइन के पीछे मीटर: 2.8)",
-            # Descriptions (Goal 6)
-            "A3: Hesitation on rebound box clearance: Ruben Diales fails to clear parried strike.": "A3: रिबाउंड बॉक्स क्लीयरेंस में हिचकिचाहट: Ruben Diales रोकी गई स्ट्राइक को क्लीयर करने में विफल रहे।",
-            "A3: (metres behind line: 5.2)": "A3: (लाइन के पीछे मीटर: 5.2)",
-            "A4: Secondary clearance delay: Manuel Akendo caught flat-footed on secondary rebound.": "A4: द्वितीयक क्लीयरेंस में देरी: Manuel Akendo द्वितीयक रिबाउंड पर संभल नहीं पाए।",
-            "A4: (metres behind line: 3.8)": "A4: (लाइन के पीछे मीटर: 3.8)",
-        },
-    }
-
     def translate_sentence(txt: str, lang: str) -> str:
         if lang == "en":
             return txt
-        if txt in TRANSLATIONS.get(lang, {}):
-            return TRANSLATIONS[lang][txt]
+        # Root: The root cause is the mistake by PID, ranked first by ...
+        m_root = re.match(r"^The root cause is the mistake by ([A-Z0-9]+), ranked first by the Debugger's measured goal-rate reduction\.$", txt)
+        if m_root:
+            (pid,) = m_root.groups()
+            if lang == "es":
+                return f"La causa raíz es el error de {pid}, clasificado primero por la reducción medida de goles del Debugger."
+            if lang == "hi":
+                return f"मूल कारण {pid} की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।"
+
+        # PID: Late step-up: NAME stood M m behind the rest of his back four at T[, keeping R onside].
+        m_late = re.match(r"^([A-Z0-9]+): Late step-up: (\S+) stood ([0-9.]+) m behind the rest of his back four at ([0-9:]+)(?:, keeping (\S+) onside)?\.$", txt)
+        if m_late:
+            pid, name, m, at, runner = m_late.groups()
+            if lang == "es":
+                keep = f", dejando en posición legal a {runner}" if runner else ""
+                return f"{pid}: Salida tardía: {name} quedó {m} m por detrás del resto de su línea de cuatro en el {at}{keep}."
+            if lang == "hi":
+                keep = f", जिससे {runner} ऑनसाइड रहे" if runner else ""
+                return f"{pid}: देर से आगे बढ़ना: {at} पर {name} अपनी बैक फ़ोर से {m} मीटर पीछे रहे{keep}।"
+
+        # PID: Lost his runner: NAME was M m from R at T.
+        m_lost = re.match(r"^([A-Z0-9]+): Lost his runner: (\S+) was ([0-9.]+) m from (.+) at ([0-9:]+)\.$", txt)
+        if m_lost:
+            pid, name, m, runner, at = m_lost.groups()
+            if lang == "es":
+                return f"{pid}: Perdió a su marca: {name} estaba a {m} m de {runner} en el {at}."
+            if lang == "hi":
+                return f"{pid}: अपने खिलाड़ी को छोड़ा: {at} पर {name} {runner} से {m} मीटर दूर थे।"
+
+        # PID: (metres behind line: M) / (metres from runner: M)
+        m_num = re.match(r"^([A-Z0-9]+): \(metres (behind line|from runner): ([0-9.]+)\)$", txt)
+        if m_num:
+            pid, what, m = m_num.groups()
+            if lang == "es":
+                return f"{pid}: (metros {'detrás de la línea' if what == 'behind line' else 'del rival'}: {m})"
+            if lang == "hi":
+                return f"{pid}: ({'लाइन के पीछे मीटर' if what == 'behind line' else 'खिलाड़ी से मीटर'}: {m})"
 
         # Pattern: The engine attributes X% of the blame to PID.
         m_attr = re.match(r"^The engine attributes ([0-9.]+)% of the blame to ([A-Z0-9]+)\.$", txt)
@@ -1649,9 +1658,8 @@ def build_overlays(events: list, tracking: np.ndarray, traces: dict) -> list[dic
 
     # 3. Traced Root Cause cues for traced goals (g2, g3, g5, g6)
     for gid, tr in traces.items():
-        g = next(x for x in GOALS_INFO if x["goal_id"] == gid)
         l1 = tr["links"][0]
-        c_name = g["culprit_name"]
+        c_name = next(p["name"] for p in ALL_PLAYERS if p["id"] == l1["player_id"])
         blame_pct = round(l1["blame_percent"], 1)
         overlays.append(
             {
@@ -1702,45 +1710,45 @@ def main():
     (TARGET_DIR / "explanations").mkdir(parents=True, exist_ok=True)
     (TARGET_DIR / "reports").mkdir(parents=True, exist_ok=True)
 
-    # 1. Meta
-    meta = build_meta()
-    dump_json(TARGET_DIR / "meta.json", meta)
-    print("[OK] Wrote meta.json")
-
-    # 2. Match
-    match_data = build_match()
-    dump_json(TARGET_DIR / "match.json", match_data)
-    print("[OK] Wrote match.json")
-
-    # 3. Manifest
-    manifest = build_manifest()
-    dump_json(TARGET_DIR / "manifest.json", manifest)
-    print("[OK] Wrote manifest.json")
-
-    # 4. Tracking & Events
+    # 1. Tracking & events: the fixture, with the standing players rebuilt by the off-ball model
     tracking, events = build_tracking_and_events()
+    tracking, world = rebuild_movement(tracking, events)
     (TARGET_DIR / "tracking.bin").write_bytes(tracking.tobytes())
     dump_json(TARGET_DIR / "events.json", events)
     print(
         f"[OK] Wrote tracking.bin ({len(tracking.tobytes())} bytes) and events.json ({len(events)} events)"
     )
 
-    # 5. Analysis
+    # 2. Every goal measured: offside, suspects, replay counts (decides which goals are traced)
+    results = measure_goals(world)
+
+    # 3. Meta, match, manifest
+    dump_json(TARGET_DIR / "meta.json", build_meta())
+    dump_json(TARGET_DIR / "match.json", build_match())
+    dump_json(TARGET_DIR / "manifest.json", build_manifest())
+    print("[OK] Wrote meta.json, match.json and manifest.json")
+
+    # 4. Analysis
     analysis = build_analysis(events, tracking)
+    refresh_positional_analysis(analysis, world, results)
     dump_json(TARGET_DIR / "analysis.json", analysis)
     print("[OK] Wrote analysis.json")
 
-    # 6. Traces, Replays, Explanations, Reports
-    traces, replays, _ = build_traces_replays_and_narratives(tracking)
+    # 5. Traces and replays
+    traces, replays, _ = build_traces_replays_and_narratives(world, results)
     dump_json(TARGET_DIR / "replays.json", replays)
     print(f"[OK] Wrote replays.json ({len(replays)} goal replay sets)")
 
+    for old in (TARGET_DIR / "traces").glob("*.json"):
+        old.unlink()
+    for old in (TARGET_DIR / "explanations").glob("*.json"):
+        old.unlink()
     for gid, tr in traces.items():
         dump_json(TARGET_DIR / "traces" / f"{gid}.json", tr)
     print(f"[OK] Wrote {len(traces)} trace files")
 
-    # 7. Ticks & Messages
-    ticks, messages = build_ticks_and_messages(tracking, events, traces)
+    # 6. Ticks & Messages
+    ticks, messages = build_ticks_and_messages(world, traces)
     dump_json(TARGET_DIR / "ticks.json", ticks)
     dump_json(TARGET_DIR / "messages.json", messages)
     print(

@@ -12,7 +12,6 @@
     "wlb-msb-2023-11-12-e6085"
   ],
   "traced": [
-    "wlb-msb-2023-11-12-g2",
     "wlb-msb-2023-11-12-g3",
     "wlb-msb-2023-11-12-g5",
     "wlb-msb-2023-11-12-g6"
@@ -21,6 +20,10 @@
     {
       "event_id": "wlb-msb-2023-11-12-e1444",
       "reason": "wlb-msb-2023-11-12-g1: Penalty kick conceded under isolated individual contact in the box; no systemic tracking counterfactual simulated."
+    },
+    {
+      "event_id": "wlb-msb-2023-11-12-e1704",
+      "reason": "wlb-msb-2023-11-12-g2: No single defender's fix stopped the goal in 200 replays (as played it scores in 199 of 200)."
     },
     {
       "event_id": "wlb-msb-2023-11-12-e2727",

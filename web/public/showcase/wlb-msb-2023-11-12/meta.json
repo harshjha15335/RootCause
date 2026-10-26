@@ -5,8 +5,10 @@
   "competition": "Premier League 2023/24",
   "stadium": "Stamford Bridge, London",
   "duration_s": 6420,
+  "event_coordinate_frame": "attacking-right",
   "home": {
     "id": "WLB",
+    "formation": "4-2-3-1",
     "name": "West London Blues",
     "short_name": "WLB",
     "score": 4,
@@ -273,6 +275,7 @@
   },
   "away": {
     "id": "MSB",
+    "formation": "4-3-3",
     "name": "Manchester Sky Blues",
     "short_name": "MSB",
     "score": 4,
@@ -518,6 +521,5 @@
         "unit": "att"
       }
     ]
-  },
-  "event_coordinate_frame": "attacking-right"
+  }
 }

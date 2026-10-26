@@ -26,6 +26,9 @@ describe("Tactics Lab goal cases", () => {
         const c = buildCase(lab, ev)!;
         expect(c).not.toBeNull();
         expect(c.decisions[c.decisions.length - 1].type).toBe("shot");
+        // a lost runner is not a line mistake: the line checks below are for late step-ups
+        const root = ev.links.find((l) => l.evidence_id === ev.root_cause_evidence_id)!;
+        if (root.bug_type === "MARKING_LOST") continue;
         // the culprit really does drop behind his line, and the fix puts him on it
         expect(c.maxGap).toBeGreaterThan(2);
         const worst = frameAt(lab, c.dropS);

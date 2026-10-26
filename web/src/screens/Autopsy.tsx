@@ -7,7 +7,7 @@ import type { Evidence, RecordedReplay } from "../api/types";
 import { DepthSwitch } from "../components/DepthSwitch";
 import { registerAutopsyWords } from "../lab/autopsy/i18n";
 import { buildAutopsy, goalsOf, prevented, type Autopsy as Data, type GoalRef, type StacksDossier, type Traced } from "../lab/autopsy/model";
-import { betterLine, broadcastScript, honestLines, verdictVars } from "../lab/autopsy/script";
+import { betterLine, broadcastScript, byKind, honestLines, runnerOf, verdictVars } from "../lab/autopsy/script";
 import { clock, createStage, slowAt, stepsOf, trialRows, type AutopsyStage, type Step } from "../lab/autopsy/stadium";
 import "../lab/autopsy/autopsy.css";
 import { useLab } from "../lab/data";
@@ -439,8 +439,8 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide }: { a: Da
       <>
         <Kicker>{t("autopsy.fix.k")}</Kicker>
         <Title>{t("autopsy.fix.title")}</Title>
-        <Line>{c.offside ? t("autopsy.fix.body", { ...v, m: v.by }) : t("autopsy.fix.bodyOpen", v)}</Line>
-        <Line dim>{t("autopsy.verdict.why2Count", v)}</Line>
+        <Line>{c.offside ? t("autopsy.fix.body", { ...v, m: v.by }) : t(c.kind === "runner" ? "autopsy.fix.bodyLost" : "autopsy.fix.bodyOpen", v)}</Line>
+        <Line dim>{t(byKind(c, "autopsy.verdict.why2Count"), v)}</Line>
       </>
     );
   }
@@ -457,11 +457,11 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide }: { a: Da
     return (
       <>
         <Kicker>{t("autopsy.mistake.k", { n: st.k + 1, of: a.mistakes.length })}</Kicker>
-        <Title>{t("autopsy.mistake.title", { name: lab.names[m.x.player], m: m.x.behind.toFixed(1) })}</Title>
+        <Title>{t(byKind(m.x, "autopsy.mistake.title"), { name: lab.names[m.x.player], m: m.x.behind.toFixed(1), runner: runnerOf(a, m.x) })}</Title>
         <Line>{betterLine(a, st.k, t)}</Line>
         {expert && (
           <>
-            <Line dim>{t("autopsy.mistake.x", { base: m.x.base, fixed: m.x.fixed })}</Line>
+            <Line dim>{t(byKind(m.x, "autopsy.mistake.x"), { base: m.x.base, fixed: m.x.fixed })}</Line>
             <p className="mt-2 flex items-center gap-2 text-[12.5px] text-chalk-faint">
               <i aria-hidden className="block h-3 w-3 shrink-0 rounded-[3px] bg-[#c6ff4d]/60" />
               {t("autopsy.mistake.spaceX")}
@@ -489,18 +489,19 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide }: { a: Da
         <Kicker>{t("autopsy.verdict.k")}</Kicker>
         <Title>{t("autopsy.verdict.title", v)}</Title>
         <Formula a={a} t={t} expert={expert} />
-        <Line>{t("autopsy.verdict.why1", v)}</Line>
-        <Line>{t(c.offside && c.fixed === 0 ? "autopsy.verdict.why2" : "autopsy.verdict.why2Count", v)}</Line>
+        <Line>{t(byKind(c, "autopsy.verdict.why1"), v)}</Line>
+        <Line>{t(c.offside && c.fixed === 0 ? "autopsy.verdict.why2" : byKind(c, "autopsy.verdict.why2Count"), v)}</Line>
         <Actions t={t} download={download} openEngine={openEngine} show={elapsed > 2} expert={expert} />
       </>
     );
   }
-  const [title, line, x] = honestLines(a, t);
+  const [title, line, x, tested] = honestLines(a, t);
   return (
     <>
       <Kicker>{t("autopsy.honest.k")}</Kicker>
       <Title>{title}</Title>
       <Line>{line}</Line>
+      {tested && <Line dim>{tested}</Line>}
       {expert && x && <Line dim>{x}</Line>}
       <Actions t={t} download={download} openEngine={openEngine} show expert={expert} />
     </>
@@ -525,7 +526,7 @@ function Actions({ t, download, openEngine, show, expert }: { t: T; download: ()
 function Trial({ a, t, expert, elapsed }: { a: Traced; t: T; expert: boolean; elapsed: number }) {
   const rows = [
     { key: "base", label: t("autopsy.trial.asPlayed"), g: a.j.culprit.base, n: a.j.culprit.trials, tone: "#f4f6ff", at: 0.4 },
-    ...trialRows(a).map((x, k) => ({ key: String(x.player), label: t("autopsy.trial.fixed", { name: surname(a.lab.names[x.player]) }), g: x.fixed, n: x.trials, tone: k === 0 ? "#c6ff4d" : "#9ecb42", at: 1.2 + 2.4 * k })),
+    ...trialRows(a).map((x, k) => ({ key: String(x.player), label: t(byKind(x, "autopsy.trial.fixed"), { name: surname(a.lab.names[x.player]) }), g: x.fixed, n: x.trials, tone: k === 0 ? "#c6ff4d" : "#9ecb42", at: 1.2 + 2.4 * k })),
   ];
   return (
     <div className="mt-3 grid gap-2.5">
