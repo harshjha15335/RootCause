@@ -3,6 +3,8 @@ import type { Play } from "./motion";
 
 const clamp = (x: number, lo: number, hi: number) => Math.min(Math.max(x, lo), hi);
 const mix = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+/** seconds an unrecorded lay-off takes to reach the next passer */
+const HANDOFF_S = 0.6;
 
 /** Reconstruct touches against the displayed players, not detached raw ball samples.
  * A pass travels to its receiver, stays with that receiver until the next touch, and
@@ -28,7 +30,7 @@ export function possessionBall(a: Play, players: (s: number) => Snap): (s: numbe
       const to = foot(e.receiver!, e.s + duration);
       duration = clamp(Math.hypot(to[0] - from[0], to[1] - from[1]) / 18, 0.05, Math.max(0.05, until - e.s));
     }
-    return { release: e.s, arrival: e.s + duration, until, receiver: e.receiver!, from, to: foot(e.receiver!, e.s + duration) };
+    return { player: e.player, release: e.s, arrival: e.s + duration, until, receiver: e.receiver!, from, to: foot(e.receiver!, e.s + duration) };
   }).filter((p) => p.release < contact);
   const strike = foot(a.scorer, contact);
   const line: Pt = [105.05, clamp(strike[1], 31, 37)];
@@ -62,7 +64,17 @@ export function possessionBall(a: Play, players: (s: number) => Snap): (s: numbe
     }
     const pass = passes.filter((p) => p.release <= s && s <= p.until).slice(-1)[0];
     if (!pass) return f;
-    if (s >= pass.arrival) return { ...f, ball: foot(pass.receiver, s), ballHeight: 0.75 };
+    if (s >= pass.arrival) {
+      // the events skip some lay-offs: when a team-mate plays the next pass, the ball rolls
+      // to his foot over the last moments instead of jumping there at his release
+      const next = passes.find((p) => p.release > s);
+      const from = Math.max(pass.arrival, (next?.release ?? 0) - HANDOFF_S);
+      if (next && next.player !== pass.receiver && s >= from) {
+        const t = clamp((s - from) / Math.max(next.release - from, 0.05), 0, 1);
+        return { ...f, ball: mix(foot(pass.receiver, from), foot(next.player, next.release), t), ballHeight: 0.75 };
+      }
+      return { ...f, ball: foot(pass.receiver, s), ballHeight: 0.75 };
+    }
     const t = clamp((s - pass.release) / (pass.arrival - pass.release), 0, 1);
     // Monotone cushioning at the receiving foot: never overshoot an empty spot and stop.
     const eased = t + t * t - t * t * t;

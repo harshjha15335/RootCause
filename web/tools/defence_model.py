@@ -37,6 +37,7 @@ PRESSERS, PRESS_RADIUS_M = 2, 15.0
 SPRINT_MPS = 7.5  # a marker tracking a runner
 MAX_MPS = 9.5  # no displayed player covers more than this in one second
 LEAD_S = 10  # a player due on the ball sets off for his touch this many seconds ahead
+CARRY_MPS = 8.0  # a ball moving faster than this between touches is a pass, not a carry
 TRIALS = 200
 OFFSIDE_TOL_M = 1.0  # 1 Hz positions with ~0.35 m noise: smaller margins are too close to call
 LATE_GAP_M = 4.0  # deeper than this behind his back four's median = out of line (debugger/chain.py)
@@ -147,9 +148,12 @@ def touch_pins(src: Source, events: list[Event]) -> Pins:
             min(e.s + 1, stop),
         )
         pin(arrive, e.receiver, e.end)
-        own = nxt is not None and nxt.player == e.receiver and nxt.team == e.team
-        for s in range(arrive + 1, stop if own else arrive + 1):
-            pin(s, e.receiver, src.ball[s])  # running with the ball
+        # he runs with the ball until the next recorded touch (his own, a team-mate's he lays it
+        # off to, or the opponent who wins it); the events don't record every carry
+        for s in range(arrive + 1, stop):
+            if math.hypot(*(src.ball[s] - src.ball[s - 1])) > CARRY_MPS:
+                break  # the ball is faster than a man can run with it: an unrecorded pass
+            pin(s, e.receiver, src.ball[s])
     return out
 
 
