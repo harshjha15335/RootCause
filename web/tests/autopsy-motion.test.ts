@@ -5,6 +5,7 @@ import { buildAutopsy, formationGroups, goalsOf } from "../src/lab/autopsy/model
 import { frameAt, loadLab } from "../src/lab/data";
 import { goalFrame } from "../src/lab/journey/model";
 import { goalType, teamMotion } from "../src/lab/autopsy/motion";
+import { ballPath, onFoot } from "../src/lab/autopsy/ball";
 import type { Evidence } from "../src/api/types";
 
 const id = "wlb-msb-2023-11-12";
@@ -222,5 +223,38 @@ describe("Autopsy goal motion", () => {
       expect(Math.hypot(q[0] - p[0], q[1] - p[1]), `Rebound jumped at ${t}`).toBeLessThan(0.05);
     }
     expect(replay(4405).ball[0]).toBeGreaterThan(105);
+  });
+
+  // the ball as drawn, and its streak: one frame (1/60 s of match time) apart, for all eight goals
+  const drawn = () => {
+    const analyses = { [id]: JSON.parse(readFileSync(`${base}analysis.json`, "utf8")) as Analysis };
+    return goalsOf(lab, []).map((g) => {
+      const a = buildAutopsy(lab, g, null, {}, analyses)!;
+      return { a, path: ballPath(onFoot(teamMotion(a), a.att)) };
+    });
+  };
+
+  it("draws the ball's streak through the same points every frame, so it never shivers", () => {
+    for (const { a, path } of drawn()) {
+      for (let s = a.moveFrom + 3; s < a.endS; s += 0.37) {
+        const before = path.trail(s, 2.5), after = path.trail(s + 1 / 60, 2.5);
+        const seen = new Set(before.slice(0, -1).map((q) => q.p.join()));
+        // every streak point but the ball itself (and the one it just passed) was drawn the frame before
+        for (const q of after.slice(1, -2)) expect(seen.has(q.p.join()), `${a.id} streak moved at ${s.toFixed(2)}`).toBe(true);
+        expect(after[after.length - 1].p).toEqual(path.at(s + 1 / 60));
+      }
+    }
+  });
+
+  it("glides the ball through the 1 Hz tracking's turns instead of jumping round them", () => {
+    for (const { a, path } of drawn()) {
+      let p = path.at(a.moveFrom);
+      for (let s = a.moveFrom + 1 / 60; s < a.endS + 1; s += 1 / 60) {
+        const q = path.at(s);
+        // the hardest strike in the match is ~55 m/s: under a metre a frame; the old ball jumped 3.5 m
+        expect(Math.hypot(q[0] - p[0], q[1] - p[1]), `${a.id} ball jumped at ${s.toFixed(2)}`).toBeLessThan(1);
+        p = q;
+      }
+    }
   });
 });

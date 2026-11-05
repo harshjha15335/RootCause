@@ -195,6 +195,8 @@ export type RecordedReplay = {
   frames: ReplayFrame[];
   /** the marker's runner, for a MARKING_LOST fix */
   runner_id?: string | null;
+  /** the team-mate a collision was with */
+  partner_id?: string | null;
 };
 
 export type GroundTruth = {

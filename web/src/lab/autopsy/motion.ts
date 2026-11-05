@@ -1,7 +1,7 @@
 import type { Lab } from "../data";
 import type { Pt, Snap } from "../journey/model";
 import { cornerMotion } from "./corner";
-import { possessionBall } from "./possession";
+import { airborne, possessionBall } from "./possession";
 
 export type GoalType = "penalty" | "corner" | "freeKick" | "openPlay" | "setPiece" | "unknown";
 
@@ -136,5 +136,5 @@ export function teamMotion(a: Play): (s: number) => Snap {
   };
   // Touch continuity does not depend on a finish label. Imported datasets may call a
   // goal "rebound" or "counter_tap_in" rather than the exporter's older aliases.
-  return penalty ? display : possessionBall(a, display);
+  return penalty ? airborne(a, display) : possessionBall(a, display);
 }

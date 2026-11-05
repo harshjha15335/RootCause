@@ -1,16 +1,16 @@
 {
   "id": "wlb-msb-2023-11-12",
-  "name": "West London Blues v Manchester Sky Blues",
+  "name": "Chelsea v Manchester City",
   "date": "2023-11-12",
   "competition": "Premier League 2023/24",
-  "stadium": "Westbridge Park, London",
+  "stadium": "Stamford Bridge, London",
   "duration_s": 6420,
   "event_coordinate_frame": "attacking-right",
   "home": {
-    "id": "WLB",
+    "id": "CHE",
     "formation": "4-2-3-1",
-    "name": "West London Blues",
-    "short_name": "WLB",
+    "name": "Chelsea",
+    "short_name": "CHE",
     "score": 4,
     "color": "#001489",
     "kit_primary": "#1B3FBF",
@@ -20,7 +20,7 @@
       {
         "id": "H1",
         "num_id": 448687,
-        "name": "Roberto Sanchelo",
+        "name": "Robert Sánchez",
         "number": 1,
         "position": "GK",
         "role": "GK",
@@ -29,7 +29,7 @@
       {
         "id": "H2",
         "num_id": 447357,
-        "name": "R. Jamezzi",
+        "name": "Reece James",
         "number": 24,
         "position": "RB",
         "role": "RB",
@@ -38,7 +38,7 @@
       {
         "id": "H3",
         "num_id": 344040,
-        "name": "Marco Cucarena",
+        "name": "Marc Cucurella",
         "number": 3,
         "position": "LB",
         "role": "LB",
@@ -47,7 +47,7 @@
       {
         "id": "H4",
         "num_id": 386292,
-        "name": "A. Disaro",
+        "name": "Axel Disasi",
         "number": 2,
         "position": "RCB",
         "role": "RCB",
@@ -56,7 +56,7 @@
       {
         "id": "H5",
         "num_id": 20394,
-        "name": "Tiago Silven",
+        "name": "Thiago Silva",
         "number": 6,
         "position": "LCB",
         "role": "LCB",
@@ -65,7 +65,7 @@
       {
         "id": "H6",
         "num_id": 614501,
-        "name": "M. Caisero",
+        "name": "Moisés Caicedo",
         "number": 25,
         "position": "DM",
         "role": "RDMF",
@@ -74,7 +74,7 @@
       {
         "id": "H7",
         "num_id": 551497,
-        "name": "C. Palmaro",
+        "name": "Cole Palmer",
         "number": 20,
         "position": "RW",
         "role": "RAMF",
@@ -83,7 +83,7 @@
       {
         "id": "H8",
         "num_id": 447358,
-        "name": "C. Gallavan",
+        "name": "Conor Gallagher",
         "number": 23,
         "position": "CM",
         "role": "RDMF",
@@ -92,7 +92,7 @@
       {
         "id": "H9",
         "num_id": 669602,
-        "name": "N. Jaxsen",
+        "name": "Nicolas Jackson",
         "number": 15,
         "position": "ST",
         "role": "CF",
@@ -101,7 +101,7 @@
       {
         "id": "H10",
         "num_id": 600184,
-        "name": "E. Fernadero",
+        "name": "Enzo Fernández",
         "number": 8,
         "position": "CM",
         "role": "LDMF",
@@ -110,7 +110,7 @@
       {
         "id": "H11",
         "num_id": 11066,
-        "name": "R. Sterlino",
+        "name": "Raheem Sterling",
         "number": 7,
         "position": "LW",
         "role": "LAMF",
@@ -121,7 +121,7 @@
       {
         "id": "H12",
         "num_id": 586585,
-        "name": "M. Gustaro",
+        "name": "Malo Gusto",
         "number": 27,
         "position": "RB",
         "role": "RB",
@@ -130,7 +130,7 @@
       {
         "id": "H13",
         "num_id": 536494,
-        "name": "M. Mudriko",
+        "name": "Mykhailo Mudryk",
         "number": 10,
         "position": "LW",
         "role": "LAMF",
@@ -139,7 +139,7 @@
       {
         "id": "H14",
         "num_id": 532621,
-        "name": "A. Brojano",
+        "name": "Armando Broja",
         "number": 19,
         "position": "ST",
         "role": "CF",
@@ -150,7 +150,7 @@
       {
         "id": "H1",
         "num_id": 448687,
-        "name": "Roberto Sanchelo",
+        "name": "Robert Sánchez",
         "number": 1,
         "position": "GK",
         "role": "GK",
@@ -159,7 +159,7 @@
       {
         "id": "H2",
         "num_id": 447357,
-        "name": "R. Jamezzi",
+        "name": "Reece James",
         "number": 24,
         "position": "RB",
         "role": "RB",
@@ -168,7 +168,7 @@
       {
         "id": "H3",
         "num_id": 344040,
-        "name": "Marco Cucarena",
+        "name": "Marc Cucurella",
         "number": 3,
         "position": "LB",
         "role": "LB",
@@ -177,7 +177,7 @@
       {
         "id": "H4",
         "num_id": 386292,
-        "name": "A. Disaro",
+        "name": "Axel Disasi",
         "number": 2,
         "position": "RCB",
         "role": "RCB",
@@ -186,7 +186,7 @@
       {
         "id": "H5",
         "num_id": 20394,
-        "name": "Tiago Silven",
+        "name": "Thiago Silva",
         "number": 6,
         "position": "LCB",
         "role": "LCB",
@@ -195,7 +195,7 @@
       {
         "id": "H6",
         "num_id": 614501,
-        "name": "M. Caisero",
+        "name": "Moisés Caicedo",
         "number": 25,
         "position": "DM",
         "role": "RDMF",
@@ -204,7 +204,7 @@
       {
         "id": "H7",
         "num_id": 551497,
-        "name": "C. Palmaro",
+        "name": "Cole Palmer",
         "number": 20,
         "position": "RW",
         "role": "RAMF",
@@ -213,7 +213,7 @@
       {
         "id": "H8",
         "num_id": 447358,
-        "name": "C. Gallavan",
+        "name": "Conor Gallagher",
         "number": 23,
         "position": "CM",
         "role": "RDMF",
@@ -222,7 +222,7 @@
       {
         "id": "H9",
         "num_id": 669602,
-        "name": "N. Jaxsen",
+        "name": "Nicolas Jackson",
         "number": 15,
         "position": "ST",
         "role": "CF",
@@ -231,7 +231,7 @@
       {
         "id": "H10",
         "num_id": 600184,
-        "name": "E. Fernadero",
+        "name": "Enzo Fernández",
         "number": 8,
         "position": "CM",
         "role": "LDMF",
@@ -240,7 +240,7 @@
       {
         "id": "H11",
         "num_id": 11066,
-        "name": "R. Sterlino",
+        "name": "Raheem Sterling",
         "number": 7,
         "position": "LW",
         "role": "LAMF",
@@ -249,7 +249,7 @@
       {
         "id": "H12",
         "num_id": 586585,
-        "name": "M. Gustaro",
+        "name": "Malo Gusto",
         "number": 27,
         "position": "RB",
         "role": "RB",
@@ -258,7 +258,7 @@
       {
         "id": "H13",
         "num_id": 536494,
-        "name": "M. Mudriko",
+        "name": "Mykhailo Mudryk",
         "number": 10,
         "position": "LW",
         "role": "LAMF",
@@ -267,7 +267,7 @@
       {
         "id": "H14",
         "num_id": 532621,
-        "name": "A. Brojano",
+        "name": "Armando Broja",
         "number": 19,
         "position": "ST",
         "role": "CF",
@@ -276,10 +276,10 @@
     ]
   },
   "away": {
-    "id": "MSB",
+    "id": "MCI",
     "formation": "4-3-3",
-    "name": "Manchester Sky Blues",
-    "short_name": "MSB",
+    "name": "Manchester City",
+    "short_name": "MCI",
     "score": 4,
     "color": "#6CABDD",
     "kit_primary": "#6CABDD",
@@ -289,7 +289,7 @@
       {
         "id": "A1",
         "num_id": 71654,
-        "name": "Ederino",
+        "name": "Ederson",
         "number": 31,
         "position": "GK",
         "role": "GK",
@@ -298,7 +298,7 @@
       {
         "id": "A2",
         "num_id": 8277,
-        "name": "K. Wallaro",
+        "name": "Kyle Walker",
         "number": 2,
         "position": "RB",
         "role": "RB",
@@ -307,7 +307,7 @@
       {
         "id": "A3",
         "num_id": 258154,
-        "name": "Ruben Diales",
+        "name": "Rúben Dias",
         "number": 3,
         "position": "RCB",
         "role": "RCB",
@@ -316,7 +316,7 @@
       {
         "id": "A4",
         "num_id": 297957,
-        "name": "M. Akendo",
+        "name": "Manuel Akanji",
         "number": 25,
         "position": "LCB",
         "role": "LCB",
@@ -325,7 +325,7 @@
       {
         "id": "A5",
         "num_id": 568412,
-        "name": "J. Gvardello",
+        "name": "Joško Gvardiol",
         "number": 24,
         "position": "LB",
         "role": "LB",
@@ -334,7 +334,7 @@
       {
         "id": "A6",
         "num_id": 364860,
-        "name": "Roderico",
+        "name": "Rodri",
         "number": 16,
         "position": "DM",
         "role": "DMF",
@@ -343,7 +343,7 @@
       {
         "id": "A7",
         "num_id": 265673,
-        "name": "Bernaro Silven",
+        "name": "Bernardo",
         "number": 20,
         "position": "CM",
         "role": "LCMF",
@@ -352,7 +352,7 @@
       {
         "id": "A8",
         "num_id": 550459,
-        "name": "J. Alvaredo",
+        "name": "Julián Álvarez",
         "number": 19,
         "position": "AM",
         "role": "RCMF",
@@ -361,7 +361,7 @@
       {
         "id": "A9",
         "num_id": 447205,
-        "name": "P. Fordan",
+        "name": "Phil Foden",
         "number": 47,
         "position": "RW",
         "role": "RW",
@@ -370,7 +370,7 @@
       {
         "id": "A10",
         "num_id": 549485,
-        "name": "J. Dokari",
+        "name": "Jérémy Doku",
         "number": 11,
         "position": "LW",
         "role": "LW",
@@ -379,7 +379,7 @@
       {
         "id": "A11",
         "num_id": 427097,
-        "name": "E. Haalviken",
+        "name": "Erling Haaland",
         "number": 9,
         "position": "ST",
         "role": "CF",
@@ -390,7 +390,7 @@
       {
         "id": "A12",
         "num_id": 69404,
-        "name": "M. Kovarec",
+        "name": "Mateo Kovačić",
         "number": 8,
         "position": "CM",
         "role": "RCMF",
@@ -399,7 +399,7 @@
       {
         "id": "A13",
         "num_id": 11051,
-        "name": "J. Grealton",
+        "name": "Jack Grealish",
         "number": 10,
         "position": "LW",
         "role": "LW",
@@ -410,7 +410,7 @@
       {
         "id": "A1",
         "num_id": 71654,
-        "name": "Ederino",
+        "name": "Ederson",
         "number": 31,
         "position": "GK",
         "role": "GK",
@@ -419,7 +419,7 @@
       {
         "id": "A2",
         "num_id": 8277,
-        "name": "K. Wallaro",
+        "name": "Kyle Walker",
         "number": 2,
         "position": "RB",
         "role": "RB",
@@ -428,7 +428,7 @@
       {
         "id": "A3",
         "num_id": 258154,
-        "name": "Ruben Diales",
+        "name": "Rúben Dias",
         "number": 3,
         "position": "RCB",
         "role": "RCB",
@@ -437,7 +437,7 @@
       {
         "id": "A4",
         "num_id": 297957,
-        "name": "M. Akendo",
+        "name": "Manuel Akanji",
         "number": 25,
         "position": "LCB",
         "role": "LCB",
@@ -446,7 +446,7 @@
       {
         "id": "A5",
         "num_id": 568412,
-        "name": "J. Gvardello",
+        "name": "Joško Gvardiol",
         "number": 24,
         "position": "LB",
         "role": "LB",
@@ -455,7 +455,7 @@
       {
         "id": "A6",
         "num_id": 364860,
-        "name": "Roderico",
+        "name": "Rodri",
         "number": 16,
         "position": "DM",
         "role": "DMF",
@@ -464,7 +464,7 @@
       {
         "id": "A7",
         "num_id": 265673,
-        "name": "Bernaro Silven",
+        "name": "Bernardo",
         "number": 20,
         "position": "CM",
         "role": "LCMF",
@@ -473,7 +473,7 @@
       {
         "id": "A8",
         "num_id": 550459,
-        "name": "J. Alvaredo",
+        "name": "Julián Álvarez",
         "number": 19,
         "position": "AM",
         "role": "RCMF",
@@ -482,7 +482,7 @@
       {
         "id": "A9",
         "num_id": 447205,
-        "name": "P. Fordan",
+        "name": "Phil Foden",
         "number": 47,
         "position": "RW",
         "role": "RW",
@@ -491,7 +491,7 @@
       {
         "id": "A10",
         "num_id": 549485,
-        "name": "J. Dokari",
+        "name": "Jérémy Doku",
         "number": 11,
         "position": "LW",
         "role": "LW",
@@ -500,7 +500,7 @@
       {
         "id": "A11",
         "num_id": 427097,
-        "name": "E. Haalviken",
+        "name": "Erling Haaland",
         "number": 9,
         "position": "ST",
         "role": "CF",
@@ -509,7 +509,7 @@
       {
         "id": "A12",
         "num_id": 69404,
-        "name": "M. Kovarec",
+        "name": "Mateo Kovačić",
         "number": 8,
         "position": "CM",
         "role": "RCMF",
@@ -518,7 +518,7 @@
       {
         "id": "A13",
         "num_id": 11051,
-        "name": "J. Grealton",
+        "name": "Jack Grealish",
         "number": 10,
         "position": "LW",
         "role": "LW",

@@ -46,6 +46,18 @@ CATALOGUE: dict[str, Bug] = {
             "defending",
         ),
         Bug(
+            "COLLISION",
+            "Collision",
+            "Two defenders go to the same attacker and run into each other; the ball breaks loose.",
+            "defending",
+        ),
+        Bug(
+            "FOUL_IN_BOX",
+            "Foul in the box",
+            "A defender holds or trips an attacker in the area and gives away a penalty.",
+            "defending",
+        ),
+        Bug(
             "CROSS_NOT_BLOCKED",
             "Cross not blocked",
             "The wide defender does not close down the crosser.",

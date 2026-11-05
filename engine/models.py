@@ -37,6 +37,8 @@ BugCode = Literal[
     "PRESS_MISSED",
     "MARKING_LOST",
     "CROSS_NOT_BLOCKED",
+    "COLLISION",
+    "FOUL_IN_BOX",
     # grows to ~10 types (e.g. SECOND_BALL_LOST, GK_OFF_LINE); add here and in debugger/catalogue.py
 ]
 

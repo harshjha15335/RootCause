@@ -45,7 +45,15 @@ describe("Tactics Lab journey", () => {
         // during the mistake the culprit really is behind the line drawn for him, or off his runner
         const f = j.frame(j.culprit.second);
         if (j.culprit.kind === "line") expect(f.pos[j.culprit.player][0] - j.lineOf(f)).toBeGreaterThan(2);
-        else {
+        else if (j.culprit.kind === "foul") {
+          // a shirt-pull is touch-tight: fouler and fouled together
+          const me = f.pos[j.culprit.player], r = f.pos[j.culprit.runner!];
+          expect(Math.hypot(me[0] - r[0], me[1] - r[1])).toBeLessThan(3);
+        } else if (j.culprit.kind === "collision") {
+          // he and the team-mate he ran into are together at the man they both went to
+          const me = f.pos[j.culprit.player], m = f.pos[j.culprit.partner!];
+          expect(Math.hypot(me[0] - m[0], me[1] - m[1])).toBeLessThan(3);
+        } else {
           const me = f.pos[j.culprit.player], r = f.pos[j.culprit.runner!];
           expect(Math.hypot(me[0] - r[0], me[1] - r[1])).toBeGreaterThan(2.5);
         }

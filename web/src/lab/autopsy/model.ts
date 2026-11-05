@@ -228,23 +228,30 @@ export function buildAutopsy(
           // number: level with the line, that many metres up the pitch (the defenders defend x = 105)
           const f = j.frame(x.second);
           const real = f.pos[x.player];
-          // a lost runner: the fix is tight on him, goal-side (the defenders defend x = 105)
-          const ghost: Pt = x.kind === "runner" && x.runner != null
-            ? [Math.min(f.pos[x.runner][0] + 1.5, PX - 0.5), f.pos[x.runner][1]]
-            : [real[0] - x.behind, real[1]];
+          // a lost runner: the fix is tight on him, goal-side (the defenders defend x = 105);
+          // a collision or a foul: where the recorded fixed replay has him at that second
+          const fixedAt = x.frames.find((q) => q.s === x.second)?.pos[x.player];
+          const ghost: Pt = (x.kind === "collision" || x.kind === "foul") && fixedAt
+            ? fixedAt
+            : x.kind === "runner" && x.runner != null
+              ? [Math.min(f.pos[x.runner][0] + 1.5, PX - 0.5), f.pos[x.runner][1]]
+              : [real[0] - x.behind, real[1]];
           return {
             x,
             real,
             ghost,
-            cells: spaceLeft(f.pos, x.player, ghost, att),
+            // space only means something for a defender out of position, not a collision or a foul
+            cells: x.kind === "line" || x.kind === "runner" ? spaceLeft(f.pos, x.player, ghost, att) : [],
             prevented: prevented(x),
             mates: j.backFour.filter((i) => i !== x.player),
           };
         })
         // walking down the stack from the goal: the latest mistake lights up first
         .sort((a, b) => b.x.second - a.x.second || a.x.blame - b.x.blame);
+      // a penalty is told up to the foul that gave it away, not the kick
+      const endS = chance?.honest?.penalty?.second ?? goal.s;
       return {
-        kind: "traced", id: goal.id, lab, att, def, goalS: goal.s, endS: goal.s, foul: null, scorer: goal.scorer, score,
+        kind: "traced", id: goal.id, lab, att, def, goalS: goal.s, endS, foul: null, scorer: goal.scorer, score,
         frame: j.frame, moveFrom: j.moveFrom, slowFrom: Math.max(j.moveFrom, goal.s - 6), plan, dossier, chance,
         j, mistakes, total: mistakes.reduce((n, m) => n + m.prevented, 0),
       };

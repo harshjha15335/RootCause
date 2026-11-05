@@ -8,7 +8,7 @@ test("home explains the product and the story walks one traced goal", async ({ p
   await expect(page.getByRole("heading", { name: "Match library" })).toBeAttached();
 
   // Verify the canonical fixture in library
-  await expect(page.getByText("WLB 4–4 MSB")).toBeAttached();
+  await expect(page.getByText("CHE 4–4 MCI")).toBeAttached();
 
   // Story walk
   await page.goto("/#/story");
@@ -24,20 +24,20 @@ test("goal autopsy preserves valid traces, respects direct goal 3 navigation, an
   await page.goto("/?goal=wlb-msb-2023-11-12-g3#/autopsy");
 
   // Verify Goal 3 heading is active and rendered (not falling back to Goal 1!)
-  await expect(page.getByRole("heading", { name: /36:24 · R. Sterlino scores/ })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole("heading", { name: /36:24 · Raheem Sterling scores/ })).toBeVisible({ timeout: 15_000 });
 
   // Click Verdict step to verify culprit and causal link blame attribution
   await page.getByRole("button", { name: "Verdict" }).click();
-  await expect(page.getByRole("heading", { name: /Gvardello.*74% of the blame/ })).toBeVisible();
-  await expect(page.getByText("Wallaro 26%")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Gvardiol.*74% of the blame/ })).toBeVisible();
+  await expect(page.getByText("Walker 26%")).toBeVisible();
   await expect(page.getByText(/goals fall from 138 to 12 in 200 replays/)).toBeVisible();
 
   // Untraced goals (e.g. Goal 1) are selectable in the match's goal list
-  const g1Button = page.getByRole("button", { name: /24:04.*Haalviken/i }).first();
+  const g1Button = page.getByRole("button", { name: /24:04.*Haaland/i }).first();
   await expect(g1Button).toBeVisible();
   await g1Button.click();
   // Goal 1 is now displayed with its honest answer
-  await expect(page.getByRole("heading", { name: /24:04 · E. Haalviken scores/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /24:04 · Erling Haaland scores/ })).toBeVisible();
 
   // Non-existent goal handling shows honest card instead of falling back
   await page.goto("/?goal=wlb-msb-nonexistent#/autopsy");
@@ -97,11 +97,11 @@ test("preferences menu allows setting favorite club and player with persistence"
   await prefButton.click();
 
   // Verify club options
-  await expect(page.getByRole("button", { name: "WLB", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "MSB", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "CHE", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "MCI", exact: true })).toBeVisible();
 
-  // Select MSB
-  await page.getByRole("button", { name: "MSB", exact: true }).click();
+  // Select MCI
+  await page.getByRole("button", { name: "MCI", exact: true }).click();
 
   // Verify preference in localStorage
   const savedClub = await page.evaluate(() => localStorage.getItem("rc.club"));

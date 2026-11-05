@@ -9,7 +9,7 @@
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
       "sentences": [
         {
-          "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
+          "text": "A2: Lost his runner: Walker was 4.2 m off Sterling at 36:23.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
@@ -42,7 +42,7 @@
       "evidence_id": "wlb-msb-2023-11-12-g3-l2",
       "sentences": [
         {
-          "text": "A5: Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside.",
+          "text": "A5: Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l2"
           ],
@@ -87,7 +87,7 @@
       "start_second": 2183,
       "end_second": 2183,
       "caption": {
-        "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
+        "text": "A2: Lost his runner: Walker was 4.2 m off Sterling at 36:23.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
@@ -99,7 +99,7 @@
       "start_second": 2176,
       "end_second": 2176,
       "caption": {
-        "text": "A5: Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside.",
+        "text": "A5: Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l2"
         ],
@@ -117,7 +117,7 @@
         "kind": "root"
       },
       {
-        "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
+        "text": "A2: Lost his runner: Walker was 4.2 m off Sterling at 36:23.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
@@ -138,7 +138,7 @@
         "kind": "attribution"
       },
       {
-        "text": "A5: Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside.",
+        "text": "A5: Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l2"
         ],
@@ -168,7 +168,7 @@
         "kind": "root"
       },
       {
-        "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
+        "text": "A2: Lost his runner: Walker was 4.2 m off Sterling at 36:23.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
@@ -196,7 +196,7 @@
         "kind": "counterfactual"
       },
       {
-        "text": "A5: Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside.",
+        "text": "A5: Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l2"
         ],
@@ -233,7 +233,7 @@
         "kind": "root"
       },
       {
-        "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
+        "text": "A2: Lost his runner: Walker was 4.2 m off Sterling at 36:23.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l1"
         ],
@@ -247,7 +247,7 @@
         "kind": "description"
       },
       {
-        "text": "A5: Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside.",
+        "text": "A5: Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g3-l2"
         ],
@@ -268,7 +268,7 @@
       "player_id": "A2",
       "second": 2183,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23. (metres from runner: 4.2)",
+      "description": "Lost his runner: Walker was 4.2 m off Sterling at 36:23. (metres from runner: 4.2)",
       "blame_percent": 68.96551724137932,
       "baseline_goals": 190,
       "fixed_goals": 10,
@@ -279,7 +279,7 @@
       "player_id": "A5",
       "second": 2176,
       "bug_type": "LATE_STEP_UP",
-      "description": "Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside. (metres behind line: 5.6)",
+      "description": "Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside. (metres behind line: 5.6)",
       "blame_percent": 31.03448275862069,
       "baseline_goals": 190,
       "fixed_goals": 109,
@@ -291,7 +291,7 @@
   "mode": "analyst",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by A2, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23. [wlb-msb-2023-11-12-g3-l1]\nA2: (metres from runner: 4.2) [wlb-msb-2023-11-12-g3-l1]\nThe engine attributes 68.9655% of the blame to A2. [wlb-msb-2023-11-12-g3-l1]\nFixing this mistake changed goals from 190/200 to 10/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l1]\nA5: Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside. [wlb-msb-2023-11-12-g3-l2]\nA5: (metres behind line: 5.6) [wlb-msb-2023-11-12-g3-l2]\nThe engine attributes 31.0345% of the blame to A5. [wlb-msb-2023-11-12-g3-l2]\nFixing this mistake changed goals from 190/200 to 109/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l2]",
+  "text": "The root cause is the mistake by A2, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA2: Lost his runner: Walker was 4.2 m off Sterling at 36:23. [wlb-msb-2023-11-12-g3-l1]\nA2: (metres from runner: 4.2) [wlb-msb-2023-11-12-g3-l1]\nThe engine attributes 68.9655% of the blame to A2. [wlb-msb-2023-11-12-g3-l1]\nFixing this mistake changed goals from 190/200 to 10/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l1]\nA5: Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside. [wlb-msb-2023-11-12-g3-l2]\nA5: (metres behind line: 5.6) [wlb-msb-2023-11-12-g3-l2]\nThe engine attributes 31.0345% of the blame to A5. [wlb-msb-2023-11-12-g3-l2]\nFixing this mistake changed goals from 190/200 to 109/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l2]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -303,7 +303,7 @@
       "kind": "root"
     },
     {
-      "text": "A2: Lost his runner: Wallaro was 4.2 m off Sterlino at 36:23.",
+      "text": "A2: Lost his runner: Walker was 4.2 m off Sterling at 36:23.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l1"
       ],
@@ -331,7 +331,7 @@
       "kind": "counterfactual"
     },
     {
-      "text": "A5: Late step-up: Gvardello stood 5.6 m behind the rest of his back four at 36:16, keeping Sterlino onside.",
+      "text": "A5: Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g3-l2"
       ],

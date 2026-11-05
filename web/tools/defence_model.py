@@ -138,7 +138,10 @@ def event_possession(events: list[Event], S: int) -> np.ndarray:
         poss[e.s :] = e.team
         nxt = evs[k + 1] if k + 1 < len(evs) else None
         if e.type == "pass" and e.outcome == "incomplete":
-            poss[e.s + 1 :] = 1 - e.team
+            # a misplaced pass is still the passer's side's ball until the other side touches it: a
+            # cross in the air for two seconds stays the attack's until it is headed clear
+            touched = nxt is not None and nxt.team != e.team and e.s + 1 < nxt.s <= e.s + 3
+            poss[nxt.s if touched and nxt is not None else e.s + 1 :] = 1 - e.team
         elif e.type == "shot":
             # a save or block that falls straight back to the attackers is the same attack
             rebound = e.outcome in ("saved", "blocked") and nxt is not None and nxt.team == e.team and nxt.s - e.s <= REBOUND_S
@@ -889,3 +892,88 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
     seen: set[int] = set()
     kept = [x for x in kept if not (x.player in seen or seen.add(x.player))]
     return {"start": start, "t0": t0, "baseline": base, "suspects": kept, "considered": sus}
+
+
+# A one-on-one challenge on the edge of the box is won about half the time (a model assumption,
+# not measured): the collision fix gives the ball back to the defence in that share of replays.
+TACKLE_WIN_P = 0.5
+COVER_M = 5.0  # the covering defender sits this far goal-side of the attacker
+
+
+def analyse_penalty(w: World, goal: dict, xg_pen: float, xg_before: float) -> dict:
+    """A penalty's mistakes, as read from the footage, each fixed and replayed TRIALS times.
+
+    As played, every replay reaches the penalty, which scores at its xG. Two fixes:
+      COLLISION   the defender who doubled up holds his zone instead; his team-mate takes the
+                  attacker on alone and wins the ball in TACKLE_WIN_P of replays (the move dies
+                  there), otherwise the attack goes on as recorded and still ends in the penalty.
+      FOUL_IN_BOX no hold: the cross is contested and is the chance it was before the foul.
+    The same random draws serve every fix (common random numbers), as in replay_attack.
+    """
+    src, final = w.src, w.final
+    att = 0 if goal["side"] == "home" else 1
+    foul = goal["foul"]
+    fs = int(foul["second"])
+    start = build_up_start(src, att, fs)
+    seed = 1000 + goal["n"]
+    u = np.random.default_rng(seed).random((TRIALS, 3))
+    pen = u[:, 0] < xg_pen
+    base = int(pen.sum())
+    period = int(src.period[fs])
+    out = []
+
+    def frames_until(stop: int, move=None, lead: int = 6) -> list[tuple[int, np.ndarray]]:
+        # each fixed replay opens a few seconds before its own mistake, not at the start of the move
+        rows = []
+        for s in range(max(t0, stop - lead), stop + 1):
+            pos = final[s].copy()
+            if move is not None:
+                move(s, pos)
+            rows.append((s, pos))
+        return rows
+
+    col = goal.get("collision")
+    t0 = max(start, (int(col["second"]) if col else fs) - 10)
+    if col:
+        cs, by, mate, on = int(col["second"]), int(col["by"]), int(col["with"]), int(col["on"])
+        # the second man covers instead of challenging too: goal-side of the attacker, a few metres
+        # behind his team-mate's challenge, between the ball and the goal
+        goal = np.array([PX if attack_dir(att, period) > 0 else 0.0, PY / 2])
+
+        def cover(s):
+            man = final[s][on]
+            v = goal - man
+            return man + v / max(float(np.hypot(*v)), 1e-9) * COVER_M
+
+        hold = {s: cover(s) for s in range(cs - 4, cs + 1)}
+
+        def held(s, pos):
+            if s >= cs - 3:
+                pos[by] = hold[min(s, cs)]
+
+        scored = pen & (u[:, 1] >= TACKLE_WIN_P)
+        x = Suspect(by, "COLLISION", cs, round(float(np.hypot(*(final[cs][by] - final[cs][mate]))), 1), on)
+        x.fixed_goals = int(scored.sum())
+        x.prevented = base - x.fixed_goals
+        run = int(np.argmax(~scored)) if (~scored).any() else 0
+        x.replay = {"frames": frames_until(cs, held), "note": "won", "stop_s": cs, "offside": None,
+                    "fix": "HOLD_ZONE", "run": run, "partner": mate}
+        out.append(x)
+    by, on = int(foul["by"]), int(foul["on"])
+    d = attack_dir(1 - att, period)  # the defender's direction, as goal_side takes it
+
+    def hands_off(s, pos):
+        if s >= fs - 1:
+            # goal-side of him, an arm's length away, not on his shirt
+            pos[by] = goal_side(final[s][by], final[s][on], d)
+
+    scored = u[:, 2] < xg_before
+    x = Suspect(by, "FOUL_IN_BOX", fs, round(xg_before, 2), on)
+    x.fixed_goals = int(scored.sum())
+    x.prevented = base - x.fixed_goals
+    run = int(np.argmax(~scored)) if (~scored).any() else 0
+    x.replay = {"frames": frames_until(fs, hands_off, 4), "note": "missed", "stop_s": fs, "offside": None,
+                "fix": "NO_HOLD", "run": run}
+    out.append(x)
+    out.sort(key=lambda x: x.prevented, reverse=True)
+    return {"start": start, "t0": t0, "baseline": base, "suspects": out, "considered": out}

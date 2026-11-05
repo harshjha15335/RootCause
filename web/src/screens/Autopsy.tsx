@@ -1,4 +1,5 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
+import { LayoutGroup } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Analysis } from "../api/analysis";
@@ -7,7 +8,7 @@ import type { Evidence, RecordedReplay } from "../api/types";
 import { DepthSwitch } from "../components/DepthSwitch";
 import { registerAutopsyWords } from "../lab/autopsy/i18n";
 import { buildAutopsy, goalsOf, prevented, type Autopsy as Data, type GoalRef, type StacksDossier, type Traced } from "../lab/autopsy/model";
-import { betterLine, broadcastScript, byKind, honestLines, runnerOf, verdictVars } from "../lab/autopsy/script";
+import { betterLine, broadcastScript, byKind, honestLines, verdictVars, whoOf } from "../lab/autopsy/script";
 import { clock, createStage, slowAt, stepsOf, trialRows, type AutopsyStage, type Step } from "../lab/autopsy/stadium";
 import "../lab/autopsy/autopsy.css";
 import { useLab } from "../lab/data";
@@ -25,6 +26,12 @@ const getJson = async <T,>(url: string): Promise<T> => {
   return r.json();
 };
 const surname = (name: string) => name.split(" ").slice(-1)[0];
+/** who won the penalty: the man fouled, by name. A substitute plays in a starter's tracking slot,
+ * so an honest answer's own record names him; a traced foul names the man it replayed. */
+const fouledOf = (a: Data) => {
+  const traced = a.kind === "traced" ? a.mistakes.find((m) => m.x.kind === "foul")?.x.runner : undefined;
+  return traced != null ? a.lab.names[traced] : a.chance?.honest?.penalty?.on ?? a.lab.names[a.scorer];
+};
 
 /**
  * Goal Autopsy: one goal, taken apart in a floodlit 3D stadium. The goal, the two plans, the move
@@ -88,15 +95,21 @@ export function Autopsy() {
   };
 
   return (
-    <section className="relative h-[calc(100dvh-var(--header-h))] min-h-[560px] w-full overflow-hidden bg-[#04060f]">
+    <section className="autopsy-room relative h-[calc(100dvh-var(--header-h))] min-h-[560px] w-full overflow-hidden bg-[#04060f]">
       {failed ? (
         <p className="grid h-full place-items-center px-6 text-center text-[17px] text-chalk-dim">{t("autopsy.failed")}</p>
       ) : !ready ? (
-        <p className="absolute left-6 top-6 animate-pulse text-[15px] text-chalk-dim">{t("autopsy.loading")}</p>
+        <div role="status" className="autopsy-fade grid h-full place-items-center px-6">
+          <div className="autopsy-loader">
+            <span aria-hidden className="autopsy-loader-ring" />
+            <p>{t("autopsy.loading")}</p>
+          </div>
+        </div>
       ) : pick && !goal ? (
         <div className="grid h-full place-items-center px-6 text-center">
-          <div>
-            <p className="text-[17px] font-semibold text-chalk-dim mb-4">
+          <div className="autopsy-loader">
+            <span className="autopsy-kicker">404</span>
+            <p className="!text-[17px] !font-semibold !text-chalk">
               Goal &ldquo;{pick}&rdquo; not found in this match.
             </p>
             <button
@@ -105,9 +118,10 @@ export function Autopsy() {
                 setPick(null);
                 history.replaceState(null, "", pageHref("autopsy"));
               }}
-              className="rounded-full border border-white/20 bg-[#070a1d]/80 px-4 py-2 text-[13px] font-semibold text-chalk hover:border-[#c6ff4d]"
+              className="autopsy-ghost rc-press"
             >
               View Match Autopsy
+              <span aria-hidden><svg width="12" height="12" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
             </button>
           </div>
         </div>
@@ -135,10 +149,31 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
   const explicitPlay = useRef(false);
   const [glFailed, setGlFailed] = useState(false);
   const [engine, setEngine] = useState(false);
-  const [wide, setWide] = useState(true);
+  // a first guess from the window, so the first paint already puts the copy where it belongs
+  const [wide, setWide] = useState(() => typeof window === "undefined" || window.innerWidth >= 900);
+  // the stage stacks its side-by-side pitches below this width (stadium.ts)
+  const [stacked, setStacked] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const { lab } = a;
   const say = useCallback((k: string, v?: Record<string, string | number>) => t(`autopsy.${k}`, v), [t]);
+  // the goal chips fade at an edge with more chips beyond it; the open goal is scrolled into view
+  const chipsRef = useRef<HTMLDivElement>(null);
+  const edges = useCallback(() => {
+    const el = chipsRef.current;
+    if (!el) return;
+    const left = el.scrollLeft > 2, right = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+    el.dataset.fade = left && right ? "both" : left ? "left" : right ? "right" : "";
+  }, []);
+  useEffect(() => {
+    const el = chipsRef.current;
+    if (!el) return;
+    const on = el.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (on) el.scrollLeft = Math.max(0, on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2);
+    edges();
+    const ro = new ResizeObserver(edges);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [a, edges]);
 
   useEffect(() => {
     const canvas = canvasRef.current!, box = boxRef.current!;
@@ -150,6 +185,7 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
         dpr: quality.dpr,
         say,
         still: !!dev?.has("hold"),
+        mid: dev?.has("mid") ? { from: Number(dev.get("from") ?? n - 1), t: Number(dev.get("mid")) } : undefined,
         onHover: (html, x, y) => {
           const el = hoverRef.current;
           if (!el) return;
@@ -169,6 +205,7 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
       const r = box.getBoundingClientRect();
       const w = r.width >= 900;
       setWide(w);
+      setStacked(r.width < 720 || r.width / r.height < 0.9);
       // the copy sits in a left column on wide screens and along the bottom on narrow ones
       s.resize(r.width, r.height, w ? { left: 452, top: 96, bottom: 72 } : { left: 0, top: 108, bottom: Math.round(r.height * 0.4) + 64 });
     };
@@ -272,84 +309,108 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
       <div ref={hoverRef} hidden className="autopsy-hover" />
       {glFailed && <p className="absolute inset-0 grid place-items-center px-6 text-center text-[16px] text-chalk-dim">{t("autopsy.noGl")}</p>}
 
-      {/* top: which meeting and goal, the depth switch, play */}
-      <header className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 bg-gradient-to-b from-[#04060f]/90 to-transparent px-4 pb-6 pt-3 sm:px-6 sm:pt-4">
-        <div className="min-w-0">
-          <p className="truncate text-[11px] font-bold uppercase tracking-[0.18em] text-[#c6ff4d]">{t("autopsy.eyebrow")}</p>
-          <p className="truncate text-[13px] font-semibold text-chalk-dim">{t("autopsy.matchLine", { home, away, n: a.dossier.meeting })}</p>
+      {/* top: which meeting and goal, the depth switch, play. The bar lets the pitch take the pointer
+          wherever it has nothing of its own, so the stadium can be turned from right under it */}
+      <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 bg-gradient-to-b from-[#04060f]/85 via-[#04060f]/35 to-transparent px-4 pb-12 pt-3 sm:px-6 sm:pt-4">
+        <div className="pointer-events-auto min-w-0">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="autopsy-eyebrow"><i aria-hidden />{t("autopsy.eyebrow")}</span>
+            {/* on a phone the goal card's scoreboard names the two clubs; the line would only be cut short */}
+            <p className="hidden truncate text-[13px] font-medium text-chalk-dim sm:block">{t("autopsy.matchLine", { home, away, n: a.dossier.meeting })}</p>
+          </div>
           {goals.length > 1 && (
-            <div role="group" aria-label={t("autopsy.goalsLabel")} className="-mx-1 mt-2 flex max-w-[calc(100vw-32px)] gap-1.5 overflow-x-auto px-1 pb-1 sm:max-w-[640px]">
+            <div ref={chipsRef} onScroll={edges} onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; }} role="group" aria-label={t("autopsy.goalsLabel")} className="autopsy-chips -mx-1 mt-2.5 flex max-w-[calc(100vw-32px)] gap-1.5 overflow-x-auto px-1 py-0.5 sm:max-w-[calc(100vw-320px)]">
               {goals.map((g) => (
                 <button
                   key={g.id}
                   type="button"
                   aria-pressed={g.id === a.id}
                   onClick={() => g.id !== a.id && onGoal(g)}
-                  className="rc-press flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-[#070a1d]/60 px-3 text-[12.5px] font-semibold text-chalk-dim backdrop-blur aria-pressed:border-chalk aria-pressed:bg-chalk aria-pressed:text-[#070a1d]"
+                  aria-label={t("autopsy.goalChip", { clock: clock(g.s), name: surname(lab.names[g.scorer]) })}
+                  className="autopsy-chip rc-press"
                 >
-                  <i aria-hidden className={`block h-1.5 w-1.5 rounded-full ${g.traced ? "bg-[#c6ff4d]" : "bg-current opacity-40"}`} />
-                  {t("autopsy.goalChip", { clock: clock(g.s), name: surname(lab.names[g.scorer]) })}
+                  <i aria-hidden className={g.traced ? "is-traced" : ""} />
+                  <span className="tabular-nums">{clock(g.s)}</span>
+                  <span className="font-semibold">{surname(lab.names[g.scorer])}</span>
                 </button>
               ))}
             </div>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <DepthSwitch className="hidden bg-[#070a1d]/60 backdrop-blur sm:inline-flex" />
-          <button
-            type="button"
-            onClick={toggle}
-            className="rc-press h-10 rounded-full bg-chalk px-4 text-[13.5px] font-bold text-[#070a1d]"
-          >
-            {done ? t("autopsy.again") : playing ? t("autopsy.pause") : t("autopsy.play")}
+        <div className="pointer-events-auto flex shrink-0 items-center gap-2">
+          {/* one depth switch at a time (here on wide screens, in the card otherwise): two would share
+              one animated pill, which then hung in mid-air between them */}
+          {wide && <LayoutGroup id="autopsy-depth-bar"><DepthSwitch className="autopsy-depth bg-[#070a1d]/55 backdrop-blur-xl" /></LayoutGroup>}
+          <button type="button" onClick={toggle} className="autopsy-play group rc-press">
+            <span>{done ? t("autopsy.again") : playing ? t("autopsy.pause") : t("autopsy.play")}</span>
+            <span aria-hidden className="autopsy-play-icon">
+              {done ? (
+                <svg width="13" height="13" viewBox="0 0 16 16"><path d="M3.5 8a4.5 4.5 0 1 0 1.4-3.3M3.5 2.8v2.6h2.6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              ) : playing ? (
+                <svg width="12" height="12" viewBox="0 0 16 16"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor" /><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor" /></svg>
+              ) : (
+                <svg width="12" height="12" viewBox="0 0 16 16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor" /></svg>
+              )}
+            </span>
           </button>
         </div>
       </header>
 
-      {/* the copy for this step */}
+      {/* the copy for this step: a glass plate in a hairline tray */}
       <article
         key={`${n}-${expert}`}
         aria-live="polite"
-        className={`autopsy-card absolute overflow-y-auto rounded-[18px] border border-[#2a3160] bg-[#05070f]/95 backdrop-blur-md ${
-          wide ? "bottom-[84px] left-6 max-h-[calc(100%-200px)] w-[420px] px-6 pb-6 pt-5" : "bottom-[68px] left-3 right-3 max-h-[40%] px-4 pb-4 pt-3.5"
-        }`}
+        className={`autopsy-card absolute flex flex-col ${wide ? "bottom-[92px] left-6 max-h-[calc(100%-212px)] w-[428px]" : "bottom-[76px] left-3 right-3 max-h-[42%]"}`}
       >
-        <Copy a={a} st={st} t={t} expert={expert} elapsed={reduced ? 1e3 : elapsed} download={download} openEngine={() => setEngine(true)} wide={wide} planTeam={planTeam} setPlanTeam={setPlanTeam} />
-        {st.beat !== "goal" && <p className="mt-3 text-[12px] leading-relaxed text-chalk-dim">{t("autopsy.contextMotion")}</p>}
-        {!wide && <DepthSwitch className="mt-3" />}
+        <div className="autopsy-shell flex min-h-0 flex-col">
+          <div className={`autopsy-core relative min-h-0 overflow-y-auto ${wide ? "px-6 pb-5 pt-5" : "px-4 pb-4 pt-3.5"}`}>
+            <span aria-hidden className="autopsy-count">{String(n + 1).padStart(2, "0")}<b>/</b>{String(steps.length).padStart(2, "0")}</span>
+            <Copy a={a} st={st} t={t} expert={expert} elapsed={reduced ? 1e3 : elapsed} download={download} openEngine={() => setEngine(true)} wide={wide} stacked={stacked} planTeam={planTeam} setPlanTeam={setPlanTeam} />
+            <p className="mt-4 flex gap-2 border-t border-white/[0.08] pt-3 text-[11.5px] leading-relaxed text-chalk-faint">
+              <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden className="mt-[2px] shrink-0 opacity-70"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.1" /><path d="M8 7.2v4M8 4.6v.1" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+              <span>{t(st.beat === "goal" || (st.beat === "plans" && goalType(a.chance?.honest?.kind) === "corner") ? "autopsy.reconstruction" : "autopsy.contextMotion")}</span>
+            </p>
+            {!wide && <LayoutGroup id="autopsy-depth-card"><DepthSwitch className="mt-3" /></LayoutGroup>}
+          </div>
+        </div>
       </article>
 
-      {/* the rail: one segment per beat, filled as it plays */}
-      <nav aria-label={t("autopsy.beats")} className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-b from-transparent to-[#04060f]/95 px-3 pb-3 pt-5 sm:gap-3 sm:px-6">
-        <button type="button" onClick={() => goTo(n - 1)} disabled={n === 0} aria-label={t("autopsy.back")} className="rc-press grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-chalk disabled:opacity-30">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-        <ol className="flex min-w-0 flex-1 gap-1.5">
-          {rail.map((r) => {
-            const a0 = steps.slice(0, r.from).reduce((x, s) => x + s.dur, 0);
-            const len = steps.slice(r.from, r.to + 1).reduce((x, s) => x + s.dur, 0);
-            const fillK = Math.max(0, Math.min(1, (before + elapsed - a0) / len));
-            const here = n >= r.from && n <= r.to;
-            return (
-              <li key={r.key} className="min-w-0" style={{ flex: `${Math.max(len, total * 0.08)} 1 0` }}>
-                <button
-                  type="button"
-                  onClick={() => goTo(r.from)}
-                  aria-current={here ? "step" : undefined}
-                  className={`grid h-10 w-full content-center gap-1.5 text-left text-[11px] font-semibold uppercase tracking-[0.08em] ${here ? "text-chalk" : "text-chalk-faint"}`}
-                >
-                  <span className="relative block h-[3px] overflow-hidden rounded bg-white/20">
-                    <i className={`absolute inset-y-0 left-0 rounded ${r.key === "verdict" || r.key === "mistakes" ? "bg-[#c6ff4d]" : "bg-chalk"}`} style={{ width: `${fillK * 100}%` }} />
-                  </span>
-                  <span className="hidden truncate sm:block">{r.label}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-        <button type="button" onClick={() => goTo(n + 1)} disabled={n === steps.length - 1} aria-label={t("autopsy.next")} className="rc-press grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-chalk disabled:opacity-30">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
+      {/* the rail: one segment per beat, filled as it plays, in a glass dock */}
+      <nav aria-label={t("autopsy.beats")} className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-b from-transparent to-[#04060f]/80 px-3 pb-3 pt-6 sm:px-6 sm:pb-4">
+        <div className="autopsy-dock pointer-events-auto flex items-center gap-2 sm:gap-3">
+          <button type="button" onClick={() => goTo(n - 1)} disabled={n === 0} aria-label={t("autopsy.back")} className="autopsy-step rc-press">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+          <ol className="flex min-w-0 flex-1 gap-1.5 sm:gap-2">
+            {rail.map((r) => {
+              const a0 = steps.slice(0, r.from).reduce((x, s) => x + s.dur, 0);
+              const len = steps.slice(r.from, r.to + 1).reduce((x, s) => x + s.dur, 0);
+              const fillK = Math.max(0, Math.min(1, (before + elapsed - a0) / len));
+              const here = n >= r.from && n <= r.to;
+              const lime = r.key === "verdict" || r.key === "mistakes";
+              return (
+                <li key={r.key} className="min-w-0" style={{ flex: `${Math.max(len, total * 0.08)} 1 0` }}>
+                  <button
+                    type="button"
+                    onClick={() => goTo(r.from)}
+                    aria-label={r.label}
+                    aria-current={here ? "step" : undefined}
+                    className={`autopsy-seg ${here ? "is-here" : fillK >= 1 ? "is-done" : ""}`}
+                  >
+                    {/* labels where they fit whole; narrower, the segments speak for themselves */}
+                    <span className="hidden truncate lg:block">{r.label}</span>
+                    <span className="autopsy-track">
+                      <i className={lime ? "is-lime" : ""} style={{ transform: `scaleX(${fillK})` }} />
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          <button type="button" onClick={() => goTo(n + 1)} disabled={n === steps.length - 1} aria-label={t("autopsy.next")} className="autopsy-step rc-press">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+        </div>
       </nav>
 
       {engine && <EngineDiagram t={t} close={() => setEngine(false)} />}
@@ -359,14 +420,14 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
 
 type T = ReturnType<typeof useTranslation>["t"];
 
-function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam, setPlanTeam }: { a: Data; st: Step; t: T; expert: boolean; elapsed: number; download: () => void; openEngine: () => void; wide: boolean; planTeam: 0 | 1; setPlanTeam: (team: 0 | 1) => void }) {
+function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked, planTeam, setPlanTeam }: { a: Data; st: Step; t: T; expert: boolean; elapsed: number; download: () => void; openEngine: () => void; wide: boolean; stacked: boolean; planTeam: 0 | 1; setPlanTeam: (team: 0 | 1) => void }) {
   const { lab } = a;
   const [home, away] = [lab.clubs[0].name, lab.clubs[1].name];
-  const Kicker = ({ children }: { children: React.ReactNode }) => <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#c6ff4d]">{children}</p>;
+  const Kicker = ({ children }: { children: React.ReactNode }) => <p className="autopsy-kicker">{children}</p>;
   const Title = ({ children }: { children: React.ReactNode }) => (
-    <h2 className={`mt-1.5 text-balance font-display font-black leading-[1.02] tracking-display [font-stretch:118%] ${wide ? "text-[30px]" : "text-[22px]"}`}>{children}</h2>
+    <h2 className={`mt-3 text-balance font-display font-black leading-[1.02] tracking-display [font-stretch:118%] ${wide ? "text-[29px]" : "text-[22px]"}`}>{children}</h2>
   );
-  const Line = ({ children, dim }: { children: React.ReactNode; dim?: boolean }) => <p className={`mt-2 text-[15px] leading-[1.45] ${dim ? "text-chalk-faint" : "text-chalk-dim"}`}>{children}</p>;
+  const Line = ({ children, dim }: { children: React.ReactNode; dim?: boolean }) => <p className={`mt-2.5 text-[15px] leading-[1.5] ${dim ? "text-chalk-faint" : "text-chalk-dim"}`}>{children}</p>;
 
   if (st.beat === "plans") {
     if (goalType(a.chance?.honest?.kind) === "corner") return (
@@ -374,7 +435,6 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam,
         <Kicker>{t("autopsy.corner.k")}</Kicker>
         <Title>{t("autopsy.corner.title")}</Title>
         <Line>{t("autopsy.corner.body")}</Line>
-        <Line dim>{t("autopsy.reconstruction")}</Line>
       </>
     );
     const fact = (k: 0 | 1) => {
@@ -422,14 +482,22 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam,
           <Kicker>{t("autopsy.goal.k")}</Kicker>
           {elapsed >= slowAt(a) && <span className="autopsy-fade rounded-full border border-[#c6ff4d]/50 px-2 py-0.5 text-[11px] font-semibold text-[#c6ff4d]">{t("autopsy.goal.slow")}</span>}
         </div>
-        <Title>{t("autopsy.goal.title", { clock: clock(a.goalS), scorer: lab.names[a.scorer] })}</Title>
-        <p className="mt-2 text-[13px] font-semibold text-[#c6ff4d]" data-testid="goal-type">
+        {/* a penalty's replay ends at the foul: it is titled by the foul, and the kick is told after */}
+        <Title>{a.endS < a.goalS
+          ? t("autopsy.goal.titlePenalty", { clock: clock(a.endS), fouled: fouledOf(a) })
+          : t("autopsy.goal.title", { clock: clock(a.goalS), scorer: lab.names[a.scorer] })}</Title>
+        <p className="autopsy-type" data-testid="goal-type">
           {t(`autopsy.goalTypes.${goalType(a.chance?.honest?.kind)}`)}
         </p>
-        <Line>{t("autopsy.goal.score", { home, away, h: a.score[0], a: a.score[1] })}</Line>
-        <Line dim>{t("autopsy.reconstruction")}</Line>
-        {a.kind === "traced" && <Line>{t("autopsy.goal.traced", { s: Math.round(a.goalS - a.j.culprit.second) })}</Line>}
-        {a.foul && <Line>{t("autopsy.goal.penalty", { clock: clock(a.foul.s) })}</Line>}
+        {/* the score after the goal, as a small scoreboard: each side in its kit colour */}
+        <p className="autopsy-score" aria-label={t("autopsy.goal.score", { home, away, h: a.score[0], a: a.score[1] })}>
+          <span><i aria-hidden style={{ background: lab.clubs[0].kit_primary }} />{home}</span>
+          <b className="tabular-nums">{a.score[0]}<em>–</em>{a.score[1]}</b>
+          <span>{away}<i aria-hidden style={{ background: lab.clubs[1].kit_primary }} /></span>
+        </p>
+        {a.endS < a.goalS
+          ? <Line>{t("autopsy.goal.penalty", { goal: clock(a.goalS), scorer: lab.names[a.scorer] })}</Line>
+          : a.kind === "traced" && <Line>{t("autopsy.goal.traced", { s: Math.round(a.goalS - a.j.culprit.second), count: Math.round(a.goalS - a.j.culprit.second) })}</Line>}
         {expert && a.chance && <Line dim>{`${a.chance.xg.toFixed(2)} xG · ${a.chance.distance_m.toFixed(1)} m`}</Line>}
       </>
     );
@@ -441,18 +509,18 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam,
       <>
         <Kicker>{t("autopsy.move.k")}</Kicker>
         <Title>{t("autopsy.move.title")}</Title>
-        <Line>{t(a.kind === "traced" ? "autopsy.move.body" : a.foul ? "autopsy.move.bodyPenalty" : "autopsy.move.bodyHonest", v)}</Line>
+        <Line>{t(a.endS < a.goalS ? "autopsy.move.bodyPenalty" : a.kind === "traced" ? "autopsy.move.body" : "autopsy.move.bodyHonest", v)}</Line>
       </>
     );
   }
   if (st.beat === "runs" && a.kind === "traced") {
+    // the two pitches stand side by side, or one above the other on a phone
+    const where = stacked ? { first: t("autopsy.runs.top"), second: t("autopsy.runs.bottom") } : { first: t("autopsy.runs.left"), second: t("autopsy.runs.right") };
     return (
       <>
         <Kicker>{t("autopsy.runs.k")}</Kicker>
         <Title>{t("autopsy.runs.title")}</Title>
-        <Line>{a.kind === "traced"
-          ? t(a.j.culprit.kind === "runner" ? "autopsy.runs.bodyLost" : "autopsy.runs.body", { name: surname(lab.names[a.j.culprit.player]), runner: runnerOf(a, a.j.culprit) })
-          : t("autopsy.runs.body", { name: "" })}</Line>
+        <Line>{t(byKind(a.j.culprit, "autopsy.runs.body"), { name: surname(lab.names[a.j.culprit.player]), ...whoOf(a, a.j.culprit), ...where })}</Line>
       </>
     );
   }
@@ -462,7 +530,7 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam,
       <>
         <Kicker>{t("autopsy.fix.k")}</Kicker>
         <Title>{t("autopsy.fix.title")}</Title>
-        <Line>{c.offside ? t("autopsy.fix.body", { ...v, m: v.by }) : t(c.kind === "runner" ? "autopsy.fix.bodyLost" : "autopsy.fix.bodyOpen", v)}</Line>
+        <Line>{c.offside ? t("autopsy.fix.body", { ...v, m: v.by }) : t(c.kind === "line" ? "autopsy.fix.bodyOpen" : byKind(c, "autopsy.fix.body"), v)}</Line>
         <Line dim>{t(byKind(c, "autopsy.verdict.why2Count"), v)}</Line>
       </>
     );
@@ -480,7 +548,7 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam,
     return (
       <>
         <Kicker>{t("autopsy.mistake.k", { n: st.k + 1, of: a.mistakes.length })}</Kicker>
-        <Title>{t(byKind(m.x, "autopsy.mistake.title"), { name: lab.names[m.x.player], m: m.x.behind.toFixed(1), runner: runnerOf(a, m.x) })}</Title>
+        <Title>{t(byKind(m.x, "autopsy.mistake.title"), { name: lab.names[m.x.player], m: m.x.behind.toFixed(1), ...whoOf(a, m.x) })}</Title>
         <Line>{betterLine(a, st.k, t)}</Line>
         {expert && (
           <>
@@ -534,12 +602,13 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, planTeam,
 function Actions({ t, download, openEngine, show, expert }: { t: T; download: () => void; openEngine: () => void; show: boolean; expert: boolean }) {
   return (
     <div className={`mt-4 flex flex-wrap gap-2 transition-opacity duration-500 ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-      {expert && <button type="button" onClick={download} className="rc-press inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#c6ff4d] px-4 text-[13.5px] font-bold text-[#0b1028]">
-        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden><path d="M8 2v8m0 0-3.5-3.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      {expert && <button type="button" onClick={download} className="autopsy-solid rc-press">
         {t("autopsy.verdict.script")}
+        <span aria-hidden><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 3v8m0 0-3.5-3.5M8 11l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
       </button>}
-      <button type="button" onClick={openEngine} className="rc-press min-h-[40px] rounded-full border border-white/25 px-4 text-[13.5px] font-semibold text-chalk">
+      <button type="button" onClick={openEngine} className="autopsy-ghost rc-press">
         {t("autopsy.engine.open")}
+        <span aria-hidden><svg width="12" height="12" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
       </button>
     </div>
   );
@@ -653,15 +722,16 @@ function EngineDiagram({ t, close }: { t: T; close: () => void }) {
     <g key="4"><circle cx="24" cy="22" r="11" fill="none" stroke="currentColor" opacity=".35" strokeWidth="5" /><path d="M24 11a11 11 0 1 1-10.5 14.3" fill="none" stroke="#c6ff4d" strokeWidth="5" /></g>,
   ];
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="engine-h" className="autopsy-fade absolute inset-0 z-20 grid place-items-center bg-[#04060f]/80 p-4 backdrop-blur-sm" onClick={close}>
-      <div className="w-full max-w-[880px] rounded-[20px] border border-[#2a3160] bg-[#070a1d] p-5 sm:p-7" onClick={(e) => e.stopPropagation()}>
+    <div role="dialog" aria-modal="true" aria-labelledby="engine-h" className="autopsy-fade absolute inset-0 z-20 grid place-items-center bg-[#04060f]/75 p-4 backdrop-blur-md" onClick={close}>
+      <div className="autopsy-shell autopsy-card w-full max-w-[900px]" onClick={(e) => e.stopPropagation()}>
+      <div className="autopsy-core p-5 sm:p-7">
         <div className="flex items-center justify-between gap-4">
           <h2 id="engine-h" className="font-display text-[24px] font-black [font-stretch:118%] sm:text-[30px]">{t("autopsy.engine.title")}</h2>
-          <button type="button" autoFocus onClick={close} className="rc-press min-h-[40px] rounded-full border border-white/25 px-4 text-[13.5px] font-semibold">{t("autopsy.engine.close")}</button>
+          <button type="button" autoFocus onClick={close} className="autopsy-ghost rc-press">{t("autopsy.engine.close")}<span aria-hidden><svg width="11" height="11" viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></span></button>
         </div>
         <ol className="mt-5 grid gap-3 sm:grid-cols-5">
           {steps.map(([k, line], i) => (
-            <li key={k} className="flex gap-3 rounded-[14px] border border-[#2a3160] bg-[#04060f]/60 p-3 sm:block">
+            <li key={k} className="flex gap-3 rounded-[16px] bg-white/[0.035] p-3.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)] sm:block">
               <svg width="48" height="44" viewBox="0 0 48 44" aria-hidden className="shrink-0 text-chalk">{icons[i]}</svg>
               <div>
                 <p className="text-[14px] font-bold sm:mt-2">{i + 1} · {k}</p>
@@ -671,6 +741,7 @@ function EngineDiagram({ t, close }: { t: T; close: () => void }) {
           ))}
         </ol>
         <button type="button" onClick={() => go("story")} className="mt-5 text-[14px] font-semibold text-[#c6ff4d] underline underline-offset-4">{t("autopsy.engine.story")}</button>
+      </div>
       </div>
     </div>
   );

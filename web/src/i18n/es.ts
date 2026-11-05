@@ -93,6 +93,8 @@ const es: Dict = {
     PRESS_MISSED: "No presionó",
     MARKING_LOST: "Perdió la marca",
     CROSS_NOT_BLOCKED: "No tapó el centro",
+    COLLISION: "Chocó con un compañero",
+    FOUL_IN_BOX: "Falta en el área",
     duel_lost: "Perdió el duelo",
     late_step: "Subió tarde",
   },
@@ -102,6 +104,8 @@ const es: Dict = {
     PRESS_MISSED: "presiona al poseedor.",
     MARKING_LOST: "se queda pegado a su marca.",
     CROSS_NOT_BLOCKED: "sale a tapar el centro.",
+    COLLISION: "cubre la entrada de su compañero en vez de sumarse.",
+    FOUL_IN_BOX: "se queda entre el rival y la portería sin agarrar.",
     generic: "hace su trabajo.",
   },
   whatif: {

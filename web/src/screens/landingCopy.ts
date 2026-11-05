@@ -52,7 +52,7 @@ const en = {
     storyCta: "See it step by step",
     libraryTitle: "Match library",
     libraryLede: "Meetings of the same two clubs. Pick one to see the whole match.",
-    footer: "Synthetic matches made for the Microsoft × Premier League “Inside the Game” hackathon.",
+    footer: "Chelsea 4–4 Manchester City, 12 November 2023. Player positions are reconstructed from match events and footage, not official tracking.",
   },
   storyx: {
     eyebrow: "How Root Cause thinks",
@@ -142,7 +142,7 @@ const hi: typeof en = {
     storyCta: "कदम दर कदम देखें",
     libraryTitle: "मैच लाइब्रेरी",
     libraryLede: "एक ही दो क्लबों की भिड़ंत। पूरा मैच देखने के लिए एक चुनें।",
-    footer: "Microsoft × Premier League “Inside the Game” हैकथॉन के लिए बनाए गए सिंथेटिक मैच।",
+    footer: "चेल्सी 4–4 मैनचेस्टर सिटी, 12 नवंबर 2023। खिलाड़ियों की पोज़िशन मैच इवेंट्स और फ़ुटेज से दोबारा बनाई गई हैं, आधिकारिक ट्रैकिंग नहीं।",
   },
   storyx: {
     eyebrow: "Root Cause कैसे सोचता है",
@@ -232,7 +232,7 @@ const es: typeof en = {
     storyCta: "Míralo paso a paso",
     libraryTitle: "Biblioteca de partidos",
     libraryLede: "Duelos entre los mismos dos clubes. Elige uno para ver el partido entero.",
-    footer: "Partidos sintéticos creados para el hackathon “Inside the Game” de Microsoft × Premier League.",
+    footer: "Chelsea 4–4 Manchester City, 12 de noviembre de 2023. Las posiciones se reconstruyen a partir de los eventos y las imágenes del partido, no de tracking oficial.",
   },
   storyx: {
     eyebrow: "Cómo piensa Root Cause",

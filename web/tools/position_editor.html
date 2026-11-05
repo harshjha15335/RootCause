@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position editor</title>
+<style>
+  :root { --bg: #0b0f1c; --panel: #141a2c; --line: #2a3350; --ink: #eef0f6; --dim: #9aa3bd; --lime: #c6ff4d; --red: #e05555; --home: #1d3fbf; --away: #8ccaf3; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; letter-spacing: .04em; text-transform: uppercase; }
+  select, button, input { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  button { cursor: pointer; }
+  button.primary { background: var(--lime); color: #0b1028; border-color: var(--lime); font-weight: 700; }
+  button:disabled { opacity: .45; cursor: default; }
+  #status { color: var(--dim); }
+  #status.dirty { color: var(--lime); }
+  /* pitch and clip side by side at the same size, so the two can be compared at a glance */
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 16px; }
+  aside { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1000px) { main, aside { grid-template-columns: 1fr; } }
+  #pitchWrap { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
+  .timeline { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .timeline input[type=range] { flex: 1; padding: 0; }
+  #clock { font-variant-numeric: tabular-nums; min-width: 150px; }
+  #ticks { position: relative; height: 10px; margin: 2px 92px 0 46px; }
+  #ticks i { position: absolute; top: 0; width: 2px; height: 8px; background: var(--dim); }
+  #ticks i.edit { background: var(--lime); height: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 0 0 8px; }
+  #edits { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow: auto; }
+  #edits li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+  #edits li button { padding: 0 8px; }
+  .muted { color: var(--dim); font-size: 13px; }
+  #clipWrap { display: flex; flex-direction: column; gap: 10px; }
+  video { width: 100%; border-radius: 8px; background: #000; }
+  #noClip { flex: 1; min-height: 260px; display: grid; place-items: center; text-align: center; border: 2px dashed var(--line); border-radius: 8px; color: var(--dim); padding: 16px; }
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; margin: 0; }
+  @media (max-width: 1000px) { .controls { grid-template-columns: 1fr; } }
+  .controls div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .controls dt { font-weight: 600; }
+  .controls dd { margin: 0; color: var(--dim); }
+  kbd { font: 12px ui-monospace, monospace; background: #0b0f1c; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .key { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -2px; margin-right: 4px; }
+  #hover { min-height: 20px; }
+  .player { cursor: grab; }
+  .player.drag { cursor: grabbing; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Position editor</h1>
+  <select id="goal" aria-label="Goal"></select>
+  <span id="attack" class="muted"></span>
+  <span style="flex:1"></span>
+  <span id="status">Loading…</span>
+  <button id="zoom" aria-pressed="false" title="Shortcut: Z">Zoom to the ball</button>
+  <button id="undo" disabled title="Shortcut: Ctrl+Z">Undo</button>
+  <button id="save" class="primary" disabled>Save</button>
+</header>
+<main>
+  <section id="pitchWrap">
+    <svg id="pitch" viewBox="-4 -4 113 76" aria-label="Pitch"></svg>
+    <div class="timeline">
+      <button id="prev" aria-label="Previous second">◀</button>
+      <input id="t" type="range" step="1" aria-label="Second">
+      <button id="next" aria-label="Next second">▶</button>
+      <span id="clock"></span>
+    </div>
+    <div id="ticks"></div>
+    <div id="hover" class="muted"></div>
+  </section>
+  <section id="clipWrap" class="card">
+    <h2 style="margin:0">Clip <span style="text-transform:none; letter-spacing:0">(stays on this computer)</span></h2>
+    <div class="row">
+      <input id="clip" type="file" accept="video/*" aria-label="Open the goal's clip">
+      <label for="offset" class="muted">Clip second = match second −</label>
+      <input id="offset" type="number" step="0.25" style="width:100px">
+      <button id="fromClip" disabled>Pitch to this clip moment</button>
+    </div>
+    <div id="noClip">Open the goal's clip to see it here, beside the pitch.<br>It jumps to the same moment as the pitch.</div>
+    <video id="video" controls muted hidden></video>
+  </section>
+  <aside>
+    <div class="card">
+      <h2>Controls</h2>
+      <dl class="controls">
+        <div><dt>Drag a player</dt><dd>Moves him to where the clip has him, at this second. He gets a lime ring: your edit.</dd></div>
+        <div><dt>Drag the ball</dt><dd>Same, for the ball.</dd></div>
+        <div><dt>Slider, <kbd>◀</kbd> <kbd>▶</kbd>, <kbd>←</kbd> <kbd>→</kbd></dt><dd>Go to another second. The clip follows.</dd></div>
+        <div><dt>Zoom, <kbd>Z</kbd></dt><dd>Whole pitch → 2× → 4× around the ball. Use 4× for players standing close together.</dd></div>
+        <div><dt>Right-click a player</dt><dd>Throws away your edit for him at this second; he goes back to where he was.</dd></div>
+        <div><dt>Undo, <kbd>Ctrl</kbd>+<kbd>Z</kbd></dt><dd>Takes back your last change.</dd></div>
+        <div><dt>Save, <kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd>Keeps your edits. Then ask Claude to rebuild the site from them.</dd></div>
+        <div><dt>Your edits list</dt><dd>Click a time to go there; × deletes that edit.</dd></div>
+        <div><dt>Choose File</dt><dd>Opens the goal's clip beside the pitch. Nothing is uploaded.</dd></div>
+        <div><dt>Offset box</dt><dd>Lines the clip up with the pitch. If they don't match, change it until they do.</dd></div>
+        <div><dt>Pitch to this clip moment</dt><dd>Pause the clip anywhere, press this: the pitch jumps to that second.</dd></div>
+        <div><dt>Rings</dt><dd><span class="key" style="border:2px solid #fff"></span>white: measured from the clip · <span class="key" style="border:2px solid var(--lime)"></span>lime: your edit · none: the model's guess. The faint dot is where he was a second before.</dd></div>
+      </dl>
+    </div>
+    <div class="card">
+      <h2>Your edits</h2>
+      <ul id="edits"></ul>
+      <p id="noEdits" class="muted" style="margin:0">None yet.</p>
+    </div>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const svg = $("pitch"), NS = "http://www.w3.org/2000/svg";
+let S = null, s = 0, edits = { players: {}, ball: {} }, history = [], dirty = false;
+
+const el = (tag, attrs = {}, parent = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parent.appendChild(e);
+  return e;
+};
+const clock = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+const r1 = (v) => Math.round(v * 10) / 10;
+
+function drawPitch() {
+  svg.innerHTML = "";
+  for (let i = 0; i < 10; i++) el("rect", { x: i * 10.5, y: 0, width: 10.5, height: 68, fill: i % 2 ? "#1f5f33" : "#236b39" });
+  const L = { fill: "none", stroke: "rgba(255,255,255,.85)", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke" };
+  el("rect", { x: 0, y: 0, width: 105, height: 68, ...L });
+  el("line", { x1: 52.5, y1: 0, x2: 52.5, y2: 68, ...L });
+  el("circle", { cx: 52.5, cy: 34, r: 9.15, ...L });
+  for (const [x0, d] of [[0, 1], [105, -1]]) {
+    el("rect", { x: d > 0 ? 0 : 105 - 16.5, y: 13.84, width: 16.5, height: 40.32, ...L });
+    el("rect", { x: d > 0 ? 0 : 105 - 5.5, y: 24.84, width: 5.5, height: 18.32, ...L });
+    el("rect", { x: d > 0 ? -2 : 105, y: 30.34, width: 2, height: 7.32, ...L });
+    el("circle", { cx: x0 + d * 11, cy: 34, r: 0.3, fill: "#fff" });
+    const a = Math.acos(5.5 / 9.15);
+    const p = (t) => [x0 + d * (11 + 9.15 * Math.cos(t)), 34 + 9.15 * Math.sin(t)];
+    const [ax, ay] = p(-a), [bx, by] = p(a);
+    el("path", { d: `M${ax},${ay} A9.15,9.15 0 0 ${d > 0 ? 1 : 0} ${bx},${by}`, ...L });
+  }
+  el("text", { x: 52.5, y: 71.6, "text-anchor": "middle", fill: "#9aa3bd", "font-size": 2.4 }).textContent =
+    `${S.teams[S.attack]} attack →`;
+}
+
+const pidAt = (i) => S.players[i].pid;
+function posOf(i, sec) {
+  const pid = pidAt(i);
+  return edits.players[pid]?.[sec] ?? S.frames[sec].pos[i];
+}
+const ballAt = (sec) => edits.ball[sec] ?? S.frames[sec].ball;
+
+let layer = null;
+function render() {
+  layer?.remove();
+  layer = el("g");
+  const k = 1 / ZOOMS[zoom]; // markers keep their size on screen, so a zoom pulls close players apart
+  const prev = s > S.from ? s - 1 : null;
+  // last second, faint: where each came from
+  if (prev != null) for (let i = 0; i < 22; i++) {
+    const [x0, y0] = posOf(i, prev), [x1, y1] = posOf(i, s);
+    el("line", { x1: x0, y1: y0, x2: x1, y2: y1, stroke: "rgba(255,255,255,.25)", "stroke-width": 0.25 }, layer);
+    el("circle", { cx: x0, cy: y0, r: 0.45, fill: "rgba(255,255,255,.3)" }, layer);
+  }
+  for (let i = 0; i < 22; i++) {
+    const p = S.players[i], [x, y] = posOf(i, s);
+    const edited = edits.players[p.pid]?.[s] != null, measured = S.keys[p.pid]?.[s] != null;
+    const g = el("g", { class: "player", transform: `translate(${x},${y})`, "data-i": i }, layer);
+    if (edited || measured) el("circle", { r: 1.75 * k, fill: "none", stroke: edited ? "#c6ff4d" : "#fff", "stroke-width": 0.35 * k }, g);
+    el("circle", { r: 1.3 * k, fill: p.team ? "#8ccaf3" : "#1d3fbf", stroke: "#0b0f1c", "stroke-width": 0.2 * k }, g);
+    el("text", { y: 0.55 * k, "text-anchor": "middle", "font-size": 1.5 * k, "font-weight": 700, fill: p.team ? "#0b1028" : "#fff", "pointer-events": "none" }, g).textContent = p.num;
+    g.addEventListener("pointerdown", (e) => startDrag(e, g, { i }));
+    g.addEventListener("contextmenu", (e) => { e.preventDefault(); clearEdit({ i }); });
+    g.addEventListener("pointerenter", () => ($("hover").textContent = `#${p.num} ${p.name} · ${x.toFixed(1)}, ${y.toFixed(1)}${edited ? " · your edit" : measured ? " · measured" : ""}`));
+  }
+  const [bx, by] = ballAt(s);
+  const bg = el("g", { class: "player", transform: `translate(${bx},${by})` }, layer);
+  if (edits.ball[s] != null) el("circle", { r: 1.2 * k, fill: "none", stroke: "#c6ff4d", "stroke-width": 0.3 * k }, bg);
+  el("circle", { r: 0.75 * k, fill: "#fff", stroke: "#111", "stroke-width": 0.2 * k }, bg);
+  bg.addEventListener("pointerdown", (e) => startDrag(e, bg, { ball: true }));
+  bg.addEventListener("contextmenu", (e) => { e.preventDefault(); clearEdit({ ball: true }); });
+  bg.addEventListener("pointerenter", () => ($("hover").textContent = `Ball · ${bx.toFixed(1)}, ${by.toFixed(1)}`));
+  renderSide();
+}
+
+function toPitch(e) {
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+  return [r1(Math.min(107, Math.max(-2, q.x))), r1(Math.min(70, Math.max(-2, q.y)))];
+}
+function startDrag(e, g, who) {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  g.classList.add("drag");
+  g.setPointerCapture(e.pointerId);
+  let at = null;
+  const move = (ev) => { at = toPitch(ev); g.setAttribute("transform", `translate(${at[0]},${at[1]})`); };
+  const up = () => {
+    g.removeEventListener("pointermove", move);
+    g.removeEventListener("pointerup", up);
+    g.classList.remove("drag");
+    if (at) setEdit(who, at);
+  };
+  g.addEventListener("pointermove", move);
+  g.addEventListener("pointerup", up);
+}
+
+const slot = (who) => (who.ball ? edits.ball : (edits.players[pidAt(who.i)] ??= {}));
+function setEdit(who, xy, sec = s, record = true) {
+  const box = slot(who);
+  if (record) history.push({ who, sec, before: box[sec] ?? null });
+  if (xy) box[sec] = xy; else delete box[sec];
+  if (!who.ball && !Object.keys(box).length) delete edits.players[pidAt(who.i)];
+  dirty = true;
+  render();
+}
+const clearEdit = (who, sec = s) => { if (slot(who)[sec] != null) setEdit(who, null, sec); };
+
+function renderSide() {
+  const list = $("edits");
+  list.innerHTML = "";
+  const rows = [];
+  for (const [pid, keys] of Object.entries(edits.players)) {
+    const i = S.players.findIndex((p) => p.pid === pid);
+    for (const sec of Object.keys(keys)) rows.push({ sec: +sec, who: { i }, text: `#${S.players[i].num} ${S.players[i].name.split(" ").pop()}` });
+  }
+  for (const sec of Object.keys(edits.ball)) rows.push({ sec: +sec, who: { ball: true }, text: "Ball" });
+  rows.sort((a, b) => a.sec - b.sec || a.text.localeCompare(b.text));
+  for (const r of rows) {
+    const li = document.createElement("li");
+    const go = document.createElement("a");
+    go.href = "#"; go.style.color = "inherit";
+    go.textContent = `${clock(r.sec)} · ${r.text}`;
+    go.onclick = (e) => { e.preventDefault(); setSecond(r.sec); };
+    const x = document.createElement("button");
+    x.textContent = "×"; x.title = "Remove this edit";
+    x.onclick = () => setEdit(r.who, null, r.sec);
+    li.append(go, x);
+    list.appendChild(li);
+  }
+  $("noEdits").hidden = rows.length > 0;
+  $("undo").disabled = !history.length;
+  $("save").disabled = !dirty;
+  $("status").textContent = dirty ? "Unsaved changes" : (rows.length ? "Saved" : "No edits");
+  $("status").className = dirty ? "dirty" : "";
+  // ticks: where the clip was measured (white) and where you edited (lime)
+  const ticks = $("ticks");
+  ticks.innerHTML = "";
+  const span = S.to - S.from || 1;
+  const measured = new Set(Object.values(S.keys).flatMap((k) => Object.keys(k).map(Number)));
+  const mine = new Set(rows.map((r) => r.sec));
+  for (const sec of new Set([...measured, ...mine])) {
+    if (sec < S.from || sec > S.to) continue;
+    const i = document.createElement("i");
+    i.style.left = `${((sec - S.from) / span) * 100}%`;
+    if (mine.has(sec)) i.className = "edit";
+    ticks.appendChild(i);
+  }
+}
+
+// zoomed 2× or 4× around the ball, so close players can be told apart
+const ZOOMS = [1, 2, 4];
+let zoom = 0;
+function frame() {
+  if (!zoom) return svg.setAttribute("viewBox", "-4 -4 113 76");
+  const w = 113 / ZOOMS[zoom], h = 76 / ZOOMS[zoom], [bx, by] = ballAt(s);
+  const x = Math.min(109 - w, Math.max(-4, bx - w / 2)), y = Math.min(72 - h, Math.max(-4, by - h / 2));
+  svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+}
+
+function setSecond(sec) {
+  s = Math.max(S.from, Math.min(S.to, sec));
+  $("t").value = s;
+  const off = parseFloat($("offset").value);
+  $("clock").textContent = `${clock(s)}  (${s}s)` + (Number.isFinite(off) ? ` · clip ${(s - off).toFixed(2)}s` : "");
+  const v = $("video");
+  if (!v.hidden && Number.isFinite(off) && s - off >= 0) v.currentTime = s - off;
+  frame();
+  render();
+}
+
+async function load(goal) {
+  if (dirty && !confirm("Discard unsaved edits?")) { $("goal").value = S.goal; return; }
+  S = await (await fetch(`/api/state?goal=${encodeURIComponent(goal)}`)).json();
+  edits = { players: S.edits.players ?? {}, ball: S.edits.ball ?? {} };
+  history = []; dirty = false;
+  $("goal").innerHTML = S.goals.map((g) => `<option value="${g.id}">${g.label}</option>`).join("");
+  $("goal").value = S.goal;
+  $("attack").textContent = `Positions in ${S.teams[S.attack]}'s attacking-right frame`;
+  $("offset").value = S.clip_offset ?? "";
+  $("t").min = S.from; $("t").max = S.to;
+  drawPitch();
+  setSecond(Math.max(...Object.values(S.keys).flatMap((k) => Object.keys(k).map(Number)), S.from) || S.to);
+}
+
+async function save() {
+  const off = parseFloat($("offset").value);
+  const body = { players: edits.players, ball: edits.ball, ...(Number.isFinite(off) ? { clip_offset: off } : {}) };
+  const r = await fetch(`/api/save?goal=${encodeURIComponent(S.goal)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) { $("status").textContent = "Save failed"; return; }
+  dirty = false;
+  renderSide();
+  $("status").textContent = "Saved. Ask Claude to rebuild.";
+  $("status").title = (await r.json()).saved;
+}
+
+$("goal").onchange = (e) => load(e.target.value);
+$("t").oninput = (e) => setSecond(+e.target.value);
+$("prev").onclick = () => setSecond(s - 1);
+$("next").onclick = () => setSecond(s + 1);
+$("save").onclick = save;
+$("fromClip").onclick = () => {
+  const off = parseFloat($("offset").value);
+  if (Number.isFinite(off)) setSecond(Math.round($("video").currentTime + off));
+};
+$("zoom").onclick = () => {
+  zoom = (zoom + 1) % ZOOMS.length;
+  $("zoom").setAttribute("aria-pressed", zoom > 0);
+  $("zoom").textContent = ["Zoom to the ball", "Zoom 4×", "Whole pitch"][zoom];
+  frame();
+  render();
+};
+$("undo").onclick = () => {
+  const h = history.pop();
+  if (!h) return;
+  setEdit(h.who, h.before, h.sec, false);
+  if (h.sec !== s) setSecond(h.sec);
+};
+$("offset").oninput = () => { dirty = true; setSecond(s); };
+$("clip").onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const v = $("video");
+  v.src = URL.createObjectURL(f);
+  v.hidden = false;
+  $("noClip").hidden = true;
+  $("fromClip").disabled = false;
+  v.onloadedmetadata = () => setSecond(s);
+};
+addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" && e.target.type !== "range") return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); setSecond(s - 1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); setSecond(s + 1); }
+  if (e.key === "z" && !e.ctrlKey && !e.metaKey) $("zoom").click();
+  if ((e.ctrlKey || e.metaKey) && e.key === "z") { e.preventDefault(); $("undo").click(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); if (dirty) save(); }
+});
+addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+load(new URLSearchParams(location.search).get("goal") ?? "");
+</script>
+</body>
+</html>

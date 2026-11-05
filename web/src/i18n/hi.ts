@@ -93,6 +93,8 @@ const hi: Dict = {
     PRESS_MISSED: "प्रेस नहीं किया",
     MARKING_LOST: "रनर छूट गया",
     CROSS_NOT_BLOCKED: "क्रॉस नहीं रोका",
+    COLLISION: "साथी से टकराए",
+    FOUL_IN_BOX: "बॉक्स में फ़ाउल",
     duel_lost: "मुकाबला हारा",
     late_step: "देर से आगे बढ़ा",
   },
@@ -102,6 +104,8 @@ const hi: Dict = {
     PRESS_MISSED: "गेंद वाले खिलाड़ी पर दबाव डालता है।",
     MARKING_LOST: "रनर के साथ चिपका रहता है।",
     CROSS_NOT_BLOCKED: "क्रॉस करने वाले को रोकता है।",
+    COLLISION: "साथी के चैलेंज में शामिल होने की बजाय कवर करता है।",
+    FOUL_IN_BOX: "बिना पकड़े विरोधी और गोल के बीच रहता है।",
     generic: "अपना काम करता है।",
   },
   whatif: {

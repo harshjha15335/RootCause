@@ -9,7 +9,7 @@
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "sentences": [
         {
-          "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 6.8 मीटर दूर थे।",
+          "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Dias Gallagher से 6.8 मीटर दूर थे।",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
@@ -54,7 +54,7 @@
       "start_second": 4401,
       "end_second": 4401,
       "caption": {
-        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 6.8 मीटर दूर थे।",
+        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Dias Gallagher से 6.8 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -72,7 +72,7 @@
         "kind": "root"
       },
       {
-        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 6.8 मीटर दूर थे।",
+        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Dias Gallagher से 6.8 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -102,7 +102,7 @@
         "kind": "root"
       },
       {
-        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 6.8 मीटर दूर थे।",
+        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Dias Gallagher से 6.8 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -139,7 +139,7 @@
         "kind": "root"
       },
       {
-        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 6.8 मीटर दूर थे।",
+        "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Dias Gallagher से 6.8 मीटर दूर थे।",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
@@ -160,7 +160,7 @@
       "player_id": "A3",
       "second": 4401,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Diales was 6.8 m off Gallavan at 73:21. (metres from runner: 6.8)",
+      "description": "Lost his runner: Dias was 6.8 m off Gallagher at 73:21. (metres from runner: 6.8)",
       "blame_percent": 100.0,
       "baseline_goals": 126,
       "fixed_goals": 30,
@@ -172,7 +172,7 @@
   "mode": "analyst",
   "lang": "hi",
   "requested_lang": "hi",
-  "text": "मूल कारण A3 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g6-l1]\nA3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 6.8 मीटर दूर थे। [wlb-msb-2023-11-12-g6-l1]\nA3: (खिलाड़ी से मीटर: 6.8) [wlb-msb-2023-11-12-g6-l1]\nइंजन ने 100% दोष A3 को दिया। [wlb-msb-2023-11-12-g6-l1]\nइस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 126/200 से घटकर 30/200 हो गए। [wlb-msb-2023-11-12-g6-l1]",
+  "text": "मूल कारण A3 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g6-l1]\nA3: अपने खिलाड़ी को छोड़ा: 73:21 पर Dias Gallagher से 6.8 मीटर दूर थे। [wlb-msb-2023-11-12-g6-l1]\nA3: (खिलाड़ी से मीटर: 6.8) [wlb-msb-2023-11-12-g6-l1]\nइंजन ने 100% दोष A3 को दिया। [wlb-msb-2023-11-12-g6-l1]\nइस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 126/200 से घटकर 30/200 हो गए। [wlb-msb-2023-11-12-g6-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -184,7 +184,7 @@
       "kind": "root"
     },
     {
-      "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Diales Gallavan से 6.8 मीटर दूर थे।",
+      "text": "A3: अपने खिलाड़ी को छोड़ा: 73:21 पर Dias Gallagher से 6.8 मीटर दूर थे।",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],

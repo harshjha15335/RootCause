@@ -64,6 +64,12 @@ describe("Goal Autopsy", () => {
         if (c.kind === "line") {
           // up the pitch from where he stood (he was too deep)
           expect(m.ghost[0]).toBeLessThan(m.real[0] - 1);
+        } else if (c.kind === "foul" || c.kind === "collision") {
+          // the fixed spot comes from the recorded fixed replay: goal-side of the man he fouled or
+          // challenged (the defenders defend x = 105), never on top of him
+          const r = a.frame(c.second).pos[c.runner!];
+          expect(m.ghost[0]).toBeGreaterThan(r[0]);
+          expect(Math.hypot(m.ghost[0] - r[0], m.ghost[1] - r[1])).toBeLessThan(c.kind === "foul" ? 2.5 : 6);
         } else {
           // tight on the runner he lost, goal-side of him
           const r = a.frame(c.second).pos[c.runner!];
@@ -152,9 +158,9 @@ describe("Goal Autopsy", () => {
       expect(direct?.s).toBe(validTraces[0].goal.second);
 
       // Untraced goal navigation resolves cleanly to honest autopsy
-      const goal1 = goals.find((g) => g.id === "wlb-msb-2023-11-12-s1444");
-      expect(goal1).toBeDefined();
-      expect(goal1?.traced).toBe(false);
+      const corner = goals.find((g) => g.id === "wlb-msb-2023-11-12-s1704");
+      expect(corner).toBeDefined();
+      expect(corner?.traced).toBe(false);
 
       // Nonexistent goal
       const missing = goals.find((g) => g.id === "nonexistent-goal-999");

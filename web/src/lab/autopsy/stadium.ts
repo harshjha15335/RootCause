@@ -10,8 +10,10 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { formationGroups, type Autopsy, type Pt, type Snap, type Suspect, type Traced } from "./model";
-import { feet } from "../feet";
+import { ballPath, onFoot, type BallPath } from "./ball";
+import { buildArena } from "./arena";
 import { goalType, teamMotion } from "./motion";
+import { airborne } from "./possession";
 
 /**
  * The Goal Autopsy's 3D stage: a floodlit night stadium where one goal is taken apart, the way
@@ -35,6 +37,8 @@ export type StageOpts = {
   onHover: (html: string | null, x: number, y: number) => void;
   /** screenshots: hold the picture at the given moment */
   still?: boolean;
+  /** screenshots: hold the camera move into the step `t` (0 to 1) of the way from step `from` */
+  mid?: { from: number; t: number };
 };
 export type AutopsyStage = {
   show(step: number, t?: number): void;
@@ -96,7 +100,7 @@ export const shownOf = (a: Traced) => [a.j.culprit, ...a.j.suspects.filter((x) =
 /** the suspects the trial counts: everyone with a recorded fixed run, culprit first */
 export const trialRows = (a: Traced) => [a.j.culprit, ...a.j.suspects.filter((x) => x !== a.j.culprit)].filter((x) => x.frames.length);
 const runsFrom = (a: Traced) => Math.min(...shownOf(a).map((x) => x.start)) - 4;
-const runsDur = (a: Traced) => (a.goalS + 2 - runsFrom(a)) / 0.9 + 2.5;
+const runsDur = (a: Traced) => (a.endS + 2 - runsFrom(a)) / 0.9 + 2.5;
 const fixSpan = (x: Suspect) => ({ from: x.start - 3, to: x.end + 3 });
 const fixDur = (x: Suspect) => { const f = fixSpan(x); return (f.to - f.from) / 0.8 + 1.5; };
 export const MISTAKE = { lead: 2.5, dur: 9 };
@@ -163,9 +167,78 @@ function pitchTexture() {
   return texture(c);
 }
 
+/** the ball's skin: hi-vis orange with two white swooshes, so it reads on the grass and its roll shows */
+const BALL = new THREE.Color("#ff8a1f");
+function ballTexture() {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 128;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#ff8a1f";
+  g.fillRect(0, 0, 256, 128);
+  g.strokeStyle = "#fff4e6";
+  g.lineCap = "round";
+  g.lineWidth = 12;
+  for (const [phase, y0] of [[0, 44], [Math.PI, 84]] as const) {
+    g.beginPath();
+    for (let x = -8; x <= 264; x += 4) {
+      const y = y0 + Math.sin((x / 256) * Math.PI * 4 + phase) * 15;
+      if (x < 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  return texture(c);
+}
+/** a soft round glow: white at the centre, gone at the edge */
+function glowTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d")!, grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, "rgba(255,255,255,1)");
+  grd.addColorStop(0.3, "rgba(255,255,255,.45)");
+  grd.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 64, 64);
+  return texture(c);
+}
+/** one cell of goal net, tiled: a white line along two edges of a dark square (used as alpha) */
+function netTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 32;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#000";
+  g.fillRect(0, 0, 32, 32);
+  g.fillStyle = "#fff";
+  g.fillRect(0, 0, 32, 3);
+  g.fillRect(0, 0, 3, 32);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+/** the net behind a goal mouth 7.32 m wide and 2.44 m high: a roof 1 m deep, a back sloping to the
+ * grass 2 m behind the line, and two sides. +x runs from the goal line into the net. */
+function netGeometry() {
+  const W = 3.66, H = 2.44, TOP = 1, BACK = 2, CELL = 0.24;
+  const pos: number[] = [], uv: number[] = [];
+  const quad = (q: number[][], t: number[][]) => {
+    for (const k of [0, 1, 2, 0, 2, 3]) { pos.push(...q[k]); uv.push(t[k][0] / CELL, t[k][1] / CELL); }
+  };
+  const slope = Math.hypot(BACK - TOP, H);
+  quad([[0, H, -W], [TOP, H, -W], [TOP, H, W], [0, H, W]], [[-W, 0], [-W, TOP], [W, TOP], [W, 0]]);
+  quad([[TOP, H, -W], [BACK, 0, -W], [BACK, 0, W], [TOP, H, W]], [[-W, 0], [-W, slope], [W, slope], [W, 0]]);
+  for (const z of [-W, W]) quad([[0, 0, z], [0, H, z], [TOP, H, z], [BACK, 0, z]], [[0, 0], [0, H], [TOP, H], [BACK, 0]]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  return g;
+}
+
 type LabelOpts = { color?: string; bg?: string | null; size?: number; h?: number; weight?: number; font?: string };
 function label(text: string, o: LabelOpts = {}) {
-  const { color = "#f4f1e8", bg = "rgba(6,8,18,.86)", size = 40, h = 2.6, weight = 700, font = "Hanken Grotesk" } = o;
+  const { color = "#f4f1e8", bg = "rgba(6,8,18,.86)", h = 2.6, weight = 700, font = "Hanken Grotesk" } = o;
+  // drawn at twice the asked size: a tag on a close-up or a zoomed-in camera stays crisp
+  const size = (o.size ?? 40) * 2;
   const c = document.createElement("canvas"), g = c.getContext("2d")!;
   const f = `${weight} ${size}px "${font}", system-ui, sans-serif`;
   g.font = f;
@@ -177,11 +250,13 @@ function label(text: string, o: LabelOpts = {}) {
   g.fillStyle = color;
   g.textBaseline = "middle";
   g.fillText(text, size / 2, c.height / 2 + 1);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture(c), depthTest: false, transparent: true, toneMapped: false }));
+  // no fog: a label reads in its own colours however far the camera stands
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture(c), depthTest: false, transparent: true, toneMapped: false, fog: false }));
   s.scale.set((h * w) / c.height, h, 1);
   s.renderOrder = 30;
   s.layers.set(1);
   s.userData.text = text;
+  s.userData.base = s.scale.clone();
   return s;
 }
 function relabel(s: THREE.Sprite, text: string, o: LabelOpts) {
@@ -191,20 +266,30 @@ function relabel(s: THREE.Sprite, text: string, o: LabelOpts) {
   s.material.map = n.material.map;
   n.material.dispose();
   s.scale.copy(n.scale);
+  s.userData.base = n.scale.clone();
   s.userData.text = text;
 }
+// a close-up shows the pitch twice as large: its labels are drawn at this share of their size
+const CLOSE_LABEL = 0.55;
+const sized = (s: THREE.Sprite, k: number) => s.scale.copy(s.userData.base).multiplyScalar(k);
 function title(text: string, sub: string, color = "#f4f1e8") {
   const c = document.createElement("canvas"), g = c.getContext("2d")!;
   c.width = 1600;
   c.height = 300;
   g.textAlign = "center";
-  g.font = `900 112px "Anybody", "Arial Narrow", sans-serif`;
+  // long captions ("Cucurella kept his hands off") shrink to fit the canvas instead of running off it
+  const fit = (s: string, weight: number, px: number, face: string) => {
+    g.font = `${weight} ${px}px ${face}`;
+    const w = g.measureText(s).width;
+    if (w > 1520) g.font = `${weight} ${Math.floor((px * 1520) / w)}px ${face}`;
+  };
+  fit(text, 900, 112, `"Anybody", "Arial Narrow", sans-serif`);
   g.fillStyle = color;
   g.fillText(text, 800, 132);
-  g.font = `600 50px "Hanken Grotesk", system-ui, sans-serif`;
+  fit(sub.toUpperCase(), 600, 50, `"Hanken Grotesk", system-ui, sans-serif`);
   g.fillStyle = "rgba(233,196,106,.9)";
   g.fillText(sub.toUpperCase(), 800, 232);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture(c), transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture(c), transparent: true, depthWrite: false, depthTest: false, toneMapped: false, fog: false }));
   s.scale.set(88, 16.5, 1);
   s.renderOrder = 25;
   s.layers.set(1);
@@ -295,53 +380,49 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // the bowl: a dark stepped stand with a crowd of tiny lights in it
-  const bowl = new THREE.Group();
-  scene.add(bowl);
-  {
-    const prof: THREE.Vector2[] = [];
-    for (let k = 0; k <= 12; k++) { const r = 1 + k * 0.035, y = k * 2.6; prof.push(new THREE.Vector2(r, y), new THREE.Vector2(r + 0.035, y)); }
-    const shell = new THREE.Mesh(new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(p.x * 66, p.y)), 96), new THREE.MeshStandardMaterial({ color: 0x141b2c, roughness: 0.9, side: THREE.DoubleSide, transparent: true }));
-    shell.scale.set(1.12, 1, 0.78);
-    bowl.add(shell);
-    const n = opts.phone ? 4000 : 9000, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
-    const tones = [new THREE.Color("#fff3d8"), new THREE.Color("#c9d4ff"), kit(0).lerp(new THREE.Color("#ffffff"), 0.4), kit(1).lerp(new THREE.Color("#ffffff"), 0.35)];
-    for (let i = 0; i < n; i++) {
-      const k = Math.floor(Math.random() * 12), a = Math.random() * Math.PI * 2, r = 66 * (1 + k * 0.035 + 0.02);
-      pos.set([Math.cos(a) * r * 1.12, k * 2.6 + 1.1, Math.sin(a) * r * 0.78], i * 3);
-      const tone = tones[Math.random() < 0.6 ? (Math.cos(a) < 0 ? 2 : 3) : Math.random() < 0.5 ? 0 : 1];
-      const b = 0.25 + Math.random() * 0.55;
-      col.set([tone.r * b, tone.g * b, tone.b * b], i * 3);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-    bowl.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.9, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
-  }
-  const towers = [[-70, -48], [70, -48], [-70, 48], [70, 48]].map(([x, z]) => {
-    const head = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 1.2), new THREE.MeshBasicMaterial({ color: 0xfff4d6 }));
-    head.position.set(x, 34, z);
-    head.lookAt(0, 0, 0);
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.8, 34, 8), new THREE.MeshStandardMaterial({ color: 0x33415b, roughness: 0.6, metalness: 0.4 }));
-    pole.position.set(x, 17, z);
-    const beamGeo = new THREE.ConeGeometry(30, 92, 40, 1, true);
-    beamGeo.translate(0, -46, 0);
-    const beam = new THREE.Mesh(beamGeo, new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { o: { value: 0 } },
-      vertexShader: "varying float vY; void main(){ vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
-      fragmentShader: "uniform float o; varying float vY; void main(){ float a = smoothstep(-92., 0., vY); gl_FragColor = vec4(vec3(1., .95, .84) * a * a * .05 * o, 1.); }",
-    }));
-    beam.position.copy(head.position);
-    // ConeGeometry extends along local -Y. Align that axis with the pitch rather
-    // than rotating a +Z lookAt in the opposite direction.
-    beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-x, -34, -z).normalize());
-    const spot = new THREE.SpotLight(0xfff0d4, 0, 0, 0.42, 0.85, 0);
-    spot.position.copy(head.position);
-    scene.add(head, pole, beam, spot, spot.target);
-    return { head, pole, beam, spot };
+  // the stadium: two tiers of seats with a crowd in them, a roof whose leading edge carries the
+  // floodlight banks, LED boards round the pitch (arena.ts)
+  const arena = buildArena({
+    phone: opts.phone, pr: opts.dpr, home: kit(0), away: kit(1),
+    logoFont: `"Anybody", "Arial Narrow", sans-serif`, boardFont: `"Hanken Grotesk", system-ui, sans-serif`,
+    screen: { score: `${lab.short[0]} ${a.score[0]}–${a.score[1]} ${lab.short[1]}`, line: `${clock(a.goalS)} · ${sur(a.scorer)}` },
   });
-  // verdict light: a real spotlight that finds the culprit
-  const verdictLight = new THREE.SpotLight(0xfff0c0, 0, 0, 0.09, 0.6, 0);
+  scene.add(arena.group);
+  // where the stadium steps away, for the side-by-side pitches: a dark studio floor, a soft pool of
+  // light under them and a fine grid that fades out with it
+  const studio = (() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 1024;
+    const g = c.getContext("2d")!;
+    g.strokeStyle = "rgba(150,168,255,0.1)";
+    g.lineWidth = 1.2;
+    for (let k = 0; k <= 1024; k += 24) {
+      g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 1024); g.stroke();
+      g.beginPath(); g.moveTo(0, k); g.lineTo(1024, k); g.stroke();
+    }
+    const fall = g.createRadialGradient(512, 512, 0, 512, 512, 512);
+    fall.addColorStop(0, "rgba(0,0,0,1)");
+    fall.addColorStop(0.6, "rgba(0,0,0,.35)");
+    fall.addColorStop(1, "rgba(0,0,0,0)");
+    g.globalCompositeOperation = "destination-in";
+    g.fillStyle = fall;
+    g.fillRect(0, 0, 1024, 1024);
+    const pool = g.createRadialGradient(512, 512, 0, 512, 512, 512);
+    pool.addColorStop(0, "rgba(46,60,130,0.5)");
+    pool.addColorStop(0.5, "rgba(20,26,64,0.35)");
+    pool.addColorStop(1, "rgba(4,6,15,0)");
+    g.globalCompositeOperation = "destination-over";
+    g.fillStyle = pool;
+    g.fillRect(0, 0, 1024, 1024);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(560, 400).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: texture(c), transparent: true, depthWrite: false, opacity: 0, fog: false }));
+    m.position.y = -0.3;
+    // under everything that fades: the stadium's apron, then the pitches
+    m.renderOrder = -30;
+    scene.add(m);
+    return m;
+  })();
+  // verdict light: a real spotlight from the nearest floodlight bank that finds the culprit
+  const verdictLight = new THREE.SpotLight(0xfff0c0, 0, 0, 0.11, 0.6, 0);
   verdictLight.position.set(0, 80, 0);
   verdictLight.castShadow = true;
   verdictLight.shadow.mapSize.set(1024, 1024);
@@ -352,9 +433,14 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const disc = new THREE.LatheGeometry([[0, 0], [0.95, 0], [1.05, 0.08], [1.05, 0.34], [0.92, 0.46], [0, 0.48]].map(([x, y]) => new THREE.Vector2(x, y)), 40);
   const band = new THREE.TorusGeometry(1.02, 0.07, 10, 48).rotateX(Math.PI / 2).translate(0, 0.36, 0);
   const halo = new THREE.RingGeometry(1.25, 1.7, 48).rotateX(-Math.PI / 2);
-  const ballGeo = new THREE.SphereGeometry(0.62, 24, 16);
+  const ballGeo = new THREE.SphereGeometry(0.7, 32, 20);
+  const ballSkin = ballTexture(), glowTex = glowTexture(), netTex = netTexture(), netGeo = netGeometry();
+  const postGeo = new THREE.CylinderGeometry(0.07, 0.07, 2.5, 16);
+  const barGeo = new THREE.CylinderGeometry(0.07, 0.07, 7.6, 16).rotateX(Math.PI / 2);
+  const flagPole = new THREE.CylinderGeometry(0.035, 0.035, 1.7, 8);
+  const flagCloth = new THREE.PlaneGeometry(0.55, 0.38).translate(0.29, 0, 0);
   type Piece = { t: THREE.Group; body: THREE.Mesh<THREE.LatheGeometry, THREE.MeshPhysicalMaterial>; ring: THREE.Mesh<THREE.TorusGeometry, THREE.MeshStandardMaterial>; halo: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>; num: THREE.Sprite; col: THREE.Color };
-  type Universe = { g: THREE.Group; pieces: Piece[]; ball: THREE.Mesh; trail: Line2; head: THREE.Sprite; line: Line2; pitch: THREE.Mesh; rim: THREE.LineLoop; verdict: THREE.Sprite };
+  type Universe = { g: THREE.Group; pieces: Piece[]; ball: THREE.Mesh; shade: THREE.Mesh; trail: Line2; head: THREE.Sprite; line: Line2; pitch: THREE.Mesh; rim: THREE.LineLoop; verdict: THREE.Sprite; extras: THREE.Material[]; rolled: THREE.Vector3 | null };
 
   function universe(head: string, sub: string, tint: THREE.ColorRepresentation): Universe {
     const g = new THREE.Group();
@@ -366,6 +452,35 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       new THREE.LineBasicMaterial({ color: tint, transparent: true, opacity: 0.9 }),
     );
     g.add(pitch, rim);
+    // what else stands on this pitch and fades with it: the goals, their nets, the corner flags
+    const extras: THREE.Material[] = [];
+    const keep = <M extends THREE.Material>(m: M, base = 1) => { m.userData.base = base; extras.push(m); return m; };
+    const postMat = keep(new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.3, roughness: 0.35, transparent: true }));
+    const netMat = keep(new THREE.MeshBasicMaterial({ color: 0xffffff, alphaMap: netTex, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }), 0.55);
+    for (const end of [-1, 1]) {
+      const goal = new THREE.Group();
+      for (const z of [-3.73, 3.73]) {
+        const post = new THREE.Mesh(postGeo, postMat);
+        post.position.set(0, 1.25, z);
+        post.castShadow = true;
+        goal.add(post);
+      }
+      const bar = new THREE.Mesh(barGeo, postMat);
+      bar.position.set(0, 2.5, 0);
+      bar.castShadow = true;
+      goal.add(bar, new THREE.Mesh(netGeo, netMat));
+      goal.position.set(end * 52.5, 0, 0);
+      goal.rotation.y = end > 0 ? 0 : Math.PI;
+      g.add(goal);
+    }
+    const flagMat = keep(new THREE.MeshStandardMaterial({ color: "#e9c46a", emissive: "#e9c46a", emissiveIntensity: 0.35, side: THREE.DoubleSide, transparent: true }));
+    for (const x of [-52.5, 52.5]) for (const z of [-34, 34]) {
+      const pole = new THREE.Mesh(flagPole, postMat), cloth = new THREE.Mesh(flagCloth, flagMat);
+      pole.position.set(x, 0.85, z);
+      cloth.position.set(x, 1.48, z);
+      cloth.rotation.y = x > 0 ? Math.PI : 0;
+      g.add(pole, cloth);
+    }
     const pieces = Array.from({ length: 22 }, (_, i) => {
       const team = i < 11 ? 0 : 1, col = kit(team);
       const t = new THREE.Group();
@@ -380,10 +495,16 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       g.add(t);
       return { t, body, ring, halo: h, num, col };
     });
-    // black, so it reads against the white-lit player markers
-    const ball = new THREE.Mesh(ballGeo, new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.3, metalness: 0.1, transparent: true }));
+    // hi-vis orange with a soft glow, so it reads on the grass, against both kits and from the far shots
+    const ball = new THREE.Mesh(ballGeo, new THREE.MeshStandardMaterial({ map: ballSkin, emissive: BALL, emissiveIntensity: 0.45, roughness: 0.38, metalness: 0, transparent: true }));
     ball.castShadow = true;
-    g.add(ball);
+    const glow = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: glowTex, color: BALL, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }), 0.7));
+    glow.scale.setScalar(3);
+    ball.add(glow);
+    // a dark spot on the grass straight below: it shows how high a ball in the air is
+    const shade = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false }));
+    shade.renderOrder = 3;
+    g.add(ball, shade);
     const trail = fat(4, { order: 4 });
     const line = fat(3.2, { order: 5 });
     const hd = title(head, sub);
@@ -392,21 +513,38 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     verdict.position.set(0, 13, 0);
     verdict.visible = false;
     g.add(trail, line, hd, verdict);
-    return { g, pieces, ball, trail, head: hd, line, pitch, rim, verdict };
+    return { g, pieces, ball, shade, trail, head: hd, line, pitch, rim, verdict, extras, rolled: null };
   }
 
-  function pose(u: Universe, at: (s: number) => Snap, s: number, line = true) {
-    const f = at(s);
+  // each moving picture's ball, read on a fixed grid of match time and smoothed (ball.ts): the
+  // streak is drawn through the same fixed points every frame, so it never shivers as the clock runs
+  const paths = new Map<(s: number) => Snap, BallPath>();
+  const pathOf = (at: (s: number) => Snap) => {
+    let p = paths.get(at);
+    if (!p) { p = ballPath(at); paths.set(at, p); }
+    return p;
+  };
+  const TRAIL_S = 2.5;
+  function pose(u: Universe, at: (s: number) => Snap, s: number, line = true): Snap {
+    const f = at(s), path = pathOf(at), [bx, by, up] = path.at(s);
     f.pos.forEach(([x, y], i) => u.pieces[i].t.position.set(x - 52.5, 0, y - 34));
-    u.ball.position.set(f.ball[0] - 52.5, f.ballHeight ?? 0.75, f.ball[1] - 34);
-    // the ball's last three seconds as a fading streak
+    // the ball rolls the way it travels; a jump (a new step's moment) leaves it as it was
+    const next = new THREE.Vector3(bx - 52.5, up, by - 34);
+    if (u.rolled) {
+      const dx = next.x - u.rolled.x, dz = next.z - u.rolled.z, d = Math.hypot(dx, dz);
+      if (d > 1e-4 && d < 4) u.ball.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(dz / d, 0, -dx / d), d / 0.7));
+    }
+    u.rolled = next;
+    u.ball.position.copy(next);
+    u.shade.position.set(bx - 52.5, 0.04, by - 34);
+    u.shade.visible = up > 1;
+    (u.shade.material as THREE.MeshBasicMaterial).opacity = 0.55 / (1 + (up - 0.75) * 0.25);
+    // the ball's last seconds as a streak in its own orange, bright at the ball and gone at its tail
     const pts: number[] = [], cols: number[] = [];
-    for (let k = 30; k >= 0; k--) {
-      const sample = at(Math.max(s - k * 0.1, a.moveFrom - 30));
-      const b = sample.ball;
-      pts.push(b[0] - 52.5, sample.ballHeight ?? 0.75, b[1] - 34);
-      const o = 1 - k / 30;
-      cols.push(o, o * 0.93, o * 0.8);
+    for (const { p, age } of path.trail(s, TRAIL_S)) {
+      pts.push(p[0] - 52.5, p[2], p[1] - 34);
+      const o = Math.pow(Math.max(0, 1 - age / TRAIL_S), 1.6);
+      cols.push(o, o * 0.66, o * 0.32);
     }
     setLine(u.trail, pts, cols);
     u.line.visible = line;
@@ -414,7 +552,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const [p, cl] = yellowLine(lineOf(f) - 52.5);
       setLine(u.line, [...p], [...cl]);
     }
-    return f;
+    return { ...f, ball: [bx, by], ballHeight: up };
   }
   function fade(u: Universe, o: number) {
     u.g.visible = o > 0.01;
@@ -423,6 +561,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     u.head.material.opacity = o;
     for (const p of u.pieces) { p.body.material.opacity = o; p.ring.material.opacity = o; p.num.material.opacity = o; p.halo.material.opacity = 0.32 * o; }
     (u.ball.material as THREE.MeshStandardMaterial).opacity = o;
+    for (const m of u.extras) m.opacity = (m.userData.base ?? 1) * o;
     u.trail.material.opacity = o;
     u.line.material.opacity = o;
   }
@@ -430,34 +569,25 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const shown = tr ? shownOf(tr) : [];
   const [S1, S2] = shown as (Suspect | undefined)[];
   const real = universe(say("real"), say("realSub"), 0x8ea2ff);
-  const ifFixed = (x: Suspect) => say(x.kind === "runner" ? "ifTight" : "ifHeld", { name: sur(x.player) });
   const runnerSur = (x: Suspect) => (x.runner == null ? "" : sur(x.runner));
+  // each kind of mistake has its own words: the replay's title, the tag on him, the fixed spot's label
+  const WORDS: Record<Suspect["kind"], { ifFixed: string; tag: string; on: string }> = {
+    line: { ifFixed: "ifHeld", tag: "behind", on: "onLine" },
+    runner: { ifFixed: "ifTight", tag: "lost", on: "onRunner" },
+    collision: { ifFixed: "ifCover", tag: "collided", on: "onCover" },
+    foul: { ifFixed: "ifHandsOff", tag: "fouled", on: "onHandsOff" },
+  };
+  const namesOf = (x: Suspect) => ({ name: sur(x.player), runner: runnerSur(x), mate: x.partner == null ? "" : sur(x.partner) });
+  const ifFixed = (x: Suspect) => say(WORDS[x.kind].ifFixed, namesOf(x));
   const uA = S1 ? universe(ifFixed(S1), say("replaySub"), GOLD) : null;
   const uB = S2 ? universe(ifFixed(S2), say("replaySub"), 0xf2a093) : null;
   real.head.visible = false;
-  // a ball on the ground beside a player is at his feet, ahead of him as he runs, never trailing
-  const onFoot = (at: (s: number) => Snap) => (s: number): Snap => {
-    const f = at(s), b = f.ball;
-    if ((f.ballHeight ?? 0.75) > 1.2) return f;
-    let who = -1, gap = Infinity, next = Infinity;
-    f.pos.forEach((p, i) => {
-      const d = Math.hypot(p[0] - b[0], p[1] - b[1]);
-      if (d < gap) { next = gap; gap = d; who = i; } else if (d < next) next = d;
-    });
-    if (gap >= 1.6) return f;
-    const g = at(s - 0.2), p = f.pos[who], q = g.pos[who];
-    const v: Pt = [(p[0] - q[0]) / 0.2, (p[1] - q[1]) / 0.2];
-    // carried means moving with him: a pass or shot going past a player is left alone
-    const rel = Math.hypot((b[0] - g.ball[0]) / 0.2 - v[0], (b[1] - g.ball[1]) / 0.2 - v[1]);
-    // two players at the ball: it stays where it is rather than flicking between their feet
-    const k = clamp01((1.6 - gap) / 0.6) * clamp01((4 - rel) / 2) * clamp01((next - gap - 0.5) / 1);
-    if (k === 0) return f;
-    const to = feet(p, v, Math.floor(who / 11) === a.att ? 1 : -1, 1.5);
-    return { ...f, ball: [b[0] + (to[0] - b[0]) * k, b[1] + (to[1] - b[1]) * k] };
-  };
-  const realAt = onFoot((s: number) => a.frame(s));
-  const liveAt = onFoot(teamMotion(a));
-  const at1 = onFoot((s: number) => tr!.j.replay(S1!, s)), at2 = onFoot((s: number) => tr!.j.replay(S2!, s));
+  // every picture's ball flies the same flights (a cross, a header, a clearance), so a ball in the
+  // air in the goal and the move is in the air in the mistakes, the test, the verdict and the fix too
+  const realAt = onFoot(airborne(a, (s: number) => a.frame(s)), a.att);
+  const liveAt = onFoot(teamMotion(a), a.att);
+  const at1 = onFoot(airborne(a, (s: number) => tr!.j.replay(S1!, s), S1?.end), a.att);
+  const at2 = onFoot(airborne(a, (s: number) => tr!.j.replay(S2!, s), S2?.end), a.att);
   const suspects = tr ? tr.j.suspects : [];
   const culprit = tr ? tr.j.culprit : null;
 
@@ -470,7 +600,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const marks = suspects.map((x) => {
     const r = ring(BUG);
     real.pieces[x.player].t.add(r);
-    const tag = label(say(x.kind === "runner" ? "lost" : "behind", { num: lab.numbers[x.player], name: sur(x.player), m: x.behind.toFixed(1) }), { color: "#0b1028", bg: "#c6ff4d", size: 32, h: 2.4 });
+    const tag = label(say(WORDS[x.kind].tag, { num: lab.numbers[x.player], m: x.behind.toFixed(1), ...namesOf(x) }), { color: "#0b1028", bg: "#c6ff4d", size: 32, h: 2.4 });
     tag.position.y = 5;
     real.pieces[x.player].t.add(tag);
     return { x, r, tag };
@@ -501,15 +631,18 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     real.g.add(g);
     return { x, g, m, tag, h };
   });
+  // the verdict's shaft of light: from a lamp on the roof's edge down onto the culprit, wide at the
+  // grass, so from any angle it comes down out of the floodlights rather than up into the sky
   const cone = (() => {
-    const geo = new THREE.CylinderGeometry(0.6, 5.5, 64, 48, 1, true);
-    geo.translate(0, 32, 0);
+    const geo = new THREE.CylinderGeometry(0.3, 4.4, 1, 48, 1, true);
+    geo.translate(0, 0.5, 0);
     const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { o: { value: 0 } },
       vertexShader: "varying float vY; void main(){ vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
-      fragmentShader: "uniform float o; varying float vY; void main(){ float a = 1. - smoothstep(0., 64., vY); gl_FragColor = vec4(vec3(1., .92, .62) * a * .26 * o, 1.); }",
+      fragmentShader: "uniform float o; varying float vY; void main(){ float a = smoothstep(0., .06, vY) * (.4 + .6 * vY); gl_FragColor = vec4(vec3(1., .92, .62) * a * .13 * o, 1.); }",
     }));
-    real.g.add(m);
+    m.frustumCulled = false;
+    scene.add(m);
     return m;
   })();
   const goalTitle = title(`${say("goalWord")}  ${a.score.join("–")}`, `${clock(a.goalS)} · ${lab.names[a.scorer]}`, "#ffffff");
@@ -543,7 +676,8 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   mGhostTag.center.set(1.08, 0.5);
   mGhostTag.renderOrder = 40;
   const spaceTag = label(say("space"), { color: "#c6ff4d", bg: "rgba(6,8,18,.82)", size: 28, h: 2 });
-  real.g.add(mGhost, mGhostTag, mArrow, cells, spaceTag);
+  const mStem = fat(2, { order: 6 });
+  real.g.add(mGhost, mGhostTag, mArrow, cells, spaceTag, mStem);
 
   // 200 replays each, falling into Goal and No goal
   const binsFor = (u: Universe, goals: number, trials: number) => {
@@ -558,9 +692,9 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       e.position.copy(box.position);
       g.add(box, e);
     }
-    const cap = [label(say("binGoal"), { color: "#1b1600", bg: "#e9c46a", size: 34, h: 2.6 }), label(say("binNo"), { color: "#eef1ff", bg: "rgba(60,70,120,.95)", size: 34, h: 2.6 })];
-    cap[0].position.set(-12, -2.6, 4.5);
-    cap[1].position.set(12, -2.6, 4.5);
+    const cap = [label(say("binGoal"), { color: "#1b1600", bg: "#e9c46a", size: 40, h: 4.2, weight: 800 }), label(say("binNo"), { color: "#eef1ff", bg: "rgba(60,70,120,.95)", size: 40, h: 4.2, weight: 800 })];
+    cap[0].position.set(-12, -3.4, 4.5);
+    cap[1].position.set(12, -3.4, 4.5);
     const count = label(" ", { size: 56, h: 5.4, weight: 800 });
     count.position.set(0, 27.5, 0);
     g.add(...cap, count);
@@ -597,29 +731,37 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   // the fix: the culprit's universe, with a ghost where he really was and the offside line
   const offFlag = label(" ", { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
   const offLine = fat(3, { dashed: true, order: 6 });
-  const ghost = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ color: 0xd04848, transparent: true, opacity: 0.6, depthWrite: false }));
+  // drawn over the markers: on a foul it sits half under the man he held, and must still read
+  const ghost = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ color: 0xd04848, transparent: true, opacity: 0.85, depthWrite: false, depthTest: false }));
+  ghost.renderOrder = 35;
   // from where he really was to where the fix puts him
   const fixArrow = fat(3, { order: 6 });
   const ghostTag = label(S1 ? say("ghost", { name: sur(S1.player) }) : " ", { color: "#f4f1e8", bg: "rgba(150,40,40,.92)", size: 30, h: 2.2 });
   // the ghost's label hangs below it, the fixed player's sits above him: never on a marker or each other
   ghostTag.center.set(0.5, 1.25);
   ghostTag.renderOrder = 40;
-  const fixTag = label(S1 ? say(S1.kind === "runner" ? "onRunner" : "onLine", { name: sur(S1.player), runner: runnerSur(S1) }) : " ", { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
+  const fixTag = label(S1 ? say(WORDS[S1.kind].on, namesOf(S1)) : " ", { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
   fixTag.center.set(0.5, -0.35);
   fixTag.renderOrder = 40;
-  uA?.g.add(offFlag, offLine, ghost, ghostTag, fixTag, fixArrow);
+  // when the two spots are a stride apart, each label stands off on a stem instead of on the pair
+  const ghostStem = fat(2, { order: 6 }), fixStem = fat(2, { order: 6 });
+  uA?.g.add(offFlag, offLine, ghost, ghostTag, fixTag, fixArrow, ghostStem, fixStem);
 
   // ---------- steps: camera shots and where the universes stand ----------
   const steps = stepsOf(a);
   type Lay = [number, number, number, number, number];
   type Layout = { real: Lay; a: Lay; b: Lay };
-  const SOLO: Layout = { real: [0, 0, 0, 0, 1], a: [-140, 0, -30, 0.32, 0], b: [140, 0, -30, -0.32, 0] };
-  const FIX: Layout = { real: [140, 0, -30, -0.32, 0], a: [0, 0, 0, 0, 1], b: [260, 0, -40, -0.4, 0] };
+  // one pitch at a time stands in the stadium: the fixed one dissolves in over the real one, in place,
+  // instead of sliding in through the stands (a hair higher, so the two never fight for the same depth)
+  const SOLO: Layout = { real: [0, 0, 0, 0, 1], a: [0, 0.03, 0, 0, 0], b: [0, 0.06, 0, 0, 0] };
+  const FIX: Layout = { real: [0, 0, 0, 0, 0], a: [0, 0.03, 0, 0, 1], b: [0, 0.06, 0, 0, 0] };
   // the test: what happened and the culprit's fix, flat and side by side (stacked on phones)
-  const PAIR: Layout = { real: [-57, 0, 0, 0, 1], a: [57, 0, 0, 0, 1], b: [180, 0, 0, 0, 0] };
-  const PAIR_COLUMN: Layout = { real: [0, 0, -38, 0, 1], a: [0, 0, 38, 0, 1], b: [0, 0, 150, 0, 0] };
+  const PAIR: Layout = { real: [-60, 0, 0, 0, 1], a: [60, 0, 0, 0, 1], b: [180, 0, 0, 0, 0] };
+  // stacked, with a gap between them for the lower pitch's title
+  const PAIR_COLUMN: Layout = { real: [0, 0, -44, 0, 1], a: [0, 0, 44, 0, 1], b: [0, 0, 160, 0, 0] };
   let w = 1, h = 1, inset = { left: 0, top: 0, bottom: 0 };
-  const phone = () => w < 720;
+  // a phone, or any screen standing upright: side-by-side pitches stack, and the shots stand further off
+  const phone = () => w < 720 || w / h < 0.9;
   const beatOf = (i: number) => steps[i].beat;
   const multi = (b: Beat) => b === "runs" || b === "trial";
   const layoutOf = (b: Beat) => (multi(b) ? (phone() ? PAIR_COLUMN : PAIR) : b === "fix" ? FIX : SOLO);
@@ -628,29 +770,32 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     plans: { pos: [0, 118, 60], at: [0, 0, 4] },
     move: { pos: [-46, 50, 82], at: [22, 0, 2] },
     // ~240 m of pitches in the ~990 px right of the card on a 1440 × 900 window (40° fov)
-    runs: { pos: [0, 272, 57], at: [0, 0, 0] },
+    runs: { pos: [0, 281, 59], at: [0, 0, 0] },
     // the same pair from lower down, so the bins of replays standing on each pitch read
-    trial: { pos: [0, 195, 200], at: [0, 14, 0] },
+    trial: { pos: [0, 200, 206], at: [0, 14, 0] },
     verdict: { pos: [-8, 40, 70], at: [34, 6, 2] },
     fix: { pos: [-12, 34, 58], at: [30, 0, 2] },
     engine: { pos: [-70, 120, 150], at: [10, 0, 0] },
     honest: { pos: [-16, 44, 62], at: [36, 0, 0] },
   };
+  const closeFix = (m: { real: number[]; ghost: number[] }) => Math.hypot(m.real[0] - m.ghost[0], m.real[1] - m.ghost[1]) < 6;
   const shotOf = (i: number) => {
     const b = beatOf(i);
     if (corner && (b === "plans" || b === "move")) return { pos: [18, 95, 95], at: [40, 0, 0] };
-    if (phone() && b === "runs") return { pos: [0, 295, 40], at: [0, 0, 0] };
+    // stacked pitches: a tall phone needs the camera further off than an upright tablet does
+    if (phone() && b === "runs") return { pos: [0, w / h > 0.55 ? 300 : 372, 46], at: [0, 0, -6] };
     if (phone() && multi(b)) return { pos: [0, 300, 150], at: [0, 14, 0] };
     if (b === "fix" && tr) {
       const m = tr.mistakes.find((q) => q.x === tr.j.culprit) ?? tr.mistakes[0];
       const px = (m.real[0] + m.ghost[0]) / 2 - 52.5, pz = (m.real[1] + m.ghost[1]) / 2 - 34;
-      const z = phone() ? 1.7 : 1;
+      // a fix a stride from where he stood (a foul, a collision) is shown from twice as close
+      const z = (phone() ? 1.7 : 1) * (closeFix(m) ? 0.5 : 1);
       return { pos: [px - 30 * z, 46 * z, pz + 52 * z], at: [px + 4, 0, pz] };
     }
     if (b === "mistake" && tr) {
       // close on the defender, from behind the attack, high enough to see the line he broke
       const m = tr.mistakes[steps[i].k], px = (m.real[0] + m.ghost[0]) / 2 - 52.5, pz = m.real[1] - 34;
-      const z = phone() ? 1.7 : 1;
+      const z = (phone() ? 1.7 : 1) * (closeFix(m) ? 0.6 : 1);
       return { pos: [px - 34 * z, 44 * z, pz + 44 * z], at: [px + 4, 0, pz] };
     }
     return SHOTS[b]!;
@@ -662,7 +807,8 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   camera.position.set(-10, 170, 170);
   const place = (u: Universe, l: Lay) => { u.g.position.set(l[0], l[1], l[2]); u.g.rotation.y = l[3]; fade(u, l[4]); };
 
-  const verdictAt = culprit ? Math.min(culprit.second + 2, a.goalS - 1) : a.goalS - 1;
+  // a penalty's story ends at the foul: the verdict holds on it, not the second before the kick
+  const verdictAt = culprit ? Math.min(culprit.second + 2, a.endS < a.goalS ? a.endS : a.goalS - 1) : a.goalS - 1;
   // with reduced motion each step holds on its telling moment
   const keyTime = (b: Beat) => {
     if (b === "goal") return goalDur(a);
@@ -679,11 +825,11 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
 
   function draw(dt: number, timelineDt = dt) {
     if (playing && !opts.still) since += timelineDt;
-    trans += dt;
+    if (!opts.mid) trans += dt;
     const b = beatOf(step), k = steps[step].k;
     const frozen = opts.reduced && !motionRequested;
     const sx = frozen ? keyTime(b) : since;
-    const T = opts.reduced || opts.still ? 1 : clamp01(trans / 2.4), e = ease(T);
+    const T = opts.reduced || (opts.still && !opts.mid) ? 1 : clamp01(trans / 2.4), e = ease(T);
     const shot = shotOf(step), to = layoutOf(b);
     if (from) {
       camera.position.lerpVectors(from.cam, new THREE.Vector3(...shot.pos), e);
@@ -698,6 +844,28 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     place(real, lay.real);
     if (uA) place(uA, lay.a);
     if (uB) place(uB, lay.b);
+    // Pitches overlap while they slide apart and share one spot while the fix dissolves in over the
+    // real one. A fading pitch writes no depth and is drawn after the ones under it, so it never
+    // blanks them out (the floor used to show through both); and grass under a coincident pitch
+    // stays whole until the grass over it is, so the cross-fade never thins the pitch.
+    const stack: [Universe | null, Lay][] = [[real, lay.real], [uA, lay.a], [uB, lay.b]];
+    stack.forEach(([u, l], k) => {
+      if (!u) return;
+      let o = l[4];
+      for (const [v, m] of stack.slice(k + 1)) if (v && Math.hypot(l[0] - m[0], l[2] - m[2]) < 2) o = Math.min(1, o + m[4]);
+      const grass = u.pitch.material as THREE.MeshStandardMaterial;
+      grass.opacity = o;
+      grass.depthWrite = o > 0.999;
+      u.pitch.renderOrder = -3 + k;
+    });
+    // shirt numbers hold one size on screen, so a close-up no longer blows them up over each other;
+    // the streak is finer on the small side-by-side pitches
+    const near = Math.min(Math.max(camera.position.distanceTo(controls.target) / 90, 0.5), 1.15);
+    for (const u of [real, uA, uB]) {
+      if (!u) continue;
+      for (const p of u.pieces) sized(p.num, near);
+      u.trail.material.linewidth = multi(b) ? 2.2 : 3.2;
+    }
 
     // defaults; each beat turns on what it needs
     for (const m of marks) { m.r.visible = false; m.tag.visible = false; }
@@ -707,32 +875,44 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     cone.visible = false;
     verdictLight.intensity = 0;
     offFlag.visible = offLine.visible = ghost.visible = ghostTag.visible = fixTag.visible = fixArrow.visible = false;
-    mGhost.visible = mGhostTag.visible = mArrow.visible = spaceTag.visible = false;
+    ghostStem.visible = fixStem.visible = false;
+    mGhost.visible = mGhostTag.visible = mArrow.visible = spaceTag.visible = mStem.visible = false;
     cells.count = 0;
     shapeLines.forEach((l) => (l.visible = false));
     blocks.forEach((m) => (m.material.opacity = 0));
     planTag.visible = false;
     bins.forEach((x) => (x.g.visible = false));
     goalTitle.visible = false;
-    if (uA) uA.head.visible = true;
-    // the real pitch is titled only where it sits beside a fixed one
-    real.head.visible = multi(b);
+    // the real pitch is titled only where it sits beside a fixed one; titles stand under pitches side
+    // by side, and over each (smaller) when a phone stacks them, so none lands on the other pitch. A
+    // phone's trial leaves the naming to its replay counts, which would stand on the titles
+    const titled = !(phone() && b === "trial");
+    if (uA) uA.head.visible = titled;
+    real.head.visible = multi(b) && titled;
+    for (const u of [real, uA, uB]) {
+      if (!u) continue;
+      u.head.position.set(0, 3, phone() ? -46 : 52);
+      // the trial's wider shot leaves less room at the sides: its titles are drawn a little smaller
+      const k = phone() ? 0.75 : b === "trial" ? 0.84 : 1;
+      u.head.scale.set(88 * k, 16.5 * k, 1);
+    }
     for (const u of [real, uA, uB]) {
       if (!u) continue;
       u.verdict.visible = false;
       for (const p of u.pieces) { p.body.material.color.copy(p.col); p.body.material.emissive.copy(p.col); p.body.material.emissiveIntensity = 0.18; p.t.scale.setScalar(1); }
     }
     const floods = step === 0 ? (n: number) => clamp01((sx - 0.3 - n * 0.35) * 3) : () => 1;
-    towers.forEach((tw, n) => {
-      const on = floods(n);
-      tw.beam.material.uniforms.o.value = on * (multi(b) || b === "fix" ? 0 : 1);
-      tw.head.material.color.setScalar(0.12 + 0.88 * on);
-      tw.head.visible = tw.pole.visible = !multi(b);
-      tw.spot.intensity = on * (multi(b) ? 0 : 0.9);
-    });
-    (bowl.children[0] as THREE.Mesh<THREE.LatheGeometry, THREE.MeshStandardMaterial>).material.opacity = multi(b) ? 0.15 : 1;
-    bowl.visible = !(multi(b) && !from);
-    key.intensity = 2.1;
+    // the stadium stands round one pitch: it has faded away before side-by-side pitches spread out
+    // past its stands, and comes back once they have come together again
+    const spread = Math.max(0, ...[lay.real, lay.a, lay.b].filter((l) => l[4] > 0.01).map((l) => Math.hypot(l[0], l[2])));
+    const presence = 1 - ease(clamp01(spread / 9));
+    // a pitch's coloured outline tells two side-by-side pitches apart; inside the stadium the boards
+    // and the stands frame it, and the line would only draw a box round the grass
+    for (const u of [real, uA, uB]) if (u) (u.rim.material as THREE.LineBasicMaterial).opacity *= 1 - 0.9 * presence;
+    let dimHouse = 0;
+    // the goal step opens on a dark stadium: the pitch takes its light as the banks come on
+    const lit = [0, 1, 2, 3].reduce((n, k) => n + floods(k), 0) / 4;
+    key.intensity = 2.1 * (0.25 + 0.75 * lit);
 
     const glow = (u: Universe, i: number, col: THREE.Color, s = 0.8) => { const m = u.pieces[i].body.material; m.color.copy(col); m.emissive.copy(col); m.emissiveIntensity = s; };
     const goalFlash = (s: number) => {
@@ -759,14 +939,18 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       });
       const [cx, cy] = f.pos[culprit.player];
       const so = ease(clamp01((t - 2) / 1.2));
+      const on = real.g.localToWorld(new THREE.Vector3(cx - 52.5, 0, cy - 34)), lamp = arena.lampOver(on.x, on.z);
+      const up = lamp.clone().sub(on);
       cone.visible = true;
-      cone.position.set(cx - 52.5, 0, cy - 34);
+      cone.position.copy(on);
+      cone.scale.set(1, up.length(), 1);
+      cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up.normalize());
       (cone.material as THREE.ShaderMaterial).uniforms.o.value = so;
-      verdictLight.position.set(cx - 52.5, 80, cy - 34);
-      verdictLight.target.position.set(cx - 52.5, 0, cy - 34);
+      verdictLight.position.copy(lamp);
+      verdictLight.target.position.copy(on);
       verdictLight.intensity = 5 * so;
-      towers.forEach((tw) => (tw.spot.intensity *= 1 - 0.75 * so));
-      key.intensity = 2.1 * (1 - 0.65 * so);
+      dimHouse = 0.75 * so;
+      key.intensity *= 1 - 0.65 * so;
     };
 
     if (b === "goal") {
@@ -826,9 +1010,12 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const f = pose(real, liveAt, s, !corner || a.kind === "traced");
       for (const m of marks) {
         const r = m.x.runner;
-        const on = m.x.kind === "runner" && r != null
-          ? Math.hypot(f.pos[m.x.player][0] - f.pos[r][0], f.pos[m.x.player][1] - f.pos[r][1]) > 3
-          : f.pos[m.x.player][0] - lineOf(f, m.x.player) > 2.5;
+        // a collision or a foul is a moment, not a position: lit for a second or so either side of it
+        const on = m.x.kind === "collision" || m.x.kind === "foul"
+          ? Math.abs(s - m.x.second) < 1.5
+          : m.x.kind === "runner" && r != null
+            ? Math.hypot(f.pos[m.x.player][0] - f.pos[r][0], f.pos[m.x.player][1] - f.pos[r][1]) > 3
+            : f.pos[m.x.player][0] - lineOf(f, m.x.player) > 2.5;
         m.r.visible = on;
         m.r.material.opacity = 0.6 + 0.4 * Math.sin(performance.now() / 160);
         m.tag.visible = on && Math.abs(s - m.x.second) < 4;
@@ -854,9 +1041,15 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       mGhost.visible = mGhostTag.visible = mArrow.visible = u > 0.01;
       (mGhost.material as THREE.MeshBasicMaterial).opacity = 0.5 * u;
       mGhost.position.set(gx - 52.5, 0, gy - 34);
-      relabel(mGhostTag, say(m.x.kind === "runner" ? "onRunner" : "onLine", { name: sur(who), runner: runnerSur(m.x) }), { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
-      mGhostTag.position.set(gx - 53.5, 1.6, gy - 34);
+      relabel(mGhostTag, say(WORDS[m.x.kind].on, namesOf(m.x)), { color: "#0b1028", bg: "#c6ff4d", size: 30, h: 2.2 });
+      // a stride from where he stood, the label rises above the fixed spot on a stem, clear of the pair
+      const near = closeFix(m);
+      sized(mGhostTag, near ? CLOSE_LABEL : 1);
+      mGhostTag.center.set(near ? 0.5 : 1.08, near ? -0.35 : 0.5);
+      mGhostTag.position.set(near ? gx - 52.5 : gx - 53.5, near ? 6 : 1.6, gy - 34);
       mGhostTag.material.opacity = u;
+      mStem.visible = near && u > 0.01;
+      setLine(mStem, [gx - 52.5, 0.6, gy - 34, gx - 52.5, 6, gy - 34], [0.776, 1, 0.302, 0.776, 1, 0.302]);
       const yy = 0.5;
       setLine(mArrow, [rx - 52.5, yy, ry - 34, rx + (gx - rx) * u - 52.5, yy, ry + (gy - ry) * u - 34], [0.776, 1, 0.302, 0.776, 1, 0.302]);
       // the space he left: cells an attacker reaches first as played, that he would reach first if fixed
@@ -876,15 +1069,15 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
         spaceTag.position.set(cx - 52.5, 0.6, cy - 34 + away * 5);
       }
     } else if ((b === "runs" || b === "trial") && uA && S1) {
-      const s = b === "runs" ? (frozen ? a.goalS + 2 : Math.min(runsFrom(tr!) + sx * 0.9, a.goalS + 2)) : a.goalS + 2;
-      pose(real, realAt, Math.min(s, a.goalS + 1));
+      const s = b === "runs" ? (frozen ? a.endS + 2 : Math.min(runsFrom(tr!) + sx * 0.9, a.endS + 2)) : a.endS + 2;
+      pose(real, realAt, Math.min(s, a.endS + 1));
       pose(uA, at1, s);
       if (uB && S2) pose(uB, at2, s);
       if (b === "runs") {
         const ends: [Universe | null, Suspect | null][] = [[real, null], [uA, S1], [uB, S2 ?? null]];
         for (const [u, x] of ends) {
           if (!u) continue;
-          const done = x ? s >= x.end : s >= a.goalS;
+          const done = x ? s >= x.end : s >= a.endS;
           if (!done) continue;
           const note = x ? x.note : "goal";
           const txt = note === "offside" ? say("runOffside") : note === "goal" ? (x ? say("runGoalAnyway") : say("runGoal")) : say("runNoGoal");
@@ -895,7 +1088,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
         bins.forEach((x) => {
           x.g.visible = true;
           const r = rain(x, frozen ? 99 : sx - 0.4);
-          relabel(x.count, say("count", { g: r.goals, n: r.landed }), { bg: "rgba(6,8,18,.8)", size: 56, h: 5.4, weight: 800 });
+          relabel(x.count, say("count", { g: r.goals, n: r.landed, count: r.goals }), { bg: "rgba(6,8,18,.8)", size: 56, h: 5.4, weight: 800 });
         });
       }
     } else if (b === "verdict") {
@@ -914,9 +1107,18 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       ghost.visible = ghostTag.visible = fixTag.visible = fixArrow.visible = s > S1.start;
       const [rx, rz] = [r.pos[S1.player][0] - 52.5, r.pos[S1.player][1] - 34], [fx, fz] = [f.pos[S1.player][0] - 52.5, f.pos[S1.player][1] - 34];
       ghost.position.set(rx, 0, rz);
-      // labels stacked apart so the two spots never share one place on screen
-      ghostTag.position.set(rx, 0.2, rz);
-      fixTag.position.set(fx, 4.4, fz);
+      // labels stacked apart so the two spots never share one place on screen; a stride apart (a foul,
+      // a collision), the fixed label rises high and the real one steps back from goal, each on a stem
+      const close = Math.hypot(fx - rx, fz - rz) < 6;
+      const [gx, gz] = close ? [rx - 4, rz + 2.5 * Math.sign(rz || 1)] : [rx, rz];
+      const fy = close ? 6 : 4.4;
+      sized(ghostTag, close ? CLOSE_LABEL : 1);
+      sized(fixTag, close ? CLOSE_LABEL : 1);
+      ghostTag.position.set(gx, 0.2, gz);
+      fixTag.position.set(fx, fy, fz);
+      ghostStem.visible = fixStem.visible = close && ghost.visible;
+      setLine(ghostStem, [rx, 0.3, rz, gx, 0.3, gz], [0.82, 0.28, 0.28, 0.82, 0.28, 0.28]);
+      setLine(fixStem, [fx, 0.6, fz, fx, fy, fz], [0.776, 1, 0.302, 0.776, 1, 0.302]);
       setLine(fixArrow, [rx, 0.5, rz, fx, 0.5, fz], [0.82, 0.28, 0.28, 0.776, 1, 0.302]);
       if (S1.note === "offside" && s >= S1.end - 0.5) {
         const [p, cl] = yellowLine(tr!.j.offsideLine(f) - 52.5, 0.4);
@@ -948,6 +1150,11 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       glow(real, a.scorer, new THREE.Color("#ffffff"), 0.5);
     }
     if (b !== "engine") controls.autoRotate = false;
+    // with reduced motion the boards stop scrolling and the crowd's phones stop flashing
+    arena.update({ power: [0, 1, 2, 3].map(floods), presence, dim: dimHouse, t: opts.reduced ? 0 : performance.now() / 1000 });
+    studio.material.opacity = 1 - presence;
+    studio.visible = presence < 0.99;
+    arena.look(camera.position, controls.target);
   }
 
   // ---------- post: MSAA, bloom, tone mapping, then a vignette and fine grain ----------
@@ -984,7 +1191,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     if (!hit) return opts.onHover(null, 0, 0);
     const [i, x, y] = hit;
     const s = suspects.find((q) => q.player === i);
-    opts.onHover(`#${lab.numbers[i]} ${lab.names[i]}<small>${lab.clubs[i < 11 ? 0 : 1].name}${s ? ` · ${say("suspectTag", { p: Math.round(s.blame) })}` : ""}</small>`, x, y);
+    opts.onHover(`<i style="background:${lab.clubs[i < 11 ? 0 : 1].kit_primary}"></i>#${lab.numbers[i]} ${lab.names[i]}<small>${lab.clubs[i < 11 ? 0 : 1].name}${s ? ` · ${say("suspectTag", { p: Math.round(s.blame) })}` : ""}</small>`, x, y);
   };
   const onLeave = () => opts.onHover(null, 0, 0);
   canvas.addEventListener("pointermove", onMove);
@@ -1030,6 +1237,12 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
         controls.target.set(shot.at[0], shot.at[1], shot.at[2]);
         lay = JSON.parse(JSON.stringify(layoutOf(beatOf(step))));
       }
+      if (opts.mid) {
+        // a still partway through the move: the camera and the pitches as they stood at `from`
+        const k = Math.max(0, Math.min(steps.length - 1, opts.mid.from)), fs = shotOf(k);
+        from = { cam: new THREE.Vector3(...fs.pos), at: new THREE.Vector3(...fs.at), lay: JSON.parse(JSON.stringify(layoutOf(beatOf(k)))) };
+        trans = opts.mid.t * 2.4;
+      }
     },
     setPlaying(p) {
       // Reduced motion starts paused. An explicit Play must still animate the pitch;
@@ -1051,6 +1264,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       camera.aspect = w / h;
       camera.fov = phone() ? 60 : 40;
       camera.updateProjectionMatrix();
+      arena.resize(h, camera.fov);
     },
     dispose() {
       cancelAnimationFrame(raf);
@@ -1065,6 +1279,9 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
         for (const mat of mats) { (mat as THREE.MeshBasicMaterial).map?.dispose(); mat.dispose(); }
       });
       pitchTex.dispose();
+      // what the scene walk above does not reach: the nets' alpha map, the stadium's own textures
+      netTex.dispose();
+      (arena.group.userData.dispose as () => void)();
       env.dispose();
       pmrem.dispose();
       composer.dispose();

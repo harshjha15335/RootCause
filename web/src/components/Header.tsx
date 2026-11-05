@@ -283,7 +283,7 @@ function PreferencesMenu() {
                       : "bg-turf-raised text-chalk hover:bg-turf-edge"
                   }`}
                 >
-                  {meta?.home.short_name ?? "WLB"}
+                  {meta?.home.short_name ?? "CHE"}
                 </button>
                 <button
                   type="button"
@@ -294,7 +294,7 @@ function PreferencesMenu() {
                       : "bg-turf-raised text-chalk hover:bg-turf-edge"
                   }`}
                 >
-                  {meta?.away.short_name ?? "MSB"}
+                  {meta?.away.short_name ?? "MCI"}
                 </button>
                 {favoriteClub && (
                   <button
@@ -355,8 +355,11 @@ function PreferencesMenu() {
 
 /** Home · Story · Matches · Autopsy · Tactics Lab, and the language. Match picking lives in the library, depth on each page. */
 export function Header() {
+  // the Autopsy is a night stadium edge to edge: there the bar turns to dark glass, so the page reads
+  // as one room; every other page keeps the cobalt bar
+  const night = useUi((s) => s.screen) === "autopsy";
   return (
-    <header className="sticky top-0 z-40 border-b border-turf-edge/60 bg-turf-deep/85 backdrop-blur-md">
+    <header className={`sticky top-0 z-40 border-b backdrop-blur-md transition-colors duration-700 ${night ? "border-white/[0.06] bg-[#04060f]/85" : "border-turf-edge/60 bg-turf-deep/85"}`}>
       <div className="mx-auto flex h-[var(--header-h)] max-w-[1600px] items-center gap-2 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] sm:gap-4 lg:px-10">
         <Wordmark />
         <div className="ml-auto min-w-0 overflow-x-auto [mask-image:linear-gradient(to_right,black_82%,transparent)] [scrollbar-width:none] sm:ml-6 sm:mr-auto sm:[mask-image:none]">

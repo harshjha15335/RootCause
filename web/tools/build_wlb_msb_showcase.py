@@ -31,7 +31,7 @@ DATA_DIR_DEFAULT = Path(r"C:\Users\ranja\.gemini\antigravity-ide\scratch\RootCau
 DATA_DIR = Path(os.environ.get("ROOTCAUSE_DATA_DIR", DATA_DIR_DEFAULT))
 SHOWCASE_DIR = ROOT / "web" / "public" / "showcase"
 MATCH_ID = "wlb-msb-2023-11-12"
-STADIUM = "Westbridge Park, London"  # synthetic, like the clubs and players
+STADIUM = "Stamford Bridge, London"
 TARGET_DIR = SHOWCASE_DIR / MATCH_ID
 # the imported fixture as it arrived (1 Hz tracking, events, and the analysis/ticks/messages
 # templates whose non-positional fields are kept); the builder never reads its own output
@@ -49,7 +49,7 @@ HOME_STARTERS = [
     {
         "id": "H1",
         "num_id": 448687,
-        "name": "Roberto Sanchelo",
+        "name": "Robert Sánchez",
         "number": 1,
         "position": "GK",
         "role": "GK",
@@ -58,7 +58,7 @@ HOME_STARTERS = [
     {
         "id": "H2",
         "num_id": 447357,
-        "name": "R. Jamezzi",
+        "name": "Reece James",
         "number": 24,
         "position": "RB",
         "role": "RB",
@@ -67,7 +67,7 @@ HOME_STARTERS = [
     {
         "id": "H3",
         "num_id": 344040,
-        "name": "Marco Cucarena",
+        "name": "Marc Cucurella",
         "number": 3,
         "position": "LB",
         "role": "LB",
@@ -76,7 +76,7 @@ HOME_STARTERS = [
     {
         "id": "H4",
         "num_id": 386292,
-        "name": "A. Disaro",
+        "name": "Axel Disasi",
         "number": 2,
         "position": "RCB",
         "role": "RCB",
@@ -85,7 +85,7 @@ HOME_STARTERS = [
     {
         "id": "H5",
         "num_id": 20394,
-        "name": "Tiago Silven",
+        "name": "Thiago Silva",
         "number": 6,
         "position": "LCB",
         "role": "LCB",
@@ -94,7 +94,7 @@ HOME_STARTERS = [
     {
         "id": "H6",
         "num_id": 614501,
-        "name": "M. Caisero",
+        "name": "Moisés Caicedo",
         "number": 25,
         "position": "DM",
         "role": "RDMF",
@@ -103,7 +103,7 @@ HOME_STARTERS = [
     {
         "id": "H7",
         "num_id": 551497,
-        "name": "C. Palmaro",
+        "name": "Cole Palmer",
         "number": 20,
         "position": "RW",
         "role": "RAMF",
@@ -112,7 +112,7 @@ HOME_STARTERS = [
     {
         "id": "H8",
         "num_id": 447358,
-        "name": "C. Gallavan",
+        "name": "Conor Gallagher",
         "number": 23,
         "position": "CM",
         "role": "RDMF",
@@ -121,7 +121,7 @@ HOME_STARTERS = [
     {
         "id": "H9",
         "num_id": 669602,
-        "name": "N. Jaxsen",
+        "name": "Nicolas Jackson",
         "number": 15,
         "position": "ST",
         "role": "CF",
@@ -130,7 +130,7 @@ HOME_STARTERS = [
     {
         "id": "H10",
         "num_id": 600184,
-        "name": "E. Fernadero",
+        "name": "Enzo Fernández",
         "number": 8,
         "position": "CM",
         "role": "LDMF",
@@ -139,7 +139,7 @@ HOME_STARTERS = [
     {
         "id": "H11",
         "num_id": 11066,
-        "name": "R. Sterlino",
+        "name": "Raheem Sterling",
         "number": 7,
         "position": "LW",
         "role": "LAMF",
@@ -151,7 +151,7 @@ HOME_SUBS = [
     {
         "id": "H12",
         "num_id": 586585,
-        "name": "M. Gustaro",
+        "name": "Malo Gusto",
         "number": 27,
         "position": "RB",
         "role": "RB",
@@ -160,7 +160,7 @@ HOME_SUBS = [
     {
         "id": "H13",
         "num_id": 536494,
-        "name": "M. Mudriko",
+        "name": "Mykhailo Mudryk",
         "number": 10,
         "position": "LW",
         "role": "LAMF",
@@ -169,7 +169,7 @@ HOME_SUBS = [
     {
         "id": "H14",
         "num_id": 532621,
-        "name": "A. Brojano",
+        "name": "Armando Broja",
         "number": 19,
         "position": "ST",
         "role": "CF",
@@ -181,7 +181,7 @@ AWAY_STARTERS = [
     {
         "id": "A1",
         "num_id": 71654,
-        "name": "Ederino",
+        "name": "Ederson",
         "number": 31,
         "position": "GK",
         "role": "GK",
@@ -190,7 +190,7 @@ AWAY_STARTERS = [
     {
         "id": "A2",
         "num_id": 8277,
-        "name": "K. Wallaro",
+        "name": "Kyle Walker",
         "number": 2,
         "position": "RB",
         "role": "RB",
@@ -199,7 +199,7 @@ AWAY_STARTERS = [
     {
         "id": "A3",
         "num_id": 258154,
-        "name": "Ruben Diales",
+        "name": "Rúben Dias",
         "number": 3,
         "position": "RCB",
         "role": "RCB",
@@ -208,7 +208,7 @@ AWAY_STARTERS = [
     {
         "id": "A4",
         "num_id": 297957,
-        "name": "M. Akendo",
+        "name": "Manuel Akanji",
         "number": 25,
         "position": "LCB",
         "role": "LCB",
@@ -217,7 +217,7 @@ AWAY_STARTERS = [
     {
         "id": "A5",
         "num_id": 568412,
-        "name": "J. Gvardello",
+        "name": "Joško Gvardiol",
         "number": 24,
         "position": "LB",
         "role": "LB",
@@ -226,7 +226,7 @@ AWAY_STARTERS = [
     {
         "id": "A6",
         "num_id": 364860,
-        "name": "Roderico",
+        "name": "Rodri",
         "number": 16,
         "position": "DM",
         "role": "DMF",
@@ -235,7 +235,7 @@ AWAY_STARTERS = [
     {
         "id": "A7",
         "num_id": 265673,
-        "name": "Bernaro Silven",
+        "name": "Bernardo",
         "number": 20,
         "position": "CM",
         "role": "LCMF",
@@ -244,7 +244,7 @@ AWAY_STARTERS = [
     {
         "id": "A8",
         "num_id": 550459,
-        "name": "J. Alvaredo",
+        "name": "Julián Álvarez",
         "number": 19,
         "position": "AM",
         "role": "RCMF",
@@ -253,7 +253,7 @@ AWAY_STARTERS = [
     {
         "id": "A9",
         "num_id": 447205,
-        "name": "P. Fordan",
+        "name": "Phil Foden",
         "number": 47,
         "position": "RW",
         "role": "RW",
@@ -262,7 +262,7 @@ AWAY_STARTERS = [
     {
         "id": "A10",
         "num_id": 549485,
-        "name": "J. Dokari",
+        "name": "Jérémy Doku",
         "number": 11,
         "position": "LW",
         "role": "LW",
@@ -271,7 +271,7 @@ AWAY_STARTERS = [
     {
         "id": "A11",
         "num_id": 427097,
-        "name": "E. Haalviken",
+        "name": "Erling Haaland",
         "number": 9,
         "position": "ST",
         "role": "CF",
@@ -283,7 +283,7 @@ AWAY_SUBS = [
     {
         "id": "A12",
         "num_id": 69404,
-        "name": "M. Kovarec",
+        "name": "Mateo Kovačić",
         "number": 8,
         "position": "CM",
         "role": "RCMF",
@@ -292,7 +292,7 @@ AWAY_SUBS = [
     {
         "id": "A13",
         "num_id": 11051,
-        "name": "J. Grealton",
+        "name": "Jack Grealish",
         "number": 10,
         "position": "LW",
         "role": "LW",
@@ -381,14 +381,84 @@ GOALS_INFO = [
         "second_in_min": 4,
         "side": "away",
         "scorer_id": "A11",
-        "scorer_name": "E. Haalviken",
+        "scorer_name": "Erling Haaland",
         "assist_id": None,
         "assist_name": None,
         "xg": 0.76,
         "kind": "penalty",
-        # The events record no fouls: who fouled whom is from the real match's account; when and
-        # where comes from the fixture's own play before the long stoppage that precedes the kick.
-        "foul": {"by": "H3", "on": "A11"},
+        # Rebuilt from the broadcast footage (match clock 20:08-20:25), positions measured: each key
+        # frame is calibrated to the pitch lines (box, six-yard box, D, posts; under 0.6 m error) and
+        # every visible player's feet are mapped through it. Walker to Rodri unpressed, Rodri to Doku,
+        # who slips Bernardo down the line; Bernardo plays it back to Doku at the edge of the six-yard
+        # box, where Caicedo and James both go to him and collide. The ball breaks to Alvarez, back out
+        # to Bernardo, whose cross is headed clear by Thiago Silva at the six-yard line: it never reaches
+        # Haaland, who is right behind Silva with Cucurella holding his shirt. Everything is in City's
+        # attacking-right frame (a Chelsea event mirrored, as stored); the ball goes through each
+        # keyframe at that second (straight lines between), and so do the players listed.
+        "play": {
+            "replace": (1206, 1229),
+            # the clip's own clock: clip second = match second - 1208.25 (scoreboard 20:23 at 15.5 s)
+            "clip_offset": 1208.25,
+            "events": [
+                [1210, "pass", 1, 12, 16, 65.0, 49.0, 69.5, 33.5, "complete"],
+                [1212, "pass", 1, 16, 20, 70.5, 32.0, 78.0, 20.0, "complete"],
+                [1215, "pass", 1, 20, 17, 82.0, 18.0, 95.5, 14.0, "complete"],
+                [1217, "pass", 1, 17, 20, 96.0, 14.0, 95.5, 20.5, "complete"],
+                [1219, "duel", 1, 20, 5, 97.3, 20.8, 97.3, 20.8, "won"],
+                [1219, "duel", 0, 1, None, 7.7, 47.2, 7.7, 47.2, "lost"],
+                [1220, "duel", 1, 18, None, 96.8, 23.5, 96.8, 23.5, "won"],
+                [1221, "pass", 1, 18, 17, 95.5, 21.5, 92.0, 10.5, "complete"],
+                # the cross meant for Haaland, cut out by Silva's header
+                [1223, "pass", 1, 17, None, 92.3, 10.6, 98.6, 33.0, "incomplete"],
+                [1225, "duel", 1, 21, 2, 98.3, 34.6, 98.3, 34.6, "lost"],
+                # Silva heads it up and away towards the far side (Chelsea's frame: mirrored)
+                [1225, "pass", 0, 4, None, 6.4, 35.0, 16.6, 52.6, "incomplete"],
+            ],
+            "ball": [
+                (1205, 37.8, 46.9), (1207, 45.1, 60.5), (1210, 65.6, 48.4), (1211, 67.8, 41.0),
+                (1212, 70.5, 32.0), (1213, 75.5, 23.5), (1214, 79.6, 19.0), (1215, 82.0, 18.0),
+                (1216, 95.5, 14.0), (1217, 96.0, 14.0), (1218, 95.5, 20.5), (1219, 97.3, 20.8),
+                (1220, 96.8, 23.5), (1221, 95.5, 21.5), (1222, 92.4, 13.3), (1223, 92.3, 10.6),
+                (1224, 95.4, 21.7), (1225, 98.6, 33.0), (1226, 93.3, 23.9), (1227, 88.4, 15.4),
+            ],
+            # measured at clip 1.75 / 3.75 / 5.5 / 7.75 / 10.75 / 13.75 / 16.25 s (= 1210 ... 1225); players
+            # the footage leaves out of shot, or who play no part, keep the off-ball model
+            "players": {
+                "A2": [(1210, 65.0, 48.9), (1212, 69.5, 45.9), (1214, 72.1, 41.3)],
+                "A6": [(1210, 59.1, 39.5), (1212, 69.2, 33.9), (1214, 75.2, 32.5), (1216, 77.7, 35.0),
+                       (1219, 82.0, 33.8), (1222, 82.7, 28.9), (1225, 83.6, 29.1)],
+                "A7": [(1210, 76.0, 11.2), (1212, 81.0, 9.5), (1214, 85.8, 10.7), (1216, 95.2, 12.9),
+                       (1219, 99.3, 12.4), (1222, 91.9, 10.1), (1223, 92.0, 10.4), (1225, 92.6, 11.7)],
+                "A8": [(1210, 75.8, 49.3), (1212, 78.2, 45.9), (1214, 83.6, 37.4), (1216, 94.4, 28.0),
+                       (1219, 97.1, 27.1), (1220, 96.6, 23.8), (1222, 91.8, 20.3), (1225, 93.7, 23.7)],
+                "A9": [(1214, 84.2, 54.2), (1216, 95.2, 42.5), (1219, 97.1, 40.9), (1222, 92.1, 41.1),
+                       (1225, 89.0, 40.7)],
+                "A10": [(1210, 76.3, 19.9), (1212, 72.1, 20.4), (1214, 79.0, 19.3), (1216, 87.0, 23.1),
+                        (1218, 95.0, 21.0), (1219, 96.8, 21.3), (1222, 93.9, 18.6), (1225, 92.4, 13.2)],
+                "A11": [(1210, 82.5, 39.5), (1212, 83.4, 42.6), (1214, 86.3, 38.8), (1216, 94.9, 34.1),
+                        (1219, 96.2, 35.6), (1222, 94.2, 37.3), (1225, 97.2, 37.6)],
+                "H1": [(1214, 102.6, 33.9), (1216, 103.6, 31.5), (1219, 104.3, 31.4), (1222, 104.8, 31.4),
+                       (1225, 103.4, 32.4)],
+                "H2": [(1210, 82.8, 27.8), (1212, 82.3, 24.0), (1214, 85.7, 21.8), (1216, 95.7, 19.0),
+                       (1219, 99.5, 20.2), (1222, 98.8, 18.1), (1225, 98.4, 18.4)],
+                "H3": [(1210, 79.9, 51.9), (1212, 82.1, 47.3), (1214, 86.5, 41.8), (1216, 94.6, 37.1),
+                       (1219, 97.5, 35.6), (1222, 95.0, 37.8), (1225, 97.4, 38.2)],
+                "H4": [(1210, 82.9, 34.8), (1212, 82.7, 33.3), (1214, 87.2, 27.6), (1216, 95.0, 24.4),
+                       (1219, 99.3, 26.5), (1222, 93.7, 22.5), (1225, 97.0, 24.1)],
+                "H5": [(1210, 80.3, 44.4), (1212, 82.3, 39.9), (1214, 86.8, 35.8), (1216, 95.9, 29.5),
+                       (1219, 98.3, 31.3), (1222, 96.8, 29.9), (1225, 98.6, 33.0)],
+                "H6": [(1210, 75.7, 32.1), (1212, 74.8, 30.2), (1214, 80.4, 27.2), (1216, 88.8, 24.1),
+                       (1219, 97.9, 20.7), (1222, 96.2, 16.7), (1225, 97.0, 15.2)],
+                "H7": [(1214, 71.7, 19.4), (1216, 79.1, 21.0), (1219, 87.8, 17.3), (1222, 90.6, 19.7),
+                       (1225, 92.8, 22.2)],
+                "H10": [(1210, 67.6, 45.6), (1212, 71.9, 42.8), (1214, 78.9, 35.9), (1216, 87.1, 32.2),
+                        (1219, 92.9, 33.0), (1222, 91.8, 29.8), (1225, 93.4, 29.6)],
+                "H11": [(1210, 69.6, 54.4), (1214, 69.3, 45.6), (1222, 72.4, 40.7), (1225, 75.3, 39.6)],
+            },
+        },
+        "foul": {"by": "H3", "on": "A11", "second": 1225},
+        # the mistake before the foul: two defenders to the same man (footage, 20:19)
+        "collision": {"second": 1219, "by": "H2", "with": "H6", "on": "A10"},
         "traced": False,
         "reason": f"{MATCH_ID}-g1: Penalty kick conceded under isolated individual contact in the box; no systemic tracking counterfactual simulated.",
         "window": {"from_s": 1369, "to_s": 1452},
@@ -403,18 +473,18 @@ GOALS_INFO = [
         "second_in_min": 24,
         "side": "home",
         "scorer_id": "H5",
-        "scorer_name": "Tiago Silven",
+        "scorer_name": "Thiago Silva",
         "assist_id": "H8",
-        "assist_name": "C. Gallavan",
+        "assist_name": "Conor Gallagher",
         "xg": 0.085,
         "kind": "corner_header",
         # The fixture has no corner kick (the ball idles in the six-yard box before the header);
-        # it is reconstructed from the real account: Gallavan's corner from the right, headed in.
+        # it is reconstructed from the real account: Gallagher's corner from the right, headed in.
         "corner": {"taker": "H8", "flag": (104.5, 67.3), "from": -14, "kick": -2},
         "traced": True,
         # planted scenario: the mistake the fixture says happened. Every number the site shows
         # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
-        "plant": {"player": "A4", "kind": "MARKING_LOST", "second": 1697, "metres": 5.0, "story": "Zonal leak at the corner: Akendo leaves the near-post zone and Silven's run."},
+        "plant": {"player": "A4", "kind": "MARKING_LOST", "second": 1697, "metres": 5.0, "story": "Zonal leak at the corner: Akanji leaves the near-post zone and Silva's run."},
         "window": {"from_s": 1629, "to_s": 1712},
         "score_after": {"home": 1, "away": 1},
     },
@@ -427,15 +497,15 @@ GOALS_INFO = [
         "second_in_min": 24,
         "side": "home",
         "scorer_id": "H11",
-        "scorer_name": "R. Sterlino",
+        "scorer_name": "Raheem Sterling",
         "assist_id": "H2",
-        "assist_name": "R. Jamezzi",
+        "assist_name": "Reece James",
         "xg": 0.534,
         "kind": "open_play_tap_in",
         "traced": True,
         # planted scenario: the mistake the fixture says happened. Every number the site shows
         # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
-        "plant": {"player": "A5", "kind": "LATE_STEP_UP", "second": 2176, "metres": 6.3, "story": "Gvardello is slow to step up on the overlap."},
+        "plant": {"player": "A5", "kind": "LATE_STEP_UP", "second": 2176, "metres": 6.3, "story": "Gvardiol is slow to step up on the overlap."},
         "window": {"from_s": 2109, "to_s": 2192},
         "score_after": {"home": 2, "away": 1},
     },
@@ -448,9 +518,9 @@ GOALS_INFO = [
         "second_in_min": 27,
         "side": "away",
         "scorer_id": "A4",
-        "scorer_name": "M. Akendo",
+        "scorer_name": "Manuel Akanji",
         "assist_id": "A7",
-        "assist_name": "Bernaro Silven",
+        "assist_name": "Bernardo",
         "xg": 0.078,
         "kind": "corner_header",
         "traced": False,
@@ -467,15 +537,15 @@ GOALS_INFO = [
         "second_in_min": 31,
         "side": "away",
         "scorer_id": "A11",
-        "scorer_name": "E. Haalviken",
+        "scorer_name": "Erling Haaland",
         "assist_id": "A8",
-        "assist_name": "J. Alvaredo",
+        "assist_name": "Julián Álvarez",
         "xg": 0.614,
         "kind": "sliding_finish",
         "traced": True,
         # planted scenario: the mistake the fixture says happened. Every number the site shows
         # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
-        "plant": {"player": "H3", "kind": "MARKING_LOST", "second": 3203, "metres": 5.0, "story": "Cucarena fails to tuck in on Haalviken at the back post."},
+        "plant": {"player": "H3", "kind": "MARKING_LOST", "second": 3203, "metres": 5.0, "story": "Cucurella fails to tuck in on Haaland at the back post."},
         "window": {"from_s": 3136, "to_s": 3219},
         "score_after": {"home": 2, "away": 3},
     },
@@ -488,15 +558,15 @@ GOALS_INFO = [
         "second_in_min": 45,
         "side": "home",
         "scorer_id": "H9",
-        "scorer_name": "N. Jaxsen",
+        "scorer_name": "Nicolas Jackson",
         "assist_id": "H7",
-        "assist_name": "C. Palmaro",
+        "assist_name": "Cole Palmer",
         "xg": 0.668,
         "kind": "rebound_tap_in",
         "traced": True,
         # planted scenario: the mistake the fixture says happened. Every number the site shows
         # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
-        "plant": {"player": "A3", "kind": "MARKING_LOST", "second": 4397, "metres": 5.0, "story": "Diales is slow to pick up Jaxsen on the rebound."},
+        "plant": {"player": "A3", "kind": "MARKING_LOST", "second": 4397, "metres": 5.0, "story": "Dias is slow to pick up Jackson on the rebound."},
         "window": {"from_s": 4330, "to_s": 4413},
         "score_after": {"home": 3, "away": 3},
     },
@@ -509,7 +579,7 @@ GOALS_INFO = [
         "second_in_min": 54,
         "side": "away",
         "scorer_id": "A6",
-        "scorer_name": "Roderico",
+        "scorer_name": "Rodri",
         "assist_id": None,
         "assist_name": None,
         "xg": 0.085,
@@ -529,7 +599,7 @@ GOALS_INFO = [
         "second_in_min": 45,
         "side": "home",
         "scorer_id": "H7",
-        "scorer_name": "C. Palmaro",
+        "scorer_name": "Cole Palmer",
         "assist_id": None,
         "assist_name": None,
         "xg": 0.76,
@@ -553,17 +623,17 @@ def dump_json(path: Path, data):
 def build_meta() -> dict:
     return {
         "id": MATCH_ID,
-        "name": "West London Blues v Manchester Sky Blues",
+        "name": "Chelsea v Manchester City",
         "date": "2023-11-12",
         "competition": "Premier League 2023/24",
         "stadium": STADIUM,
         "duration_s": DURATION_S,
         "event_coordinate_frame": "attacking-right",
         "home": {
-            "id": "WLB",
+            "id": "CHE",
             "formation": "4-2-3-1",
-            "name": "West London Blues",
-            "short_name": "WLB",
+            "name": "Chelsea",
+            "short_name": "CHE",
             "score": 4,
             "color": "#001489",
             "kit_primary": "#1B3FBF",
@@ -574,10 +644,10 @@ def build_meta() -> dict:
             "players": HOME_STARTERS + HOME_SUBS,
         },
         "away": {
-            "id": "MSB",
+            "id": "MCI",
             "formation": "4-3-3",
-            "name": "Manchester Sky Blues",
-            "short_name": "MSB",
+            "name": "Manchester City",
+            "short_name": "MCI",
             "score": 4,
             "color": "#6CABDD",
             "kit_primary": "#6CABDD",
@@ -791,13 +861,13 @@ def build_tracking_and_events() -> tuple[np.ndarray, list]:
 
 
 # How the two sides played, from public match analysis of the real game this fixture is modelled
-# on (Premier League and Coaches' Voice tactical reviews; names here stay synthetic). Depth is metres
+# on (Premier League and Coaches' Voice tactical reviews). Depth is metres
 # ahead of the team's own back line, width 0 = left touchline .. 1 = right, attacking direction.
 # Slot order: GK, RB, LB, RCB, LCB, then shirts 6-11 as in the line-ups above.
 PLANS = (
-    # West London Blues: a narrow 4-2-3-1 with the ball (Caisero and Fernadero the double pivot,
-    # Palmaro rolling inside from the right, Jamezzi overlapping, Cucarena narrow); a 4-4-2
-    # mid-block without it, Gallavan up beside Jaxsen to screen the opposing pivot.
+    # Chelsea: a narrow 4-2-3-1 with the ball (Caicedo and Fernández the double pivot,
+    # Palmer rolling inside from the right, James overlapping, Cucurella narrow); a 4-4-2
+    # mid-block without it, Gallagher up beside Jackson to screen the opposing pivot.
     dm.TeamPlan(
         shape_in={
             1: dm.Shape(
@@ -814,9 +884,9 @@ PLANS = (
         pressers=2,
         press_radius_m=14.0,
     ),
-    # Manchester Sky Blues: a 3-2-4-1 with the ball in the first half (Akendo stepping in beside
-    # Roderico, Bernaro and Alvaredo between the lines, Fordan and Dokari wide), a 4-3-3 after the
-    # break; a 4-4-2 high press without it, Alvaredo up with Haalviken.
+    # Manchester City: a 3-2-4-1 with the ball in the first half (Akanji stepping in beside
+    # Rodri, Bernaro and Álvarez between the lines, Foden and Doku wide), a 4-3-3 after the
+    # break; a 4-4-2 high press without it, Álvarez up with Haaland.
     dm.TeamPlan(
         shape_in={
             1: dm.Shape(
@@ -853,6 +923,70 @@ def surname(pid: str) -> str:
     return next(p["name"] for p in ALL_PLAYERS if p["id"] == pid).split()[-1]
 
 
+def edits_path(goal_id: str) -> Path:
+    return SOURCE_DIR / "edits" / f"{goal_id}.json"
+
+
+def read_edits(goal_id: str) -> dict:
+    """What was dragged in the position editor: {"players": {pid: {second: [x, y]}}, "ball": {second:
+    [x, y]}, "clip_offset": clip second minus match second}, attacking-right like the play."""
+    p = edits_path(goal_id)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def write_edits(goal_id: str, edits: dict) -> None:
+    p = edits_path(goal_id)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(edits, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def apply_edits() -> None:
+    """Lay each goal's editor keyframes over its own: an edited player and second replaces the measured
+    one, a new one is added. Ball edits need a rebuilt play (its events say who has the ball)."""
+    for g in GOALS_INFO:
+        e = read_edits(g["goal_id"])
+        if not e:
+            continue
+        play = g.setdefault("play", {})
+        for pid, keys in e.get("players", {}).items():
+            have = {s: (x, y) for s, x, y in play.setdefault("players", {}).get(pid, [])}
+            have.update({int(s): tuple(xy) for s, xy in keys.items()})
+            play["players"][pid] = sorted((s, x, y) for s, (x, y) in have.items())
+        if e.get("ball") and "ball" in play:
+            have = {s: (x, y) for s, x, y in play["ball"]}
+            have.update({int(s): tuple(xy) for s, xy in e["ball"].items()})
+            play["ball"] = sorted((s, x, y) for s, (x, y) in have.items())
+        n = sum(len(v) for v in e.get("players", {}).values()) + len(e.get("ball", {}))
+        print(f"[OK] {g['goal_id']}: {n} position edits from the editor")
+
+
+def reconstruct_plays(tracking: np.ndarray, events: list) -> None:
+    """Replace a goal's build-up with the play read from the broadcast footage: its events, and
+    the ball through each keyframe. After the last keyframe the ball rests there while the fixture's
+    ball is still (the stoppage), so it never jumps back to the fixture's spot."""
+    for g in GOALS_INFO:
+        play = g.get("play")
+        if not play or "events" not in play:
+            continue  # only dragged positions, no rebuilt events
+        lo, hi = play["replace"]
+        events[:] = [e for e in events if not lo <= e[0] <= hi]
+        events.extend([*e, 0.05, 1.6] for e in play["events"])
+        team = 0 if g["side"] == "home" else 1
+        keys = play["ball"]
+        flip = dm.attack_dir(team, int(tracking[keys[0][0], 48])) < 0
+        to_raw = lambda x, y: np.round(np.array((105.0 - x, 68.0 - y) if flip else (x, y)) * 10)
+        for (s0, x0, y0), (s1, x1, y1) in zip(keys, keys[1:]):
+            for s in range(s0, s1):
+                u = (s - s0) / (s1 - s0)
+                tracking[s, 0:2] = to_raw(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)
+        s, rest = keys[-1][0], to_raw(*keys[-1][1:])
+        before = tracking[:, 0:2].astype(float) / 10.0
+        while s < len(tracking) - 1 and (s <= hi or np.hypot(*(before[s + 1] - before[s])) < 0.5):
+            tracking[s, 0:2] = rest
+            s += 1
+    events.sort(key=lambda e: e[0])
+
+
 def reconstruct_fouls(tracking: np.ndarray, events: list) -> None:
     """Record each penalty's foul, which the events leave out. The fixture's play before the kick
     ends with a pass to the fouled player in the box; the ball comes to rest at him and the long
@@ -865,6 +999,8 @@ def reconstruct_fouls(tracking: np.ndarray, events: list) -> None:
         if not foul:
             continue
         on = idx_of(foul.get("on_slot", foul["on"]))
+        if "second" in foul:
+            continue  # rebuilt from the footage, foul event included
         last = max((e for e in events if e[0] < g["second"] and e[1] == "pass" and e[4] == on), key=lambda e: e[0])
         f = last[0] + 1
         while f < g["second"] and not still[f]:
@@ -925,6 +1061,7 @@ def rebuild_movement(tracking: np.ndarray, events: list) -> tuple[np.ndarray, "d
         if g["kind"] == "penalty" and g["second"] in shots
     )
     final, pins = dm.simulate(src, evs, plants, penalties=penalties, plans=PLANS)
+    place_measured(final, src)
     # the carrier column follows the new positions: nearest player within 4 m of the ball (as before)
     gap = np.hypot(*(final - src.ball[:, None, :]).transpose(2, 0, 1))
     near = gap.argmin(axis=1)
@@ -934,12 +1071,62 @@ def rebuild_movement(tracking: np.ndarray, events: list) -> tuple[np.ndarray, "d
     return src.encode(final), world
 
 
+BLEND_S = 3  # seconds to ease between the model and a measured player's first and last keyframe
+
+
+def place_measured(final: np.ndarray, src: "dm.Source") -> None:
+    """Put the players measured from the footage where the footage has them: straight lines between
+    keyframes, eased in from (and back out to) the off-ball model over BLEND_S seconds."""
+    for g in GOALS_INFO:
+        players = g.get("play", {}).get("players")
+        if not players:
+            continue
+        team = 0 if g["side"] == "home" else 1
+        for pid, keys in players.items():
+            i = idx_of(pid)
+            flip = dm.attack_dir(team, int(src.period[keys[0][0]])) < 0
+            raw = lambda x, y: np.array((105.0 - x, 68.0 - y) if flip else (x, y))
+            for (s0, x0, y0), (s1, x1, y1) in zip(keys, keys[1:]):
+                for s in range(s0, s1):
+                    u = (s - s0) / (s1 - s0)
+                    final[s, i] = raw(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)
+            first, last = keys[0], keys[-1]
+            final[last[0], i] = raw(*last[1:])
+            for k in range(1, BLEND_S + 1):
+                w = 1 - k / (BLEND_S + 1)
+                for s, key in ((first[0] - k, first), (last[0] + k, last)):
+                    final[s, i] = w * raw(*key[1:]) + (1 - w) * final[s, i]
+
+
+def foul_xg(world: "dm.World", g: dict) -> float:
+    """What a penalty's chance was worth before the foul: the engine's own goal model at the fouled
+    player's spot, against the defence."""
+    from engine import goal_model
+    from engine.config import load_weights
+
+    src, final = world.src, world.final
+    foul = g["foul"]
+    fs = foul.get("second", g["second"])
+    on = idx_of(foul.get("on_slot", foul["on"]))
+    att = on // 11
+    feats = goal_model.shot_features(
+        final[fs][on], dm.attack_dir(att, int(src.period[fs])), final[fs][(1 - att) * 11 : (1 - att) * 11 + 11]
+    )
+    return round(float(goal_model.goal_probability(feats, load_weights()["goal_model"])), 2)
+
+
 def measure_goals(world: "dm.World") -> dict[str, dict]:
     """Offside check, suspects and replay counts for every goal; updates GOALS_INFO's traced flags."""
     print(f"Measuring every goal (offside, suspects, {dm.TRIALS} replays per fix)...")
     results = {}
     for g in GOALS_INFO:
-        r = dm.analyse_goal(world, g, world.plants)
+        if g.get("collision") and g.get("foul", {}).get("second"):
+            # a penalty read from the footage: its mistakes are the collision and the foul
+            ids = {k: idx_of(v) if isinstance(v, str) and v[:1] in "HA" else v for k, v in g["collision"].items()}
+            spec = {**g, "collision": ids, "foul": {**g["foul"], "by": idx_of(g["foul"]["by"]), "on": idx_of(g["foul"]["on"])}}
+            r = dm.analyse_penalty(world, spec, g["xg"], foul_xg(world, g))
+        else:
+            r = dm.analyse_goal(world, g, world.plants)
         results[g["goal_id"]] = r
         if r.get("offside"):
             o = r["offside"]
@@ -976,6 +1163,17 @@ def measure_goals(world: "dm.World") -> dict[str, dict]:
 def describe(x: "dm.Suspect") -> str:
     name = surname(pid_of(x.player))
     at = dm.clock(x.second)
+    if x.kind == "COLLISION":
+        mate = surname(pid_of(x.replay["partner"]))
+        return (
+            f"Collision: {name} went to {surname(pid_of(x.runner))} as well instead of covering {mate}'s challenge; "
+            f"they ran into each other at {at} and the ball broke loose. (metres from {mate}: {x.metres})"
+        )
+    if x.kind == "FOUL_IN_BOX":
+        return (
+            f"Foul in the box: {name} held {surname(pid_of(x.runner))}'s shirt at {at} as the cross came in; "
+            f"a chance worth {x.metres:.2f} xG became a penalty. (xG before the foul: {x.metres:.2f})"
+        )
     if x.kind == "LATE_STEP_UP":
         keeps = f", keeping {surname(pid_of(x.runner))} onside" if x.keeps_onside and x.runner is not None else ""
         return (
@@ -1104,23 +1302,15 @@ def refresh_positional_analysis(analysis: dict, world: "dm.World", results: dict
         if g.get("foul"):
             # who gave the penalty away and when; and what the chance was worth before the foul,
             # by the engine's own goal model at the fouled player's spot, against the defence
-            from engine import goal_model
-            from engine.config import load_weights
-
             foul = g["foul"]
             fs = foul.get("second", s)
-            on = idx_of(foul.get("on_slot", foul["on"]))
-            att = on // 11
-            feats = goal_model.shot_features(
-                final[fs][on], dm.attack_dir(att, int(src.period[fs])), final[fs][(1 - att) * 11 : (1 - att) * 11 + 11]
-            )
             honest["penalty"] = {
                 "by": surname(foul["by"]),
                 "on": surname(foul["on"]),
                 "second": fs,
                 "by_slot": foul["by"],
                 "on_slot": foul.get("on_slot", foul["on"]),
-                "xg_before": round(float(goal_model.goal_probability(feats, load_weights()["goal_model"])), 2),
+                "xg_before": foul_xg(world, g),
             }
         if g.get("offside"):
             honest["offside"] = g["offside"]
@@ -1199,18 +1389,18 @@ def build_analysis(events: list, tracking: np.ndarray) -> dict:
             chapter_hi = f"{min_start}'-{min_end}' में रोमांच: {len(b_goals)} गोल दर्ज किए गए।"
         elif control_index > 0.6:
             chapter_en = (
-                f"{min_start}'-{min_end}': WLB establishes structured control and territory."
+                f"{min_start}'-{min_end}': CHE establishes structured control and territory."
             )
             chapter_es = (
-                f"{min_start}'-{min_end}': WLB impone control estructurado y posesión territorial."
+                f"{min_start}'-{min_end}': CHE impone control estructurado y posesión territorial."
             )
-            chapter_hi = f"{min_start}'-{min_end}': WLB ने संगठित नियंत्रण और क्षेत्र बनाया।"
+            chapter_hi = f"{min_start}'-{min_end}': CHE ने संगठित नियंत्रण और क्षेत्र बनाया।"
         elif control_index < 0.4:
-            chapter_en = f"{min_start}'-{min_end}': MSB dictates tempo with precise build-up play."
+            chapter_en = f"{min_start}'-{min_end}': MCI dictates tempo with precise build-up play."
             chapter_es = (
-                f"{min_start}'-{min_end}': MSB dicta el ritmo con juego de elaboración preciso."
+                f"{min_start}'-{min_end}': MCI dicta el ritmo con juego de elaboración preciso."
             )
-            chapter_hi = f"{min_start}'-{min_end}': MSB ने सटीक निर्माण खेल के साथ गति तय की।"
+            chapter_hi = f"{min_start}'-{min_end}': MCI ने सटीक निर्माण खेल के साथ गति तय की।"
         else:
             chapter_en = f"{min_start}'-{min_end}': Contested midfield duel with rapid transitions."
             chapter_es = (
@@ -1510,7 +1700,8 @@ def build_traces_replays_and_narratives(world: "dm.World", results: dict) -> tup
                 "chain_start_s": r["t0"],
                 "frames": frames,
                 "source": "counterfactual-replay",
-                "runner_id": pid_of(x.runner) if x.kind == "MARKING_LOST" and x.runner is not None else None,
+                "runner_id": pid_of(x.runner) if x.kind in ("MARKING_LOST", "COLLISION", "FOUL_IN_BOX") and x.runner is not None else None,
+                **({"partner_id": pid_of(rep["partner"])} if rep.get("partner") is not None else {}),
                 **({"offside": {"player_id": pid_of(rep["offside"][0]), "by_m": rep["offside"][1]}} if rep["offside"] else {}),
             }
         replays[gid] = sets
@@ -1756,7 +1947,7 @@ def build_overlays(events: list, tracking: np.ndarray, traces: dict) -> list[dic
             "in_s": 0,
             "out_s": 15,
             "kind": "milestone",
-            "text": f"KICK-OFF: West London Blues v Manchester Sky Blues at {STADIUM}",
+            "text": f"KICK-OFF: Chelsea v Manchester City at {STADIUM}",
             "data": {"type": "kickoff", "period": 1},
         }
     )
@@ -1793,7 +1984,7 @@ def build_overlays(events: list, tracking: np.ndarray, traces: dict) -> list[dic
         s = g["second"]
         m = g["minute"]
         scorer = g["scorer_name"]
-        side_txt = "WLB" if g["side"] == "home" else "MSB"
+        side_txt = "CHE" if g["side"] == "home" else "MCI"
         score_txt = f"{g['score_after']['home']} - {g['score_after']['away']}"
         overlays.append(
             {
@@ -1868,6 +2059,8 @@ def main():
 
     # 1. Tracking & events: the fixture, with the standing players rebuilt by the off-ball model
     tracking, events = build_tracking_and_events()
+    apply_edits()
+    reconstruct_plays(tracking, events)
     reconstruct_fouls(tracking, events)
     tracking, world = rebuild_movement(tracking, events)
     (TARGET_DIR / "tracking.bin").write_bytes(tracking.tobytes())

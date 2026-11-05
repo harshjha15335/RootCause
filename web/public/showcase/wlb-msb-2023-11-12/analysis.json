@@ -288,9 +288,9 @@
       "chaos_index": 0.41,
       "rhythm_index": 11.0,
       "summary": {
-        "en": "0'-5': WLB establishes structured control and territory.",
-        "es": "0'-5': WLB impone control estructurado y posesión territorial.",
-        "hi": "0'-5': WLB ने संगठित नियंत्रण और क्षेत्र बनाया।"
+        "en": "0'-5': CHE establishes structured control and territory.",
+        "es": "0'-5': CHE impone control estructurado y posesión territorial.",
+        "hi": "0'-5': CHE ने संगठित नियंत्रण और क्षेत्र बनाया।"
       },
       "goals": []
     },
@@ -307,9 +307,9 @@
       "chaos_index": 0.41,
       "rhythm_index": 8.8,
       "summary": {
-        "en": "5'-10': MSB dictates tempo with precise build-up play.",
-        "es": "5'-10': MSB dicta el ritmo con juego de elaboración preciso.",
-        "hi": "5'-10': MSB ने सटीक निर्माण खेल के साथ गति तय की।"
+        "en": "5'-10': MCI dictates tempo with precise build-up play.",
+        "es": "5'-10': MCI dicta el ritmo con juego de elaboración preciso.",
+        "hi": "5'-10': MCI ने सटीक निर्माण खेल के साथ गति तय की।"
       },
       "goals": []
     },
@@ -326,9 +326,9 @@
       "chaos_index": 0.45,
       "rhythm_index": 11.8,
       "summary": {
-        "en": "10'-15': MSB dictates tempo with precise build-up play.",
-        "es": "10'-15': MSB dicta el ritmo con juego de elaboración preciso.",
-        "hi": "10'-15': MSB ने सटीक निर्माण खेल के साथ गति तय की।"
+        "en": "10'-15': MCI dictates tempo with precise build-up play.",
+        "es": "10'-15': MCI dicta el ritmo con juego de elaboración preciso.",
+        "hi": "10'-15': MCI ने सटीक निर्माण खेल के साथ गति तय की।"
       },
       "goals": []
     },
@@ -361,8 +361,8 @@
       "home_shots": 0,
       "away_shots": 1,
       "control_index": 0.0,
-      "chaos_index": 0.18,
-      "rhythm_index": 1.8,
+      "chaos_index": 0.23,
+      "rhythm_index": 2.0,
       "summary": {
         "en": "High drama in 20'-25': 1 goal(s) scored.",
         "es": "Máxima intensidad entre los minutos 20 y 25: 1 gol(es) anotado(s).",
@@ -416,9 +416,9 @@
       "chaos_index": 0.55,
       "rhythm_index": 10.2,
       "summary": {
-        "en": "30'-35': MSB dictates tempo with precise build-up play.",
-        "es": "30'-35': MSB dicta el ritmo con juego de elaboración preciso.",
-        "hi": "30'-35': MSB ने सटीक निर्माण खेल के साथ गति तय की।"
+        "en": "30'-35': MCI dictates tempo with precise build-up play.",
+        "es": "30'-35': MCI dicta el ritmo con juego de elaboración preciso.",
+        "hi": "30'-35': MCI ने सटीक निर्माण खेल के साथ गति तय की।"
       },
       "goals": []
     },
@@ -461,9 +461,9 @@
       "chaos_index": 0.23,
       "rhythm_index": 10.0,
       "summary": {
-        "en": "40'-45': MSB dictates tempo with precise build-up play.",
-        "es": "40'-45': MSB dicta el ritmo con juego de elaboración preciso.",
-        "hi": "40'-45': MSB ने सटीक निर्माण खेल के साथ गति तय की।"
+        "en": "40'-45': MCI dictates tempo with precise build-up play.",
+        "es": "40'-45': MCI dicta el ritmo con juego de elaboración preciso.",
+        "hi": "40'-45': MCI ने सटीक निर्माण खेल के साथ गति तय की।"
       },
       "goals": []
     },
@@ -532,9 +532,9 @@
       "chaos_index": 0.23,
       "rhythm_index": 8.4,
       "summary": {
-        "en": "55'-60': MSB dictates tempo with precise build-up play.",
-        "es": "55'-60': MSB dicta el ritmo con juego de elaboración preciso.",
-        "hi": "55'-60': MSB ने सटीक निर्माण खेल के साथ गति तय की।"
+        "en": "55'-60': MCI dictates tempo with precise build-up play.",
+        "es": "55'-60': MCI dicta el ritmo con juego de elaboración preciso.",
+        "hi": "55'-60': MCI ने सटीक निर्माण खेल के साथ गति तय की।"
       },
       "goals": []
     },
@@ -551,9 +551,9 @@
       "chaos_index": 0.36,
       "rhythm_index": 10.6,
       "summary": {
-        "en": "60'-65': WLB establishes structured control and territory.",
-        "es": "60'-65': WLB impone control estructurado y posesión territorial.",
-        "hi": "60'-65': WLB ने संगठित नियंत्रण और क्षेत्र बनाया।"
+        "en": "60'-65': CHE establishes structured control and territory.",
+        "es": "60'-65': CHE impone control estructurado y posesión territorial.",
+        "hi": "60'-65': CHE ने संगठित नियंत्रण और क्षेत्र बनाया।"
       },
       "goals": []
     },
@@ -570,9 +570,9 @@
       "chaos_index": 0.36,
       "rhythm_index": 11.2,
       "summary": {
-        "en": "65'-70': MSB dictates tempo with precise build-up play.",
-        "es": "65'-70': MSB dicta el ritmo con juego de elaboración preciso.",
-        "hi": "65'-70': MSB ने सटीक निर्माण खेल के साथ गति तय की।"
+        "en": "65'-70': MCI dictates tempo with precise build-up play.",
+        "es": "65'-70': MCI dicta el ritmo con juego de elaboración preciso.",
+        "hi": "65'-70': MCI ने सटीक निर्माण खेल के साथ गति तय की।"
       },
       "goals": []
     },
@@ -615,9 +615,9 @@
       "chaos_index": 0.27,
       "rhythm_index": 14.0,
       "summary": {
-        "en": "75'-80': WLB establishes structured control and territory.",
-        "es": "75'-80': WLB impone control estructurado y posesión territorial.",
-        "hi": "75'-80': WLB ने संगठित नियंत्रण और क्षेत्र बनाया।"
+        "en": "75'-80': CHE establishes structured control and territory.",
+        "es": "75'-80': CHE impone control estructurado y posesión territorial.",
+        "hi": "75'-80': CHE ने संगठित नियंत्रण और क्षेत्र बनाया।"
       },
       "goals": []
     },
@@ -634,9 +634,9 @@
       "chaos_index": 0.45,
       "rhythm_index": 9.8,
       "summary": {
-        "en": "80'-85': MSB dictates tempo with precise build-up play.",
-        "es": "80'-85': MSB dicta el ritmo con juego de elaboración preciso.",
-        "hi": "80'-85': MSB ने सटीक निर्माण खेल के साथ गति तय की।"
+        "en": "80'-85': MCI dictates tempo with precise build-up play.",
+        "es": "80'-85': MCI dicta el ritmo con juego de elaboración preciso.",
+        "hi": "80'-85': MCI ने सटीक निर्माण खेल के साथ गति तय की।"
       },
       "goals": []
     },
@@ -653,9 +653,9 @@
       "chaos_index": 0.41,
       "rhythm_index": 9.6,
       "summary": {
-        "en": "85'-90': MSB dictates tempo with precise build-up play.",
-        "es": "85'-90': MSB dicta el ritmo con juego de elaboración preciso.",
-        "hi": "85'-90': MSB ने सटीक निर्माण खेल के साथ गति तय की।"
+        "en": "85'-90': MCI dictates tempo with precise build-up play.",
+        "es": "85'-90': MCI dicta el ritmo con juego de elaboración preciso.",
+        "hi": "85'-90': MCI ने सटीक निर्माण खेल के साथ गति तय की।"
       },
       "goals": []
     },
@@ -698,9 +698,9 @@
       "chaos_index": 0.14,
       "rhythm_index": 7.8,
       "summary": {
-        "en": "95'-100': WLB establishes structured control and territory.",
-        "es": "95'-100': WLB impone control estructurado y posesión territorial.",
-        "hi": "95'-100': WLB ने संगठित नियंत्रण और क्षेत्र बनाया।"
+        "en": "95'-100': CHE establishes structured control and territory.",
+        "es": "95'-100': CHE impone control estructurado y posesión territorial.",
+        "hi": "95'-100': CHE ने संगठित नियंत्रण और क्षेत्र बनाया।"
       },
       "goals": []
     },
@@ -769,12 +769,12 @@
           {
             "id": "H3",
             "x": 35.9,
-            "y": 20.5,
+            "y": 20.6,
             "unit": "def"
           },
           {
             "id": "H4",
-            "x": 31.8,
+            "x": 31.9,
             "y": 43.1,
             "unit": "def"
           },
@@ -804,7 +804,7 @@
           },
           {
             "id": "H9",
-            "x": 64.3,
+            "x": 64.4,
             "y": 33.1,
             "unit": "att"
           },
@@ -816,7 +816,7 @@
           },
           {
             "id": "H11",
-            "x": 59.9,
+            "x": 60.0,
             "y": 16.1,
             "unit": "att"
           }
@@ -827,7 +827,7 @@
           "att": 60.4
         },
         "centroid": [
-          47.0,
+          47.1,
           34.1
         ],
         "spread": [
@@ -842,85 +842,85 @@
           {
             "id": "H1",
             "x": 6.1,
-            "y": 33.9,
+            "y": 34.1,
             "unit": "gk"
           },
           {
             "id": "H2",
-            "x": 30.2,
-            "y": 50.6,
+            "x": 30.4,
+            "y": 50.3,
             "unit": "def"
           },
           {
             "id": "H3",
-            "x": 29.6,
-            "y": 18.6,
+            "x": 30.3,
+            "y": 18.2,
             "unit": "def"
           },
           {
             "id": "H4",
-            "x": 28.7,
-            "y": 38.7,
+            "x": 29.2,
+            "y": 39.6,
             "unit": "def"
           },
           {
             "id": "H5",
-            "x": 29.0,
-            "y": 28.0,
+            "x": 29.4,
+            "y": 28.6,
             "unit": "def"
           },
           {
             "id": "H6",
-            "x": 38.0,
-            "y": 36.8,
+            "x": 38.3,
+            "y": 37.7,
             "unit": "mid"
           },
           {
             "id": "H7",
-            "x": 43.4,
-            "y": 46.3,
+            "x": 43.2,
+            "y": 46.5,
             "unit": "att"
           },
           {
             "id": "H8",
-            "x": 51.9,
-            "y": 30.2,
+            "x": 51.8,
+            "y": 30.5,
             "unit": "mid"
           },
           {
             "id": "H9",
-            "x": 55.2,
-            "y": 37.9,
+            "x": 55.3,
+            "y": 38.1,
             "unit": "att"
           },
           {
             "id": "H10",
-            "x": 40.1,
-            "y": 28.6,
+            "x": 38.9,
+            "y": 28.5,
             "unit": "mid"
           },
           {
             "id": "H11",
-            "x": 43.0,
-            "y": 20.4,
+            "x": 44.2,
+            "y": 20.9,
             "unit": "att"
           }
         ],
         "lines": {
-          "def": 29.4,
-          "mid": 43.4,
-          "att": 47.2
+          "def": 29.8,
+          "mid": 43.0,
+          "att": 47.6
         },
         "centroid": [
-          38.9,
-          33.6
+          39.1,
+          33.9
         ],
         "spread": [
-          9.1,
+          9.0,
           9.9
         ],
-        "depth_m": 26.4,
-        "width_m": 32.0
+        "depth_m": 26.1,
+        "width_m": 32.1
       }
     },
     "away": {
@@ -929,55 +929,55 @@
           {
             "id": "A1",
             "x": 8.7,
-            "y": 33.5,
+            "y": 33.4,
             "unit": "gk"
           },
           {
             "id": "A2",
             "x": 45.8,
-            "y": 54.3,
+            "y": 54.1,
             "unit": "def"
           },
           {
             "id": "A3",
             "x": 45.0,
-            "y": 21.0,
+            "y": 20.8,
             "unit": "def"
           },
           {
             "id": "A4",
             "x": 41.6,
-            "y": 36.3,
+            "y": 36.1,
             "unit": "def"
           },
           {
             "id": "A5",
             "x": 46.9,
-            "y": 26.1,
+            "y": 26.0,
             "unit": "def"
           },
           {
             "id": "A6",
             "x": 53.0,
-            "y": 36.0,
+            "y": 35.9,
             "unit": "mid"
           },
           {
             "id": "A7",
             "x": 64.4,
-            "y": 39.8,
+            "y": 39.6,
             "unit": "mid"
           },
           {
             "id": "A8",
             "x": 66.2,
-            "y": 28.0,
+            "y": 27.9,
             "unit": "mid"
           },
           {
             "id": "A9",
-            "x": 69.8,
-            "y": 57.7,
+            "x": 69.9,
+            "y": 57.5,
             "unit": "att"
           },
           {
@@ -988,8 +988,8 @@
           },
           {
             "id": "A11",
-            "x": 74.3,
-            "y": 34.1,
+            "x": 74.2,
+            "y": 33.9,
             "unit": "att"
           }
         ],
@@ -999,15 +999,15 @@
           "att": 71.2
         },
         "centroid": [
-          57.7,
-          34.4
+          57.6,
+          34.3
         ],
         "spread": [
           11.7,
           13.5
         ],
         "depth_m": 32.6,
-        "width_m": 47.1
+        "width_m": 47.0
       },
       "out": {
         "players": [
@@ -1025,7 +1025,7 @@
           },
           {
             "id": "A3",
-            "x": 38.5,
+            "x": 38.4,
             "y": 19.0,
             "unit": "def"
           },
@@ -1043,19 +1043,19 @@
           },
           {
             "id": "A6",
-            "x": 46.4,
+            "x": 46.3,
             "y": 36.0,
             "unit": "mid"
           },
           {
             "id": "A7",
-            "x": 49.5,
+            "x": 49.4,
             "y": 30.0,
             "unit": "mid"
           },
           {
             "id": "A8",
-            "x": 62.1,
+            "x": 62.0,
             "y": 29.9,
             "unit": "mid"
           },
@@ -1073,7 +1073,7 @@
           },
           {
             "id": "A11",
-            "x": 65.7,
+            "x": 65.6,
             "y": 36.1,
             "unit": "att"
           }
@@ -1081,14 +1081,14 @@
         "lines": {
           "def": 37.9,
           "mid": 52.6,
-          "att": 57.1
+          "att": 57.0
         },
         "centroid": [
-          48.1,
+          48.0,
           33.5
         ],
         "spread": [
-          9.9,
+          9.8,
           10.5
         ],
         "depth_m": 28.7,
@@ -1172,19 +1172,19 @@
     {
       "from_s": 1200,
       "to_s": 1500,
-      "home_line": 8.2,
-      "home_depth": 33.7,
+      "home_line": 14.7,
+      "home_depth": 29.6,
       "home": {
-        "def": 8.2,
-        "mid": 27.8,
-        "att": 25.7
+        "def": 14.7,
+        "mid": 22.9,
+        "att": 31.8
       },
-      "away_line": 44.8,
-      "away_depth": 37.6,
+      "away_line": 44.7,
+      "away_depth": 36.9,
       "away": {
-        "def": 44.8,
-        "mid": 60.7,
-        "att": 66.4
+        "def": 44.7,
+        "mid": 59.9,
+        "att": 65.5
       }
     },
     {
@@ -1299,18 +1299,18 @@
       "from_s": 3300,
       "to_s": 3600,
       "home_line": 35.6,
-      "home_depth": 30.9,
+      "home_depth": 30.4,
       "home": {
         "def": 35.6,
         "mid": 48.0,
-        "att": 53.4
+        "att": 53.3
       },
-      "away_line": 42.9,
-      "away_depth": 27.0,
+      "away_line": 42.6,
+      "away_depth": 27.1,
       "away": {
-        "def": 42.9,
-        "mid": 58.0,
-        "att": 59.0
+        "def": 42.6,
+        "mid": 57.7,
+        "att": 58.7
       }
     },
     {
@@ -1424,15 +1424,15 @@
     {
       "from_s": 5400,
       "to_s": 5700,
-      "home_line": 19.8,
+      "home_line": 20.1,
       "home_depth": 31.2,
       "home": {
-        "def": 19.8,
-        "mid": 34.2,
-        "att": 36.1
+        "def": 20.1,
+        "mid": 34.4,
+        "att": 36.3
       },
       "away_line": 44.4,
-      "away_depth": 34.5,
+      "away_depth": 34.6,
       "away": {
         "def": 44.4,
         "mid": 62.5,
@@ -1499,77 +1499,77 @@
       "nodes": [
         {
           "id": "H1",
-          "name": "Roberto Sanchelo",
+          "name": "Robert Sánchez",
           "x": 50.0,
           "y": 22.0,
           "passes": 35
         },
         {
           "id": "H2",
-          "name": "R. Jamezzi",
+          "name": "Reece James",
           "x": 52.5,
           "y": 34.0,
           "passes": 38
         },
         {
           "id": "H3",
-          "name": "Marco Cucarena",
+          "name": "Marc Cucurella",
           "x": 55.0,
           "y": 46.0,
           "passes": 41
         },
         {
           "id": "H4",
-          "name": "A. Disaro",
+          "name": "Axel Disasi",
           "x": 57.5,
           "y": 22.0,
           "passes": 44
         },
         {
           "id": "H5",
-          "name": "Tiago Silven",
+          "name": "Thiago Silva",
           "x": 60.0,
           "y": 34.0,
           "passes": 47
         },
         {
           "id": "H6",
-          "name": "M. Caisero",
+          "name": "Moisés Caicedo",
           "x": 62.5,
           "y": 46.0,
           "passes": 50
         },
         {
           "id": "H7",
-          "name": "C. Palmaro",
+          "name": "Cole Palmer",
           "x": 65.0,
           "y": 22.0,
           "passes": 53
         },
         {
           "id": "H8",
-          "name": "C. Gallavan",
+          "name": "Conor Gallagher",
           "x": 67.5,
           "y": 34.0,
           "passes": 56
         },
         {
           "id": "H9",
-          "name": "N. Jaxsen",
+          "name": "Nicolas Jackson",
           "x": 70.0,
           "y": 46.0,
           "passes": 59
         },
         {
           "id": "H10",
-          "name": "E. Fernadero",
+          "name": "Enzo Fernández",
           "x": 72.5,
           "y": 22.0,
           "passes": 37
         },
         {
           "id": "H11",
-          "name": "R. Sterlino",
+          "name": "Raheem Sterling",
           "x": 75.0,
           "y": 34.0,
           "passes": 40
@@ -1612,77 +1612,77 @@
       "nodes": [
         {
           "id": "A1",
-          "name": "Ederino",
+          "name": "Ederson",
           "x": 55.0,
           "y": 22.0,
           "passes": 45
         },
         {
           "id": "A2",
-          "name": "K. Wallaro",
+          "name": "Kyle Walker",
           "x": 57.5,
           "y": 34.0,
           "passes": 49
         },
         {
           "id": "A3",
-          "name": "Ruben Diales",
+          "name": "Rúben Dias",
           "x": 60.0,
           "y": 46.0,
           "passes": 53
         },
         {
           "id": "A4",
-          "name": "M. Akendo",
+          "name": "Manuel Akanji",
           "x": 62.5,
           "y": 22.0,
           "passes": 57
         },
         {
           "id": "A5",
-          "name": "J. Gvardello",
+          "name": "Joško Gvardiol",
           "x": 65.0,
           "y": 34.0,
           "passes": 61
         },
         {
           "id": "A6",
-          "name": "Roderico",
+          "name": "Rodri",
           "x": 67.5,
           "y": 46.0,
           "passes": 65
         },
         {
           "id": "A7",
-          "name": "Bernaro Silven",
+          "name": "Bernardo",
           "x": 70.0,
           "y": 22.0,
           "passes": 69
         },
         {
           "id": "A8",
-          "name": "J. Alvaredo",
+          "name": "Julián Álvarez",
           "x": 72.5,
           "y": 34.0,
           "passes": 73
         },
         {
           "id": "A9",
-          "name": "P. Fordan",
+          "name": "Phil Foden",
           "x": 75.0,
           "y": 46.0,
           "passes": 47
         },
         {
           "id": "A10",
-          "name": "J. Dokari",
+          "name": "Jérémy Doku",
           "x": 77.5,
           "y": 22.0,
           "passes": 51
         },
         {
           "id": "A11",
-          "name": "E. Haalviken",
+          "name": "Erling Haaland",
           "x": 80.0,
           "y": 34.0,
           "passes": 55
@@ -9316,8 +9316,8 @@
           0.0,
           0.0,
           0.0,
-          0.9,
-          0.88,
+          0.8,
+          0.98,
           0.01,
           0.0,
           0.0
@@ -9454,9 +9454,9 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.16,
-      "distance_km": 7.7,
+      "distance_km": 7.64,
       "top_speed_mps": 10.3,
-      "sprints": 201,
+      "sprints": 199,
       "heat": [
         [
           0.0,
@@ -9464,7 +9464,7 @@
           0.0,
           0.0,
           0.0,
-          0.01,
+          0.02,
           0.0,
           0.0
         ],
@@ -9474,8 +9474,8 @@
           0.0,
           0.01,
           0.03,
-          0.05,
-          0.55,
+          0.06,
+          0.52,
           0.0
         ],
         [
@@ -9483,9 +9483,9 @@
           0.0,
           0.0,
           0.0,
-          0.04,
+          0.05,
           0.09,
-          0.2,
+          0.21,
           0.02
         ],
         [
@@ -9494,7 +9494,7 @@
           0.0,
           0.0,
           0.02,
-          0.19,
+          0.18,
           0.73,
           0.08
         ],
@@ -9504,7 +9504,7 @@
           0.0,
           0.0,
           0.01,
-          0.92,
+          0.91,
           1.0,
           0.07
         ],
@@ -9600,16 +9600,16 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.195,
-      "distance_km": 12.14,
+      "distance_km": 11.65,
       "top_speed_mps": 11.4,
-      "sprints": 289,
+      "sprints": 276,
       "heat": [
         [
           0.03,
           0.02,
           0.01,
-          0.12,
-          0.11,
+          0.01,
+          0.0,
           0.0,
           0.0,
           0.0
@@ -9617,8 +9617,8 @@
         [
           0.04,
           0.14,
-          0.05,
-          0.04,
+          0.09,
+          0.23,
           0.0,
           0.0,
           0.0,
@@ -9627,9 +9627,9 @@
         [
           0.02,
           0.13,
-          0.38,
+          0.39,
           0.04,
-          0.01,
+          0.0,
           0.0,
           0.0,
           0.0
@@ -9699,7 +9699,7 @@
           0.0,
           0.0,
           0.01,
-          0.03,
+          0.02,
           0.39,
           0.31,
           0.02
@@ -9746,17 +9746,17 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.365,
-      "distance_km": 12.46,
+      "distance_km": 12.36,
       "top_speed_mps": 8.4,
-      "sprints": 309,
+      "sprints": 299,
       "heat": [
         [
           0.0,
           0.0,
           0.01,
-          0.15,
-          0.17,
-          0.02,
+          0.01,
+          0.03,
+          0.03,
           0.01,
           0.0
         ],
@@ -9766,15 +9766,15 @@
           0.02,
           0.07,
           0.26,
-          0.17,
-          0.03,
+          0.44,
+          0.05,
           0.01
         ],
         [
           0.0,
           0.01,
           0.01,
-          0.05,
+          0.04,
           0.33,
           0.21,
           0.04,
@@ -9813,7 +9813,7 @@
         [
           0.0,
           0.0,
-          0.22,
+          0.23,
           0.27,
           0.02,
           0.0,
@@ -9877,9 +9877,9 @@
       "side": "home",
       "position": "LCB",
       "unit": "def",
-      "touches": 50,
-      "passes": 41,
-      "pass_pct": 100.0,
+      "touches": 51,
+      "passes": 42,
+      "pass_pct": 97.6,
       "progressive": 10,
       "key_passes": 0,
       "assists": 0,
@@ -9892,16 +9892,16 @@
       "goals": 1,
       "box_touches": 0,
       "xt": 0.245,
-      "distance_km": 12.34,
+      "distance_km": 12.37,
       "top_speed_mps": 8.4,
-      "sprints": 299,
+      "sprints": 296,
       "heat": [
         [
           0.0,
           0.0,
-          0.04,
-          0.23,
-          0.02,
+          0.01,
+          0.03,
+          0.22,
           0.01,
           0.01,
           0.0
@@ -9910,8 +9910,8 @@
           0.0,
           0.04,
           0.12,
-          0.2,
-          0.08,
+          0.19,
+          0.11,
           0.0,
           0.0,
           0.0
@@ -9930,7 +9930,7 @@
           0.0,
           0.01,
           0.14,
-          0.33,
+          0.35,
           0.1,
           0.01,
           0.01,
@@ -9939,7 +9939,7 @@
         [
           0.0,
           0.02,
-          0.26,
+          0.25,
           0.95,
           0.11,
           0.0,
@@ -9961,7 +9961,7 @@
           0.0,
           0.0,
           0.01,
-          0.32,
+          0.33,
           0.09,
           0.01,
           0.0
@@ -9983,7 +9983,7 @@
           0.02,
           0.45,
           0.16,
-          0.06,
+          0.07,
           0.01
         ],
         [
@@ -9991,7 +9991,7 @@
           0.0,
           0.11,
           0.08,
-          0.3,
+          0.31,
           0.24,
           0.15,
           0.02
@@ -10038,17 +10038,17 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.16,
-      "distance_km": 10.53,
+      "distance_km": 10.93,
       "top_speed_mps": 11.0,
-      "sprints": 355,
+      "sprints": 357,
       "heat": [
         [
           0.0,
           0.0,
           0.0,
-          0.23,
-          0.01,
           0.0,
+          0.0,
+          0.01,
           0.0,
           0.0
         ],
@@ -10056,10 +10056,10 @@
           0.0,
           0.0,
           0.0,
-          0.03,
-          0.01,
           0.02,
           0.01,
+          0.25,
+          0.03,
           0.0
         ],
         [
@@ -10087,7 +10087,7 @@
           0.02,
           0.02,
           0.14,
-          0.39,
+          0.38,
           0.08,
           0.02,
           0.0
@@ -10106,7 +10106,7 @@
           0.0,
           0.0,
           0.15,
-          0.75,
+          0.74,
           0.42,
           0.02,
           0.01,
@@ -10184,9 +10184,9 @@
       "goals": 1,
       "box_touches": 4,
       "xt": 0.175,
-      "distance_km": 13.78,
+      "distance_km": 13.77,
       "top_speed_mps": 10.2,
-      "sprints": 573,
+      "sprints": 569,
       "heat": [
         [
           0.0,
@@ -10203,8 +10203,8 @@
           0.0,
           0.02,
           0.01,
-          0.05,
-          0.07,
+          0.04,
+          0.02,
           0.02,
           0.0
         ],
@@ -10214,7 +10214,7 @@
           0.05,
           0.02,
           0.05,
-          0.1,
+          0.26,
           0.05,
           0.0
         ],
@@ -10223,7 +10223,7 @@
           0.02,
           0.23,
           0.04,
-          0.18,
+          0.1,
           0.09,
           0.05,
           0.01
@@ -10243,7 +10243,7 @@
           0.08,
           0.45,
           0.05,
-          0.2,
+          0.19,
           1.0,
           0.12,
           0.01
@@ -10330,9 +10330,9 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.22,
-      "distance_km": 13.2,
+      "distance_km": 13.16,
       "top_speed_mps": 8.5,
-      "sprints": 517,
+      "sprints": 520,
       "heat": [
         [
           0.0,
@@ -10369,7 +10369,7 @@
           0.04,
           0.03,
           0.25,
-          0.66,
+          0.82,
           0.04,
           0.0,
           0.0
@@ -10378,8 +10378,8 @@
           0.03,
           0.05,
           0.08,
-          1.0,
-          0.95,
+          0.87,
+          0.96,
           0.15,
           0.0,
           0.0
@@ -10399,7 +10399,7 @@
           0.02,
           0.13,
           0.65,
-          0.99,
+          1.0,
           0.48,
           0.03,
           0.01
@@ -10407,10 +10407,10 @@
         [
           0.03,
           0.04,
-          0.21,
-          0.91,
+          0.2,
+          0.92,
           0.73,
-          0.15,
+          0.14,
           0.08,
           0.01
         ],
@@ -10476,9 +10476,9 @@
       "goals": 1,
       "box_touches": 3,
       "xt": 0.06,
-      "distance_km": 12.99,
+      "distance_km": 12.97,
       "top_speed_mps": 9.8,
-      "sprints": 519,
+      "sprints": 516,
       "heat": [
         [
           0.0,
@@ -10494,7 +10494,7 @@
           0.0,
           0.0,
           0.0,
-          0.02,
+          0.01,
           0.09,
           0.01,
           0.0,
@@ -10514,8 +10514,8 @@
           0.0,
           0.01,
           0.04,
-          0.31,
-          0.11,
+          0.07,
+          0.25,
           0.01,
           0.0,
           0.0
@@ -10525,24 +10525,24 @@
           0.03,
           0.12,
           0.67,
-          0.44,
+          0.55,
           0.11,
           0.01,
           0.0
         ],
         [
           0.0,
-          0.03,
+          0.04,
           0.02,
           0.48,
-          0.59,
+          0.6,
           0.09,
           0.01,
           0.0
         ],
         [
           0.0,
-          0.03,
+          0.04,
           0.04,
           1.0,
           0.35,
@@ -10555,7 +10555,7 @@
           0.02,
           0.08,
           0.48,
-          0.72,
+          0.73,
           0.18,
           0.01,
           0.0
@@ -10622,9 +10622,9 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.17,
-      "distance_km": 7.67,
+      "distance_km": 7.65,
       "top_speed_mps": 9.5,
-      "sprints": 260,
+      "sprints": 255,
       "heat": [
         [
           0.0,
@@ -10638,10 +10638,10 @@
         ],
         [
           0.01,
-          0.02,
           0.03,
+          0.29,
           0.04,
-          0.04,
+          0.05,
           0.0,
           0.0,
           0.0
@@ -10649,7 +10649,7 @@
         [
           0.01,
           0.06,
-          0.07,
+          0.09,
           0.12,
           0.02,
           0.0,
@@ -10659,8 +10659,8 @@
         [
           0.01,
           0.03,
-          0.18,
-          0.53,
+          0.06,
+          0.51,
           0.02,
           0.0,
           0.0,
@@ -10669,8 +10669,8 @@
         [
           0.0,
           0.03,
-          0.31,
-          0.4,
+          0.13,
+          0.39,
           0.17,
           0.01,
           0.0,
@@ -10768,7 +10768,7 @@
       "goals": 1,
       "box_touches": 3,
       "xt": 0.125,
-      "distance_km": 13.93,
+      "distance_km": 13.89,
       "top_speed_mps": 11.1,
       "sprints": 575,
       "heat": [
@@ -10784,7 +10784,7 @@
         ],
         [
           0.0,
-          0.36,
+          0.01,
           0.01,
           0.02,
           0.01,
@@ -10794,7 +10794,7 @@
         ],
         [
           0.02,
-          0.08,
+          0.07,
           0.08,
           0.04,
           0.01,
@@ -10806,7 +10806,7 @@
           0.01,
           0.05,
           0.09,
-          0.05,
+          0.06,
           0.05,
           0.02,
           0.11,
@@ -10815,7 +10815,7 @@
         [
           0.01,
           0.17,
-          0.28,
+          0.62,
           0.09,
           0.02,
           0.03,
@@ -10835,11 +10835,11 @@
         [
           0.03,
           0.55,
-          0.11,
+          0.12,
           0.06,
           0.3,
           0.97,
-          0.42,
+          0.43,
           0.01
         ],
         [
@@ -10914,7 +10914,7 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.16,
-      "distance_km": 4.99,
+      "distance_km": 4.98,
       "top_speed_mps": 9.5,
       "sprints": 144,
       "heat": [
@@ -10960,7 +10960,7 @@
         ],
         [
           0.01,
-          0.43,
+          0.42,
           0.0,
           0.0,
           0.0,
@@ -11000,7 +11000,7 @@
         ],
         [
           0.06,
-          0.33,
+          0.34,
           0.14,
           0.01,
           0.01,
@@ -11010,10 +11010,10 @@
         ],
         [
           0.05,
-          0.16,
           0.15,
+          0.14,
           0.23,
-          0.13,
+          0.12,
           0.0,
           0.0,
           0.0
@@ -11060,7 +11060,7 @@
       "goals": 0,
       "box_touches": 1,
       "xt": 0.08,
-      "distance_km": 5.67,
+      "distance_km": 5.66,
       "top_speed_mps": 8.5,
       "sprints": 215,
       "heat": [
@@ -11139,7 +11139,7 @@
           0.0,
           0.0,
           0.11,
-          0.42,
+          0.43,
           0.11,
           0.02,
           0.0
@@ -11304,7 +11304,7 @@
           0.0,
           0.02,
           0.02,
-          0.55,
+          0.54,
           0.05,
           0.0,
           0.0,
@@ -11460,8 +11460,8 @@
           0.0,
           0.0,
           0.0,
-          0.41,
-          0.36,
+          0.3,
+          0.44,
           0.01,
           0.0,
           0.0
@@ -11470,8 +11470,8 @@
           0.0,
           0.0,
           0.0,
-          0.77,
-          0.82,
+          0.76,
+          0.84,
           0.0,
           0.0,
           0.0
@@ -11498,9 +11498,9 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.225,
-      "distance_km": 11.32,
+      "distance_km": 11.31,
       "top_speed_mps": 11.0,
-      "sprints": 179,
+      "sprints": 182,
       "heat": [
         [
           0.0,
@@ -11536,7 +11536,7 @@
           0.0,
           0.03,
           0.01,
-          0.0,
+          0.01,
           0.02,
           0.09,
           0.55,
@@ -11545,17 +11545,17 @@
         [
           0.04,
           0.02,
-          0.04,
+          0.05,
           0.01,
           0.02,
           0.39,
-          0.8,
+          0.79,
           0.11
         ],
         [
           0.01,
-          0.74,
-          0.24,
+          0.36,
+          0.61,
           0.01,
           0.0,
           0.61,
@@ -11565,12 +11565,12 @@
         [
           0.01,
           0.9,
-          0.62,
+          0.61,
           0.0,
           0.0,
           0.0,
-          0.87,
-          0.17
+          0.86,
+          0.16
         ],
         [
           0.02,
@@ -11644,7 +11644,7 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.405,
-      "distance_km": 12.33,
+      "distance_km": 12.31,
       "top_speed_mps": 8.5,
       "sprints": 164,
       "heat": [
@@ -11704,8 +11704,8 @@
           0.36,
           0.05,
           0.04,
-          0.7,
-          0.19,
+          0.35,
+          0.54,
           0.0
         ],
         [
@@ -11734,7 +11734,7 @@
           0.08,
           0.13,
           0.06,
-          0.31,
+          0.32,
           0.18,
           0.02
         ],
@@ -11790,17 +11790,17 @@
       "goals": 1,
       "box_touches": 0,
       "xt": 0.315,
-      "distance_km": 12.3,
+      "distance_km": 12.28,
       "top_speed_mps": 9.5,
-      "sprints": 192,
+      "sprints": 193,
       "heat": [
         [
           0.0,
           0.0,
           0.0,
+          0.07,
           0.09,
-          0.11,
-          0.01,
+          0.0,
           0.0,
           0.0
         ],
@@ -11808,88 +11808,68 @@
           0.0,
           0.0,
           0.02,
-          0.05,
-          0.08,
-          0.01,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.03,
-          0.07,
-          0.26,
           0.04,
-          0.01,
-          0.0
-        ],
-        [
+          0.07,
           0.0,
-          0.01,
-          0.06,
-          0.06,
-          0.29,
-          0.15,
-          0.02,
-          0.0
-        ],
-        [
-          0.0,
-          0.01,
-          0.01,
-          0.1,
-          0.68,
-          0.15,
           0.0,
           0.0
         ],
         [
           0.0,
-          0.01,
+          0.0,
           0.03,
-          0.59,
-          1.0,
-          0.41,
-          0.02,
-          0.01
-        ],
-        [
-          0.0,
-          0.0,
-          0.21,
-          0.65,
-          0.47,
-          0.26,
-          0.01,
-          0.0
-        ],
-        [
-          0.0,
-          0.01,
-          0.15,
-          0.51,
+          0.06,
           0.2,
-          0.02,
-          0.01,
+          0.03,
+          0.0,
           0.0
         ],
         [
           0.0,
-          0.02,
-          0.07,
-          0.32,
-          0.13,
+          0.01,
+          0.05,
           0.04,
+          0.23,
+          0.12,
           0.02,
           0.0
         ],
         [
           0.0,
           0.01,
-          0.03,
-          0.32,
+          0.01,
           0.08,
+          0.53,
+          0.12,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.01,
+          0.02,
+          0.25,
+          1.0,
+          0.32,
+          0.02,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.16,
+          0.51,
+          0.37,
+          0.21,
+          0.01,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.12,
+          0.39,
+          0.16,
           0.02,
           0.01,
           0.0
@@ -11897,8 +11877,28 @@
         [
           0.0,
           0.01,
+          0.05,
+          0.25,
+          0.1,
+          0.03,
+          0.02,
+          0.0
+        ],
+        [
+          0.0,
+          0.01,
+          0.02,
+          0.25,
           0.06,
-          0.11,
+          0.01,
+          0.01,
+          0.0
+        ],
+        [
+          0.0,
+          0.01,
+          0.05,
+          0.09,
           0.03,
           0.01,
           0.0,
@@ -11908,7 +11908,7 @@
           0.0,
           0.0,
           0.01,
-          0.03,
+          0.02,
           0.02,
           0.0,
           0.0,
@@ -11936,9 +11936,9 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.28,
-      "distance_km": 12.23,
+      "distance_km": 12.21,
       "top_speed_mps": 10.6,
-      "sprints": 239,
+      "sprints": 241,
       "heat": [
         [
           0.0,
@@ -11963,7 +11963,7 @@
         [
           0.01,
           0.03,
-          0.07,
+          0.06,
           0.28,
           0.03,
           0.0,
@@ -11975,7 +11975,7 @@
           0.03,
           0.17,
           0.31,
-          0.11,
+          0.06,
           0.01,
           0.02,
           0.0
@@ -11985,7 +11985,7 @@
           0.03,
           0.32,
           0.46,
-          0.63,
+          0.68,
           0.03,
           0.01,
           0.01
@@ -11995,7 +11995,7 @@
           0.02,
           0.29,
           1.0,
-          0.3,
+          0.29,
           0.06,
           0.08,
           0.02
@@ -12004,7 +12004,7 @@
           0.0,
           0.01,
           0.16,
-          0.5,
+          0.49,
           0.79,
           0.18,
           0.05,
@@ -12120,7 +12120,7 @@
           0.0,
           0.01,
           0.03,
-          0.17,
+          0.13,
           0.1,
           0.01,
           0.0,
@@ -12130,8 +12130,8 @@
           0.0,
           0.02,
           0.02,
-          0.68,
-          0.18,
+          0.71,
+          0.19,
           0.04,
           0.01,
           0.0
@@ -12228,9 +12228,9 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.25,
-      "distance_km": 13.98,
+      "distance_km": 13.96,
       "top_speed_mps": 11.9,
-      "sprints": 568,
+      "sprints": 569,
       "heat": [
         [
           0.0,
@@ -12249,14 +12249,14 @@
           0.01,
           0.01,
           0.01,
-          0.0,
-          0.01
+          0.01,
+          0.0
         ],
         [
           0.01,
           0.01,
-          0.54,
-          0.37,
+          0.35,
+          0.57,
           0.03,
           0.01,
           0.03,
@@ -12266,7 +12266,7 @@
           0.0,
           0.02,
           0.12,
-          0.21,
+          0.22,
           0.05,
           0.01,
           0.02,
@@ -12297,7 +12297,7 @@
           0.01,
           0.49,
           1.0,
-          0.41,
+          0.42,
           0.34,
           0.07,
           0.02
@@ -12307,8 +12307,8 @@
           0.01,
           0.07,
           0.1,
-          0.19,
-          0.24,
+          0.18,
+          0.23,
           0.04,
           0.03
         ],
@@ -12317,7 +12317,7 @@
           0.01,
           0.04,
           0.06,
-          0.13,
+          0.14,
           0.68,
           0.04,
           0.03
@@ -12359,13 +12359,13 @@
       "side": "away",
       "position": "AM",
       "unit": "mid",
-      "touches": 36,
+      "touches": 37,
       "passes": 30,
       "pass_pct": 86.7,
       "progressive": 6,
       "key_passes": 2,
       "assists": 1,
-      "tackles": 0,
+      "tackles": 1,
       "interceptions": 2,
       "clearances": 0,
       "blocks": 0,
@@ -12374,9 +12374,9 @@
       "goals": 0,
       "box_touches": 0,
       "xt": 0.17,
-      "distance_km": 9.98,
-      "top_speed_mps": 9.2,
-      "sprints": 450,
+      "distance_km": 10.06,
+      "top_speed_mps": 11.3,
+      "sprints": 457,
       "heat": [
         [
           0.0,
@@ -12393,8 +12393,8 @@
           0.01,
           0.03,
           0.04,
-          0.02,
           0.03,
+          0.04,
           0.0,
           0.01
         ],
@@ -12403,8 +12403,8 @@
           0.05,
           0.04,
           0.02,
-          0.67,
-          0.21,
+          0.37,
+          0.49,
           0.01,
           0.0
         ],
@@ -12413,7 +12413,7 @@
           0.04,
           0.04,
           0.07,
-          0.23,
+          0.22,
           0.17,
           0.02,
           0.0
@@ -12424,7 +12424,7 @@
           0.06,
           0.4,
           1.0,
-          0.44,
+          0.45,
           0.03,
           0.0
         ],
@@ -12442,9 +12442,9 @@
           0.0,
           0.04,
           0.13,
-          0.23,
+          0.22,
           0.45,
-          0.1,
+          0.11,
           0.02,
           0.0
         ],
@@ -12453,7 +12453,7 @@
           0.11,
           0.09,
           0.26,
-          0.35,
+          0.36,
           0.04,
           0.02,
           0.0
@@ -12520,9 +12520,9 @@
       "goals": 0,
       "box_touches": 5,
       "xt": 0.205,
-      "distance_km": 12.48,
+      "distance_km": 12.45,
       "top_speed_mps": 8.6,
-      "sprints": 465,
+      "sprints": 464,
       "heat": [
         [
           0.0,
@@ -12535,10 +12535,10 @@
           0.0
         ],
         [
-          0.33,
-          0.17,
-          0.0,
-          0.0,
+          0.07,
+          0.35,
+          0.01,
+          0.01,
           0.0,
           0.0,
           0.0,
@@ -12546,7 +12546,7 @@
         ],
         [
           0.15,
-          0.28,
+          0.34,
           0.03,
           0.02,
           0.01,
@@ -12555,7 +12555,7 @@
           0.0
         ],
         [
-          0.09,
+          0.08,
           0.2,
           0.02,
           0.0,
@@ -12657,7 +12657,7 @@
       "progressive": 2,
       "key_passes": 0,
       "assists": 0,
-      "tackles": 0,
+      "tackles": 1,
       "interceptions": 0,
       "clearances": 0,
       "blocks": 0,
@@ -12666,7 +12666,7 @@
       "goals": 0,
       "box_touches": 3,
       "xt": 0.085,
-      "distance_km": 7.57,
+      "distance_km": 7.58,
       "top_speed_mps": 10.1,
       "sprints": 312,
       "heat": [
@@ -12684,21 +12684,21 @@
           0.0,
           0.0,
           0.0,
-          0.0,
-          0.01,
-          0.03,
-          0.2,
-          0.38
-        ],
-        [
-          0.0,
           0.01,
           0.01,
-          0.0,
-          0.0,
           0.04,
+          0.08,
+          0.39
+        ],
+        [
+          0.0,
+          0.01,
+          0.01,
+          0.0,
+          0.0,
+          0.03,
           0.39,
-          0.11
+          0.22
         ],
         [
           0.0,
@@ -12706,7 +12706,7 @@
           0.02,
           0.01,
           0.01,
-          0.03,
+          0.04,
           0.2,
           0.2
         ],
@@ -12716,7 +12716,7 @@
           0.01,
           0.01,
           0.04,
-          0.09,
+          0.08,
           0.41,
           0.63
         ],
@@ -12732,7 +12732,7 @@
         ],
         [
           0.02,
-          0.15,
+          0.14,
           0.3,
           0.01,
           0.01,
@@ -12812,16 +12812,16 @@
       "goals": 2,
       "box_touches": 7,
       "xt": 0.085,
-      "distance_km": 13.02,
-      "top_speed_mps": 8.8,
-      "sprints": 531,
+      "distance_km": 13.04,
+      "top_speed_mps": 10.1,
+      "sprints": 536,
       "heat": [
         [
           0.0,
           0.0,
           0.0,
-          0.09,
-          0.08,
+          0.07,
+          0.07,
           0.0,
           0.0,
           0.0
@@ -12830,16 +12830,16 @@
           0.0,
           0.01,
           0.02,
-          0.33,
-          0.3,
-          0.02,
-          0.0,
-          0.0
-        ],
-        [
-          0.01,
-          0.02,
+          0.21,
+          0.43,
           0.03,
+          0.01,
+          0.0
+        ],
+        [
+          0.01,
+          0.02,
+          0.04,
           0.16,
           0.11,
           0.02,
@@ -12891,7 +12891,7 @@
           0.05,
           0.02,
           1.0,
-          0.71,
+          0.72,
           0.05,
           0.01,
           0.0
@@ -12960,7 +12960,7 @@
       "xt": 0.125,
       "distance_km": 3.07,
       "top_speed_mps": 9.9,
-      "sprints": 121,
+      "sprints": 122,
       "heat": [
         [
           0.0,
@@ -13036,7 +13036,7 @@
           0.01,
           0.11,
           1.0,
-          0.92,
+          0.91,
           0.32,
           0.05,
           0.02,
@@ -13047,7 +13047,7 @@
           0.11,
           0.83,
           0.86,
-          0.23,
+          0.24,
           0.08,
           0.11,
           0.0
@@ -13106,7 +13106,7 @@
       "xt": 0.12,
       "distance_km": 5.85,
       "top_speed_mps": 9.8,
-      "sprints": 273,
+      "sprints": 275,
       "heat": [
         [
           0.0,
@@ -13171,7 +13171,7 @@
         [
           0.12,
           0.85,
-          0.65,
+          0.66,
           0.04,
           0.01,
           0.0,
@@ -13179,9 +13179,9 @@
           0.0
         ],
         [
-          0.37,
+          0.38,
           0.56,
-          0.05,
+          0.06,
           0.0,
           0.0,
           0.0,
@@ -13190,7 +13190,7 @@
         ],
         [
           0.06,
-          0.28,
+          0.27,
           0.03,
           0.0,
           0.0,
@@ -16309,7 +16309,7 @@
       "distance_m": 10.5,
       "angle_deg": 38.4,
       "blockers": 0,
-      "nearest_m": 10.0,
+      "nearest_m": 9.0,
       "score_before": [
         0,
         0
@@ -16325,8 +16325,8 @@
         {
           "second": 1439,
           "ball": [
-            10.4,
-            34.0
+            16.6,
+            52.6
           ],
           "pos": [
             [
@@ -16334,84 +16334,84 @@
               34.0
             ],
             [
-              10.96,
-              57.19
-            ],
-            [
-              19.9,
-              37.25
-            ],
-            [
-              20.46,
-              33.67
+              18.0,
+              52.5
             ],
             [
               18.0,
-              26.48
+              25.39
             ],
             [
-              20.03,
-              31.1
+              18.0,
+              49.9
             ],
             [
-              17.34,
-              42.71
+              26.57,
+              32.84
             ],
             [
-              31.6,
-              35.31
+              18.0,
+              46.92
             ],
             [
-              32.27,
-              32.44
+              18.06,
+              43.41
             ],
             [
-              35.41,
+              33.58,
+              38.12
+            ],
+            [
+              42.59,
+              37.01
+            ],
+            [
+              18.0,
+              17.46
+            ],
+            [
+              37.73,
               20.1
             ],
             [
-              15.35,
-              12.06
+              95.91,
+              37.09
             ],
             [
-              95.41,
-              34.3
+              46.08,
+              16.92
             ],
             [
-              45.13,
-              15.06
+              46.2,
+              51.93
             ],
             [
-              45.25,
-              50.07
+              48.75,
+              34.57
             ],
             [
-              47.8,
-              32.71
+              36.59,
+              40.57
             ],
             [
-              35.64,
-              38.71
+              37.08,
+              32.28
             ],
             [
-              36.13,
-              30.42
+              21.32,
+              27.11
             ],
             [
-              20.37,
-              25.25
+              20.58,
+              42.76
             ],
             [
-              19.25,
-              40.95
+              16.91,
+              10.41
             ],
             [
-              15.96,
-              8.55
-            ],
-            [
-              16.08,
-              59.24
+              17.03,
+              61.1
             ],
             [
               9.0,
@@ -16422,8 +16422,8 @@
         {
           "second": 1440,
           "ball": [
-            10.4,
-            34.0
+            16.6,
+            52.6
           ],
           "pos": [
             [
@@ -16431,84 +16431,84 @@
               34.0
             ],
             [
-              11.25,
-              57.03
+              18.0,
+              52.73
             ],
             [
-              20.03,
+              18.0,
+              26.18
+            ],
+            [
+              18.0,
+              50.13
+            ],
+            [
+              27.53,
+              32.31
+            ],
+            [
+              18.0,
+              47.51
+            ],
+            [
+              18.68,
+              43.47
+            ],
+            [
+              33.48,
+              38.24
+            ],
+            [
+              42.77,
               36.85
             ],
             [
-              20.23,
-              31.7
+              18.0,
+              17.87
             ],
             [
-              17.41,
-              26.32
+              38.11,
+              19.52
             ],
             [
-              20.49,
-              34.29
+              95.86,
+              36.58
             ],
             [
-              17.51,
-              42.64
+              46.33,
+              17.32
             ],
             [
-              31.61,
-              35.54
+              46.14,
+              51.84
             ],
             [
-              32.73,
-              32.55
+              48.09,
+              34.47
             ],
             [
-              35.06,
-              19.72
+              36.22,
+              40.34
             ],
             [
-              15.83,
-              12.27
+              36.23,
+              32.32
             ],
             [
-              95.36,
-              33.79
+              20.26,
+              27.6
             ],
             [
-              45.38,
-              15.46
+              21.27,
+              43.68
             ],
             [
-              45.19,
-              49.98
+              17.19,
+              9.92
             ],
             [
-              47.14,
-              32.61
-            ],
-            [
-              35.27,
-              38.48
-            ],
-            [
-              35.28,
-              30.46
-            ],
-            [
-              19.9,
-              25.56
-            ],
-            [
-              19.92,
-              41.66
-            ],
-            [
-              16.24,
-              8.06
-            ],
-            [
-              15.96,
-              59.53
+              16.91,
+              61.39
             ],
             [
               9.0,
@@ -16519,8 +16519,8 @@
         {
           "second": 1441,
           "ball": [
-            10.5,
-            34.0
+            16.6,
+            52.6
           ],
           "pos": [
             [
@@ -16528,84 +16528,84 @@
               34.0
             ],
             [
-              10.72,
-              56.91
+              18.0,
+              52.41
             ],
             [
-              20.08,
-              36.7
+              18.0,
+              26.32
             ],
             [
-              20.5,
-              34.04
+              18.0,
+              49.81
             ],
             [
-              17.85,
-              26.44
+              26.3,
+              32.66
             ],
             [
-              20.17,
-              31.46
+              18.0,
+              46.99
             ],
             [
-              17.89,
-              43.45
+              18.67,
+              44.35
             ],
             [
-              31.98,
-              35.54
+              33.85,
+              38.23
             ],
             [
-              33.11,
-              32.65
+              43.27,
+              36.85
             ],
             [
-              35.52,
-              19.54
+              18.0,
+              17.06
             ],
             [
-              15.61,
-              12.04
+              37.87,
+              19.92
             ],
             [
-              94.74,
-              33.75
+              95.23,
+              36.54
             ],
             [
-              45.43,
-              16.11
+              46.38,
+              17.97
             ],
             [
-              45.32,
-              50.23
+              46.27,
+              52.09
             ],
             [
-              47.45,
-              33.08
+              48.4,
+              34.94
             ],
             [
-              35.06,
-              38.98
+              36.01,
+              40.84
             ],
             [
-              35.03,
-              30.02
+              35.98,
+              31.88
             ],
             [
-              20.25,
-              25.42
+              21.05,
+              27.34
             ],
             [
-              19.01,
-              40.85
+              20.28,
+              42.3
             ],
             [
-              16.29,
-              8.99
+              17.24,
+              10.85
             ],
             [
-              16.23,
-              59.37
+              17.18,
+              61.23
             ],
             [
               9.0,
@@ -16616,8 +16616,8 @@
         {
           "second": 1442,
           "ball": [
-            10.5,
-            34.0
+            16.6,
+            52.6
           ],
           "pos": [
             [
@@ -16625,84 +16625,84 @@
               34.0
             ],
             [
-              11.16,
-              56.72
-            ],
-            [
-              20.23,
-              36.15
-            ],
-            [
-              20.03,
-              31.03
+              18.0,
+              52.33
             ],
             [
               18.0,
-              25.91
-            ],
-            [
-              20.5,
-              33.56
-            ],
-            [
-              17.38,
-              42.5
-            ],
-            [
-              31.82,
-              36.29
-            ],
-            [
-              32.6,
-              32.12
-            ],
-            [
-              34.71,
-              20.05
+              25.66
             ],
             [
               18.0,
-              13.3
+              49.73
             ],
             [
-              94.96,
-              33.88
+              26.72,
+              31.82
             ],
             [
-              45.72,
-              15.38
+              18.0,
+              46.7
             ],
             [
-              44.43,
-              50.34
+              18.68,
+              43.9
             ],
             [
-              47.29,
-              32.84
+              33.69,
+              38.99
             ],
             [
-              35.26,
-              39.22
+              43.15,
+              36.96
             ],
             [
-              35.36,
-              30.37
+              18.0,
+              17.77
             ],
             [
-              20.52,
-              25.18
+              38.34,
+              20.98
             ],
             [
-              19.34,
-              40.8
+              95.45,
+              36.67
             ],
             [
-              15.74,
-              8.19
+              46.67,
+              17.24
             ],
             [
-              16.1,
-              59.8
+              45.38,
+              52.2
+            ],
+            [
+              48.24,
+              34.7
+            ],
+            [
+              36.21,
+              41.08
+            ],
+            [
+              36.31,
+              32.23
+            ],
+            [
+              21.47,
+              27.04
+            ],
+            [
+              20.74,
+              42.31
+            ],
+            [
+              16.69,
+              10.05
+            ],
+            [
+              17.05,
+              61.66
             ],
             [
               9.0,
@@ -16713,8 +16713,8 @@
         {
           "second": 1443,
           "ball": [
-            10.5,
-            34.0
+            16.6,
+            52.6
           ],
           "pos": [
             [
@@ -16722,84 +16722,84 @@
               34.0
             ],
             [
-              11.57,
-              56.8
-            ],
-            [
-              20.28,
-              35.93
-            ],
-            [
-              20.54,
-              33.35
+              18.0,
+              52.25
             ],
             [
               18.0,
-              26.27
+              25.53
             ],
             [
-              20.01,
-              30.84
+              18.0,
+              49.68
             ],
             [
-              19.39,
-              38.47
+              26.9,
+              32.61
             ],
             [
-              31.87,
-              36.23
+              18.0,
+              47.08
             ],
             [
-              32.88,
-              32.64
+              18.37,
+              43.94
             ],
             [
-              34.7,
-              19.78
+              33.73,
+              38.93
             ],
             [
-              15.2,
-              12.0
+              43.09,
+              37.07
             ],
             [
-              95.12,
-              33.98
+              18.0,
+              17.44
             ],
             [
-              45.47,
-              15.67
+              38.05,
+              19.73
             ],
             [
-              45.34,
-              50.43
+              95.61,
+              36.77
             ],
             [
-              47.36,
-              33.73
+              46.42,
+              17.53
             ],
             [
-              34.94,
-              38.91
+              46.29,
+              52.29
             ],
             [
-              34.85,
-              30.5
+              48.31,
+              35.59
             ],
             [
-              21.0,
-              25.79
+              35.89,
+              40.77
             ],
             [
-              19.8,
-              41.12
+              35.8,
+              32.36
             ],
             [
-              16.2,
-              8.08
+              21.95,
+              27.65
             ],
             [
-              16.38,
-              60.26
+              20.78,
+              42.97
+            ],
+            [
+              17.15,
+              9.94
+            ],
+            [
+              17.33,
+              62.12
             ],
             [
               9.0,
@@ -16819,44 +16819,44 @@
               34.0
             ],
             [
-              11.38,
-              57.63
+              12.74,
+              58.16
             ],
             [
-              20.36,
-              35.64
+              19.26,
+              29.28
             ],
             [
-              19.21,
-              29.06
+              25.56,
+              48.9
             ],
             [
-              17.94,
-              26.8
+              26.13,
+              31.51
             ],
             [
-              20.18,
-              31.45
+              17.69,
+              39.39
             ],
             [
-              19.6,
-              38.13
+              17.45,
+              41.98
             ],
             [
-              31.21,
-              36.6
+              31.87,
+              37.9
             ],
             [
-              32.82,
-              32.19
+              42.24,
+              35.75
             ],
             [
-              35.31,
-              19.9
+              18.0,
+              15.89
             ],
             [
-              15.38,
-              12.34
+              36.54,
+              18.96
             ],
             [
               95.7,
@@ -16887,8 +16887,8 @@
               25.46
             ],
             [
-              18.83,
-              42.28
+              19.69,
+              43.3
             ],
             [
               15.86,
@@ -16910,9 +16910,9 @@
         "xg": 0.76,
         "distance_m": 10.5,
         "penalty": {
-          "by": "Cucarena",
-          "on": "Haalviken",
-          "second": 1229,
+          "by": "Cucurella",
+          "on": "Haaland",
+          "second": 1225,
           "by_slot": "H3",
           "on_slot": "A11",
           "xg_before": 0.1
@@ -31038,7 +31038,7 @@
         "kind": "deflected_strike",
         "xg": 0.085,
         "distance_m": 23.1,
-        "deflected_off": "Silven",
+        "deflected_off": "Silva",
         "tested": {
           "base": 200,
           "trials": 200
@@ -31658,8 +31658,8 @@
         "xg": 0.76,
         "distance_m": 10.5,
         "penalty": {
-          "by": "Diales",
-          "on": "Brojano",
+          "by": "Dias",
+          "on": "Broja",
           "second": 5925,
           "by_slot": "A3",
           "on_slot": "H6",
@@ -31731,6 +31731,16 @@
     }
   ],
   "mistakes": [
+    {
+      "goal_id": "wlb-msb-2023-11-12-g1",
+      "second": 1225,
+      "goal_second": 1444,
+      "player_id": "H3",
+      "bug": "FOUL_IN_BOX",
+      "params": {
+        "metres": 0.1
+      }
+    },
     {
       "goal_id": "wlb-msb-2023-11-12-g3",
       "second": 2183,

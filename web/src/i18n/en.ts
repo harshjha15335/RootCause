@@ -92,6 +92,8 @@ const en = {
     PRESS_MISSED: "Missed the press",
     MARKING_LOST: "Lost the runner",
     CROSS_NOT_BLOCKED: "Didn't block the cross",
+    COLLISION: "Ran into a team-mate",
+    FOUL_IN_BOX: "Fouled in the box",
     duel_lost: "Lost the duel",
     late_step: "Stepped up late",
   },
@@ -101,6 +103,8 @@ const en = {
     PRESS_MISSED: "closes the ball down instead.",
     MARKING_LOST: "stays tight to the runner instead.",
     CROSS_NOT_BLOCKED: "closes down the crosser instead.",
+    COLLISION: "covers his team-mate's challenge instead of joining it.",
+    FOUL_IN_BOX: "stays goal-side without holding.",
     generic: "does the job instead.",
   },
   whatif: {

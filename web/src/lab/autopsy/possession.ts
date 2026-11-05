@@ -5,6 +5,17 @@ const clamp = (x: number, lo: number, hi: number) => Math.min(Math.max(x, lo), h
 const mix = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 /** seconds an unrecorded lay-off takes to reach the next passer */
 const HANDOFF_S = 0.6;
+/** a pass this long is played in the air */
+const LOFT_M = 25;
+const inBox = (p: Pt) => p[0] > 88.5 && p[1] > 13.84 && p[1] < 54.16;
+
+/** How high a pass flies at its top: long balls and crosses from wide into the box go up, a
+ * metre for every five travelled (2.5 to 9 m); everything else is played along the ground. */
+export function loftOf(from: Pt, to: Pt): number {
+  const d = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const cross = from[0] > 80 && (from[1] < 16 || from[1] > 52) && inBox(to) && d > 12;
+  return d > LOFT_M || cross ? clamp(d / 5, 2.5, 9) : 0;
+}
 
 /** Reconstruct touches against the displayed players, not detached raw ball samples.
  * A pass travels to its receiver, stays with that receiver until the next touch, and
@@ -38,7 +49,8 @@ export function possessionBall(a: Play, players: (s: number) => Snap): (s: numbe
     if (gap(e.s + duration) > 3) {
       for (let t = e.s + duration; t <= until + 1e-6; t += 0.1) if (gap(t) < gap(e.s + duration) - 0.05) duration = t - e.s;
     }
-    return { player: e.player, release: e.s, arrival: e.s + duration, until, receiver: e.receiver!, from, to: foot(e.receiver!, e.s + duration) };
+    const to = foot(e.receiver!, e.s + duration);
+    return { player: e.player, release: e.s, arrival: e.s + duration, until, receiver: e.receiver!, from, to, loft: loftOf(from, to) };
   }).filter((p) => p.release < contact);
   const strike = foot(a.scorer, contact);
   const line: Pt = [105.05, clamp(strike[1], 31, 37)];
@@ -84,8 +96,55 @@ export function possessionBall(a: Play, players: (s: number) => Snap): (s: numbe
       return { ...f, ball: foot(pass.receiver, s), ballHeight: 0.75 };
     }
     const t = clamp((s - pass.release) / (pass.arrival - pass.release), 0, 1);
+    // in the air the ball keeps its pace and drops onto the receiver in an arc
+    if (pass.loft) return { ...f, ball: mix(pass.from, pass.to, t), ballHeight: 0.75 + pass.loft * Math.sin(Math.PI * t) };
     // Monotone cushioning at the receiving foot: never overshoot an empty spot and stop.
     const eased = t + t * t - t * t * t;
     return { ...f, ball: mix(pass.from, pass.to, eased), ballHeight: 0.75 };
+  };
+}
+
+/** where a ball met in the air is played on from: a header */
+const HEAD_M = 2.4;
+
+export type Flight = { release: number; arrival: number; loft: number; h0: number; h1: number; from: Pt; to: Pt };
+
+/** The ball's flights in a move, read from its events, either side's: long balls and crosses go up
+ * (loftOf), and a pass played from where and when a lofted ball comes down is a header, so that ball
+ * comes down to head height and the header leaves from there, going up again (a headed clearance). */
+export function flightsOf(a: Play): Flight[] {
+  const M = (p: Pt): Pt => (a.att ? [105 - p[0], 68 - p[1]] : p);
+  const actions = a.lab.actions.filter((e) => e.s >= Math.max(0, a.moveFrom - 6) && e.s <= a.goalS)
+    .sort((x, y) => x.s - y.s);
+  const flights: Flight[] = actions.filter((e) => e.type === "pass").map((e) => {
+    const from = M(e.from), to = M(e.to), d = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    const next = actions.find((n) => n.s > e.s);
+    // flies until the next touch; with none close behind (a clearance before a stoppage), at a
+    // clearance's pace, never until whatever happens a minute later
+    const arrival = next && next.s - e.s <= 4 ? next.s : e.s + Math.max(0.8, d / 14);
+    return { release: e.s, arrival, loft: loftOf(from, to), h0: 0.75, h1: 0.75, from, to };
+  });
+  for (const f of flights) {
+    if (!f.loft) continue;
+    const on = flights.find((g) => g !== f && Math.abs(g.release - f.arrival) < 0.05 && Math.hypot(g.from[0] - f.to[0], g.from[1] - f.to[1]) < 3);
+    if (!on) continue;
+    f.h1 = on.h0 = HEAD_M;
+    on.loft = Math.max(on.loft, 3);
+  }
+  return flights.filter((f) => f.loft > 0);
+}
+
+/** Lifts a picture's ball off the ground through the move's flights (flightsOf), keeping any height
+ * it has of its own (a header's finish). Every step's picture goes through it, so a ball in the air
+ * in one step is in the air in all of them. A fixed replay ends at its own last frame: `until` drops
+ * the flights that start after it, which would only bounce a still ball on the spot. */
+export function airborne(a: Play, display: (s: number) => Snap, until = Infinity): (s: number) => Snap {
+  const flights = flightsOf(a).filter((f) => f.release < until);
+  return (s) => {
+    const f = display(s), fl = flights.find((q) => q.release <= s && s < q.arrival);
+    if (!fl) return f;
+    const t = (s - fl.release) / (fl.arrival - fl.release);
+    const h = fl.h0 + (fl.h1 - fl.h0) * t + fl.loft * Math.sin(Math.PI * t);
+    return { ...f, ballHeight: Math.max(f.ballHeight ?? 0.75, h) };
   };
 }

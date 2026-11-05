@@ -19,10 +19,13 @@ export type Suspect = {
   base: number;
   fixed: number;
   trials: number;
-  /** "line": out of line (late step-up); "runner": off the attacker he was marking */
-  kind: "line" | "runner";
-  /** the attacker he lost (runner mistakes), from the recorded replay */
+  /** "line": out of line (late step-up); "runner": off the attacker he was marking;
+   * "collision": went to the same attacker as a team-mate and ran into him; "foul": fouled him */
+  kind: "line" | "runner" | "collision" | "foul";
+  /** the attacker he lost, challenged or fouled, from the recorded replay */
   runner: number | null;
+  /** the team-mate he collided with (collision mistakes) */
+  partner: number | null;
   /** metres the trace reports: behind his line, or away from his runner */
   behind: number;
   start: number;
@@ -63,6 +66,7 @@ export type Journey = {
 };
 
 const indexOf = (id: string) => (id[0] === "H" ? 0 : 11) + Number(id.slice(1)) - 1;
+const KINDS: Record<string, Suspect["kind"]> = { MARKING_LOST: "runner", COLLISION: "collision", FOUL_IN_BOX: "foul" };
 const SIDES: Side[] = ["home", "away"];
 const median = (a: number[]) => {
   const s = [...a].sort((x, y) => x - y), n = s.length;
@@ -144,8 +148,9 @@ export function buildJourney(
     const behind = Number(/([\d.]+)\)?\s*$/.exec(l.description ?? "")?.[1] ?? 0);
     return {
       player: indexOf(l.player_id),
-      kind: l.bug_type === "MARKING_LOST" ? "runner" : "line",
+      kind: KINDS[l.bug_type] ?? "line",
       runner: rec?.runner_id ? indexOf(rec.runner_id) : null,
+      partner: rec?.partner_id ? indexOf(rec.partner_id) : null,
       second: l.second,
       blame: l.blame_percent,
       base: l.baseline_goals,
