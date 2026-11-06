@@ -391,8 +391,8 @@ GOALS_INFO = [
         # every visible player's feet are mapped through it. Walker to Rodri unpressed, Rodri to Doku,
         # who slips Bernardo down the line; Bernardo plays it back to Doku at the edge of the six-yard
         # box, where Caicedo and James both go to him and collide. The ball breaks to Alvarez, back out
-        # to Bernardo, whose cross is headed clear by Thiago Silva at the six-yard line: it never reaches
-        # Haaland, who is right behind Silva with Cucurella holding his shirt. Everything is in City's
+        # to Bernardo, whose cross is headed over the bar by Thiago Silva at the six-yard line: it never
+        # reaches Haaland, who is right behind Silva with Cucurella holding his shirt. Everything is in City's
         # attacking-right frame (a Chelsea event mirrored, as stored); the ball goes through each
         # keyframe at that second (straight lines between), and so do the players listed.
         "play": {
@@ -411,20 +411,28 @@ GOALS_INFO = [
                 # the cross meant for Haaland, cut out by Silva's header
                 [1223, "pass", 1, 17, None, 92.3, 10.6, 98.6, 33.0, "incomplete"],
                 [1225, "duel", 1, 21, 2, 98.3, 34.6, 98.3, 34.6, "lost"],
-                # Silva heads it up and away towards the far side (Chelsea's frame: mirrored)
-                [1225, "pass", 0, 4, None, 6.4, 35.0, 16.6, 52.6, "incomplete"],
+                # Silva heads it up and over the bar, behind the goal (Chelsea's frame: mirrored)
+                [1225, "pass", 0, 4, None, 6.4, 35.0, -4.0, 36.1, "incomplete"],
             ],
             "ball": [
-                (1205, 37.8, 46.9), (1207, 45.1, 60.5), (1210, 65.6, 48.4), (1211, 67.8, 41.0),
+                # Alvarez to Walker (the fixture's 1205 pass), who carries it up the right to 1210: before
+                # the clip starts (1208.25), read from those two passes so the ball stays with him
+                (1205, 37.8, 46.9), (1207, 45.1, 60.5), (1208, 52.5, 57.4), (1209, 59.1, 52.8),
+                (1210, 65.6, 48.4), (1211, 67.8, 41.0),
                 (1212, 70.5, 32.0), (1213, 75.5, 23.5), (1214, 79.6, 19.0), (1215, 82.0, 18.0),
                 (1216, 95.5, 14.0), (1217, 96.0, 14.0), (1218, 95.5, 20.5), (1219, 97.3, 20.8),
                 (1220, 96.8, 23.5), (1221, 95.5, 21.5), (1222, 92.4, 13.3), (1223, 92.3, 10.6),
-                (1224, 95.4, 21.7), (1225, 98.6, 33.0), (1226, 93.3, 23.9), (1227, 88.4, 15.4),
+                # headed up and over the bar, landing behind the net; brought back to the spot for the
+                # penalty only once the replays have stopped showing it (they end by 1228)
+                (1224, 95.4, 21.7), (1225, 98.6, 33.0), (1226, 104.2, 32.4), (1227, 109.0, 31.9),
+                (1229, 108.6, 32.4), (1236, 94.0, 34.0),
             ],
             # measured at clip 1.75 / 3.75 / 5.5 / 7.75 / 10.75 / 13.75 / 16.25 s (= 1210 ... 1225); players
             # the footage leaves out of shot, or who play no part, keep the off-ball model
             "players": {
-                "A2": [(1210, 65.0, 48.9), (1212, 69.5, 45.9), (1214, 72.1, 41.3)],
+                # onto Alvarez's pass and away with it (before the clip: from the passes, see "ball")
+                "A2": [(1205, 40.2, 57.0), (1206, 42.8, 59.4), (1207, 44.5, 61.0), (1208, 51.8, 58.1),
+                       (1209, 58.4, 53.6), (1210, 65.0, 48.9), (1212, 69.5, 45.9), (1214, 72.1, 41.3)],
                 "A6": [(1210, 59.1, 39.5), (1212, 69.2, 33.9), (1214, 75.2, 32.5), (1216, 77.7, 35.0),
                        (1219, 82.0, 33.8), (1222, 82.7, 28.9), (1225, 83.6, 29.1)],
                 "A7": [(1210, 76.0, 11.2), (1212, 81.0, 9.5), (1214, 85.8, 10.7), (1216, 95.2, 12.9),
@@ -451,6 +459,10 @@ GOALS_INFO = [
                        (1219, 97.9, 20.7), (1222, 96.2, 16.7), (1225, 97.0, 15.2)],
                 "H7": [(1214, 71.7, 19.4), (1216, 79.1, 21.0), (1219, 87.8, 17.3), (1222, 90.6, 19.7),
                        (1225, 92.8, 22.2)],
+                # Gallagher lets Walker go once Alvarez's pass is past him, dropping back into midfield
+                # (the clip has nobody near Walker; the model had him chasing at 3 m, then turning back)
+                "H8": [(1206, 41.0, 51.5), (1207, 43.0, 54.0), (1208, 45.5, 54.0), (1209, 48.0, 51.5),
+                       (1210, 50.5, 47.5)],
                 "H10": [(1210, 67.6, 45.6), (1212, 71.9, 42.8), (1214, 78.9, 35.9), (1216, 87.1, 32.2),
                         (1219, 92.9, 33.0), (1222, 91.8, 29.8), (1225, 93.4, 29.6)],
                 "H11": [(1210, 69.6, 54.4), (1214, 69.3, 45.6), (1222, 72.4, 40.7), (1225, 75.3, 39.6)],

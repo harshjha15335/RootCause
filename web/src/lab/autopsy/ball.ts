@@ -10,19 +10,24 @@ const LOOK_S = 0.3;
 /**
  * A ball on the ground beside a player is at his feet, ahead of him as he runs, never trailing.
  * Carried means moving with him: a pass or a shot going past a player is left alone, and with two
- * players at the ball it stays where it is rather than flicking between their feet.
+ * players at the ball it stays where it is rather than flicking between their feet. A ball running
+ * towards the goal the defenders defend (x = 105) is never theirs: a defender alongside the carrier
+ * is marking him, and nobody dribbles at his own goal in these moves.
  */
 export function onFoot(at: (s: number) => Snap, att: 0 | 1) {
   return (s: number): Snap => {
     const f = at(s), b = f.ball;
     if ((f.ballHeight ?? 0.75) > 1.2) return f;
+    const was = at(s - LOOK_S), will = at(s + LOOK_S);
+    const forward = (will.ball[0] - was.ball[0]) / (2 * LOOK_S) > 1;
     let who = -1, gap = Infinity, next = Infinity;
     f.pos.forEach((p, i) => {
+      if (forward && Math.floor(i / 11) !== att) return;
       const d = Math.hypot(p[0] - b[0], p[1] - b[1]);
       if (d < gap) { next = gap; gap = d; who = i; } else if (d < next) next = d;
     });
     if (gap >= 1.6) return f;
-    const was = at(s - LOOK_S), will = at(s + LOOK_S), p = f.pos[who];
+    const p = f.pos[who];
     const v: Pt = [(will.pos[who][0] - was.pos[who][0]) / (2 * LOOK_S), (will.pos[who][1] - was.pos[who][1]) / (2 * LOOK_S)];
     const rel = Math.hypot((will.ball[0] - was.ball[0]) / (2 * LOOK_S) - v[0], (will.ball[1] - was.ball[1]) / (2 * LOOK_S) - v[1]);
     const k = clamp01((1.6 - gap) / 0.6) * clamp01((4 - rel) / 2) * clamp01((next - gap - 0.5) / 1);

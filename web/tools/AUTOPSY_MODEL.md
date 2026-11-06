@@ -24,7 +24,8 @@ rebuilt with the engine's off-ball model (`engine/movement.py`, weights in `conf
   spot, the receiver where the pass ends, a carrier on the ball until his next touch (or, between
   events, the last receiver or the next passer). They set off in time to get there at a human pace;
   one too far to reach the ball runs to it instead of jumping. On screen the ball sits at the
-  carrier's feet, ahead of him in the direction he runs. The drawn ball and its streak are read on
+  carrier's feet, ahead of him in the direction he runs. A ball running at a side's own goal is
+  never at one of its players' feet: a defender alongside the carrier is marking him. The drawn ball and its streak are read on
   a fixed 0.04 s grid and smoothed over ±0.3 s (`src/lab/autopsy/ball.ts`), so they glide through
   the 1 Hz tracking's turns; display only, nothing measured or replayed reads them.
 - **Possession** comes from the events (last pass or shot, turning over on misplaced passes; a
@@ -48,11 +49,12 @@ rebuilt with the engine's off-ball model (`engine/movement.py`, weights in `conf
 
 ## Rebuilt from video
 
-- **24:04 (penalty)**, from the broadcast clip, match clock 20:08–20:25: Walker on the ball on
-  the right with nobody near him, to Rodri unpressed, to Doku, who slips Bernardo down the line;
+- **24:04 (penalty)**, from the broadcast clip, match clock 20:08–20:25 (20:05–20:08, before the
+  clip starts, read from the passes either side: Álvarez to Walker, who carries it up the right):
+  Walker on the ball on the right with nobody near him, to Rodri unpressed, to Doku, who slips Bernardo down the line;
   Bernardo plays it back to Doku at the corner of the six-yard box, where Caicedo and James both go
   to him and collide (20:19). The ball breaks to Álvarez, back out to Bernardo, whose cross never
-  reaches Haaland: Thiago Silva heads it clear at the six-yard line (20:25), with Haaland right
+  reaches Haaland: Thiago Silva heads it over the bar at the six-yard line (20:25), with Haaland right
   behind him and Cucurella holding his shirt. The events and the ball path for those seconds are
   replaced with this play (`GOALS_INFO[...]["play"]`); a misplaced pass stays its side's ball until
   the other side touches it (`event_possession`), so the attack lasts until Silva's header.

@@ -107,7 +107,9 @@ export function possessionBall(a: Play, players: (s: number) => Snap): (s: numbe
 /** where a ball met in the air is played on from: a header */
 const HEAD_M = 2.4;
 
-export type Flight = { release: number; arrival: number; loft: number; h0: number; h1: number; from: Pt; to: Pt };
+/** `bound`: the flight ends at the next touch (not at a pace of its own); `owned`: a completed pass
+ * of the attack's, which possessionBall already carries foot to foot and lofts itself */
+export type Flight = { release: number; arrival: number; loft: number; h0: number; h1: number; from: Pt; to: Pt; bound: boolean; owned: boolean };
 
 /** The ball's flights in a move, read from its events, either side's: long balls and crosses go up
  * (loftOf), and a pass played from where and when a lofted ball comes down is a header, so that ball
@@ -121,15 +123,20 @@ export function flightsOf(a: Play): Flight[] {
     const next = actions.find((n) => n.s > e.s);
     // flies until the next touch; with none close behind (a clearance before a stoppage), at a
     // clearance's pace, never until whatever happens a minute later
-    const arrival = next && next.s - e.s <= 4 ? next.s : e.s + Math.max(0.8, d / 14);
-    return { release: e.s, arrival, loft: loftOf(from, to), h0: 0.75, h1: 0.75, from, to };
+    const bound = !!next && next.s - e.s <= 4;
+    const arrival = bound ? next!.s : e.s + Math.max(0.8, d / 14);
+    const owned = e.team === a.att && e.outcome === "complete" && e.receiver != null;
+    return { release: e.s, arrival, loft: loftOf(from, to), h0: 0.75, h1: 0.75, from, to, bound, owned };
   });
   for (const f of flights) {
     if (!f.loft) continue;
     const on = flights.find((g) => g !== f && Math.abs(g.release - f.arrival) < 0.05 && Math.hypot(g.from[0] - f.to[0], g.from[1] - f.to[1]) < 3);
     if (!on) continue;
     f.h1 = on.h0 = HEAD_M;
-    on.loft = Math.max(on.loft, 3);
+    // a header goes up: a headed clearance climbs and hangs (over the bar, out of the box), longer in
+    // the air than its distance alone would give, unless someone plays it again first
+    on.loft = Math.max(on.loft, 4);
+    if (!on.bound) on.arrival = Math.max(on.arrival, on.release + 1 + Math.hypot(on.to[0] - on.from[0], on.to[1] - on.from[1]) / 12);
   }
   return flights.filter((f) => f.loft > 0);
 }
@@ -138,8 +145,9 @@ export function flightsOf(a: Play): Flight[] {
  * it has of its own (a header's finish). Every step's picture goes through it, so a ball in the air
  * in one step is in the air in all of them. A fixed replay ends at its own last frame: `until` drops
  * the flights that start after it, which would only bounce a still ball on the spot. */
-export function airborne(a: Play, display: (s: number) => Snap, until = Infinity): (s: number) => Snap {
-  const flights = flightsOf(a).filter((f) => f.release < until);
+export function airborne(a: Play, display: (s: number) => Snap, until = Infinity, loose = false): (s: number) => Snap {
+  // `loose`: only the flights possessionBall does not carry (a cross cut out, a clearance)
+  const flights = flightsOf(a).filter((f) => f.release < until && !(loose && f.owned));
   return (s) => {
     const f = display(s), fl = flights.find((q) => q.release <= s && s < q.arrival);
     if (!fl) return f;

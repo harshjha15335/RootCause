@@ -135,6 +135,9 @@ export function teamMotion(a: Play): (s: number) => Snap {
     }) };
   };
   // Touch continuity does not depend on a finish label. Imported datasets may call a
-  // goal "rebound" or "counter_tap_in" rather than the exporter's older aliases.
-  return penalty ? airborne(a, display) : possessionBall(a, display);
+  // goal "rebound" or "counter_tap_in" rather than the exporter's older aliases. The ball goes foot
+  // to foot through the completed passes; a penalty's play also flies what those leave to the
+  // recorded ball (the cross cut out, the header clear), which ends its story before any finish.
+  const ball = possessionBall(a, display);
+  return penalty ? airborne(a, ball, Infinity, true) : ball;
 }

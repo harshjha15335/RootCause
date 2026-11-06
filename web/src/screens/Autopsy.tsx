@@ -34,8 +34,8 @@ const fouledOf = (a: Data) => {
 };
 
 /**
- * Goal Autopsy: one goal, taken apart in a floodlit 3D stadium. The goal, the two plans, the move
- * against the back line, each mistake with where he should have been, the suspects' fixed runs,
+ * Goal Autopsy: one goal, taken apart in a floodlit 3D stadium. The goal, the move against the
+ * back line, each mistake with where he should have been, the suspects' fixed runs,
  * 200 replays each, the verdict, the fix and how the engine decides. A goal the Debugger finds no
  * defender at fault for gets an honest football answer.
  */
@@ -224,11 +224,6 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [a, say, reduced]);
 
-  // Two plans: one team's shape at a time, the defending side's first (reset for each goal)
-  const [planTeam, setPlanTeam] = useState<0 | 1>(a.def);
-  useEffect(() => setPlanTeam(a.def), [a]);
-  useEffect(() => stage.current?.setPlanTeam(planTeam), [planTeam, a]);
-
   const goTo = useCallback((i: number, play = true) => {
     const k = Math.max(0, Math.min(steps.length - 1, i));
     setN(k);
@@ -365,10 +360,10 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
         <div className="autopsy-shell flex min-h-0 flex-col">
           <div className={`autopsy-core relative min-h-0 overflow-y-auto ${wide ? "px-6 pb-5 pt-5" : "px-4 pb-4 pt-3.5"}`}>
             <span aria-hidden className="autopsy-count">{String(n + 1).padStart(2, "0")}<b>/</b>{String(steps.length).padStart(2, "0")}</span>
-            <Copy a={a} st={st} t={t} expert={expert} elapsed={reduced ? 1e3 : elapsed} download={download} openEngine={() => setEngine(true)} wide={wide} stacked={stacked} planTeam={planTeam} setPlanTeam={setPlanTeam} />
+            <Copy a={a} st={st} t={t} expert={expert} elapsed={reduced ? 1e3 : elapsed} download={download} openEngine={() => setEngine(true)} wide={wide} stacked={stacked} />
             <p className="mt-4 flex gap-2 border-t border-white/[0.08] pt-3 text-[11.5px] leading-relaxed text-chalk-faint">
               <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden className="mt-[2px] shrink-0 opacity-70"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.1" /><path d="M8 7.2v4M8 4.6v.1" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
-              <span>{t(st.beat === "goal" || (st.beat === "plans" && goalType(a.chance?.honest?.kind) === "corner") ? "autopsy.reconstruction" : "autopsy.contextMotion")}</span>
+              <span>{t(st.beat === "goal" ? "autopsy.reconstruction" : "autopsy.contextMotion")}</span>
             </p>
             {!wide && <LayoutGroup id="autopsy-depth-card"><DepthSwitch className="mt-3" /></LayoutGroup>}
           </div>
@@ -420,7 +415,7 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
 
 type T = ReturnType<typeof useTranslation>["t"];
 
-function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked, planTeam, setPlanTeam }: { a: Data; st: Step; t: T; expert: boolean; elapsed: number; download: () => void; openEngine: () => void; wide: boolean; stacked: boolean; planTeam: 0 | 1; setPlanTeam: (team: 0 | 1) => void }) {
+function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked }: { a: Data; st: Step; t: T; expert: boolean; elapsed: number; download: () => void; openEngine: () => void; wide: boolean; stacked: boolean }) {
   const { lab } = a;
   const [home, away] = [lab.clubs[0].name, lab.clubs[1].name];
   const Kicker = ({ children }: { children: React.ReactNode }) => <p className="autopsy-kicker">{children}</p>;
@@ -429,52 +424,6 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked, 
   );
   const Line = ({ children, dim }: { children: React.ReactNode; dim?: boolean }) => <p className={`mt-2.5 text-[15px] leading-[1.5] ${dim ? "text-chalk-faint" : "text-chalk-dim"}`}>{children}</p>;
 
-  if (st.beat === "plans") {
-    if (goalType(a.chance?.honest?.kind) === "corner") return (
-      <>
-        <Kicker>{t("autopsy.corner.k")}</Kicker>
-        <Title>{t("autopsy.corner.title")}</Title>
-        <Line>{t("autopsy.corner.body")}</Line>
-      </>
-    );
-    const fact = (k: 0 | 1) => {
-      const f = a.dossier.facts[k][0];
-      return t(`autopsy.pre.${f.key}`, { team: lab.clubs[k].name, ...f.params });
-    };
-    return (
-      <>
-        <Kicker>{t("autopsy.plans.k")}</Kicker>
-        <Title>{fact(planTeam)}</Title>
-        <Line>{fact(planTeam === a.def ? a.att : a.def)}</Line>
-        <div role="group" aria-label={t("autopsy.plans.show")} className="mt-3 flex flex-wrap gap-2">
-          {([a.def, a.att] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={planTeam === k}
-              onClick={() => setPlanTeam(k)}
-              className={`rc-press inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3 text-[13px] font-semibold ${planTeam === k ? "border-white bg-white text-[#0b1028]" : "border-white/25 text-chalk-dim"}`}
-            >
-              <i aria-hidden className="block h-2.5 w-2.5 rounded-full ring-1 ring-black/20" style={{ background: lab.clubs[k].kit_primary }} />
-              {lab.clubs[k].short_name} · {t(k === a.def ? "autopsy.plans.noBall" : "autopsy.plans.ball")}
-            </button>
-          ))}
-        </div>
-        <Line dim>{a.dossier.prev ? t("autopsy.pre.prev", { home, away, h: a.dossier.prev[0], a: a.dossier.prev[1] }) : t("autopsy.pre.first")}</Line>
-        {expert && (
-          <ul className="mt-3 flex flex-wrap gap-1.5">
-            {([a.def, a.att] as const).flatMap((k) =>
-              a.dossier.facts[k].map((f) => (
-                <li key={`${k}${f.key}`} className="rounded-full border border-white/20 px-2.5 py-1 text-[12.5px] text-chalk-dim">
-                  <b>{lab.clubs[k].short_name}</b> {t(`autopsy.pre.x.${f.key}`, f.params)}
-                </li>
-              )),
-            )}
-          </ul>
-        )}
-      </>
-    );
-  }
   if (st.beat === "goal") {
     return (
       <>

@@ -24,15 +24,7 @@ export function broadcastScript(a: Autopsy, t: TFunction): string {
     at += st.dur;
   };
   for (const st of steps) {
-    if (st.beat === "plans") {
-      const facts = [a.def, a.att].map((k) => {
-        const f = a.dossier.facts[k][0];
-        return t(`autopsy.pre.${f.key}`, { team: lab.clubs[k].name, ...f.params });
-      });
-      const prev = a.dossier.prev ? t("autopsy.pre.prev", { home, away, h: a.dossier.prev[0], a: a.dossier.prev[1] }) : t("autopsy.pre.first");
-      out.push(`[${mmss(at)}–${mmss(at + st.dur)}] ${t("autopsy.pre.k").toUpperCase()}`, prev, ...facts, "");
-      at += st.dur;
-    } else if (st.beat === "goal") {
+    if (st.beat === "goal") {
       seg(st, "goal", [
         t("autopsy.script.goal", { clock: clock(a.goalS), scorer: lab.names[a.scorer], team: lab.clubs[a.att].name, score: t("autopsy.goal.score", { home, away, h: a.score[0], a: a.score[1] }) }),
         t("autopsy.script.replay"),

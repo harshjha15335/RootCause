@@ -9,7 +9,7 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { formationGroups, type Autopsy, type Pt, type Snap, type Suspect, type Traced } from "./model";
+import { type Autopsy, type Pt, type Snap, type Suspect, type Traced } from "./model";
 import { ballPath, onFoot, type BallPath } from "./ball";
 import { buildArena } from "./arena";
 import { goalType, teamMotion } from "./motion";
@@ -17,16 +17,16 @@ import { airborne } from "./possession";
 
 /**
  * The Goal Autopsy's 3D stage: a floodlit night stadium where one goal is taken apart, the way
- * the old Tactics Lab did it. The goal, the two plans, the move against the yellow back line,
+ * the old Tactics Lab did it. The goal, the move against the yellow back line,
  * each mistake marked with a ghost where he should have been and the space he left, the
  * suspects' recorded fixed runs side by side, 200 replays each falling into Goal and No goal,
  * the verdict pillars, the fix, and how the engine decides. A goal with no defender at fault
- * keeps the goal, the plans and the move, then an honest answer.
+ * keeps the goal and the move, then an honest answer.
  *
  * The picture is a function of (step, t): React owns the words and the clock; this owns the
  * picture. The scoring side always attacks to the right (x = 105).
  */
-export type Beat = "goal" | "plans" | "move" | "mistake" | "runs" | "trial" | "verdict" | "fix" | "engine" | "honest";
+export type Beat = "goal" | "move" | "mistake" | "runs" | "trial" | "verdict" | "fix" | "engine" | "honest";
 export type Step = { beat: Beat; k: number; dur: number };
 export type Inset = { left: number; top: number; bottom: number };
 export type StageOpts = {
@@ -43,19 +43,12 @@ export type StageOpts = {
 export type AutopsyStage = {
   show(step: number, t?: number): void;
   setPlaying(p: boolean): void;
-  /** Two plans: whose shape to draw (one team at a time) */
-  setPlanTeam(team: 0 | 1): void;
   time(): number;
   resize(w: number, h: number, inset: Inset): void;
   dispose(): void;
 };
 
 const GOLD = new THREE.Color("#e9c46a");
-/** centre of a team's outfield players in a frame */
-const shapeCentre = (f: Snap, team: 0 | 1): Pt => {
-  const ps = f.pos.slice(team * 11 + 1, team * 11 + 11);
-  return [ps.reduce((n, p) => n + p[0], 0) / ps.length, ps.reduce((n, p) => n + p[1], 0) / ps.length];
-};
 const BUG = new THREE.Color("#c6ff4d");
 const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const clamp01 = (u: number) => Math.min(Math.max(u, 0), 1);
@@ -78,11 +71,12 @@ export function goalClock(a: Autopsy, t: number) {
 export const slowAt = (a: Autopsy) => (a.endS - GOAL.slow - goalStart(a)) / GOAL.fast;
 const goalDur = (a: Autopsy) => slowAt(a) + (GOAL.slow + 0.6) / GOAL.slowRate + GOAL.hold;
 
-/** the move: brisk build-up, slow motion through the mistakes, then real time to the goal */
+/** the move: the build-up in real time (it used to run at 1.6x, too quick to follow a pass), slow
+ * motion through the mistakes, then real time to the goal */
 function moveSpan(a: Autopsy) {
   const sec = a.kind === "traced" ? a.j.suspects.map((x) => x.second) : [a.endS - 4];
   const slowFrom = Math.max(a.moveFrom, Math.min(...sec) - 5), slowTo = Math.min(a.endS, Math.max(...sec) + 6);
-  return { from: a.moveFrom, slowFrom, slowTo, fast: 1.6, slow: 0.5 };
+  return { from: a.moveFrom, slowFrom, slowTo, fast: 1, slow: 0.6 };
 }
 export function moveClock(a: Autopsy, t: number) {
   const m = moveSpan(a), ta = (m.slowFrom - m.from) / m.fast;
@@ -108,7 +102,6 @@ export const MISTAKE = { lead: 2.5, dur: 9 };
 export function stepsOf(a: Autopsy): Step[] {
   const s: Step[] = [
     { beat: "goal", k: 0, dur: goalDur(a) },
-    { beat: "plans", k: 0, dur: 9 },
     { beat: "move", k: 0, dur: moveDur(a) },
   ];
   if (a.kind === "traced") {
@@ -433,7 +426,11 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const disc = new THREE.LatheGeometry([[0, 0], [0.95, 0], [1.05, 0.08], [1.05, 0.34], [0.92, 0.46], [0, 0.48]].map(([x, y]) => new THREE.Vector2(x, y)), 40);
   const band = new THREE.TorusGeometry(1.02, 0.07, 10, 48).rotateX(Math.PI / 2).translate(0, 0.36, 0);
   const halo = new THREE.RingGeometry(1.25, 1.7, 48).rotateX(-Math.PI / 2);
-  const ballGeo = new THREE.SphereGeometry(0.7, 32, 20);
+  // the ball: well under half a player marker across (they are 2.1 m), so it never reads as one
+  const BALL_R = 0.4;
+  const ballGeo = new THREE.SphereGeometry(BALL_R, 32, 20);
+  // heights come in the motion's convention, where 0.75 is a ball on the grass: drawn, it sits on it
+  const lift = (h: number) => h - 0.75 + BALL_R;
   const ballSkin = ballTexture(), glowTex = glowTexture(), netTex = netTexture(), netGeo = netGeometry();
   const postGeo = new THREE.CylinderGeometry(0.07, 0.07, 2.5, 16);
   const barGeo = new THREE.CylinderGeometry(0.07, 0.07, 7.6, 16).rotateX(Math.PI / 2);
@@ -499,10 +496,10 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     const ball = new THREE.Mesh(ballGeo, new THREE.MeshStandardMaterial({ map: ballSkin, emissive: BALL, emissiveIntensity: 0.45, roughness: 0.38, metalness: 0, transparent: true }));
     ball.castShadow = true;
     const glow = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: glowTex, color: BALL, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }), 0.7));
-    glow.scale.setScalar(3);
+    glow.scale.setScalar(1.7);
     ball.add(glow);
     // a dark spot on the grass straight below: it shows how high a ball in the air is
-    const shade = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false }));
+    const shade = new THREE.Mesh(new THREE.CircleGeometry(0.42, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false }));
     shade.renderOrder = 3;
     g.add(ball, shade);
     const trail = fat(4, { order: 4 });
@@ -529,10 +526,10 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     const f = at(s), path = pathOf(at), [bx, by, up] = path.at(s);
     f.pos.forEach(([x, y], i) => u.pieces[i].t.position.set(x - 52.5, 0, y - 34));
     // the ball rolls the way it travels; a jump (a new step's moment) leaves it as it was
-    const next = new THREE.Vector3(bx - 52.5, up, by - 34);
+    const next = new THREE.Vector3(bx - 52.5, lift(up), by - 34);
     if (u.rolled) {
       const dx = next.x - u.rolled.x, dz = next.z - u.rolled.z, d = Math.hypot(dx, dz);
-      if (d > 1e-4 && d < 4) u.ball.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(dz / d, 0, -dx / d), d / 0.7));
+      if (d > 1e-4 && d < 4) u.ball.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(dz / d, 0, -dx / d), d / BALL_R));
     }
     u.rolled = next;
     u.ball.position.copy(next);
@@ -542,7 +539,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     // the ball's last seconds as a streak in its own orange, bright at the ball and gone at its tail
     const pts: number[] = [], cols: number[] = [];
     for (const { p, age } of path.trail(s, TRAIL_S)) {
-      pts.push(p[0] - 52.5, p[2], p[1] - 34);
+      pts.push(p[0] - 52.5, lift(p[2]), p[1] - 34);
       const o = Math.pow(Math.max(0, 1 - age / TRAIL_S), 1.6);
       cols.push(o, o * 0.66, o * 0.32);
     }
@@ -586,8 +583,15 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   // air in the goal and the move is in the air in the mistakes, the test, the verdict and the fix too
   const realAt = onFoot(airborne(a, (s: number) => a.frame(s)), a.att);
   const liveAt = onFoot(teamMotion(a), a.att);
-  const at1 = onFoot(airborne(a, (s: number) => tr!.j.replay(S1!, s), S1?.end), a.att);
-  const at2 = onFoot(airborne(a, (s: number) => tr!.j.replay(S2!, s), S2?.end), a.att);
+  // a fixed replay ends at its own last frame. Without the foul the rest still happens as played (the
+  // cross is headed away), so a foul's replay keeps the ball's real flight after it; any other fix
+  // changes the move, so its ball holds, and no flight starting later bounces it on the spot
+  const fixedAt = (x: Suspect | undefined) => {
+    const rep = (s: number) => tr!.j.replay(x!, s);
+    if (x?.kind !== "foul") return onFoot(airborne(a, rep, x?.end), a.att);
+    return onFoot(airborne(a, (s: number) => (s <= x.end ? rep(s) : { ...rep(s), ball: a.frame(s).ball })), a.att);
+  };
+  const at1 = fixedAt(S1), at2 = fixedAt(S2);
   const suspects = tr ? tr.j.suspects : [];
   const culprit = tr ? tr.j.culprit : null;
 
@@ -648,20 +652,6 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const goalTitle = title(`${say("goalWord")}  ${a.score.join("–")}`, `${clock(a.goalS)} · ${lab.names[a.scorer]}`, "#ffffff");
   goalTitle.position.set(30, 17, 0);
   real.g.add(goalTitle);
-
-  // the plans, as constellations
-  const shapeLines = Array.from({ length: 6 }, () => fat(2.2, { order: 4 }));
-  real.g.add(...shapeLines);
-  const blocks = [0, 1].map((k) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: kit(k), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-    m.position.y = 0.04;
-    real.g.add(m);
-    return m;
-  });
-  const planTag = label(say("planLine", { team: lab.clubs[a.def].name }), { color: "#0b1028", bg: "#c6ff4d", size: 32, h: 2.4 });
-  // the two plans show one team's shape at a time, the defending side's first
-  let planTeam: 0 | 1 = a.def, planTagFor: 0 | 1 | null = null;
-  real.g.add(planTag);
 
   // each mistake: a ghost where he should have been, an arrow to it, and the grass he left to an attacker
   const mGhost = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ color: BUG, transparent: true, opacity: 0, depthWrite: false }));
@@ -767,7 +757,6 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const layoutOf = (b: Beat) => (multi(b) ? (phone() ? PAIR_COLUMN : PAIR) : b === "fix" ? FIX : SOLO);
   const SHOTS: Partial<Record<Beat, { pos: number[]; at: number[] }>> = {
     goal: { pos: [-4, 46, 68], at: [34, 0, 0] },
-    plans: { pos: [0, 118, 60], at: [0, 0, 4] },
     move: { pos: [-46, 50, 82], at: [22, 0, 2] },
     // ~240 m of pitches in the ~990 px right of the card on a 1440 × 900 window (40° fov)
     runs: { pos: [0, 281, 59], at: [0, 0, 0] },
@@ -781,7 +770,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const closeFix = (m: { real: number[]; ghost: number[] }) => Math.hypot(m.real[0] - m.ghost[0], m.real[1] - m.ghost[1]) < 6;
   const shotOf = (i: number) => {
     const b = beatOf(i);
-    if (corner && (b === "plans" || b === "move")) return { pos: [18, 95, 95], at: [40, 0, 0] };
+    if (corner && b === "move") return { pos: [18, 95, 95], at: [40, 0, 0] };
     // stacked pitches: a tall phone needs the camera further off than an upright tablet does
     if (phone() && b === "runs") return { pos: [0, w / h > 0.55 ? 300 : 372, 46], at: [0, 0, -6] };
     if (phone() && multi(b)) return { pos: [0, 300, 150], at: [0, 14, 0] };
@@ -812,7 +801,6 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   // with reduced motion each step holds on its telling moment
   const keyTime = (b: Beat) => {
     if (b === "goal") return goalDur(a);
-    if (b === "plans") return 4;
     if (b === "move") {
       const target = culprit ? culprit.second : a.endS;
       for (let t = 0; t < 60; t += 0.1) if (moveClock(a, t) >= target) return t;
@@ -878,9 +866,6 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     ghostStem.visible = fixStem.visible = false;
     mGhost.visible = mGhostTag.visible = mArrow.visible = spaceTag.visible = mStem.visible = false;
     cells.count = 0;
-    shapeLines.forEach((l) => (l.visible = false));
-    blocks.forEach((m) => (m.material.opacity = 0));
-    planTag.visible = false;
     bins.forEach((x) => (x.g.visible = false));
     goalTitle.visible = false;
     // the real pitch is titled only where it sits beside a fixed one; titles stand under pitches side
@@ -957,54 +942,6 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const s = goalClock(a, sx);
       pose(real, liveAt, s, false);
       goalFlash(s);
-    } else if (b === "plans") {
-      // Show the team shapes in motion during the build-up, rather than parking every
-      // player on a static formation after the first two seconds.
-      const s = Math.min(a.moveFrom + sx * 0.65, a.endS - 1);
-      const f = pose(real, liveAt, s, false), u = ease(clamp01(sx / 1.8));
-      const shown = planTeam, defending = shown === a.def;
-      // the other side steps back so one shape reads
-      real.pieces.forEach((q, i) => {
-        if (Math.floor(i / 11) === shown) return;
-        q.body.material.color.copy(q.col).multiplyScalar(0.3);
-        q.body.material.emissiveIntensity = 0.03;
-      });
-      for (const team of [shown] as const) {
-        const col = kit(team).lerp(new THREE.Color("#ffffff"), 0.2);
-        (corner ? [] : formationGroups(a.plan, team)).forEach((ps, unit) => {
-          const pts: number[] = [], cols: number[] = [];
-          ps.forEach((i) => {
-            const p = real.pieces[i].t.position;
-            pts.push(p.x, 0.4, p.z);
-            cols.push(col.r * u, col.g * u, col.b * u);
-          });
-          const line = shapeLines[team * 3 + unit];
-          if (ps.length > 1) setLine(line, pts, cols);
-          line.visible = ps.length > 1;
-        });
-      }
-      blocks.forEach((m, team) => {
-        if (team !== shown) return;
-        const xs = Array.from({ length: 11 }, (_, n) => team * 11 + n).filter((i) => a.plan.unit[i] !== "gk").map((i) => f.pos[i]);
-        if (!xs.length) return;
-        const x0 = Math.min(...xs.map((p) => p[0])), x1 = Math.max(...xs.map((p) => p[0]));
-        const y0 = Math.min(...xs.map((p) => p[1])), y1 = Math.max(...xs.map((p) => p[1]));
-        m.scale.set(x1 - x0, 1, y1 - y0);
-        m.position.set((x0 + x1) / 2 - 52.5, 0.04, (y0 + y1) / 2 - 34);
-        m.material.opacity = corner ? 0 : 0.07 * u;
-      });
-      const depth = lineOf(f);
-      const [p, cl] = yellowLine(depth - 52.5);
-      setLine(real.line, [...p], cl.map((v) => v * u));
-      // the yellow back line belongs to the side without the ball
-      real.line.visible = !corner && defending;
-      if (planTagFor !== shown) {
-        planTagFor = shown;
-        relabel(planTag, defending ? say("planLine", { team: lab.clubs[shown].name }) : say("planIn", { team: lab.clubs[shown].name }), { color: "#0b1028", bg: "#c6ff4d", size: 32, h: 2.4 });
-      }
-      planTag.visible = !corner && u > 0.6;
-      const mid = shapeCentre(f, shown);
-      planTag.position.set((defending ? depth : mid[0]) - 52.5, 4, defending ? -30 : mid[1] - 34 - 14);
     } else if (b === "move") {
       const s = moveClock(a, sx);
       const f = pose(real, liveAt, s, !corner || a.kind === "traced");
@@ -1249,9 +1186,6 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       // otherwise the old renderer said "Pause" while permanently holding a still image.
       if (p && opts.reduced && !motionRequested) { motionRequested = true; since = 0; }
       playing = p;
-    },
-    setPlanTeam(team) {
-      planTeam = team;
     },
     time: () => since,
     resize(width, height, ins) {
