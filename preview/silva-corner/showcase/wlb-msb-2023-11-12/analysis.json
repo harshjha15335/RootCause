@@ -31741,7 +31741,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g2",
-      "second": 1689,
+      "second": 1702,
       "goal_second": 1704,
       "player_id": "A7",
       "bug": "MARKING_LOST",

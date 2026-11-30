@@ -31683,9 +31683,9 @@
         {
           "evidence_id": "wlb-msb-2023-11-12-g2-l1",
           "player_id": "A7",
-          "second": 1689,
+          "second": 1702,
           "bug_type": "MARKING_LOST",
-          "description": "Lost his runner: Bernardo let Silva go at 28:09 and was 14.2 m off him at 28:24. (metres from runner: 14.2)",
+          "description": "Lost his runner: Bernardo let Silva go at 28:22 and was 14.2 m off him at 28:24. (metres from runner: 14.2)",
           "blame_percent": 100.0,
           "baseline_goals": 200,
           "fixed_goals": 160,
