@@ -1,4 +1,5 @@
-import { PX, PY, fwdX, type Action, type Frame, type Lab } from "../../../lab/data";
+import { PX, PY, fwdX, posAt, type Action, type Frame, type Lab } from "../../../lab/data";
+import type { Leg } from "../../../lab/play";
 import { feet } from "../../../lab/feet";
 import { lanes, pressure, race, shape, teamOf, type Lane, type Unit } from "./model";
 
@@ -34,6 +35,8 @@ export type Scene = {
   faults: { s: number; player: number }[];
   /** players and ball are 3D objects; draw only their rings and tags */
   solid?: boolean;
+  /** the possession's passes and carries, foot to foot (play.ts) */
+  legs?: Leg[];
 };
 
 export function drawScene(g: CanvasRenderingContext2D, k: number, sc: Scene) {
@@ -57,7 +60,8 @@ export function drawScene(g: CanvasRenderingContext2D, k: number, sc: Scene) {
 }
 
 function label(g: CanvasRenderingContext2D, k: number, text: string, x: number, y: number, o: { bg?: string; fg?: string; size?: number; align?: CanvasTextAlign } = {}) {
-  const size = (o.size ?? 11.5) / k;
+  // sized to read on the land from the stand-off camera
+  const size = ((o.size ?? 11.5) * 1.5) / k;
   g.save();
   g.font = `600 ${size}px "Hanken Grotesk Variable", system-ui, sans-serif`;
   const w = g.measureText(text).width, padX = 5 / k, h = size * 1.55;
@@ -216,7 +220,7 @@ function drawRuns(g: CanvasRenderingContext2D, k: number, sc: Scene, shapes: Ret
   void shapes;
   for (let i = 0; i < 22; i++) {
     const pts: [number, number][] = [];
-    for (let s = Math.max(s0 - 6, 0); s <= s0; s++) pts.push(posAtSafe(lab, s, i));
+    for (let s = Math.max(s0 - 6, 0); s <= s0; s++) pts.push(posAt(lab, s, i));
     pts.push(f.pos[i]);
     const team = teamOf(i);
     for (let n = 1; n < pts.length; n++) {
@@ -249,14 +253,6 @@ function drawRuns(g: CanvasRenderingContext2D, k: number, sc: Scene, shapes: Ret
       if (beyond) label(g, k, "in behind", ex, ey - 2.4, { bg: INK.home, fg: INK.homeInk, size: 10 });
     }
   }
-}
-
-function posAtSafe(lab: Lab, s: number, i: number): [number, number] {
-  const STRIDE = 49;
-  const kk = Math.min(Math.max(s, 0), 5399) * STRIDE;
-  const p = lab.raw[kk + 48] || 1;
-  const x = lab.raw[kk + 2 + i * 2] / 10, y = lab.raw[kk + 3 + i * 2] / 10;
-  return p === 1 ? [x, y] : [PX - x, PY - y];
 }
 
 /** The pass actually played from this carrier in the next few seconds, if any. */
@@ -315,8 +311,9 @@ function drawOptions(g: CanvasRenderingContext2D, k: number, sc: Scene) {
   }
   if (played) {
     // the pass that was played, drawn as it travels
+    // from his feet to the man it went to, as they stand now
     const u = Math.min(Math.max((sc.t - played.s) / 1.2, 0), 1);
-    const [ax, ay] = played.from, [bx, by] = played.to;
+    const [ax, ay] = f.pos[c], [bx, by] = played.receiver != null ? f.pos[played.receiver] : played.to;
     g.strokeStyle = INK.home;
     g.lineWidth = 2.2 / k;
     g.beginPath();
@@ -328,16 +325,16 @@ function drawOptions(g: CanvasRenderingContext2D, k: number, sc: Scene) {
 
 function drawChain(g: CanvasRenderingContext2D, k: number, sc: Scene) {
   const { lab, t } = sc;
-  const s = Math.min(Math.floor(t), 5399);
-  const start = lab.possStart[s], team = lab.poss[s];
-  const acts = lab.actions.filter((a) => a.s >= start && a.s <= t && a.team === team && (a.type === "pass" || a.type === "carry" || a.type === "shot"));
+  const legs = sc.legs ?? [];
+  if (!legs.length) return;
+  const team = legs[0].team;
   let n = 0;
-  for (const a of acts) {
+  for (const a of legs) {
     const [ax, ay] = a.from, [bx, by] = a.to;
-    if (a.type === "carry") {
+    if (a.carry) {
       g.strokeStyle = teamCol(team, 0.8);
       g.lineWidth = 1.8 / k;
-      g.setLineDash([1.2 / k * 3, 1.6 / k * 3]);
+      g.setLineDash([3.6 / k, 4.8 / k]);
       g.beginPath();
       g.moveTo(ax, ay);
       g.lineTo(bx, by);
@@ -349,11 +346,11 @@ function drawChain(g: CanvasRenderingContext2D, k: number, sc: Scene) {
     // passes arc, so a chain reads as a route
     const mx = (ax + bx) / 2, my = (ay + by) / 2, len = Math.hypot(bx - ax, by - ay);
     const nx = -(by - ay) / (len || 1), ny = (bx - ax) / (len || 1);
-    g.strokeStyle = a.outcome === "complete" || a.type === "shot" ? teamCol(team, 0.95) : INK.chalk(0.35);
+    g.strokeStyle = a.done || a.shot ? teamCol(team, 0.95) : INK.chalk(0.4);
     g.lineWidth = 2.4 / k;
     g.beginPath();
     g.moveTo(ax, ay);
-    g.quadraticCurveTo(mx + nx * len * 0.15, my + ny * len * 0.15, bx, by);
+    g.quadraticCurveTo(mx + nx * len * 0.12, my + ny * len * 0.12, bx, by);
     g.stroke();
     g.fillStyle = team === 0 ? INK.home : INK.away;
     g.beginPath();
@@ -365,11 +362,9 @@ function drawChain(g: CanvasRenderingContext2D, k: number, sc: Scene) {
     g.textBaseline = "middle";
     g.fillText(String(n), ax, ay + 0.05);
   }
-  if (acts.length) {
-    const passes = acts.filter((a) => a.type === "pass").length;
-    const first = acts[0].from;
-    label(g, k, `${lab.short[team]} move · ${passes} pass${passes === 1 ? "" : "es"} · ${Math.max(1, Math.round(t - start))} s`, first[0], first[1] + 3.2, { bg: team === 0 ? INK.home : INK.away, fg: team === 0 ? INK.homeInk : INK.awayInk });
-  }
+  const first = legs[0].from;
+  void t;
+  label(g, k, `${lab.short[team]} move · ${n} pass${n === 1 ? "" : "es"}`, first[0], first[1] + 3.2, { bg: team === 0 ? INK.home : INK.away, fg: team === 0 ? INK.homeInk : INK.awayInk });
 }
 
 function drawShots(g: CanvasRenderingContext2D, k: number, sc: Scene) {

@@ -254,7 +254,7 @@ export function Story() {
                   </a>
                   <button
                     type="button"
-                    onClick={() => go("matches")}
+                    onClick={() => go("match")}
                     className="rc-press min-h-[46px] rounded-full bg-chalk px-6 text-[15px] font-bold text-turf hover:opacity-90"
                   >
                     {t("storyx.library")}

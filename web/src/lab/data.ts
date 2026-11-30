@@ -64,7 +64,10 @@ export type Frame = {
   pos: [number, number][];
   vel: [number, number][];
   team: 0 | 1;
+  /** who has the ball; -1 while it is loose or in the air to nobody */
   carrier: number;
+  /** metres off the grass (a lofted pass, a header) */
+  ballH?: number;
 };
 
 export function frameAt(lab: Lab, t: number): Frame {
@@ -101,6 +104,20 @@ export function frameAt(lab: Lab, t: number): Frame {
   // the ball travels in straight lines between touches
   const ball: [number, number] = [X(s0, 0) + (X(s1, 0) - X(s0, 0)) * f, Y(s0, 0) + (Y(s1, 0) - Y(s0, 0)) * f];
   return { ball, pos, vel, team: r[s0 * STRIDE + 46] as 0 | 1, carrier: r[s0 * STRIDE + 47] };
+}
+
+/** One player at a fractional second (the same curve frameAt draws), and the recorded ball. */
+export function playerAt(lab: Lab, t: number, i: number): [number, number] {
+  return frameAt(lab, t).pos[i];
+}
+export function rawBallAt(lab: Lab, t: number): [number, number] {
+  return frameAt(lab, t).ball;
+}
+/** The first second of the second half (the data's clock runs on through half-time). */
+export function halfOf(lab: Lab): number {
+  const n = Math.floor(lab.raw.length / STRIDE);
+  for (let s = 0; s < n; s++) if (lab.raw[s * STRIDE + 48] === 2) return s;
+  return n;
 }
 
 /** A player's position at whole second s (home-attacks-right frame). */

@@ -125,7 +125,9 @@
         "number": 27,
         "position": "RB",
         "role": "RB",
-        "unit": "def"
+        "unit": "def",
+        "replaces": "H2",
+        "on_s": 3840
       },
       {
         "id": "H13",
@@ -134,7 +136,9 @@
         "number": 10,
         "position": "LW",
         "role": "LAMF",
-        "unit": "att"
+        "unit": "att",
+        "replaces": "H10",
+        "on_s": 3840
       },
       {
         "id": "H14",
@@ -143,7 +147,9 @@
         "number": 19,
         "position": "ST",
         "role": "CF",
-        "unit": "att"
+        "unit": "att",
+        "replaces": "H6",
+        "on_s": 5340
       }
     ],
     "players": [
@@ -394,7 +400,9 @@
         "number": 8,
         "position": "CM",
         "role": "RCMF",
-        "unit": "mid"
+        "unit": "mid",
+        "replaces": "A8",
+        "on_s": 4740
       },
       {
         "id": "A13",
@@ -403,7 +411,9 @@
         "number": 10,
         "position": "LW",
         "role": "LW",
-        "unit": "att"
+        "unit": "att",
+        "replaces": "A10",
+        "on_s": 3540
       }
     ],
     "players": [

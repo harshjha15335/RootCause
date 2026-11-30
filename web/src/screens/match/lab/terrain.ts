@@ -89,10 +89,10 @@ void main() {
   col *= 0.42 + 0.78 * diff;
   col += vec3(0.02, 0.025, 0.04) * (1.0 - diff);
   // contour lines every 0.45 m of rise, brighter on the high ground
-  float k = vH / 0.8;
+  float k = vH / 1.6;
   float w = fwidth(k);
   float line = 1.0 - smoothstep(0.0, w * 1.4, abs(fract(k - 0.5) - 0.5));
-  col = mix(col, team * 1.15 + 0.08, line * 0.55 * smoothstep(0.08, 0.5, vH) * vIn);
+  col = mix(col, team * 1.15 + 0.08, line * 0.3 * smoothstep(0.08, 0.5, vH) * vIn);
   // the seam where neither side wins: a dark valley floor
   float sw = max(fwidth(vC) * 1.6, 1e-4);
   col = mix(col, vec3(0.01, 0.012, 0.02), (1.0 - smoothstep(0.0, sw, abs(vC - 0.5))) * 0.7 * vIn * strength);
@@ -139,6 +139,8 @@ export class Terrain {
   private el = 0.72;
   private dist = 150;
   private target = new THREE.Vector3();
+  /** 1 = the whole pitch; closer, the camera follows the ball */
+  private zoom = 1.7;
   private strength = 0;
   private phone = false;
   /** free space on the left of the stage (a card) in px */
@@ -220,12 +222,12 @@ export class Terrain {
       this.players.push(g);
       this.scene.add(g);
     }
-    this.ball = new THREE.Mesh(new THREE.SphereGeometry(0.75, 18, 12), new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }));
+    this.ball = new THREE.Mesh(new THREE.SphereGeometry(0.75, 18, 12), new THREE.MeshBasicMaterial({ color: "#ff8a1f", toneMapped: false }));
     this.scene.add(this.ball);
     const tg = new THREE.BufferGeometry();
     tg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(TRAIL * 3), 3));
     tg.setDrawRange(0, 0);
-    this.trail = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55, toneMapped: false }));
+    this.trail = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: "#ffb066", transparent: true, opacity: 0.7, toneMapped: false }));
     this.scene.add(this.trail);
     this.resize();
   }
@@ -261,6 +263,10 @@ export class Terrain {
   screenOf(i: number): [number, number] {
     const v = this.players[i].position.clone().add(new THREE.Vector3(0, 5.8, 0)).project(this.camera);
     return [((v.x + 1) / 2) * this.canvas.clientWidth, ((1 - v.y) / 2) * this.canvas.clientHeight];
+  }
+
+  zoomBy(k: number) {
+    this.zoom = Math.max(1, Math.min(4, this.zoom * k));
   }
 
   turn(dx: number, dy: number) {
@@ -299,6 +305,8 @@ export class Terrain {
     const H = this.canvas.parentElement?.clientHeight ?? 1;
     const top = 1 - (2 * this.padTop) / H, bottom = -1 + (2 * this.padBottom) / H;
     // aim between the pads so the model sits in the free band
+    const aim = this.target.clone();
+    this.target.set(0, 0, 0);
     const corners: THREE.Vector3[] = [];
     for (const x of [-W / 2 - 1.5, W / 2 + 1.5]) for (const z of [-D / 2 - 1.5, D / 2 + 1.5]) for (const y of [-3.2, 11]) corners.push(new THREE.Vector3(x, y, z));
     let lo = 40, hi = 600;
@@ -317,7 +325,8 @@ export class Terrain {
       else lo = d;
     }
     this.dist = hi;
-    this.place(this.dist);
+    this.target.copy(aim);
+    this.place(this.dist / this.zoom);
     // shift the view so the model's centre sits in the middle of the free band
     const mid = (top + bottom) / 2;
     this.camera.setViewOffset(this.canvas.clientWidth || 1, this.canvas.clientHeight || 1, 0, (mid * (this.canvas.clientHeight || 1)) / 2, this.canvas.clientWidth || 1, this.canvas.clientHeight || 1);
@@ -338,7 +347,10 @@ export class Terrain {
       g.scale.setScalar(o.focus === i ? 1.35 : 1);
     }
     const [bx, by] = f.ball;
-    this.ball.position.copy(this.world(bx, by, this.heightAt(f, bx, by) + 0.9));
+    const was = this.ball.position.clone();
+    this.ball.position.copy(this.world(bx, by, this.heightAt(f, bx, by) + 0.9 + (f.ballH ?? 0)));
+    // a jump in time (a seek, a goal chip) starts the streak again instead of ruling a line across the pitch
+    if (was.distanceTo(this.ball.position) > 6) this.trailPts.length = 0;
     this.trailPts.push(this.ball.position.clone());
     if (this.trailPts.length > TRAIL) this.trailPts.shift();
     const ta = this.trail.geometry.getAttribute("position") as THREE.BufferAttribute;
@@ -346,6 +358,14 @@ export class Terrain {
     ta.needsUpdate = true;
     this.trail.geometry.setDrawRange(0, this.trailPts.length);
     this.ovTex.needsUpdate = true;
+    // zoomed in, the camera eases after the ball; zoomed out it is the whole pitch again
+    const k = 1 - 1 / this.zoom, ease = Math.min(1, o.dt * 2.5);
+    this.target.x += ((bx - PX / 2) * k - this.target.x) * ease;
+    this.target.z += ((by - PY / 2) * k - this.target.z) * ease;
+    this.place(this.dist / this.zoom);
+    // number tags keep a readable size however far the camera stands
+    const tag = Math.max(1.9, Math.min(3.4, (this.dist / this.zoom) / 42));
+    for (const g of this.players) (g.children[2] as THREE.Sprite).scale.setScalar(tag);
     this.renderer.render(this.scene, this.camera);
   }
 

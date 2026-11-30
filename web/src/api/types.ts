@@ -167,6 +167,10 @@ export type ClubMeta = {
 export type MatchMeta = {
   match_id: string;
   seed: number;
+  /** a real fixture's line: "Premier League 2023/24", "2023-11-12", "Stamford Bridge, London" */
+  competition?: string;
+  date?: string;
+  stadium?: string;
   pitch_length_m: number;
   pitch_width_m: number;
   duration_s: number;

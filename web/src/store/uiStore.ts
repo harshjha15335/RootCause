@@ -2,13 +2,14 @@ import { create } from "zustand";
 import type { Lang, Mode } from "../api/types";
 
 export type Tab = "live" | "trace" | "whatif" | "cause" | "script";
-export type Screen = "home" | "story" | "matches" | "match" | "autopsy" | "lab" | "explore";
+export type Screen = "home" | "story" | "match" | "autopsy" | "lab" | "explore";
 /** How much a page shows: visuals and one line, or every number, formula and link. */
 export type Depth = "simple" | "expert";
-const SCREENS: Screen[] = ["home", "story", "matches", "match", "autopsy", "lab", "explore"];
-/** Old links keep working: Analysis and Report became the Match page. */
-export const ALIASES: Record<string, Screen> = { analysis: "match", report: "match" };
-/** #/story, #/matches, #/match, #/autopsy, #/lab, #/explore; anything else is the home page. */
+const SCREENS: Screen[] = ["home", "story", "match", "autopsy", "lab", "explore"];
+/** Old links keep working: Analysis and Report became the Match page, and the match library went
+ *  when the site came down to its one match, Chelsea v Manchester City. */
+export const ALIASES: Record<string, Screen> = { analysis: "match", report: "match", matches: "match" };
+/** #/story, #/match, #/autopsy, #/lab, #/explore; anything else is the home page. */
 export const screenFromHash = (): Screen => {
   const s = location.hash.replace(/^#\/?/, "").split(/[/?]/)[0];
   return ALIASES[s] ?? (SCREENS.includes(s as Screen) ? (s as Screen) : "home");

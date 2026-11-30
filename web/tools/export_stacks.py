@@ -61,6 +61,34 @@ def load(mid: str) -> dict:
     }
 
 
+def subs_of(m: dict) -> list[dict]:
+    """Substitutes, each with the starter whose tracking slot he takes and the second he comes on."""
+    return [
+        {"id": p["id"], "replaces": p["replaces"], "on_s": p["on_s"]}
+        for side in ("home", "away")
+        for p in m["meta"][side].get("subs", [])
+        if "replaces" in p and "on_s" in p
+    ]
+
+
+def who(m: dict, slot: str | None, second: int) -> str | None:
+    """The player in tracking slot `slot` at `second`: a substitute plays in his starter's slot, so
+    a late moment of slot H6 is Broja's, not Caicedo's."""
+    if slot is None:
+        return None
+    on = slot
+    for sub in sorted(subs_of(m), key=lambda x: x["on_s"]):
+        if sub["replaces"] == slot and second >= sub["on_s"]:
+            on = sub["id"]
+    return on
+
+
+def half_s(m: dict) -> int | None:
+    """The first second of the second half, read from the tracking's period column."""
+    raw, n = m["raw"], len(m["raw"]) // STRIDE
+    return next((s for s in range(n) if raw[s * STRIDE + 48] == 2), None)
+
+
 def ids(side: str) -> list[str]:
     return [f"{'H' if side == 'home' else 'A'}{i + 1}" for i in range(11)]
 
@@ -249,13 +277,14 @@ def chances(m: dict) -> list[dict]:
                 "period": c["period"],
                 "side": c["side"],
                 "dir": c["attack_dir"],
-                "shooter": c["shooter"],
+                "shooter": who(m, c["shooter"], c["second"]),
+                "slot": c["shooter"],
                 "outcome": c["outcome"],
                 "xg": round(c["xg"], 3),
                 "d": r1(c["distance_m"]),
                 "angle": round(c["angle_deg"]),
                 "blockers": c["blockers"],
-                "assist": c["assist"]["id"] if c.get("assist") else None,
+                "assist": who(m, c["assist"]["id"], c["second"]) if c.get("assist") else None,
                 "build_up_s": c["build_up_s"],
                 "score_before": c["score_before"],
                 "frame": fr,
@@ -284,6 +313,43 @@ def fixed_at(m: dict, goal_id: str, ev_id: str, pid: str, second: int) -> list[f
     return [r1(p["x"]), r1(p["y"])] if p else None
 
 
+def how(m: dict, c: dict) -> dict:
+    """How a goal went in, from the chance's own honest answer: its kind (penalty, corner header,
+    counter tap-in, rebound...), who set it up, a penalty's foul, a deflection, and what fixing any
+    one defender did to it."""
+    hc = next(
+        (x for x in m["analysis"]["chances"] if x["second"] == c["s"] and x["outcome"] == "goal"), {}
+    )
+    h = hc.get("honest") or {}
+    out: dict = {"kind": h.get("kind"), "assist": c["assist"]}
+    pen = h.get("penalty")
+    if pen and pen.get("by_slot") and pen.get("on_slot"):
+        sec = pen.get("second") or c["s"]
+        out["penalty"] = {
+            "by": who(m, pen["by_slot"], sec),
+            "on": who(m, pen["on_slot"], sec),
+            "second": sec,
+            "xg_before": pen.get("xg_before"),
+        }
+    if h.get("deflected_off"):
+        out["deflected_off"] = h["deflected_off"]
+    if h.get("tested"):
+        out["tested"] = h["tested"]
+    return out
+
+
+def involved(m: dict, goal_id: str, link: dict) -> dict:
+    """The attacker a suspect lost (or fouled), and the team-mate he ran into, from his replay."""
+    rep = (m["replays"].get(goal_id) or {}).get(link["evidence_id"]) or {}
+    sec = link["second"]
+    out = {}
+    if rep.get("runner_id"):
+        out["runner"] = who(m, rep["runner_id"], sec)
+    if rep.get("partner_id"):
+        out["partner"] = who(m, rep["partner_id"], sec)
+    return out
+
+
 def goals(m: dict, ch: list[dict]) -> list[dict]:
     traces = {t["goal"]["second"]: t for t in m["traces"]}
     turnovers = m["analysis"].get("turnovers", [])
@@ -302,6 +368,7 @@ def goals(m: dict, ch: list[dict]) -> list[dict]:
             "xg": c["xg"],
             "d": c["d"],
             "build_up_s": c["build_up_s"],
+            "how": how(m, c),
         }
         if t:
             links = sorted(t["links"], key=lambda l: -(l["blame_percent"] or 0))
@@ -325,6 +392,7 @@ def goals(m: dict, ch: list[dict]) -> list[dict]:
                         "second": l["second"],
                         "blame_pct": round(l["blame_percent"] or 0),
                         "fixed_goals": l["fixed_goals"],
+                        **involved(m, t["goal_id"], l),
                     }
                     for l in links
                 ],
@@ -340,7 +408,7 @@ def goals(m: dict, ch: list[dict]) -> list[dict]:
                 "build_up_s": c["build_up_s"],
                 "assist": c["assist"],
                 "won_ball": {
-                    "player_id": to["player_id"],
+                    "player_id": who(m, to["player_id"], to["second"]),
                     "second": to["second"],
                     "kind": to["kind"],
                 }
@@ -356,6 +424,7 @@ def goals(m: dict, ch: list[dict]) -> list[dict]:
 
 def moments(m: dict, ch: list[dict], gl: list[dict]) -> dict[str, list[dict]]:
     by: dict[str, list[dict]] = {i: [] for s in ("home", "away") for i in ids(s)}
+    by.update({sub["id"]: [] for sub in subs_of(m)})
     for c in ch:
         if c["outcome"] == "goal":
             by[c["shooter"]].append(
@@ -393,7 +462,7 @@ def moments(m: dict, ch: list[dict], gl: list[dict]) -> dict[str, list[dict]]:
         for sp in g["verdict"]["suspects"]:
             if sp["blame_pct"] <= 0:
                 continue
-            by[sp["id"]].append(
+            by[who(m, sp["id"], sp["second"]) or sp["id"]].append(
                 {
                     "kind": "mistake",
                     "s": sp["second"],
@@ -409,14 +478,16 @@ def moments(m: dict, ch: list[dict], gl: list[dict]) -> dict[str, list[dict]]:
                     ),
                 }
             )
-    seqs = {c["seq"]: c for c in ch}
+    # the shot a turnover led to, found by its second (the turnover's own shot_seq counts differently)
+    by_s = {c["s"]: c for c in ch}
     for t in m["analysis"]["turnovers"]:
         if t["xg_conceded"] >= 0.1 or t["goal"]:
-            by[t["player_id"]].append(
+            shot = by_s.get(t.get("shot_second"))
+            by[who(m, t["player_id"], t["second"]) or t["player_id"]].append(
                 {
                     "kind": "turnover",
                     "s": t["second"],
-                    "seq": t["shot_seq"] if t["shot_seq"] in seqs else None,
+                    "seq": shot["seq"] if shot else None,
                     "xg": round(t["xg_conceded"], 3),
                     "goal": t["goal"],
                     "how": t["kind"],
@@ -516,6 +587,8 @@ def export(mid: str, all_: dict[str, dict]) -> Path:
         "meeting": SERIES.index(mid) + 1 if mid in SERIES else None,
         "score": m["analysis"]["score"],
         "duration_s": m["meta"]["duration_s"],
+        "half_s": half_s(m),
+        "subs": subs_of(m),
         "names": {
             p["id"]: {"name": p["name"], "number": p["number"], "position": p["position"]}
             for s in ("home", "away")

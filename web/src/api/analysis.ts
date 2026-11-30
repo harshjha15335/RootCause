@@ -180,7 +180,9 @@ export type StackChance = {
   period: number;
   side: Side;
   dir: number;
+  /** who took it (a substitute in his starter's slot is himself); `slot` is the tracking slot */
   shooter: string;
+  slot: string;
   outcome: Chance["outcome"];
   xg: number;
   d: number;
@@ -193,7 +195,17 @@ export type StackChance = {
   best: { id: string; pass_p: number; xg: number; value: number; gain: number; at: XY } | null;
 };
 
-export type Suspect = { id: string; evidence_id: string; bug: string; second: number; blame_pct: number; fixed_goals: number };
+/** `runner`: the attacker he lost (or fouled); `partner`: the team-mate he ran into */
+export type Suspect = { id: string; evidence_id: string; bug: string; second: number; blame_pct: number; fixed_goals: number; runner?: string; partner?: string };
+/** How a goal went in: its kind, who set it up, a penalty's foul, a deflection, and what fixing any
+ * one defender did to it (goals still scored in that many of `trials` replays) */
+export type GoalHow = {
+  kind: string | null;
+  assist: string | null;
+  penalty?: { by: string; on: string; second: number; xg_before: number | null };
+  deflected_off?: string;
+  tested?: { base: number; trials: number };
+};
 export type GoalRow = {
   n: number;
   goal_id: string;
@@ -205,6 +217,7 @@ export type GoalRow = {
   xg: number;
   d: number;
   build_up_s: number;
+  how: GoalHow;
   traced: boolean;
   verdict?: { culprit: string; bug: string; second: number; blame_pct: number; trials: number; baseline_goals: number; fixed_goals: number; behind_m: number | null; suspects: Suspect[] };
   honest?: { kind: "tap_in" | "close" | "long"; xg: number; d: number; build_up_s: number; assist: string | null; won_ball: { player_id: string; second: number; kind: string } | null };
@@ -216,7 +229,7 @@ export type Moment =
   | { kind: "better"; s: number; seq: number; xg: number; to: string; gain: number }
   | { kind: "big_miss"; s: number; seq: number; xg: number; d: number; outcome: Chance["outcome"] }
   | { kind: "mistake"; s: number; goal_id: string; goal_s: number; bug: string; blame_pct: number; fixed_goals: number; trials: number; baseline_goals: number; fixed_at: XY | null }
-  | { kind: "turnover"; s: number; seq: number | null; xg: number; goal: boolean; how: "pass" | "duel" };
+  | { kind: "turnover"; s: number; seq: number | null; xg: number; goal: boolean; how: string };
 
 export type DossierNote = { key: string; params: Record<string, number | string> };
 export type Dossier = {
@@ -241,6 +254,10 @@ export type Stacks = {
   meeting: number | null;
   score: [number, number];
   duration_s: number;
+  /** the first second of the second half (the data's clock runs on through half-time) */
+  half_s: number | null;
+  /** substitutes: each takes over his starter's tracking slot from `on_s` */
+  subs: { id: string; replaces: string; on_s: number }[];
   names: Record<string, { name: string; number: number; position: string }>;
   shape_stack: {
     window_s: number;

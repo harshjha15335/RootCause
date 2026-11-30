@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PHASES, SECONDS, type Lab } from "../../../lab/data";
+import { matchMinute } from "../../../lib/format";
 import { INK } from "./draw";
 
 export type Marker = { s: number; kind: "goal" | "shot" | "fault"; team: number; size?: number };
@@ -12,7 +13,7 @@ const ALPHA = [0.28, 0.5, 0.78, 1];
  * much of the ball a side has and how far up the pitch it takes it, and is brighter the closer to
  * goal the phase is (build-up, progression, final third), solid on counters. Shots, goals and the traced faults sit on top. Drag anywhere to scrub.
  */
-export function Dna({ lab, t, markers, onSeek }: { lab: Lab; t: number; markers: Marker[]; onSeek(s: number): void }) {
+export function Dna({ lab, t, markers, onSeek, half }: { lab: Lab; t: number; markers: Marker[]; onSeek(s: number): void; half: number }) {
   const { t: tr } = useTranslation();
   const ref = useRef<HTMLCanvasElement>(null);
   const base = useRef<HTMLCanvasElement | null>(null);
@@ -56,10 +57,11 @@ export function Dna({ lab, t, markers, onSeek }: { lab: Lab; t: number; markers:
       }
     }
     g.fillStyle = INK.dark(0.9);
-    g.fillRect(w / 2 - 0.5, 0, 1, H);
+    // half-time, where it really falls
+    g.fillRect((half / SECONDS) * w - 0.5, 0, 1, H);
     g.fillRect(0, H / 2 - 0.5, w, 1);
     base.current = c;
-  }, [lab, w]);
+  }, [lab, w, half]);
 
   useEffect(() => {
     const el = ref.current!;
@@ -135,7 +137,7 @@ export function Dna({ lab, t, markers, onSeek }: { lab: Lab; t: number; markers:
       />
       {hover && (
         <div className="pointer-events-none absolute -top-9 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[12px] font-semibold text-chalk shadow-lg" style={{ left: Math.min(Math.max(hover.x, 60), w - 60) }}>
-          {Math.floor(hs / 60)}' · {lab.short[lab.poss[hs]]} · {tr(`tlab.phase.${PHASES[lab.phase[hs]]}`)}
+          {matchMinute(hs, half)} · {lab.short[lab.poss[hs]]} · {tr(`tlab.phase.${PHASES[lab.phase[hs]]}`)}
         </div>
       )}
     </div>

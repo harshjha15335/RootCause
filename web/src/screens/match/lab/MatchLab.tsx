@@ -1,20 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAnalysis, type Analysis } from "../../../api/analysis";
-import { PHASES, PX, PY, SECONDS, frameAt, useLab, type Frame, type Lab as LabData } from "../../../lab/data";
+import { PHASES, PX, PY, SECONDS, halfOf, useLab, type Frame, type Lab as LabData } from "../../../lab/data";
+import { matchPlay } from "../../../lab/play";
+import { matchMinute } from "../../../lib/format";
 import { quality } from "../../../lib/device";
 import { useUi } from "../../../store/uiStore";
 import { coachLine, type Line } from "./coach";
 import "./copy";
 import "./storyCopy";
-import { Dna, type Marker } from "./Dna";
 import { drawScene, pick, type LensId } from "./draw";
 import { lanes, pressure, race, shape, spaceShare, teamOf, type Unit } from "./model";
 import { LAND_AWAY, type Terrain } from "./terrain";
 
 const LENSES: LensId[] = ["space", "options", "shape", "pressure", "runs", "chain"];
 const SPEEDS = [0.5, 1, 3];
-const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const mmss = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+/** the match clock a broadcast shows: the second half restarts at 45:00, added time as 45+1:20 */
+const clock = (t: number, half: number) => {
+  const base = t < half ? 0 : 2700, run = t < half ? t : t - half, cap = 2700;
+  return run < cap ? mmss(base + run) : `${(base + cap) / 60}+${mmss(run - cap)}`;
+};
 
 /**
  * The Match page's Tactics Lab on the Match Topography: every second of the match replayed on a
@@ -23,7 +29,7 @@ const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60))
  * and draws it on the land; in Explore mode every lens is yours. The Match DNA strip scrubs the 90
  * minutes. The football models (model.ts, coach.ts, draw.ts) are the first Lab's, unchanged.
  */
-export function MatchLab({ matchId, control }: { matchId: string; control?: React.MutableRefObject<((s: number) => void) | null> }) {
+export function MatchLab({ matchId }: { matchId: string }) {
   const { t } = useTranslation();
   const lab = useLab(matchId);
   const an = useAnalysis(matchId);
@@ -34,12 +40,12 @@ export function MatchLab({ matchId, control }: { matchId: string; control?: Reac
         <p className="absolute left-6 top-6 text-[15px] text-chalk-dim">{t("tlab.loading")}</p>
       </div>
     );
-  return <LabView lab={lab.data} an={an.data} control={control} />;
+  return <LabView lab={lab.data} an={an.data} />;
 }
 
-type Live = { playing: boolean; speed: number; coach: boolean; lenses: Set<LensId>; focus: number | null; probe: [number, number] | null; hover: number | null; line: Line | null; lineAt: number; since: number };
+type Live = { playing: boolean; speed: number; coach: boolean; lenses: Set<LensId>; focus: number | null; probe: [number, number] | null; hover: number | null; line: Line | null; lineAt: number; since: number; start: number; end: number };
 
-function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: React.MutableRefObject<((s: number) => void) | null> }) {
+function LabView({ lab, an }: { lab: LabData; an: Analysis }) {
   const { t: tr } = useTranslation();
   const reduced = useUi((s) => s.reducedMotion) || quality.reducedMotion;
   const unitOf = useMemo(() => {
@@ -54,20 +60,30 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
     [an],
   );
   const goals = useMemo(() => lab.actions.filter((a) => a.type === "shot" && a.outcome === "goal"), [lab]);
-  const markers = useMemo<Marker[]>(
-    () => [
-      ...lab.actions.filter((a) => a.type === "shot").map((a) => ({ s: a.s, kind: a.outcome === "goal" ? ("goal" as const) : ("shot" as const), team: a.team, size: a.xg ?? 0 })),
-      ...faults.map((f) => ({ s: f.s, kind: "fault" as const, team: teamOf(f.player) })),
-    ],
-    [lab, faults],
+  // the ball and who has it, from the events (play.ts), not the tracking's nearest-player guess
+  const play = useMemo(() => matchPlay(lab), [lab]);
+  const half = useMemo(() => halfOf(lab), [lab]);
+  // The lab plays the goals, one clip each: the 16 seconds before, and it stops as the ball goes in
+  // (a penalty's clip is the move that won it, to the foul). Nothing after: the tracking resets for
+  // the kick-off there, and players used to drift about.
+  const clips = useMemo(
+    () => goals.map((g) => {
+      const pen = an.chances.find((c) => c.second === g.s && c.outcome === "goal")?.honest?.penalty?.second;
+      const end = pen != null ? pen + 3 : g.s + 1;
+      return { g, start: Math.max(0, (pen ?? g.s) - 16), end };
+    }),
+    [goals, an],
   );
+  const [clipN, setClipN] = useState(0);
+  const clip = clips[Math.min(clipN, clips.length - 1)] ?? { g: goals[0], start: 0, end: SECONDS - 1 };
+  const dev = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
 
   // start on the build-up to the first traced mistake, where the coach has the most to say
-  const time = useRef(Math.max((faults[0]?.s ?? goals[0]?.s ?? 600) - 16, 0));
-  const [playing, setPlaying] = useState(!reduced);
+  const time = useRef(dev?.has("t") ? Number(dev.get("t")) : clip.start);
+  const [playing, setPlaying] = useState(!reduced && !dev?.has("t"));
   const [speed, setSpeed] = useState(1);
-  const [coach, setCoach] = useState(true);
-  const [lenses, setLenses] = useState<Set<LensId>>(new Set(["space"]));
+  const [coach, setCoach] = useState(!dev?.has("lens"));
+  const [lenses, setLenses] = useState<Set<LensId>>(new Set([(dev?.get("lens") as LensId) || "space"]));
   const [focus, setFocus] = useState<number | null>(null);
   const [probe, setProbe] = useState<[number, number] | null>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -94,8 +110,8 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
   const top = useRef<HTMLDivElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const stage = useRef<Terrain | null>(null);
-  const live = useRef<Live>({ playing, speed, coach, lenses, focus, probe, hover, line: null, lineAt: 0, since: 0 });
-  Object.assign(live.current, { playing, speed, coach, lenses, focus, probe, hover });
+  const live = useRef<Live>({ playing, speed, coach, lenses, focus, probe, hover, line: null, lineAt: 0, since: 0, start: clip.start, end: clip.end });
+  Object.assign(live.current, { playing, speed, coach, lenses, focus, probe, hover, start: clip.start, end: dev?.has("t") ? SECONDS - 1 : clip.end });
 
   useEffect(() => {
     let st: Terrain | null = null, raf = 0, dead = false;
@@ -131,10 +147,15 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
         const slow = L.coach && L.line && L.line.rank >= 5 ? 0.55 : 1;
         if (L.playing) {
           time.current += dt * L.speed * slow;
-          if (time.current >= SECONDS - 1) time.current = 0;
+          // the clip ends with the goal, and holds there
+          if (time.current >= L.end) {
+            time.current = L.end;
+            L.playing = false;
+            setPlaying(false);
+          }
         }
         const t = time.current;
-        const f = frameAt(lab, t);
+        const f = play.frame(t);
         // pick the coach's line twice a second, and hold each one long enough to read
         if (ms - L.lineAt > 500) {
           const next = coachLine(lab, t, f, { unitOf, grid: an.xt_grid, faults });
@@ -145,8 +166,9 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
           }
           L.lineAt = ms;
         }
-        // each team's lines (back, middle, front) stay on the land; the coach adds one idea on top
-        const shown = new Set<LensId>(["shape", ...(L.coach ? (L.line ? [L.line.lens] : []) : L.lenses)]);
+        // one idea at a time: the coach's, or the lens picked (the team lines used to stay on under
+        // every lens, and tangled with whatever was drawn over them)
+        const shown = new Set<LensId>(L.coach ? (L.line ? [L.line.lens] : []) : L.lenses);
         const g = st!.overlay.getContext("2d")!;
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, st!.overlay.width, st!.overlay.height);
@@ -164,6 +186,7 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
           probe: L.probe,
           faults,
           solid: true,
+          legs: shown.has("chain") ? play.chain(t) : [],
         });
         st!.render(f, { dt, focus: L.focus ?? (L.coach ? (L.line?.at ?? null) : null), space: L.coach ? L.line?.lens === "space" : L.lenses.has("space") });
         if (ms - lastUi > 120) {
@@ -181,16 +204,28 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
       st?.dispose();
       stage.current = null;
     };
-  }, [lab, an, unitOf, faults, tr, reduced]);
+  }, [lab, an, unitOf, faults, tr, reduced, play]);
 
   const seek = (s: number) => {
     time.current = Math.min(Math.max(s, 0), SECONDS - 1);
     live.current.line = null;
   };
-  if (control) control.current = (sec: number) => {
-    seek(sec);
+  const openClip = (k: number) => {
+    setClipN(k);
+    seek(clips[k].start);
     setPlaying(true);
   };
+  // the wheel zooms the pitch (the camera then follows the ball)
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault();
+      stage.current?.zoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12);
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  }, []);
   // one feature at a time: the coach picks for you, or you pick one lens
   const feature: "coach" | LensId = coach ? "coach" : ([...lenses][0] ?? "shape");
   const pickFeature = (f: "coach" | LensId) => {
@@ -290,7 +325,7 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-black/55 px-4 py-2 font-display text-[18px] font-black tabular-nums text-white backdrop-blur [font-stretch:120%] sm:text-[22px]">
               <span style={{ color: "#c9d2ff" }}>{lab.short[0]}</span> {score[0]}–{score[1]} <span style={{ color: LAND_AWAY }}>{lab.short[1]}</span>
-              <span className="ml-3 text-[14px] font-bold text-white/60">{now ? clock(now.t) : ""}</span>
+              <span className="ml-3 text-[14px] font-bold text-white/60">{now ? clock(now.t, half) : ""}</span>
             </span>
             {now && (
               <span className="hidden rounded-full bg-black/55 px-3 py-2 text-[13px] font-semibold text-white/70 backdrop-blur md:inline">
@@ -330,15 +365,37 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
             ) : null}
           </div>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? tr("tlab.pause") : tr("tlab.play")} className="rc-press grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-[#0b0c12]">
+            <button
+              type="button"
+              onClick={() => {
+                // at the end of the clip, play starts it again
+                if (!playing && time.current >= clip.end - 0.05) seek(clip.start);
+                setPlaying(!playing);
+              }}
+              aria-label={playing ? tr("tlab.pause") : tr("tlab.play")} className="rc-press grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-[#0b0c12]">
               {playing ? (
                 <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor" /><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor" /></svg>
               ) : (
                 <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L4.2.9A.8.8 0 0 0 3 1.6z" fill="currentColor" /></svg>
               )}
             </button>
-            <div className="min-w-0 flex-1">
-              <Dna lab={lab} t={now?.t ?? 0} markers={markers} onSeek={seek} />
+            <input
+              type="range"
+              aria-label={tr("tlab.dnaLabel")}
+              min={clip.start}
+              max={clip.end}
+              step={0.1}
+              value={Math.min(Math.max(now?.t ?? clip.start, clip.start), clip.end)}
+              onChange={(e) => seek(Number(e.target.value))}
+              className="h-2 min-w-0 flex-1 cursor-pointer accent-white"
+            />
+            <span className="shrink-0 text-[13px] font-semibold tabular-nums text-white/70">{now ? clock(Math.min(now.t, clip.end), half) : ""} / {clock(clip.end, half)}</span>
+            <div className="flex shrink-0 items-center gap-1" role="group" aria-label="Zoom">
+              {([["−", 1 / 1.3], ["+", 1.3]] as const).map(([s, k]) => (
+                <button key={s} type="button" aria-label={s === "+" ? "Zoom in" : "Zoom out"} onClick={() => stage.current?.zoomBy(k)} className="rc-press grid h-9 w-9 place-items-center rounded-full bg-white/15 text-[18px] font-bold text-white">
+                  {s}
+                </button>
+              ))}
             </div>
             <div className="hidden shrink-0 items-center gap-1 sm:flex" role="group" aria-label={tr("tlab.speed")}>
               {SPEEDS.map((v) => (
@@ -350,18 +407,16 @@ function LabView({ lab, an, control }: { lab: LabData; an: Analysis; control?: R
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white/45">{tr("tlab.topo.goals")}</span>
-            {goals.map((g) => (
+            {clips.map(({ g }, k) => (
               <button
                 key={g.s}
                 type="button"
-                onClick={() => {
-                  seek(g.s - 12);
-                  setPlaying(true);
-                }}
-                className="rc-press min-h-[30px] rounded-full px-3 text-[12px] font-bold"
+                aria-pressed={k === clipN}
+                onClick={() => openClip(k)}
+                className={`rc-press min-h-[36px] rounded-full px-3.5 text-[13.5px] font-bold ${k === clipN ? "ring-2 ring-white ring-offset-2 ring-offset-[#06070b]" : "opacity-70"}`}
                 style={{ background: g.team === 0 ? "#dfe4ff" : LAND_AWAY, color: "#0b0c12" }}
               >
-                {lab.names[g.player].split(" ").slice(-1)[0]} {Math.floor(g.s / 60)}′
+                {lab.names[g.player].split(" ").slice(-1)[0]} {matchMinute(g.s, half)}
               </button>
             ))}
             {!phone && <span className="ml-auto text-[12px] text-white/40">{tr("tlab.topo.drag")}</span>}

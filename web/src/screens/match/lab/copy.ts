@@ -109,8 +109,8 @@ const bundles = {
     "focus": "Following {{name}}. The grass now shows only the ground they own. Click them again to stop."
    },
    "topo": {
-    "title": "See the whole match.",
-    "sub": "Every second of the 90 minutes on a live pitch. Let the coach point out what matters, or pick one feature yourself: who owns the space, the passes that were on, each team's lines, the press, the runs and the move.",
+    "title": "Every goal, on the pitch.",
+    "sub": "Pick a goal and watch the move that made it. Let the coach point out what matters, or pick one feature yourself: who owns the space, the passes that were on, each team's lines, the press, the runs and the move. Scroll or use + and − to zoom.",
     "legendHome": "High {{c}} ground: {{team}} would reach a ball there first.",
     "legendAway": "High {{c}} ground: {{team}} own it.",
     "legendSeam": "Valleys are no man's land, where the two sides meet.",
@@ -232,8 +232,8 @@ const bundles = {
     "focus": "Siguiendo a {{name}}. El césped muestra solo su zona. Púlsalo otra vez para dejar de seguirlo."
    },
    "topo": {
-    "title": "Mira el partido entero.",
-    "sub": "Cada segundo de los 90 minutos en un campo en vivo. Deja que el entrenador señale lo importante o elige una función: de quién es el espacio, los pases posibles, las líneas, la presión, los desmarques y la jugada.",
+    "title": "Cada gol, sobre el campo.",
+    "sub": "Elige un gol y mira la jugada que lo creó. Deja que el entrenador señale lo importante o elige una función: de quién es el espacio, los pases posibles, las líneas, la presión, los desmarques y la jugada. Usa la rueda o + y − para acercar.",
     "legendHome": "Terreno alto {{c}}: {{team}} llegaría antes al balón ahí.",
     "legendAway": "Terreno alto {{c}}: lo domina {{team}}.",
     "legendSeam": "Los valles son tierra de nadie, donde se encuentran los dos equipos.",
@@ -355,8 +355,8 @@ const bundles = {
     "focus": "{{name}} को फ़ॉलो कर रहे हैं। घास अब सिर्फ़ उनकी जगह दिखाती है। रोकने के लिए उन पर फिर क्लिक करें।"
    },
    "topo": {
-    "title": "पूरा मैच देखें।",
-    "sub": "90 मिनट का हर सेकंड एक लाइव पिच पर। कोच को ज़रूरी बातें दिखाने दें, या ख़ुद एक फ़ीचर चुनें: जगह किसकी है, कौन से पास खुले थे, टीमों की लाइनें, प्रेस, दौड़ और मूव।",
+    "title": "हर गोल, पिच पर।",
+    "sub": "एक गोल चुनें और वह मूव देखें जिससे गोल बना। कोच को ज़रूरी बातें दिखाने दें, या ख़ुद एक फ़ीचर चुनें: जगह किसकी है, कौन से पास खुले थे, टीमों की लाइनें, प्रेस, दौड़ और मूव। ज़ूम के लिए स्क्रॉल करें या + और − दबाएँ।",
     "legendHome": "ऊँची {{c}} ज़मीन: वहाँ गेंद तक {{team}} पहले पहुँचते।",
     "legendAway": "ऊँची {{c}} ज़मीन: उस पर {{team}} का क़ब्ज़ा।",
     "legendSeam": "घाटियाँ किसी की नहीं, जहाँ दोनों टीमें मिलती हैं।",

@@ -44,6 +44,19 @@ export function playerInfo(meta: MatchMeta | null, id: string): PlayerInfo {
   };
 }
 
+/**
+ * The minute a fan would say: 25′, 45+1′, 47′, 90+5′. The data's clock runs on through half-time,
+ * so a second-half moment counts from `halfS` (the first second of the second half), not from 0.
+ */
+export function matchMinute(second: number, halfS: number | null): string {
+  if (halfS == null || second < halfS) {
+    const m = Math.floor(second / 60) + 1;
+    return m <= 45 ? `${m}′` : `45+${m - 45}′`;
+  }
+  const m = 45 + Math.floor((second - halfS) / 60) + 1;
+  return m <= 90 ? `${m}′` : `90+${m - 90}′`;
+}
+
 export function surname(name: string): string {
   const parts = name.split(" ");
   return parts.length > 1 ? parts.slice(1).join(" ") : name;

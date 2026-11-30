@@ -80,7 +80,7 @@ function Flip({ value }: { value: number }) {
 const NAV: { key: Screen; also: Screen[] }[] = [
   { key: "home", also: [] },
   { key: "story", also: [] },
-  { key: "matches", also: ["match", "explore"] },
+  { key: "match", also: ["explore"] },
   { key: "autopsy", also: [] },
   { key: "lab", also: [] },
 ];
@@ -108,7 +108,7 @@ function NavLinks() {
                 <span className="hidden sm:inline">{t("nav.lab")}</span>
               </>
             ) : (
-              t(`nav.${key}`)
+              t(`nav.${key === "match" ? "analysis" : key}`)
             )}
             {on && <motion.span layoutId="nav-ink" className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-flare" transition={{ type: "spring", duration: 0.4, bounce: 0.1 }} />}
           </a>

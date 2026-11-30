@@ -24,9 +24,23 @@ describe("raw codes become words", () => {
   });
 });
 
+describe("match minutes", () => {
+  it("counts the second half from its own kick-off, with stoppage time as a fan says it", async () => {
+    const { matchMinute } = await import("../src/lib/format");
+    // Chelsea 4-4 Manchester City: the data's clock runs on through half-time (second half from 3120 s)
+    const half = 3120;
+    expect([1444, 1704, 2184, 2727, 3211, 4405, 5554, 6085].map((s) => matchMinute(s, half))).toEqual(
+      ["25′", "29′", "37′", "45+1′", "47′", "67′", "86′", "90+5′"],
+    );
+    expect(matchMinute(0, half)).toBe("1′");
+    // with no half-time mark, a minute past 45 is first-half stoppage time
+    expect(matchMinute(2700, null)).toBe("45+1′");
+  });
+});
+
 describe("routes", () => {
   it("sends old links to the new pages", () => {
-    for (const [hash, screen] of [["#/lab", "lab"], ["#/analysis", "match"], ["#/report", "match"], ["#/matches", "matches"], ["#/nope", "home"], ["", "home"]]) {
+    for (const [hash, screen] of [["#/lab", "lab"], ["#/analysis", "match"], ["#/report", "match"], ["#/matches", "match"], ["#/nope", "home"], ["", "home"]]) {
       history.replaceState(null, "", `/${hash}`);
       expect(screenFromHash()).toBe(screen);
     }

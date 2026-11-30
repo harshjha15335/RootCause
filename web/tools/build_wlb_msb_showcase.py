@@ -652,7 +652,7 @@ def build_meta() -> dict:
             "kit_secondary": "#FFFFFF",
             "crest": "crest-wlb.svg",
             "lineup": HOME_STARTERS,
-            "subs": HOME_SUBS,
+            "subs": subs_on(HOME_SUBS),
             "players": HOME_STARTERS + HOME_SUBS,
         },
         "away": {
@@ -666,10 +666,19 @@ def build_meta() -> dict:
             "kit_secondary": "#1C2C5B",
             "crest": "crest-msb.svg",
             "lineup": AWAY_STARTERS,
-            "subs": AWAY_SUBS,
+            "subs": subs_on(AWAY_SUBS),
             "players": AWAY_STARTERS + AWAY_SUBS,
         },
     }
+
+
+def subs_on(subs: list[dict]) -> list[dict]:
+    """Each substitute with the starter whose tracking slot he takes over and the second he comes on,
+    so pages can say who really did something late in the match (Broja, not Caicedo)."""
+    return [
+        {**p, "replaces": pid_of(NUM_TO_TRACKING_SLOT[p["num_id"]]), "on_s": PLAYER_INTERVALS[p["id"]][0]}
+        for p in subs
+    ]
 
 
 def build_match() -> dict:
