@@ -9,14 +9,14 @@
       "evidence_id": "wlb-msb-2023-11-12-g2-l1",
       "sentences": [
         {
-          "text": "A7: Lost his runner: Bernardo let Silva go at 28:15 and was 19.6 m off him at 28:24.",
+          "text": "A7: Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A7: (metres from runner: 19.6)",
+          "text": "A7: (metres from runner: 22.2)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
@@ -30,7 +30,7 @@
           "kind": "attribution"
         },
         {
-          "text": "Fixing this mistake changed goals from 200/200 to 148/200 in the supplied replays.",
+          "text": "Fixing this mistake changed goals from 200/200 to 153/200 in the supplied replays.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
@@ -51,10 +51,10 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g2-l1",
-      "start_second": 1695,
-      "end_second": 1695,
+      "start_second": 1689,
+      "end_second": 1689,
       "caption": {
-        "text": "A7: Lost his runner: Bernardo let Silva go at 28:15 and was 19.6 m off him at 28:24.",
+        "text": "A7: Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -72,14 +72,14 @@
         "kind": "root"
       },
       {
-        "text": "A7: Lost his runner: Bernardo let Silva go at 28:15 and was 19.6 m off him at 28:24.",
+        "text": "A7: Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A7: (metres from runner: 19.6)",
+        "text": "A7: (metres from runner: 22.2)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -102,14 +102,14 @@
         "kind": "root"
       },
       {
-        "text": "A7: Lost his runner: Bernardo let Silva go at 28:15 and was 19.6 m off him at 28:24.",
+        "text": "A7: Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A7: (metres from runner: 19.6)",
+        "text": "A7: (metres from runner: 22.2)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -123,7 +123,7 @@
         "kind": "attribution"
       },
       {
-        "text": "Fixing this mistake changed goals from 200/200 to 148/200 in the supplied replays.",
+        "text": "Fixing this mistake changed goals from 200/200 to 153/200 in the supplied replays.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -139,14 +139,14 @@
         "kind": "root"
       },
       {
-        "text": "A7: Lost his runner: Bernardo let Silva go at 28:15 and was 19.6 m off him at 28:24.",
+        "text": "A7: Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A7: (metres from runner: 19.6)",
+        "text": "A7: (metres from runner: 22.2)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -158,12 +158,12 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g2-l1",
       "player_id": "A7",
-      "second": 1695,
+      "second": 1689,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Bernardo let Silva go at 28:15 and was 19.6 m off him at 28:24. (metres from runner: 19.6)",
+      "description": "Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24. (metres from runner: 22.2)",
       "blame_percent": 100.0,
       "baseline_goals": 200,
-      "fixed_goals": 148,
+      "fixed_goals": 153,
       "trials": 200
     }
   ],
@@ -172,7 +172,7 @@
   "mode": "analyst",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by A7, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g2-l1]\nA7: Lost his runner: Bernardo let Silva go at 28:15 and was 19.6 m off him at 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metres from runner: 19.6) [wlb-msb-2023-11-12-g2-l1]\nThe engine attributes 100% of the blame to A7. [wlb-msb-2023-11-12-g2-l1]\nFixing this mistake changed goals from 200/200 to 148/200 in the supplied replays. [wlb-msb-2023-11-12-g2-l1]",
+  "text": "The root cause is the mistake by A7, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g2-l1]\nA7: Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metres from runner: 22.2) [wlb-msb-2023-11-12-g2-l1]\nThe engine attributes 100% of the blame to A7. [wlb-msb-2023-11-12-g2-l1]\nFixing this mistake changed goals from 200/200 to 153/200 in the supplied replays. [wlb-msb-2023-11-12-g2-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -184,14 +184,14 @@
       "kind": "root"
     },
     {
-      "text": "A7: Lost his runner: Bernardo let Silva go at 28:15 and was 19.6 m off him at 28:24.",
+      "text": "A7: Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g2-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "A7: (metres from runner: 19.6)",
+      "text": "A7: (metres from runner: 22.2)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g2-l1"
       ],
@@ -205,7 +205,7 @@
       "kind": "attribution"
     },
     {
-      "text": "Fixing this mistake changed goals from 200/200 to 148/200 in the supplied replays.",
+      "text": "Fixing this mistake changed goals from 200/200 to 153/200 in the supplied replays.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g2-l1"
       ],

@@ -52,8 +52,8 @@
     }
   },
   {
-    "in_s": 1692,
-    "out_s": 1702,
+    "in_s": 1686,
+    "out_s": 1696,
     "kind": "root_cause",
     "text": "ROOT CAUSE DETECTED: A7 (Bernardo) · MARKING_LOST (100.0% blame)",
     "data": {

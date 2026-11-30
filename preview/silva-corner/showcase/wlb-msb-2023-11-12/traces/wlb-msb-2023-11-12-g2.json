@@ -26,24 +26,24 @@
         "player_id": "H2",
         "team": "home",
         "position": {
-          "x": 81.91,
-          "y": 27.55
+          "x": 84.0,
+          "y": 23.6
         }
       },
       {
         "player_id": "H3",
         "team": "home",
         "position": {
-          "x": 94.13,
-          "y": 38.74
+          "x": 99.1,
+          "y": 40.7
         }
       },
       {
         "player_id": "H4",
         "team": "home",
         "position": {
-          "x": 94.27,
-          "y": 33.68
+          "x": 99.7,
+          "y": 32.4
         }
       },
       {
@@ -58,136 +58,136 @@
         "player_id": "H6",
         "team": "home",
         "position": {
-          "x": 80.28,
-          "y": 41.02
+          "x": 82.6,
+          "y": 41.3
         }
       },
       {
         "player_id": "H7",
         "team": "home",
         "position": {
-          "x": 96.28,
-          "y": 39.19
+          "x": 98.6,
+          "y": 38.3
         }
       },
       {
         "player_id": "H8",
         "team": "home",
         "position": {
-          "x": 101.97,
-          "y": 66.52
+          "x": 102.4,
+          "y": 67.3
         }
       },
       {
         "player_id": "H9",
         "team": "home",
         "position": {
-          "x": 99.81,
-          "y": 30.28
+          "x": 101.4,
+          "y": 29.8
         }
       },
       {
         "player_id": "H10",
         "team": "home",
         "position": {
-          "x": 96.08,
-          "y": 41.45
+          "x": 100.3,
+          "y": 42.8
         }
       },
       {
         "player_id": "H11",
         "team": "home",
         "position": {
-          "x": 88.33,
-          "y": 51.39
+          "x": 89.2,
+          "y": 55.9
         }
       },
       {
         "player_id": "A1",
         "team": "away",
         "position": {
-          "x": 104.28,
-          "y": 35.68
+          "x": 104.5,
+          "y": 35.6
         }
       },
       {
         "player_id": "A2",
         "team": "away",
         "position": {
-          "x": 97.32,
-          "y": 32.81
+          "x": 98.0,
+          "y": 33.1
         }
       },
       {
         "player_id": "A3",
         "team": "away",
         "position": {
-          "x": 96.48,
-          "y": 37.94
+          "x": 98.9,
+          "y": 35.4
         }
       },
       {
         "player_id": "A4",
         "team": "away",
         "position": {
-          "x": 96.33,
-          "y": 37.7
+          "x": 99.0,
+          "y": 37.8
         }
       },
       {
         "player_id": "A5",
         "team": "away",
         "position": {
-          "x": 100.57,
-          "y": 32.27
+          "x": 100.6,
+          "y": 30.8
         }
       },
       {
         "player_id": "A6",
         "team": "away",
         "position": {
-          "x": 93.7,
-          "y": 29.93
+          "x": 96.05,
+          "y": 32.12
         }
       },
       {
         "player_id": "A7",
         "team": "away",
         "position": {
-          "x": 93.56,
-          "y": 31.76
+          "x": 92.6,
+          "y": 29.3
         }
       },
       {
         "player_id": "A8",
         "team": "away",
         "position": {
-          "x": 98.06,
-          "y": 45.63
+          "x": 100.4,
+          "y": 45.8
         }
       },
       {
         "player_id": "A9",
         "team": "away",
         "position": {
-          "x": 94.08,
-          "y": 49.22
+          "x": 97.6,
+          "y": 52.4
         }
       },
       {
         "player_id": "A10",
         "team": "away",
         "position": {
-          "x": 94.21,
-          "y": 47.86
+          "x": 92.9,
+          "y": 47.2
         }
       },
       {
         "player_id": "A11",
         "team": "away",
         "position": {
-          "x": 95.42,
-          "y": 41.97
+          "x": 99.0,
+          "y": 43.2
         }
       }
     ]
@@ -196,12 +196,12 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g2-l1",
       "player_id": "A7",
-      "second": 1695,
+      "second": 1689,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Bernardo let Silva go at 28:15 and was 19.6 m off him at 28:24. (metres from runner: 19.6)",
+      "description": "Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24. (metres from runner: 22.2)",
       "blame_percent": 100.0,
       "baseline_goals": 200,
-      "fixed_goals": 148,
+      "fixed_goals": 153,
       "trials": 200
     }
   ],

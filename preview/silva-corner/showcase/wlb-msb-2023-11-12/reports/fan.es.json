@@ -63,7 +63,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g2",
-      "text": "La causa raíz es el error de A7, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g2-l1]\nA7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:15 y estaba a 19.6 m de él en el 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metros del rival: 19.6) [wlb-msb-2023-11-12-g2-l1]\nEl motor atribuye el 100% de la culpa a A7. [wlb-msb-2023-11-12-g2-l1]",
+      "text": "La causa raíz es el error de A7, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g2-l1]\nA7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:09 y estaba a 22.2 m de él en el 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metros del rival: 22.2) [wlb-msb-2023-11-12-g2-l1]\nEl motor atribuye el 100% de la culpa a A7. [wlb-msb-2023-11-12-g2-l1]",
       "sentences": [
         {
           "text": "La causa raíz es el error de A7, clasificado primero por la reducción medida de goles del Debugger.",
@@ -73,14 +73,14 @@
           "kind": "root"
         },
         {
-          "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:15 y estaba a 19.6 m de él en el 28:24.",
+          "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:09 y estaba a 22.2 m de él en el 28:24.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A7: (metros del rival: 19.6)",
+          "text": "A7: (metros del rival: 22.2)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
