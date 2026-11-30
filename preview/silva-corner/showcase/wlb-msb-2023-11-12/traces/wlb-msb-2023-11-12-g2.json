@@ -27,22 +27,22 @@
         "team": "home",
         "position": {
           "x": 83.4,
-          "y": 23.9
+          "y": 23.7
         }
       },
       {
         "player_id": "H3",
         "team": "home",
         "position": {
-          "x": 98.8,
-          "y": 38.7
+          "x": 99.6,
+          "y": 38.4
         }
       },
       {
         "player_id": "H4",
         "team": "home",
         "position": {
-          "x": 102.1,
+          "x": 101.9,
           "y": 32.3
         }
       },
@@ -58,96 +58,96 @@
         "player_id": "H6",
         "team": "home",
         "position": {
-          "x": 81.8,
-          "y": 40.9
+          "x": 82.0,
+          "y": 40.4
         }
       },
       {
         "player_id": "H7",
         "team": "home",
         "position": {
-          "x": 97.5,
-          "y": 37.3
+          "x": 98.1,
+          "y": 40.3
         }
       },
       {
         "player_id": "H8",
         "team": "home",
         "position": {
-          "x": 102.0,
-          "y": 68.0
+          "x": 100.9,
+          "y": 65.9
         }
       },
       {
         "player_id": "H9",
         "team": "home",
         "position": {
-          "x": 102.5,
-          "y": 29.6
+          "x": 102.2,
+          "y": 29.7
         }
       },
       {
         "player_id": "H10",
         "team": "home",
         "position": {
-          "x": 102.2,
-          "y": 45.3
+          "x": 100.0,
+          "y": 47.1
         }
       },
       {
         "player_id": "H11",
         "team": "home",
         "position": {
-          "x": 91.4,
-          "y": 60.7
+          "x": 88.2,
+          "y": 54.7
         }
       },
       {
         "player_id": "A1",
         "team": "away",
         "position": {
-          "x": 103.0,
-          "y": 35.2
+          "x": 103.8,
+          "y": 35.1
         }
       },
       {
         "player_id": "A2",
         "team": "away",
         "position": {
-          "x": 98.6,
-          "y": 33.8
+          "x": 98.1,
+          "y": 32.9
         }
       },
       {
         "player_id": "A3",
         "team": "away",
         "position": {
-          "x": 97.7,
-          "y": 33.2
+          "x": 100.1,
+          "y": 35.0
         }
       },
       {
         "player_id": "A4",
         "team": "away",
         "position": {
-          "x": 98.5,
-          "y": 36.7
+          "x": 98.9,
+          "y": 37.5
         }
       },
       {
         "player_id": "A5",
         "team": "away",
         "position": {
-          "x": 100.8,
-          "y": 31.9
+          "x": 101.3,
+          "y": 32.1
         }
       },
       {
         "player_id": "A6",
         "team": "away",
         "position": {
-          "x": 98.6,
-          "y": 42.0
+          "x": 97.3,
+          "y": 40.7
         }
       },
       {
@@ -155,39 +155,39 @@
         "team": "away",
         "position": {
           "x": 92.5,
-          "y": 29.2
+          "y": 29.6
         }
       },
       {
         "player_id": "A8",
         "team": "away",
         "position": {
-          "x": 98.2,
-          "y": 44.0
+          "x": 99.4,
+          "y": 44.4
         }
       },
       {
         "player_id": "A9",
         "team": "away",
         "position": {
-          "x": 97.0,
-          "y": 52.3
+          "x": 96.8,
+          "y": 50.9
         }
       },
       {
         "player_id": "A10",
         "team": "away",
         "position": {
-          "x": 92.2,
-          "y": 47.8
+          "x": 92.1,
+          "y": 46.8
         }
       },
       {
         "player_id": "A11",
         "team": "away",
         "position": {
-          "x": 98.8,
-          "y": 39.3
+          "x": 97.9,
+          "y": 39.7
         }
       }
     ]
@@ -198,10 +198,10 @@
       "player_id": "A7",
       "second": 1702,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Bernardo let Silva go at 28:22 and was 14.3 m off him at 28:24. (metres from runner: 14.3)",
+      "description": "Lost his runner: Bernardo let Silva go at 28:22 and was 14.0 m off him at 28:24. (metres from runner: 14.0)",
       "blame_percent": 100.0,
       "baseline_goals": 200,
-      "fixed_goals": 152,
+      "fixed_goals": 148,
       "trials": 200
     }
   ],

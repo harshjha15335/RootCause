@@ -9,14 +9,14 @@
       "evidence_id": "wlb-msb-2023-11-12-g2-l1",
       "sentences": [
         {
-          "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.3 m de él en el 28:24.",
+          "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.0 m de él en el 28:24.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A7: (metros del rival: 14.3)",
+          "text": "A7: (metros del rival: 14.0)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
@@ -30,7 +30,7 @@
           "kind": "attribution"
         },
         {
-          "text": "Corregir este error cambió los goles de 200/200 a 152/200 en las repeticiones suministradas.",
+          "text": "Corregir este error cambió los goles de 200/200 a 148/200 en las repeticiones suministradas.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
@@ -54,7 +54,7 @@
       "start_second": 1702,
       "end_second": 1702,
       "caption": {
-        "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.3 m de él en el 28:24.",
+        "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.0 m de él en el 28:24.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -72,14 +72,14 @@
         "kind": "root"
       },
       {
-        "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.3 m de él en el 28:24.",
+        "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.0 m de él en el 28:24.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A7: (metros del rival: 14.3)",
+        "text": "A7: (metros del rival: 14.0)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -102,14 +102,14 @@
         "kind": "root"
       },
       {
-        "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.3 m de él en el 28:24.",
+        "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.0 m de él en el 28:24.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A7: (metros del rival: 14.3)",
+        "text": "A7: (metros del rival: 14.0)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -123,7 +123,7 @@
         "kind": "attribution"
       },
       {
-        "text": "Corregir este error cambió los goles de 200/200 a 152/200 en las repeticiones suministradas.",
+        "text": "Corregir este error cambió los goles de 200/200 a 148/200 en las repeticiones suministradas.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -139,14 +139,14 @@
         "kind": "root"
       },
       {
-        "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.3 m de él en el 28:24.",
+        "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.0 m de él en el 28:24.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A7: (metros del rival: 14.3)",
+        "text": "A7: (metros del rival: 14.0)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -160,10 +160,10 @@
       "player_id": "A7",
       "second": 1702,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Bernardo let Silva go at 28:22 and was 14.3 m off him at 28:24. (metres from runner: 14.3)",
+      "description": "Lost his runner: Bernardo let Silva go at 28:22 and was 14.0 m off him at 28:24. (metres from runner: 14.0)",
       "blame_percent": 100.0,
       "baseline_goals": 200,
-      "fixed_goals": 152,
+      "fixed_goals": 148,
       "trials": 200
     }
   ],
@@ -172,7 +172,7 @@
   "mode": "analyst",
   "lang": "es",
   "requested_lang": "es",
-  "text": "La causa raíz es el error de A7, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g2-l1]\nA7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.3 m de él en el 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metros del rival: 14.3) [wlb-msb-2023-11-12-g2-l1]\nEl motor atribuye el 100% de la culpa a A7. [wlb-msb-2023-11-12-g2-l1]\nCorregir este error cambió los goles de 200/200 a 152/200 en las repeticiones suministradas. [wlb-msb-2023-11-12-g2-l1]",
+  "text": "La causa raíz es el error de A7, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g2-l1]\nA7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.0 m de él en el 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metros del rival: 14.0) [wlb-msb-2023-11-12-g2-l1]\nEl motor atribuye el 100% de la culpa a A7. [wlb-msb-2023-11-12-g2-l1]\nCorregir este error cambió los goles de 200/200 a 148/200 en las repeticiones suministradas. [wlb-msb-2023-11-12-g2-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -184,14 +184,14 @@
       "kind": "root"
     },
     {
-      "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.3 m de él en el 28:24.",
+      "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.0 m de él en el 28:24.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g2-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "A7: (metros del rival: 14.3)",
+      "text": "A7: (metros del rival: 14.0)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g2-l1"
       ],
@@ -205,7 +205,7 @@
       "kind": "attribution"
     },
     {
-      "text": "Corregir este error cambió los goles de 200/200 a 152/200 en las repeticiones suministradas.",
+      "text": "Corregir este error cambió los goles de 200/200 a 148/200 en las repeticiones suministradas.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g2-l1"
       ],
