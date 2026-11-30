@@ -42,8 +42,8 @@
         "player_id": "H4",
         "team": "home",
         "position": {
-          "x": 99.7,
-          "y": 32.4
+          "x": 99.2,
+          "y": 32.85
         }
       },
       {
@@ -90,8 +90,8 @@
         "player_id": "H10",
         "team": "home",
         "position": {
-          "x": 100.3,
-          "y": 42.8
+          "x": 99.3,
+          "y": 42.6
         }
       },
       {
@@ -195,13 +195,13 @@
   "links": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g2-l1",
-      "player_id": "A7",
-      "second": 1689,
+      "player_id": "A8",
+      "second": 1702,
       "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Bernardo let Silva go at 28:09 and was 22.2 m off him at 28:24. (metres from runner: 22.2)",
+      "description": "Lost his runner: Álvarez let Silva go at 28:22 and was 4.1 m off him at 28:24. (metres from runner: 4.1)",
       "blame_percent": 100.0,
       "baseline_goals": 200,
-      "fixed_goals": 153,
+      "fixed_goals": 141,
       "trials": 200
     }
   ],

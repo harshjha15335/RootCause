@@ -52,20 +52,6 @@
     }
   },
   {
-    "in_s": 1686,
-    "out_s": 1696,
-    "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: A7 (Bernardo) · MARKING_LOST (100.0% blame)",
-    "data": {
-      "goal_id": "wlb-msb-2023-11-12-g2",
-      "evidence_id": "wlb-msb-2023-11-12-g2-l1",
-      "culprit_id": "A7",
-      "culprit_name": "Bernardo",
-      "bug_type": "MARKING_LOST",
-      "blame_percent": 100.0
-    }
-  },
-  {
     "in_s": 1698,
     "out_s": 1714,
     "kind": "goal",
@@ -80,6 +66,20 @@
         1,
         1
       ]
+    }
+  },
+  {
+    "in_s": 1699,
+    "out_s": 1709,
+    "kind": "root_cause",
+    "text": "ROOT CAUSE DETECTED: A8 (Julián Álvarez) · MARKING_LOST (100.0% blame)",
+    "data": {
+      "goal_id": "wlb-msb-2023-11-12-g2",
+      "evidence_id": "wlb-msb-2023-11-12-g2-l1",
+      "culprit_id": "A8",
+      "culprit_name": "Julián Álvarez",
+      "bug_type": "MARKING_LOST",
+      "blame_percent": 100.0
     }
   },
   {
