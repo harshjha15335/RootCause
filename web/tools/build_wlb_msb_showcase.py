@@ -491,12 +491,21 @@ GOALS_INFO = [
         "xg": 0.085,
         "kind": "corner_header",
         # The fixture has no corner kick (the ball idles in the six-yard box before the header);
-        # it is reconstructed from the real account: Gallagher's corner from the right, headed in.
+        # it is reconstructed from the broadcast replay: Gallagher's corner from the far (right) flag
+        # reaches the back post, is flicked on, and Silva, running in from the edge of the box,
+        # heads it at the far corner of the six-yard box (the fixture's shot spot) back across
+        # Ederson into the far post (`net`: in a second later). The flick is not drawn: the ball
+        # flies from the flag to Silva's head.
         "corner": {"taker": "H8", "flag": (104.5, 67.3), "from": -14, "kick": -2},
+        # Positions, who marks whom and where the ball went in come from the footage pipeline
+        # (tools/footage.py, spec in source/<match>/footage/<goal_id>.json): the high replay and the
+        # camera behind the goal, cross-checked. The model has the centre-backs upfield until the
+        # corner: walk them in over 8 s, not 3, and drift back for the kick-off just as slowly.
+        "play": {"blend_s": 8},
         "traced": True,
         # planted scenario: the mistake the fixture says happened. Every number the site shows
         # (offside, distances, suspects, replay counts, blame) is measured by defence_model.
-        "plant": {"player": "A4", "kind": "MARKING_LOST", "second": 1697, "metres": 5.0, "story": "Zonal leak at the corner: Akanji leaves the near-post zone and Silva's run."},
+        "plant": {"player": "A7", "kind": "MARKING_LOST", "second": 1700, "metres": 5.0, "story": "Bernardo, told to pick up Silva on the edge of the box, stays put as Silva runs in."},
         "window": {"from_s": 1629, "to_s": 1712},
         "score_after": {"home": 1, "away": 1},
     },
@@ -944,6 +953,27 @@ def surname(pid: str) -> str:
     return next(p["name"] for p in ALL_PLAYERS if p["id"] == pid).split()[-1]
 
 
+def footage_plays() -> None:
+    """Lay each goal's footage pipeline output (tools/footage.py) into GOALS_INFO: the measured
+    keyframes as `play.players`, and the spec's football calls (who marks whom, where the ball went
+    in). A goal without footage keeps what GOALS_INFO says."""
+    for g in GOALS_INFO:
+        keys = SOURCE_DIR / "footage" / f"{g['goal_id']}.keys.json"
+        spec = SOURCE_DIR / "footage" / f"{g['goal_id']}.json"
+        if not keys.exists():
+            continue
+        k = json.loads(keys.read_text(encoding="utf-8"))
+        play = g.setdefault("play", {})
+        play["players"] = {p: [tuple(x) for x in ks] for p, ks in k["players"].items()}
+        calls = json.loads(spec.read_text(encoding="utf-8")).get("calls", {}) if spec.exists() else {}
+        if "marks" in calls:
+            g["marks"] = calls["marks"]
+        if "net" in calls and g.get("corner"):
+            g["corner"]["net"] = tuple(calls["net"])
+        n = sum(len(v) for v in play["players"].values())
+        print(f"[OK] {g['goal_id']}: {n} keyframes from the footage ({', '.join(k.get('angles', []))})")
+
+
 def edits_path(goal_id: str) -> Path:
     return SOURCE_DIR / "edits" / f"{goal_id}.json"
 
@@ -1040,6 +1070,9 @@ def reconstruct_fouls(tracking: np.ndarray, events: list) -> None:
         gs = g["second"]
         shot = next(e for e in events if e[0] == gs and e[1] == "shot")
         team = shot[2]
+        if "head" in corner:
+            # where the footage has the header (the shot event is in the attacking team's frame)
+            shot[5], shot[6] = shot[7], shot[8] = corner["head"]
         period = int(tracking[gs, 48])
         flip = dm.attack_dir(team, period) < 0
         head = (105.0 - shot[5], 68.0 - shot[6]) if flip else (shot[5], shot[6])
@@ -1050,6 +1083,14 @@ def reconstruct_fouls(tracking: np.ndarray, events: list) -> None:
         for s in range(kick, gs + 1):
             u = (s - kick) / max(gs - kick, 1)
             tracking[s, 0:2] = np.round((flag + (np.array(head) - flag) * u) * 10)
+        if "net" in corner:
+            # the header's way in, read from the footage: the shot ends there (the pages aim the ball
+            # at it) and the ball sits in the net until the restart
+            nx, ny = corner["net"]
+            shot[7], shot[8] = nx, ny
+            net = np.array((105.0 - nx, 68.0 - ny) if flip else (nx, ny))
+            for s in range(gs + 1, gs + 4):
+                tracking[s, 0:2] = np.round(net * 10)
         fr = (105.0 - flag[0], 68.0 - flag[1]) if flip else tuple(flag)
         events.append([kick, "pass", team, idx_of(corner["taker"]), shot[3], round(fr[0], 1), round(fr[1], 1),
                        shot[5], shot[6], "complete", 0.05, 1.6])
@@ -1103,6 +1144,7 @@ def place_measured(final: np.ndarray, src: "dm.Source") -> None:
         if not players:
             continue
         team = 0 if g["side"] == "home" else 1
+        blend = g["play"].get("blend_s", BLEND_S)
         for pid, keys in players.items():
             i = idx_of(pid)
             flip = dm.attack_dir(team, int(src.period[keys[0][0]])) < 0
@@ -1113,8 +1155,8 @@ def place_measured(final: np.ndarray, src: "dm.Source") -> None:
                     final[s, i] = raw(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)
             first, last = keys[0], keys[-1]
             final[last[0], i] = raw(*last[1:])
-            for k in range(1, BLEND_S + 1):
-                w = 1 - k / (BLEND_S + 1)
+            for k in range(1, blend + 1):
+                w = 1 - k / (blend + 1)
                 for s, key in ((first[0] - k, first), (last[0] + k, last)):
                     final[s, i] = w * raw(*key[1:]) + (1 - w) * final[s, i]
 
@@ -1317,6 +1359,9 @@ def refresh_positional_analysis(analysis: dict, world: "dm.World", results: dict
             continue
         honest = c["honest"]
         honest["distance_m"] = c["distance_m"]
+        if g.get("play", {}).get("players"):
+            # positions measured from the footage: the pages draw them, not an illustrative set-piece
+            honest["filmed"] = True
         r = results[g["goal_id"]]
         if g.get("deflected_off"):
             honest["deflected_off"] = surname(g["deflected_off"])
@@ -2080,6 +2125,7 @@ def main():
 
     # 1. Tracking & events: the fixture, with the standing players rebuilt by the off-ball model
     tracking, events = build_tracking_and_events()
+    footage_plays()
     apply_edits()
     reconstruct_plays(tracking, events)
     reconstruct_fouls(tracking, events)

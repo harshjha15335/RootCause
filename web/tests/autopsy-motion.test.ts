@@ -165,7 +165,18 @@ describe("Autopsy goal motion", () => {
     expect(Math.hypot(f.pos[4][0] - 99.8, f.pos[4][1] - 41.5)).toBeLessThan(0.5);
   });
 
-  it.each([1704, 2727])("crowds the box and marks runners in the %s corner", (second) => {
+  it("plays the 28:24 corner as filmed, not the stock set-up", () => {
+    const analyses = { [id]: JSON.parse(readFileSync(`${base}analysis.json`, "utf8")) as Analysis };
+    const goal = goalsOf(lab, []).find((g) => g.s === 1704)!;
+    const a = buildAutopsy(lab, goal, null, {}, analyses)!;
+    const live = teamMotion(a);
+    // Silva waits on the edge of the box beside Disasi, then runs in to head it
+    const before = live(1699).pos[4], header = live(1703).pos[4];
+    expect(Math.hypot(before[0] - 91.7, before[1] - 31.5)).toBeLessThan(1.5);
+    expect(Math.hypot(header[0] - 99.3, header[1] - 42.6)).toBeLessThan(1.5);
+  });
+
+  it.each([2727])("crowds the box and marks runners in the %s corner", (second) => {
     const analyses = { [id]: JSON.parse(readFileSync(`${base}analysis.json`, "utf8")) as Analysis };
     const goal = goalsOf(lab, []).find((g) => g.s === second)!;
     const a = buildAutopsy(lab, goal, null, {}, analyses)!;

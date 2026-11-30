@@ -62,6 +62,42 @@
       "translation_warning": null
     },
     {
+      "goal_id": "wlb-msb-2023-11-12-g2",
+      "text": "The root cause is the mistake by A7, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g2-l1]\nA7: Lost his runner: Bernardo let Silva go at 28:22 and was 14.3 m off him at 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metres from runner: 14.3) [wlb-msb-2023-11-12-g2-l1]\nThe engine attributes 100% of the blame to A7. [wlb-msb-2023-11-12-g2-l1]",
+      "sentences": [
+        {
+          "text": "The root cause is the mistake by A7, ranked first by the Debugger's measured goal-rate reduction.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "root"
+        },
+        {
+          "text": "A7: Lost his runner: Bernardo let Silva go at 28:22 and was 14.3 m off him at 28:24.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A7: (metres from runner: 14.3)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "The engine attributes 100% of the blame to A7.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "attribution"
+        }
+      ],
+      "lang": "en",
+      "translation_warning": null
+    },
+    {
       "goal_id": "wlb-msb-2023-11-12-g3",
       "text": "The root cause is the mistake by A2, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA2: Lost his runner: Walker was 4.2 m off Sterling at 36:23. [wlb-msb-2023-11-12-g3-l1]\nA2: (metres from runner: 4.2) [wlb-msb-2023-11-12-g3-l1]\nThe engine attributes 68.9655% of the blame to A2. [wlb-msb-2023-11-12-g3-l1]\nA5: Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside. [wlb-msb-2023-11-12-g3-l2]\nA5: (metres behind line: 5.6) [wlb-msb-2023-11-12-g3-l2]\nThe engine attributes 31.0345% of the blame to A5. [wlb-msb-2023-11-12-g3-l2]",
       "sentences": [
@@ -293,7 +329,7 @@
   "patterns": {
     "FOUL_IN_BOX": 1,
     "COLLISION": 1,
-    "MARKING_LOST": 5,
+    "MARKING_LOST": 6,
     "LATE_STEP_UP": 3
   },
   "top_causes": [
@@ -305,6 +341,7 @@
   "provisional": false,
   "highlight_order": [
     "wlb-msb-2023-11-12-g1",
+    "wlb-msb-2023-11-12-g2",
     "wlb-msb-2023-11-12-g3",
     "wlb-msb-2023-11-12-g4",
     "wlb-msb-2023-11-12-g5",

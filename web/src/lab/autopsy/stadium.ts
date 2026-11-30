@@ -310,7 +310,7 @@ const yellowLine = (x: number, h = 0.3) => [[x, h, -34, x, h, 34], [0.776, 1, 0.
 export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOpts): AutopsyStage {
   const { lab } = a;
   const tr = a.kind === "traced" ? a : null;
-  const corner = goalType(a.chance?.honest?.kind) === "corner";
+  const corner = goalType(a.chance?.honest?.kind) === "corner" && !a.chance?.honest?.filmed;
   const say = (k: string, v?: Record<string, string | number>) => opts.say(`s.${k}`, v);
   const sur = (i: number) => lab.names[i].split(" ").slice(-1)[0];
   const backFour = [1, 2, 3, 4].map((k) => a.def * 11 + k);

@@ -1,0 +1,391 @@
+{
+ "goal_id": "wlb-msb-2023-11-12-g2",
+ "about": "28:24 Thiago Silva, header from Gallagher's corner. Two angles: the high replay (set-up to header) and behind the goal (runs, header, finish).",
+ "clip": "Thiago Silva Second goal.mp4",
+ "kits": {
+  "home": "royal",
+  "away": "sky"
+ },
+ "ignore": [
+  [
+   0,
+   0,
+   480,
+   110
+  ],
+  [
+   1700,
+   0,
+   1912,
+   160
+  ],
+  [
+   820,
+   440,
+   1100,
+   560
+  ],
+  [
+   0,
+   960,
+   1912,
+   1024
+  ],
+  [
+   1640,
+   900,
+   1912,
+   960
+  ]
+ ],
+ "hold": {
+  "before": 1691,
+  "after": 1705
+ },
+ "angles": [
+  {
+   "name": "high",
+   "seg": [
+    16.0,
+    23.0
+   ],
+   "offset": 1681,
+   "anchors": [
+    {
+     "t": 19.0,
+     "landmarks": {
+      "flag_right": [
+       690,
+       101
+      ],
+      "box_right_goal": [
+       605,
+       237
+      ],
+      "box_right": [
+       1249,
+       243
+      ],
+      "six_right_goal": [
+       515,
+       375
+      ],
+      "six_right": [
+       747.5,
+       378
+      ],
+      "six_left": [
+       598,
+       705
+      ],
+      "six_left_goal": [
+       300,
+       700
+      ],
+      "post_right": [
+       457.5,
+       455
+      ],
+      "post_left": [
+       372.5,
+       590
+      ]
+     }
+    },
+    {
+     "t": 22.5,
+     "landmarks": {
+      "flag_right": [
+       732,
+       116
+      ],
+      "box_right_goal": [
+       650,
+       250
+      ],
+      "box_right": [
+       1286,
+       258
+      ],
+      "six_right_goal": [
+       560,
+       387
+      ],
+      "six_left": [
+       637,
+       714
+      ],
+      "six_left_goal": [
+       345,
+       710
+      ],
+      "post_right": [
+       499.5,
+       466
+      ],
+      "post_left": [
+       419,
+       597
+      ]
+     }
+    }
+   ],
+   "seeds": {
+    "t": 19.0,
+    "about": "Silva (6) and Disasi (2) on the edge of the box; Enzo (8) beside Alvarez (19) at the far post. 6 and 8 look alike from here: they are told apart by who heads it, not by the shirt.",
+    "players": {
+     "H8": [
+      808,
+      90
+     ],
+     "A9": [
+      810,
+      208
+     ],
+     "H11": [
+      1130,
+      162
+     ],
+     "A10": [
+      1035,
+      318
+     ],
+     "A8": [
+      575,
+      446
+     ],
+     "H10": [
+      597,
+      462
+     ],
+     "A6": [
+      642,
+      475
+     ],
+     "H3": [
+      678,
+      477
+     ],
+     "A4": [
+      715,
+      512
+     ],
+     "A11": [
+      767,
+      470
+     ],
+     "A3": [
+      755,
+      545
+     ],
+     "A2": [
+      835,
+      512
+     ],
+     "H7": [
+      853,
+      470
+     ],
+     "A5": [
+      630,
+      587
+     ],
+     "H9": [
+      640,
+      610
+     ],
+     "A7": [
+      832,
+      583
+     ],
+     "H4": [
+      1005,
+      563
+     ],
+     "H5": [
+      1045,
+      565
+     ],
+     "H6": [
+      1470,
+      328
+     ],
+     "H2": [
+      1530,
+      738
+     ]
+    }
+   }
+  },
+  {
+   "name": "behind",
+   "seg": [
+    26.0,
+    31.0
+   ],
+   "offset": 1673.8,
+   "about": "Behind the goal the grass shows one six-yard corner, one post and parts of three lines (the six-yard line, its side, the edge of the box); the camera is placed by those and by six players whose numbers are clear (24, 15, 2, Disasi, 25, 3).",
+   "anchors": [
+    {
+     "t": 28.8,
+     "landmarks": {
+      "six_right": [
+       211,
+       375
+      ],
+      "post_right": [
+       355,
+       795
+      ]
+     },
+     "players": {
+      "A5": [
+       1315,
+       688
+      ],
+      "H9": [
+       1385,
+       735
+      ],
+      "A2": [
+       1120,
+       425
+      ],
+      "H4": [
+       1265,
+       440
+      ],
+      "A4": [
+       850,
+       500
+      ],
+      "A3": [
+       1060,
+       505
+      ]
+     },
+     "lines": {
+      "six_front": [
+       [
+        213,
+        374
+       ],
+       [
+        917,
+        539
+       ],
+       [
+        1402,
+        652
+       ],
+       [
+        1911,
+        771
+       ]
+      ],
+      "box_front": [
+       [
+        1415,
+        120
+       ],
+       [
+        1906,
+        195
+       ]
+      ],
+      "six_side_right": [
+       [
+        0,
+        537
+       ],
+       [
+        212,
+        375
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "about": "Points no colour detector can give: Ederson (yellow kit; placed from the behind-the-goal camera at 28.8 s), Silva running through Disasi and Palmer (their kits merge into one blob) and Enzo in the crowd at the back post, read by hand in the high replay at 21.0 and 22.0 s.",
+  "A1": [
+   [
+    1700,
+    103.5,
+    33.6
+   ],
+   [
+    1703,
+    103.0,
+    35.2
+   ]
+  ],
+  "H5": [
+   [
+    1702,
+    93.8,
+    35.8
+   ],
+   [
+    1703,
+    98.3,
+    42.5
+   ],
+   [
+    1704,
+    99.8,
+    41.5
+   ]
+  ],
+  "H10": [
+   [
+    1703,
+    101.8,
+    49.5
+   ]
+  ]
+ },
+ "calls": {
+  "about": "The football only the footage settles. Dias points Walker and Bernardo at Silva and Disasi; Walker goes with Disasi, Bernardo stays and Silva runs off him. Alvarez is with Enzo, Haaland with Palmer, and Rodri with Cucurella in the crowd beside them. Silva heads it back across Ederson into the far post.",
+  "marks": {
+   "H5": "A7",
+   "H4": "A2",
+   "H10": "A8",
+   "H7": "A11",
+   "H3": "A6"
+  },
+  "net": [
+   105.6,
+   31.4
+  ]
+ },
+ "check": [
+  {
+   "angle": "high",
+   "t": 19.0,
+   "label": "set-up"
+  },
+  {
+   "angle": "high",
+   "t": 21.0,
+   "label": "the kick"
+  },
+  {
+   "angle": "high",
+   "t": 22.0,
+   "label": "ball coming in"
+  },
+  {
+   "angle": "behind",
+   "t": 28.8,
+   "label": "runs"
+  },
+  {
+   "angle": "behind",
+   "t": 29.5,
+   "label": "the header"
+  }
+ ]
+}

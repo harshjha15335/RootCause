@@ -85,7 +85,9 @@ export function matchPlay(lab: Lab): Play {
     } else if (a.type === "shot") {
       x.kind = "shot";
       const gx = a.team === 0 ? PX : 0, into = a.team === 0 ? 1 : -1;
-      const y = a.outcome === "off_target" ? PY / 2 + (from[1] >= PY / 2 ? 5.6 : -5.6) : clamp(from[1], 31.2, 36.8);
+      // a goal goes where the footage put it when the shot's end is on the goal line, else the near post
+      const known = a.outcome === "goal" && Math.abs(a.to[0] - gx) < 3;
+      const y = a.outcome === "off_target" ? PY / 2 + (from[1] >= PY / 2 ? 5.6 : -5.6) : known ? clamp(a.to[1], 30.6, 37.4) : clamp(from[1], 31.2, 36.8);
       x.to = a.outcome === "goal" ? [gx + into * 1, y] : a.outcome === "off_target" ? [gx + into * 2.5, y] : [gx - into * 1.2, y];
       x.end = x.t + clamp(dist(from, x.to) / 26, 0.3, 0.9);
     }

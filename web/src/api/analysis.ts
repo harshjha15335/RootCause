@@ -88,6 +88,8 @@ export type Chance = {
     penalty?: { by: string; on: string; second?: number; by_slot?: string; on_slot?: string; xg_before?: number };
     /** a shot that went in off a defender */
     deflected_off?: string;
+    /** the players' positions were measured from the broadcast footage (draw them, not a stock set-piece) */
+    filmed?: boolean;
     /** no single defender's fix stopped it: the fewest goals any fix left, of `trials` replays */
     tested?: { base: number; trials: number };
   };

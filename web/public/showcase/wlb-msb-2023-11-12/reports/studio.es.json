@@ -48,6 +48,35 @@
       "translation_warning": "Translation unavailable; showing English"
     },
     {
+      "goal_id": "wlb-msb-2023-11-12-g2",
+      "text": "La causa raíz es el error de A7, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g2-l1]\nA7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.3 m de él en el 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metros del rival: 14.3) [wlb-msb-2023-11-12-g2-l1]",
+      "sentences": [
+        {
+          "text": "La causa raíz es el error de A7, clasificado primero por la reducción medida de goles del Debugger.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "root"
+        },
+        {
+          "text": "A7: Perdió a su marca: Bernardo dejó ir a Silva en el 28:22 y estaba a 14.3 m de él en el 28:24.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A7: (metros del rival: 14.3)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "description"
+        }
+      ],
+      "lang": "es",
+      "translation_warning": null
+    },
+    {
       "goal_id": "wlb-msb-2023-11-12-g3",
       "text": "La causa raíz es el error de A2, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g3-l1]\nA2: Perdió a su marca: Walker estaba a 4.2 m de Sterling en el 36:23. [wlb-msb-2023-11-12-g3-l1]\nA2: (metros del rival: 4.2) [wlb-msb-2023-11-12-g3-l1]\nA5: Salida tardía: Gvardiol quedó 5.6 m por detrás del resto de su línea de cuatro en el 36:16, dejando en posición legal a Sterling. [wlb-msb-2023-11-12-g3-l2]\nA5: (metros detrás de la línea: 5.6) [wlb-msb-2023-11-12-g3-l2]",
       "sentences": [
@@ -223,7 +252,7 @@
   "patterns": {
     "FOUL_IN_BOX": 1,
     "COLLISION": 1,
-    "MARKING_LOST": 5,
+    "MARKING_LOST": 6,
     "LATE_STEP_UP": 3
   },
   "top_causes": [
@@ -235,6 +264,7 @@
   "provisional": false,
   "highlight_order": [
     "wlb-msb-2023-11-12-g1",
+    "wlb-msb-2023-11-12-g2",
     "wlb-msb-2023-11-12-g3",
     "wlb-msb-2023-11-12-g4",
     "wlb-msb-2023-11-12-g5",

@@ -20,7 +20,7 @@ export function goalType(kind?: string): GoalType {
 const clamp = (x: number, lo: number, hi: number) => Math.min(Math.max(x, lo), hi);
 const smooth = (x: number) => { const u = clamp(x, 0, 1); return u * u * (3 - 2 * u); };
 
-export type Play = { lab: Lab; goalS: number; moveFrom: number; att: 0 | 1; scorer: number; frame(s: number): Snap; chance: { honest?: { kind: string }; assist?: { id: string } | null } | null };
+export type Play = { lab: Lab; goalS: number; moveFrom: number; att: 0 | 1; scorer: number; frame(s: number): Snap; chance: { honest?: { kind: string; filmed?: boolean }; assist?: { id: string } | null } | null };
 
 /**
  * Display-only reconstruction for fixture players with no off-ball tracking motion.
@@ -31,7 +31,9 @@ export type Play = { lab: Lab; goalS: number; moveFrom: number; att: 0 | 1; scor
  * playback rates deterministic, with no random jitter or frame-rate-dependent movement.
  */
 export function teamMotion(a: Play): (s: number) => Snap {
-  if (goalType(a.chance?.honest?.kind) === "corner") return cornerMotion(a);
+  // A corner measured from the footage plays exactly as filmed: no stock set-up, and none of the
+  // illustrative support runs below, which would move players who really were standing still.
+  if (goalType(a.chance?.honest?.kind) === "corner") return a.chance?.honest?.filmed ? a.frame : cornerMotion(a);
   const start = Math.max(a.moveFrom, a.goalS - 24), end = a.goalS + 1.5, dt = 0.1;
   // Some imported goals put the scorer's event on another same-team tracking slot.
   // Reconcile only an unambiguous finish (exact endpoint, scorer far away), without

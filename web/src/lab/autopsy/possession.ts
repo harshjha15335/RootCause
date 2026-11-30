@@ -53,7 +53,11 @@ export function possessionBall(a: Play, players: (s: number) => Snap): (s: numbe
     return { player: e.player, release: e.s, arrival: e.s + duration, until, receiver: e.receiver!, from, to, loft: loftOf(from, to) };
   }).filter((p) => p.release < contact);
   const strike = foot(a.scorer, contact);
-  const line: Pt = [105.05, clamp(strike[1], 31, 37)];
+  // where it went in: the shot's own end when the footage gave one (on the goal line), else the
+  // post nearer the scorer
+  const finish = actions.find((e) => e.type === "shot" && e.s === a.goalS);
+  const end = finish ? M(finish.to) : null;
+  const line: Pt = [105.05, end && end[0] > 102 ? clamp(end[1], 30.6, 37.4) : clamp(strike[1], 31, 37)];
   const rebound = actions.filter((e) => e.type === "shot" && ["saved", "blocked"].includes(e.outcome ?? "") && e.s < contact && e.s >= a.goalS - 5).slice(-1)[0];
   const reboundFrom = rebound ? foot(rebound.player, rebound.s) : null;
   const saveTime = rebound ? Math.min(rebound.s + 0.65, contact - 0.2) : 0;

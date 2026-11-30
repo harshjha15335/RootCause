@@ -720,8 +720,9 @@ def responsible(w: "World", s: int, defending: int) -> dict[int, int]:
     return {int(ai[a]): int(di[k]) for k, a in enumerate(assign(cost))}
 
 
-def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: int, top: int = 4) -> list[Suspect]:
-    """Defenders out of line (every second, as debugger/chain.py) or off their runner (at a pass or the shot)."""
+def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: int, top: int = 4, marks: dict[int, int] | None = None) -> list[Suspect]:
+    """Defenders out of line (every second, as debugger/chain.py) or off their runner (at a pass or the shot).
+    `marks` (attacker -> defender) is a marking job the footage shows, which wins over the zones."""
     pos, src = w.final, w.src
     period = int(src.period[goal_s])
     dfd = 1 - att
@@ -730,7 +731,13 @@ def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: in
     passes = [e for e in evs if e.type == "pass" and e.receiver is not None and e.receiver // 11 == att]
     best: dict[int, Suspect] = {}  # late step-ups, by defender
     lost: dict[int, Suspect] = {}  # lost runners, by the runner: only his marker at the latest touch
+    # A goal straight from a corner has no line to hold: nobody is offside from a corner, and the
+    # defenders on the posts and the six-yard line are meant to be deep. Only marking counts there.
+    att_evs = [e for e in evs if e.team == att and start <= e.s <= goal_s and e.type in ("pass", "shot")]
+    direct_corner = len(att_evs) >= 2 and is_corner_kick(att_evs[-2]) and att_evs[-1].type == "shot"
     for s in range(max(start - 2, 0), goal_s + 1):
+        if direct_corner:
+            break
         if src.poss[s] == dfd:
             continue
         f = pos[s]
@@ -756,7 +763,7 @@ def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: in
             continue
         # off his runner: the marker paired with the receiver / shooter is far from him
         if float(depth(f[target, 0], attack_dir(att, period))) > 0.66:
-            m = responsible(w, e.s, dfd).get(target)
+            m = (marks or {}).get(target, responsible(w, e.s, dfd).get(target))
             if m is not None and m % 11 != 0:
                 gap = float(np.hypot(*(f[m] - f[target])))
                 # the man responsible is the one assigned to him when the ball reaches him last
@@ -770,6 +777,9 @@ def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: in
                         and float(np.hypot(*(pos[onset - 1][m] - pos[onset - 1][target]))) >= LOST_MARK_M
                     ):
                         onset -= 1
+                    if direct_corner:
+                        # at a corner a marker's job starts with the kick, when his man makes his run
+                        onset = max(onset, att_evs[-2].s)
                     lost[target] = Suspect(m, "MARKING_LOST", onset, round(gap, 1), target, seen=e.s)
     ranked = sorted([*best.values(), *lost.values()], key=lambda x: (x.keeps_onside, x.metres), reverse=True)
     return ranked[:top]
@@ -791,9 +801,12 @@ class World:
         self.plans = self.plans or (default_plan(), default_plan())
 
 
-def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_frames=False):
+def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_frames=False, filmed=False, busy=frozenset()):
     """Re-simulate the defence from `start` with fresh noise; the attack replays its recorded
-    runs and luck. Returns goals scored (and run 0's frames / stop note when asked)."""
+    runs and luck. Returns goals scored (and run 0's frames / stop note when asked).
+    `filmed`: the defence was measured from the footage, so it keeps its filmed paths and only the
+    fixed defender is re-simulated (as played, the goal goes in every time).
+    `busy`: defenders the footage has marking someone else; they do not contest the finish."""
     src, final, events = w.src, w.final, w.events
     period = int(src.period[goal_s])
     dfd = 1 - att
@@ -805,7 +818,8 @@ def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_f
     rb = rebounds(evs)
     p_orig = {id(e): safety(e.origin, e.end, final[e.s][di[1:]]) for e in evs if e.type == "pass" and e.receiver is not None}
     shot = next((e for e in evs if e.type == "shot" and e.s == goal_s), None)
-    q_orig = shot_quality(final[goal_s][shot.player], final[goal_s][di[1:]]) if shot else 1.0
+    free = np.array([i for i in di[1:] if i not in busy])
+    q_orig = shot_quality(final[goal_s][shot.player], final[goal_s][free]) if shot else 1.0
     goals, shown = 0, None  # shown: the recorded run (frames, note, stop second, offside, run index)
     for r in range(runs):
         cur = final[start].copy()
@@ -817,7 +831,11 @@ def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_f
                 ov = [o for o in ov_base if o.from_s <= s <= o.to_s] + ([fix] if fix and fix.from_s <= s else [])
                 nxt = advance(cur, s, src, w.plans, w.pins, w.ahead, ov, rng, known=final[s])
                 cur = final[s].copy()  # the attack keeps its recorded runs
-                cur[di] = nxt[di]
+                if filmed:
+                    if fix is not None:
+                        cur[fix.player] = nxt[fix.player]
+                else:
+                    cur[di] = nxt[di]
                 run_frames.append((s, cur.copy()))
             u = rng.random(3)
             for e in by_s.get(s, []):
@@ -834,7 +852,7 @@ def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_f
                     scored, note, stop_s, off = False, "offside", s, (rb[e].receiver, round(o, 1))
                     break
                 elif e.type == "shot" and e.s == goal_s:
-                    q_new = shot_quality(cur[e.player], cur[di[1:]])
+                    q_new = shot_quality(cur[e.player], cur[free])
                     if u[1] >= min(1.0, q_new / max(q_orig, 1e-9)):
                         scored, note, stop_s = False, "saved", s
             if not scored:
@@ -868,10 +886,16 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
         return {"offside": calls[0], "offside_all": calls, "start": start}
     if goal.get("kind") == "penalty":
         return {"start": start, "suspects": []}
-    sus = find_suspects(w, evs, att, start, gs)
+    slot = lambda p: (0 if p[0] == "H" else 11) + int(p[1:]) - 1
+    marks = {slot(a): slot(d) for a, d in goal.get("marks", {}).items()}
+    sus = find_suspects(w, evs, att, start, gs, marks=marks)
     t0 = max(start, min(((x.seen or x.second) - (TRACK_FROM_S if x.kind == "MARKING_LOST" else 3) for x in sus), default=gs) - 1)
     seed = 1000 + goal["n"]
-    base, *_ = replay_attack(w, att, gs, t0, plants, None, TRIALS, seed)
+    filmed = bool(goal.get("play", {}).get("players"))
+    # a defender the footage has on another man is busy with him, not contesting this finish
+    shooter = next((e.player for e in evs if e.type == "shot" and e.s == gs), None)
+    busy = frozenset(d for a, d in marks.items() if a != shooter)
+    base, *_ = replay_attack(w, att, gs, t0, plants, None, TRIALS, seed, filmed=filmed, busy=busy)
     kept = []
     for x in sus:
         fix = (
@@ -881,7 +905,7 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
             else Override(x.player, "FORCE_MARK", max(start, (x.seen or x.second) - TRACK_FROM_S), gs, target=x.runner)
         )
         ov = [o for o in plants if o.player != x.player]
-        x.fixed_goals, frames, note, stop_s, off, run = replay_attack(w, att, gs, t0, ov, fix, TRIALS, seed, True)
+        x.fixed_goals, frames, note, stop_s, off, run = replay_attack(w, att, gs, t0, ov, fix, TRIALS, seed, True, filmed=filmed, busy=busy)
         x.prevented = base - x.fixed_goals
         if x.prevented < MIN_PREVENTED:
             continue

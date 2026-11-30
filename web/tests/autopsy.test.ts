@@ -158,9 +158,10 @@ describe("Goal Autopsy", () => {
       expect(direct?.s).toBe(validTraces[0].goal.second);
 
       // Untraced goal navigation resolves cleanly to honest autopsy
-      const corner = goals.find((g) => g.id === "wlb-msb-2023-11-12-s1704");
-      expect(corner).toBeDefined();
-      expect(corner?.traced).toBe(false);
+      // (the deflected strike: no defender's fix stops it)
+      const deflected = goals.find((g) => g.id === "wlb-msb-2023-11-12-s5554");
+      expect(deflected).toBeDefined();
+      expect(deflected?.traced).toBe(false);
 
       // Nonexistent goal
       const missing = goals.find((g) => g.id === "nonexistent-goal-999");
