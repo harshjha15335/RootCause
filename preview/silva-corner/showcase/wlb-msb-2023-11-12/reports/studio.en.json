@@ -49,7 +49,7 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g2",
-      "text": "The root cause is the mistake by A7, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g2-l1]\nA7: Lost his runner: Bernardo let Silva go at 28:22 and was 14.2 m off him at 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metres from runner: 14.2) [wlb-msb-2023-11-12-g2-l1]",
+      "text": "The root cause is the mistake by A7, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g2-l1]\nA7: Lost his runner: Bernardo let Silva go at 28:22 and was 14.3 m off him at 28:24. [wlb-msb-2023-11-12-g2-l1]\nA7: (metres from runner: 14.3) [wlb-msb-2023-11-12-g2-l1]",
       "sentences": [
         {
           "text": "The root cause is the mistake by A7, ranked first by the Debugger's measured goal-rate reduction.",
@@ -59,14 +59,14 @@
           "kind": "root"
         },
         {
-          "text": "A7: Lost his runner: Bernardo let Silva go at 28:22 and was 14.2 m off him at 28:24.",
+          "text": "A7: Lost his runner: Bernardo let Silva go at 28:22 and was 14.3 m off him at 28:24.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A7: (metres from runner: 14.2)",
+          "text": "A7: (metres from runner: 14.3)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
