@@ -48,35 +48,6 @@
       "translation_warning": null
     },
     {
-      "goal_id": "wlb-msb-2023-11-12-g2",
-      "text": "The root cause is the mistake by A8, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g2-l1]\nA8: Lost his runner: Álvarez let Silva go at 28:22 and was 4.1 m off him at 28:24. [wlb-msb-2023-11-12-g2-l1]\nA8: (metres from runner: 4.1) [wlb-msb-2023-11-12-g2-l1]",
-      "sentences": [
-        {
-          "text": "The root cause is the mistake by A8, ranked first by the Debugger's measured goal-rate reduction.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g2-l1"
-          ],
-          "kind": "root"
-        },
-        {
-          "text": "A8: Lost his runner: Álvarez let Silva go at 28:22 and was 4.1 m off him at 28:24.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g2-l1"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A8: (metres from runner: 4.1)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g2-l1"
-          ],
-          "kind": "description"
-        }
-      ],
-      "lang": "en",
-      "translation_warning": null
-    },
-    {
       "goal_id": "wlb-msb-2023-11-12-g3",
       "text": "The root cause is the mistake by A2, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA2: Lost his runner: Walker was 4.2 m off Sterling at 36:23. [wlb-msb-2023-11-12-g3-l1]\nA2: (metres from runner: 4.2) [wlb-msb-2023-11-12-g3-l1]\nA5: Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside. [wlb-msb-2023-11-12-g3-l2]\nA5: (metres behind line: 5.6) [wlb-msb-2023-11-12-g3-l2]",
       "sentences": [
@@ -252,7 +223,7 @@
   "patterns": {
     "FOUL_IN_BOX": 1,
     "COLLISION": 1,
-    "MARKING_LOST": 6,
+    "MARKING_LOST": 5,
     "LATE_STEP_UP": 3
   },
   "top_causes": [
@@ -264,7 +235,6 @@
   "provisional": false,
   "highlight_order": [
     "wlb-msb-2023-11-12-g1",
-    "wlb-msb-2023-11-12-g2",
     "wlb-msb-2023-11-12-g3",
     "wlb-msb-2023-11-12-g4",
     "wlb-msb-2023-11-12-g5",

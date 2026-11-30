@@ -62,42 +62,6 @@
       "translation_warning": "Translation unavailable; showing English"
     },
     {
-      "goal_id": "wlb-msb-2023-11-12-g2",
-      "text": "मूल कारण A8 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g2-l1]\nA8: अपने खिलाड़ी को छोड़ा: Álvarez ने 28:22 पर Silva को जाने दिया और 28:24 पर उनसे 4.1 मीटर दूर थे। [wlb-msb-2023-11-12-g2-l1]\nA8: (खिलाड़ी से मीटर: 4.1) [wlb-msb-2023-11-12-g2-l1]\nइंजन ने 100% दोष A8 को दिया। [wlb-msb-2023-11-12-g2-l1]",
-      "sentences": [
-        {
-          "text": "मूल कारण A8 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g2-l1"
-          ],
-          "kind": "root"
-        },
-        {
-          "text": "A8: अपने खिलाड़ी को छोड़ा: Álvarez ने 28:22 पर Silva को जाने दिया और 28:24 पर उनसे 4.1 मीटर दूर थे।",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g2-l1"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A8: (खिलाड़ी से मीटर: 4.1)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g2-l1"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "इंजन ने 100% दोष A8 को दिया।",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g2-l1"
-          ],
-          "kind": "attribution"
-        }
-      ],
-      "lang": "hi",
-      "translation_warning": null
-    },
-    {
       "goal_id": "wlb-msb-2023-11-12-g3",
       "text": "मूल कारण A2 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g3-l1]\nA2: अपने खिलाड़ी को छोड़ा: 36:23 पर Walker Sterling से 4.2 मीटर दूर थे। [wlb-msb-2023-11-12-g3-l1]\nA2: (खिलाड़ी से मीटर: 4.2) [wlb-msb-2023-11-12-g3-l1]\nइंजन ने 68.9655% दोष A2 को दिया। [wlb-msb-2023-11-12-g3-l1]\nA5: देर से आगे बढ़ना: 36:16 पर Gvardiol अपनी बैक फ़ोर से 5.6 मीटर पीछे रहे, जिससे Sterling ऑनसाइड रहे। [wlb-msb-2023-11-12-g3-l2]\nA5: (लाइन के पीछे मीटर: 5.6) [wlb-msb-2023-11-12-g3-l2]\nइंजन ने 31.0345% दोष A5 को दिया। [wlb-msb-2023-11-12-g3-l2]",
       "sentences": [
@@ -329,7 +293,7 @@
   "patterns": {
     "FOUL_IN_BOX": 1,
     "COLLISION": 1,
-    "MARKING_LOST": 6,
+    "MARKING_LOST": 5,
     "LATE_STEP_UP": 3
   },
   "top_causes": [
@@ -341,7 +305,6 @@
   "provisional": false,
   "highlight_order": [
     "wlb-msb-2023-11-12-g1",
-    "wlb-msb-2023-11-12-g2",
     "wlb-msb-2023-11-12-g3",
     "wlb-msb-2023-11-12-g4",
     "wlb-msb-2023-11-12-g5",
