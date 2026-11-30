@@ -90,8 +90,10 @@ export type Chance = {
     deflected_off?: string;
     /** the players' positions were measured from the broadcast footage (draw them, not a stock set-piece) */
     filmed?: boolean;
+    /** the first match second the footage measured: the move is shown from there */
+    filmed_from?: number;
     /** no single defender's fix stopped it: the fewest goals any fix left, of `trials` replays */
-    tested?: { base: number; trials: number };
+    tested?: { base: number; trials: number; n_tested?: number };
   };
   seq: number;
   second: number;
@@ -206,7 +208,7 @@ export type GoalHow = {
   assist: string | null;
   penalty?: { by: string; on: string; second: number; xg_before: number | null };
   deflected_off?: string;
-  tested?: { base: number; trials: number };
+  tested?: { base: number; trials: number; n_tested?: number };
 };
 export type GoalRow = {
   n: number;

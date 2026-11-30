@@ -52,7 +52,7 @@ export function ReplayBar() {
         )}
       </button>
 
-      <span className="w-[3.2em] shrink-0 text-right font-display text-[14px] font-semibold text-chalk tabular-nums">{clock(second)}</span>
+      <span className="w-[3.2em] shrink-0 text-right font-display text-[14px] font-semibold text-chalk tabular-nums">{clock(second, meta?.half_s)}</span>
 
       <div
         ref={track}
@@ -62,7 +62,7 @@ export function ReplayBar() {
         aria-valuemin={a}
         aria-valuemax={b}
         aria-valuenow={second}
-        aria-valuetext={clock(second)}
+        aria-valuetext={clock(second, meta?.half_s)}
         className="group relative h-10 min-w-0 flex-1 cursor-pointer touch-none select-none"
         onPointerDown={(e) => {
           if (busy) return;
@@ -78,7 +78,7 @@ export function ReplayBar() {
         {goals
           .filter((g) => g.second >= a && g.second <= b)
           .map((g) => (
-            <Marker key={g.eventId} left={at(g.second)} label={`${t("replay.goal")} ${clock(g.second)}`} onClick={() => jumpTo(g.second - 3, { play: true })}>
+            <Marker key={g.eventId} left={at(g.second)} label={`${t("replay.goal")} ${clock(g.second, meta?.half_s)}`} onClick={() => jumpTo(g.second - 3, { play: true })}>
               <span className="block h-3.5 w-3.5 rounded-full border-2 border-chalk bg-turf" />
             </Marker>
           ))}
@@ -86,7 +86,7 @@ export function ReplayBar() {
           <Marker
             key={l.evidence_id}
             left={at(l.second)}
-            label={`${surname(playerInfo(meta, l.player_id).name)} ${clock(l.second)}`}
+            label={`${surname(playerInfo(meta, l.player_id).name)} ${clock(l.second, meta?.half_s)}`}
             onClick={() => {
               useTrace.getState().pin(l.evidence_id, l.player_id);
               jumpTo(l.second - 1, { play: true });

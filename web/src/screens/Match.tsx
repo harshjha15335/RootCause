@@ -111,7 +111,7 @@ function Min({ s, second }: { s: Stacks; second: number }) {
 }
 
 /** The Autopsy names a traced goal by its trace, any other goal by its second. */
-const autopsyHref = (s: Stacks, g: GoalRow) => pageHref("autopsy", { demo: SHOWCASE_MATCH, goal: g.traced ? g.goal_id : `${s.match_id}-s${g.s}` });
+const autopsyHref = (s: Stacks, g: GoalRow) => pageHref("autopsy", { demo: SHOWCASE_MATCH, goal: g.goal_id || `${s.match_id}-s${g.s}` });
 
 /** The score after each goal, and who led. */
 function scoreline(s: Stacks) {
@@ -542,10 +542,11 @@ function GoalCard({ s, meta, depth, g, after }: { s: Stacks; meta: MatchMeta | n
                     <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-chalk-dim">
                       {ver.suspects.map((x, k) => (
                         <span key={x.id} className={k === 0 ? "font-semibold text-flare" : ""}>
-                          {n.short(x.id)} {x.blame_pct}%{depth === "expert" && k > 0 ? ` · ${mistakeWords(x.bug, { lower: true })}` : ""}
+                          {n.short(x.id)} {x.blame_pct}%{x.bug === "DUEL_LOST" ? " *" : ""}{depth === "expert" && k > 0 ? ` · ${mistakeWords(x.bug, { lower: true })}` : ""}
                         </span>
                       ))}
                     </p>
+                    {ver.suspects.some((x) => x.bug === "DUEL_LOST") && <p className="mt-1.5 text-[12.5px] leading-snug text-chalk-faint">{t("match.goals.estimateNote")}</p>}
                   </div>
                 )}
               </>
@@ -559,7 +560,7 @@ function GoalCard({ s, meta, depth, g, after }: { s: Stacks; meta: MatchMeta | n
                 <p className="mt-3 font-display text-[20px] font-extrabold leading-snug text-chalk sm:text-[22px]">{t("match.goals.chanceLine", { p: pct(g.xg), d: Math.round(g.d) })}</p>
                 {how.tested && (
                   <p className="mt-2 text-[15px] leading-relaxed text-chalk-dim">
-                    {how.tested.base >= how.tested.trials ? t("match.goals.stillAll", { n: how.tested.trials }) : t("match.goals.stillSome", { base: how.tested.base, n: how.tested.trials })}
+                    {t(`match.goals.still${how.tested.base >= how.tested.trials ? "All" : "Some"}${how.tested.n_tested === 1 ? "One" : ""}`, { base: how.tested.base, n: how.tested.trials })}
                   </p>
                 )}
               </>
@@ -573,7 +574,7 @@ function GoalCard({ s, meta, depth, g, after }: { s: Stacks; meta: MatchMeta | n
             <>
               <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-chalk-faint">{t("match.goals.replays", { n: ver.trials })}</p>
               {bar(t("match.goals.asPlayed"), ver.baseline_goals / ver.trials, false, depth === "expert" ? t("match.goals.goalCount", { g: ver.baseline_goals, n: ver.trials }) : t("match.goals.goalPct", { p: pct(ver.baseline_goals / ver.trials) }))}
-              {bar(t("match.goals.fixed", { name: n.short(ver.culprit) }), ver.fixed_goals / ver.trials, true, depth === "expert" ? t("match.goals.goalCount", { g: ver.fixed_goals, n: ver.trials }) : t("match.goals.goalPct", { p: pct(ver.fixed_goals / ver.trials) }))}
+              {bar(t("match.goals.fixed", { name: n.short(ver.culprit) }) + (ver.bug === "DUEL_LOST" ? ` (${t("match.goals.estimate")})` : ""), ver.fixed_goals / ver.trials, true, depth === "expert" ? t("match.goals.goalCount", { g: ver.fixed_goals, n: ver.trials }) : t("match.goals.goalPct", { p: pct(ver.fixed_goals / ver.trials) }))}
             </>
           ) : pen ? (
             <>

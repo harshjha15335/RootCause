@@ -49,7 +49,7 @@ export function Scoreboard({ className = "" }: { className?: string }) {
       <span className="hidden text-[13px] font-semibold text-chalk sm:inline">{meta?.away.short_name ?? t("score.away")}</span>
       <Badge club={meta?.away ?? null} size={24} />
       <span className="ml-0.5 h-5 w-px bg-turf-edge" aria-hidden="true" />
-      <span className="min-w-[3.2em] text-[14px] font-medium leading-none text-chalk tabular-nums">{clock(second)}</span>
+      <span className="min-w-[3.2em] text-[14px] font-medium leading-none text-chalk tabular-nums">{clock(second, meta?.half_s)}</span>
       <span className={`flex items-center gap-1.5 text-[12px] font-medium ${live ? "text-chalk" : "text-chalk-dim"}`}>
         <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-chalk rc-blink" : "bg-chalk-faint"}`} aria-hidden="true" />
         <span className="hidden md:inline">{live ? (source.kind === "live" ? t("score.live") : t("score.recorded")) : t("score.replay")}</span>

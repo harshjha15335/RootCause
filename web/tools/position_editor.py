@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_wlb_msb_showcase as b  # noqa: E402
 
 PORT = 8765
+ALLOWED_ORIGINS = {f"http://localhost:{PORT}", f"http://127.0.0.1:{PORT}"}
 PAGE = Path(__file__).resolve().parent / "position_editor.html"
 LEAD_S = 20  # a goal without a rebuilt play opens on the 20 seconds before it
 
@@ -88,6 +89,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
         elif url.path == "/api/state":
             goal = parse_qs(url.query).get("goal", [""])[0] or b.GOALS_INFO[0]["goal_id"]
+            if not any(x["goal_id"] == goal for x in b.GOALS_INFO):
+                return self._send(404, b"unknown goal", "text/plain")
             self._send(200, json.dumps(state(goal)).encode(), "application/json")
         else:
             self._send(404, b"not found", "text/plain")
@@ -96,7 +99,13 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         if url.path != "/api/save":
             return self._send(404, b"not found", "text/plain")
-        goal = parse_qs(url.query)["goal"][0]
+        # only this editor's own page may save: a page on any other site could otherwise post a
+        # "simple" (text/plain) request here and overwrite the edits while the editor runs
+        if self.headers.get("Origin") not in ALLOWED_ORIGINS:
+            return self._send(403, b"cross-origin save refused", "text/plain")
+        if (self.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
+            return self._send(415, b"expected application/json", "text/plain")
+        goal = parse_qs(url.query).get("goal", [""])[0]
         if not any(x["goal_id"] == goal for x in b.GOALS_INFO):
             return self._send(400, b"unknown goal", "text/plain")
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))

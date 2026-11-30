@@ -20,8 +20,9 @@ export type Suspect = {
   fixed: number;
   trials: number;
   /** "line": out of line (late step-up); "runner": off the attacker he was marking;
-   * "collision": went to the same attacker as a team-mate and ran into him; "foul": fouled him */
-  kind: "line" | "runner" | "collision" | "foul";
+   * "collision": went to the same attacker as a team-mate and ran into him; "foul": fouled him;
+   * "duel": lost the ball to him (a ball missed, beaten one-on-one) */
+  kind: "line" | "runner" | "collision" | "foul" | "duel";
   /** the attacker he lost, challenged or fouled, from the recorded replay */
   runner: number | null;
   /** the team-mate he collided with (collision mistakes) */
@@ -66,7 +67,7 @@ export type Journey = {
 };
 
 const indexOf = (id: string) => (id[0] === "H" ? 0 : 11) + Number(id.slice(1)) - 1;
-const KINDS: Record<string, Suspect["kind"]> = { MARKING_LOST: "runner", COLLISION: "collision", FOUL_IN_BOX: "foul" };
+const KINDS: Record<string, Suspect["kind"]> = { MARKING_LOST: "runner", COLLISION: "collision", FOUL_IN_BOX: "foul", DUEL_LOST: "duel" };
 const SIDES: Side[] = ["home", "away"];
 const median = (a: number[]) => {
   const s = [...a].sort((x, y) => x - y), n = s.length;
@@ -211,7 +212,8 @@ export function buildJourney(
 
   const first = Math.min(...suspects.map((x) => x.second));
   const lastS = Math.max(...suspects.map((x) => x.second));
-  const moveFrom = Math.max(c.t0, first - 18);
+  // a goal measured from footage starts where the footage does, so every second shown is filmed
+  const moveFrom = Math.max(c.t0, first - 18, chance?.honest?.filmed_from ?? -Infinity);
   return {
     c, lab, att, def, frame, replay, lineOf, offsideLine, backFour, suspects, shown, culprit,
     plan: { shape, unit, defLine: PX - here.shapes[dS].out.lines.def, formation: [lab.clubs[0].formation, lab.clubs[1].formation] },

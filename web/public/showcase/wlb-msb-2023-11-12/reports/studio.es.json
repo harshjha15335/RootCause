@@ -78,97 +78,97 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g3",
-      "text": "La causa raíz es el error de A2, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g3-l1]\nA2: Perdió a su marca: Walker estaba a 4.2 m de Sterling en el 36:23. [wlb-msb-2023-11-12-g3-l1]\nA2: (metros del rival: 4.2) [wlb-msb-2023-11-12-g3-l1]\nA5: Salida tardía: Gvardiol quedó 5.6 m por detrás del resto de su línea de cuatro en el 36:16, dejando en posición legal a Sterling. [wlb-msb-2023-11-12-g3-l2]\nA5: (metros detrás de la línea: 5.6) [wlb-msb-2023-11-12-g3-l2]",
+      "text": "The root cause is the mistake by A2, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23. [wlb-msb-2023-11-12-g3-l1]\nA2: (metres from runner: 1.4) [wlb-msb-2023-11-12-g3-l1]\nA5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 15% of replays (the analyst's estimate). [wlb-msb-2023-11-12-g3-l2]\nA5: (chance the move dies: 0.15) [wlb-msb-2023-11-12-g3-l2]\nA3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 10% of replays (the analyst's estimate). [wlb-msb-2023-11-12-g3-l3]\nA3: (chance the move dies: 0.1) [wlb-msb-2023-11-12-g3-l3]",
       "sentences": [
         {
-          "text": "La causa raíz es el error de A2, clasificado primero por la reducción medida de goles del Debugger.",
+          "text": "The root cause is the mistake by A2, ranked first by the Debugger's measured goal-rate reduction.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
           "kind": "root"
         },
         {
-          "text": "A2: Perdió a su marca: Walker estaba a 4.2 m de Sterling en el 36:23.",
+          "text": "A2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A2: (metros del rival: 4.2)",
+          "text": "A2: (metres from runner: 1.4)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A5: Salida tardía: Gvardiol quedó 5.6 m por detrás del resto de su línea de cuatro en el 36:16, dejando en posición legal a Sterling.",
+          "text": "A5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 15% of replays (the analyst's estimate).",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l2"
           ],
           "kind": "description"
         },
         {
-          "text": "A5: (metros detrás de la línea: 5.6)",
+          "text": "A5: (chance the move dies: 0.15)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g3-l2"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 10% of replays (the analyst's estimate).",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l3"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A3: (chance the move dies: 0.1)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l3"
           ],
           "kind": "description"
         }
       ],
-      "lang": "es",
-      "translation_warning": null
+      "lang": "en",
+      "translation_warning": "Translation unavailable; showing English"
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g4",
-      "text": "La causa raíz es el error de H8, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g4-l1]\nH8: Perdió a su marca: Gallagher dejó ir a Akanji en el 45:20 y estaba a 4.1 m de él en el 45:26. [wlb-msb-2023-11-12-g4-l1]\nH8: (metros del rival: 4.1) [wlb-msb-2023-11-12-g4-l1]\nH4: Salida tardía: Disasi quedó 5.4 m por detrás del resto de su línea de cuatro en el 45:00. [wlb-msb-2023-11-12-g4-l2]\nH4: (metros detrás de la línea: 5.4) [wlb-msb-2023-11-12-g4-l2]\nH5: Salida tardía: Silva quedó 5.1 m por detrás del resto de su línea de cuatro en el 45:07, dejando en posición legal a Akanji. [wlb-msb-2023-11-12-g4-l3]\nH5: (metros detrás de la línea: 5.1) [wlb-msb-2023-11-12-g4-l3]",
+      "text": "La causa raíz es el error de H4, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g4-l1]\nH4: Salida tardía: Disasi quedó 5.4 m por detrás del resto de su línea de cuatro en el 45:00. [wlb-msb-2023-11-12-g4-l1]\nH4: (metros detrás de la línea: 5.4) [wlb-msb-2023-11-12-g4-l1]\nH6: Perdió a su marca: Caicedo dejó ir a Akanji en el 45:12 y estaba a 11.4 m de él en el 45:27. [wlb-msb-2023-11-12-g4-l2]\nH6: (metros del rival: 11.4) [wlb-msb-2023-11-12-g4-l2]",
       "sentences": [
         {
-          "text": "La causa raíz es el error de H8, clasificado primero por la reducción medida de goles del Debugger.",
+          "text": "La causa raíz es el error de H4, clasificado primero por la reducción medida de goles del Debugger.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
           ],
           "kind": "root"
         },
         {
-          "text": "H8: Perdió a su marca: Gallagher dejó ir a Akanji en el 45:20 y estaba a 4.1 m de él en el 45:26.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l1"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "H8: (metros del rival: 4.1)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l1"
-          ],
-          "kind": "description"
-        },
-        {
           "text": "H4: Salida tardía: Disasi quedó 5.4 m por detrás del resto de su línea de cuatro en el 45:00.",
           "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l2"
+            "wlb-msb-2023-11-12-g4-l1"
           ],
           "kind": "description"
         },
         {
           "text": "H4: (metros detrás de la línea: 5.4)",
           "evidence_ids": [
+            "wlb-msb-2023-11-12-g4-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "H6: Perdió a su marca: Caicedo dejó ir a Akanji en el 45:12 y estaba a 11.4 m de él en el 45:27.",
+          "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l2"
           ],
           "kind": "description"
         },
         {
-          "text": "H5: Salida tardía: Silva quedó 5.1 m por detrás del resto de su línea de cuatro en el 45:07, dejando en posición legal a Akanji.",
+          "text": "H6: (metros del rival: 11.4)",
           "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l3"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "H5: (metros detrás de la línea: 5.1)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l3"
+            "wlb-msb-2023-11-12-g4-l2"
           ],
           "kind": "description"
         }
@@ -253,12 +253,14 @@
     "FOUL_IN_BOX": 1,
     "COLLISION": 1,
     "MARKING_LOST": 6,
-    "LATE_STEP_UP": 3
+    "DUEL_LOST": 2,
+    "LATE_STEP_UP": 1
   },
   "top_causes": [
     "FOUL_IN_BOX",
     "COLLISION",
     "MARKING_LOST",
+    "DUEL_LOST",
     "LATE_STEP_UP"
   ],
   "provisional": false,

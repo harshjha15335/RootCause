@@ -1,0 +1,245 @@
+{
+ "goal_id": "wlb-msb-2023-11-12-g3",
+ "about": "36:24 Raheem Sterling, tap-in at the far post from Reece James's low cross after James beats Gvardiol on the right. Angle: the high replay (the same camera as 28:24).",
+ "clip": "Screen Recording 2026-11-30 130325.mp4",
+ "kits": {
+  "home": "royal",
+  "away": "sky"
+ },
+ "ignore": [
+  [
+   0,
+   0,
+   480,
+   110
+  ],
+  [
+   1700,
+   0,
+   1914,
+   160
+  ],
+  [
+   0,
+   960,
+   1914,
+   1024
+  ],
+  [
+   1640,
+   900,
+   1914,
+   960
+  ]
+ ],
+ "keeper": "A1",
+ "hold": {
+  "after": 2186
+ },
+ "angles": [
+  {
+   "name": "high",
+   "seg": [
+    32.5,
+    39.0
+   ],
+   "offset": 2145.3,
+   "about": "Lined up on the ball going in (38.7 s = the goal, 2184).",
+   "anchors": [
+    {
+     "t": 35.0,
+     "landmarks": {
+      "flag_right": [
+       806,
+       126
+      ],
+      "box_right_goal": [
+       720,
+       255
+      ],
+      "box_right": [
+       1354,
+       268
+      ],
+      "six_right_goal": [
+       640,
+       390
+      ],
+      "six_right": [
+       861.5,
+       397
+      ],
+      "six_left": [
+       710,
+       714
+      ],
+      "six_left_goal": [
+       430,
+       705
+      ],
+      "post_right": [
+       581,
+       467
+      ],
+      "post_left": [
+       496,
+       595.5
+      ]
+     }
+    },
+    {
+     "t": 38.5,
+     "landmarks": {
+      "flag_right": [
+       929,
+       61
+      ],
+      "box_right_goal": [
+       828,
+       220
+      ],
+      "box_right": [
+       1611,
+       238
+      ],
+      "six_right_goal": [
+       712,
+       383
+      ],
+      "six_right": [
+       992.5,
+       393
+      ],
+      "six_left": [
+       802,
+       783
+      ],
+      "six_left_goal": [
+       452,
+       768
+      ],
+      "post_right": [
+       646,
+       478
+      ],
+      "post_left": [
+       541,
+       632
+      ]
+     }
+    }
+   ],
+   "seeds": {
+    "t": 35.0,
+    "about": "Sure: Ederson (31), James on the ball (24), Sterling (7), Gvardiol on James (24), Walker on Sterling (2), Akanji with Jackson (25, 15): the close-ups and the analyst's screenshots. Dias is the one chasing back near James after missing the ball in midfield. From position (to confirm): Rodri at the edge of the box, Foden high on the far side, Palmer, Gallagher, Enzo.",
+    "players": {
+     "A1": [
+      661,
+      475
+     ],
+     "H2": [
+      1038,
+      312
+     ],
+     "H11": [
+      973,
+      603
+     ],
+     "A5": [
+      966,
+      308
+     ],
+     "A4": [
+      1040,
+      527
+     ],
+     "A3": [
+      1137,
+      345
+     ],
+     "A2": [
+      1065,
+      619
+     ],
+     "A6": [
+      1354,
+      464
+     ],
+     "A9": [
+      1426,
+      263
+     ],
+     "H9": [
+      1128,
+      528
+     ],
+     "H7": [
+      1366,
+      576
+     ],
+     "H8": [
+      1497,
+      275
+     ],
+     "H10": [
+      1752,
+      432
+     ]
+    }
+   }
+  }
+ ],
+ "extra": {
+  "about": "Points the detector cannot give, read by hand."
+ },
+ "calls": {
+  "about": "The analyst's reading: Dias misses the ball in midfield and it falls to Enzo; Gvardiol is beaten one-on-one by James; Walker does not track Sterling's run, and Sterling gets ahead of him to tap it in. Walker's share is measured (the replays put him goal-side of Sterling); the two duels' `p` is the estimated chance the move dies if the defender wins it. The analyst's call: Walker carries the majority of the blame; the two duels' estimates are set low (15% Gvardiol, 10% Dias) because Chelsea would usually have kept the attack going after either.",
+  "marks": {
+   "H11": "A2",
+   "H9": "A4",
+   "H2": "A5"
+  },
+  "duels": [
+   {
+    "by": "A3",
+    "on": "H10",
+    "second": 2175,
+    "p": 0.1,
+    "about": "Dias misses his kick from Walker's pass; it falls to Enzo"
+   },
+   {
+    "by": "A5",
+    "on": "H2",
+    "second": 2181,
+    "p": 0.15,
+    "about": "Gvardiol is beaten one-on-one by James"
+   }
+  ],
+  "net": [
+   105.6,
+   36.6
+  ]
+ },
+ "check": [
+  {
+   "angle": "high",
+   "t": 33.5,
+   "label": "James on the ball"
+  },
+  {
+   "angle": "high",
+   "t": 35.0,
+   "label": "James at the box"
+  },
+  {
+   "angle": "high",
+   "t": 37.0,
+   "label": "the cross"
+  },
+  {
+   "angle": "high",
+   "t": 38.5,
+   "label": "the finish"
+  }
+ ]
+}

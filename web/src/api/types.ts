@@ -174,6 +174,8 @@ export type MatchMeta = {
   pitch_length_m: number;
   pitch_width_m: number;
   duration_s: number;
+  /** the first second of the second half: the data's clock runs on through half-time */
+  half_s?: number | null;
   /** Event endpoints may use the acting team's attacking-right frame instead of raw tracking. */
   event_coordinate_frame?: "raw" | "attacking-right";
   home: ClubMeta;

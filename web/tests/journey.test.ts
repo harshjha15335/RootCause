@@ -53,9 +53,14 @@ describe("Tactics Lab journey", () => {
           // he and the team-mate he ran into are together at the man they both went to
           const me = f.pos[j.culprit.player], m = f.pos[j.culprit.partner!];
           expect(Math.hypot(me[0] - m[0], me[1] - m[1])).toBeLessThan(3);
-        } else {
+        } else if (j.culprit.kind === "duel") {
+          // a duel he lost: he is on the man who beat him
           const me = f.pos[j.culprit.player], r = f.pos[j.culprit.runner!];
-          expect(Math.hypot(me[0] - r[0], me[1] - r[1])).toBeGreaterThan(2.5);
+          expect(Math.hypot(me[0] - r[0], me[1] - r[1])).toBeLessThan(6);
+        } else {
+          // off his runner, or the runner ahead of him toward goal
+          const me = f.pos[j.culprit.player], r = f.pos[j.culprit.runner!];
+          expect(Math.hypot(me[0] - r[0], me[1] - r[1]) > 2.5 || r[0] > me[0] + 0.5).toBe(true);
         }
         // the score after the goal never runs past the final score
         expect(j.score[0]).toBeLessThanOrEqual(score.home);

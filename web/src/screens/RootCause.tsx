@@ -12,6 +12,7 @@ import { useTrace } from "../store/traceStore";
 import { useUi } from "../store/uiStore";
 
 export function RootCause({ ev }: { ev: Evidence }) {
+  const half = useMatch((s) => s.meta?.half_s);
   const { t } = useTranslation();
   const meta = useMatch((s) => s.meta);
   const mode = useUi((s) => s.mode);
@@ -26,7 +27,7 @@ export function RootCause({ ev }: { ev: Evidence }) {
       name: info.name,
       club: info.club?.name ?? "",
       bug: t(`bug.${root.bug_type}`, { defaultValue: root.bug_type }),
-      time: clock(root.second),
+      time: clock(root.second, half),
       blame: pct(root.blame_percent),
     });
     try {
@@ -48,7 +49,7 @@ export function RootCause({ ev }: { ev: Evidence }) {
           <div className="flex items-center justify-between gap-3">
             <Pill tone="flare">{t("cause.label")}</Pill>
             <MomentButton second={root.second} playerId={root.player_id} evidenceId={root.evidence_id} className="text-[13px] font-semibold text-chalk-dim tabular-nums hover:text-chalk">
-              {clock(root.second)}
+              {clock(root.second, half)}
             </MomentButton>
           </div>
           <MomentButton second={root.second} playerId={root.player_id} evidenceId={root.evidence_id} className="mt-4 block text-left">
@@ -119,6 +120,7 @@ export function RootCause({ ev }: { ev: Evidence }) {
 
 /** Every sentence is linked to its evidence: click to replay that moment. */
 export function Sentences({ sentences, ev, lang }: { sentences: CitedSentence[]; ev: Evidence; lang?: string }) {
+  const half = useMatch((s) => s.meta?.half_s);
   const focus = useTrace((s) => s.focus.evidenceId);
   return (
     <ol className="space-y-1" lang={lang}>
@@ -151,7 +153,7 @@ export function Sentences({ sentences, ev, lang }: { sentences: CitedSentence[];
               } ${s.kind === "root" ? "font-semibold" : ""}`}
             >
               <RichText text={s.text} evidenceId={eid} />
-              {link && <span className="ml-1.5 text-[12px] text-chalk-faint tabular-nums">{clock(link.second)}</span>}
+              {link && <span className="ml-1.5 text-[12px] text-chalk-faint tabular-nums">{clock(link.second, half)}</span>}
             </div>
           </li>
         );

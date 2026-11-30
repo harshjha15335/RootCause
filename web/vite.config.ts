@@ -1,8 +1,32 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+/**
+ * A Content-Security-Policy for the built site (GitHub Pages can't send headers, so it goes in a
+ * <meta>; frame-ancestors is ignored there). Build only: the dev server injects an inline script
+ * for React refresh. connect-src stays open to https/wss for the `?api=` live mode.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' https: wss:",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+const csp = {
+  name: "rootcause-csp",
+  apply: "build" as const,
+  transformIndexHtml: (html: string) =>
+    html.replace(`<meta charset="UTF-8" />`, `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />\n    <meta name="referrer" content="strict-origin-when-cross-origin" />`),
+};
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), csp],
   build: {
     target: "es2020",
     // three.js is ~600 kB minified: keep it in its own chunk so pages that lazy-load 3D never pay

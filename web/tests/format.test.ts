@@ -9,6 +9,13 @@ describe("format", () => {
     expect(clock(5)).toBe("0:05");
   });
 
+  it("restarts the second half at 45:00 and shows added time as a broadcast does", () => {
+    // Chelsea 4-4 Manchester City: the data's clock runs on through a 52-minute first half
+    expect(clock(2727, 3120)).toBe("45+0:27");
+    expect(clock(3211, 3120)).toBe("46:31");
+    expect(clock(6085, 3120)).toBe("90+4:25");
+  });
+
   it("rounds blame without hiding tiny shares", () => {
     expect(pct(88.888)).toBe("89%");
     expect(pct(0.5)).toBe("0.5%");

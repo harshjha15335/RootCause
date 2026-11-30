@@ -9,6 +9,7 @@ import { useUi } from "../store/uiStore";
 
 /** The live feed: goals so far, then the event ticker. */
 export function LiveMatch() {
+  const half = useMatch((s) => s.meta?.half_s);
   const { t } = useTranslation();
   const events = useMatch((s) => s.events);
   const goals = useMatch((s) => s.goals);
@@ -40,7 +41,7 @@ export function LiveMatch() {
                       <span className="font-semibold">{club?.short_name ?? g.team}</span> <PlayerChip id={g.playerId} />
                     </span>
                     <MomentButton second={g.second - 3} playerId={g.playerId} className="text-[13px] font-semibold text-chalk-dim tabular-nums hover:text-chalk">
-                      {clock(g.second)}
+                      {clock(g.second, half)}
                     </MomentButton>
                   </div>
                   {root ? (
@@ -95,7 +96,7 @@ export function LiveMatch() {
                   transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
                   className="flex items-baseline gap-3 border-b border-turf-edge/50 py-2 text-[14px] last:border-b-0"
                 >
-                  <span className="w-11 shrink-0 text-chalk-dim tabular-nums">{clock(e.second)}</span>
+                  <span className="w-11 shrink-0 text-chalk-dim tabular-nums">{clock(e.second, half)}</span>
                   <span className={e.type === "goal" ? "font-semibold text-chalk" : "text-chalk-dim"}>{t(`event.${e.type}`)}</span>
                   <PlayerChip id={e.player_id} />
                 </motion.li>

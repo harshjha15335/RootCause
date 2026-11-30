@@ -1,0 +1,183 @@
+{
+ "goal_id": "wlb-msb-2023-11-12-g4",
+ "about": "45:27 Manuel Akanji, header from Bernardo's cross after a corner is recycled to the far side. Angle: the high replay (12-22 s).",
+ "clip": "akanji 4th goal.mp4",
+ "kits": {
+  "home": "royal",
+  "away": "sky"
+ },
+ "ignore": [
+  [
+   0,
+   0,
+   480,
+   130
+  ],
+  [
+   1700,
+   0,
+   1918,
+   160
+  ],
+  [
+   0,
+   960,
+   1918,
+   1028
+  ],
+  [
+   1640,
+   900,
+   1918,
+   960
+  ]
+ ],
+ "hold": {
+  "before": 2713,
+  "after": 2729
+ },
+ "angles": [
+  {
+   "name": "high",
+   "seg": [
+    13.0,
+    21.0
+   ],
+   "offset": 2707.2,
+   "about": "Lined up on Bernardo's cross (data 2726) and the header (2727).",
+   "anchors": [
+    {
+     "t": 16.0,
+     "landmarks": {
+      "box_left_goal": [
+       1200,
+       133
+      ],
+      "box_left": [
+       605,
+       165
+      ],
+      "box_right": [
+       845,
+       877
+      ],
+      "box_right_goal": [
+       1815,
+       800
+      ],
+      "six_left": [
+       1103,
+       270
+      ],
+      "six_left_goal": [
+       1313,
+       258
+      ],
+      "six_right": [
+       1307,
+       558
+      ],
+      "six_right_goal": [
+       1578,
+       545
+      ],
+      "d_bottom": [
+       657,
+       323
+      ],
+      "d_top": [
+       740,
+       565
+      ]
+     }
+    }
+   ],
+   "seeds": {
+    "t": 16.0,
+    "about": "Named from shirt numbers in the 16 s frame: Bernardo wide on the far side (he crosses), Foden (47), Sterling (7), Gallagher (23), Haaland (9) with Caicedo (25), Akanji (25 City), Disasi (2), Silva (6), Dias (3), Cucurella (3). Less sure: Doku near the far touchline, Palmer (20) at the near post.",
+    "players": {
+     "A7": [
+      375,
+      176
+     ],
+     "A9": [
+      493,
+      496
+     ],
+     "A10": [
+      707,
+      77
+     ],
+     "H11": [
+      867,
+      114
+     ],
+     "H8": [
+      999,
+      244
+     ],
+     "A11": [
+      1075,
+      338
+     ],
+     "H6": [
+      1103,
+      351
+     ],
+     "A4": [
+      1114,
+      444
+     ],
+     "H4": [
+      1169,
+      412
+     ],
+     "H5": [
+      1253,
+      361
+     ],
+     "H7": [
+      1313,
+      434
+     ],
+     "A3": [
+      1322,
+      405
+     ],
+     "H3": [
+      1362,
+      542
+     ]
+    }
+   }
+  }
+ ],
+ "extra": {
+  "about": "Points the detector cannot give, read by hand."
+ },
+ "calls": {
+  "about": "No analyst input yet. The model's suspects stand until the analyst says who should have marked Akanji."
+ },
+ "check": [
+  {
+   "angle": "high",
+   "t": 14.0,
+   "label": "the corner recycled"
+  },
+  {
+   "angle": "high",
+   "t": 16.0,
+   "label": "set-up"
+  },
+  {
+   "angle": "high",
+   "t": 18.5,
+   "label": "Bernardo's cross"
+  },
+  {
+   "angle": "high",
+   "t": 20.0,
+   "label": "the header"
+  }
+ ]
+}

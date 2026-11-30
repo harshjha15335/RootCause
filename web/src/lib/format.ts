@@ -1,9 +1,17 @@
 import type { ClubMeta, MatchMeta } from "../api/types";
 
-/** Match clock as broadcasters show it: 62:36 */
-export function clock(second: number): string {
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+/**
+ * Match clock as broadcasters show it: 62:36. Given the second half's first second (`halfS`; the
+ * data's clock runs on through half-time), the second half restarts at 45:00 and added time reads
+ * 45+1:20 / 90+4:05, so a fan never sees a 101st minute.
+ */
+export function clock(second: number, halfS?: number | null): string {
   const s = Math.max(0, Math.floor(second));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  if (halfS == null) return mmss(s);
+  const [base, run] = s < halfS ? [0, s] : [2700, s - halfS];
+  return run < 2700 ? mmss(base + run) : `${(base + 2700) / 60}+${mmss(run - 2700)}`;
 }
 
 /** Whole-number percent, one decimal only when it matters (0.5% not 1%). */

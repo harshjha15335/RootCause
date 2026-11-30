@@ -7,8 +7,8 @@ import { DEMO_MATCHES } from "../api/rest";
 import type { Evidence, RecordedReplay } from "../api/types";
 import { DepthSwitch } from "../components/DepthSwitch";
 import { registerAutopsyWords } from "../lab/autopsy/i18n";
-import { buildAutopsy, goalsOf, prevented, type Autopsy as Data, type GoalRef, type StacksDossier, type Traced } from "../lab/autopsy/model";
-import { betterLine, broadcastScript, byKind, honestLines, verdictVars, whoOf } from "../lab/autopsy/script";
+import { buildAutopsy, findGoal, goalsOf, prevented, type Autopsy as Data, type GoalRef, type StacksDossier, type Traced } from "../lab/autopsy/model";
+import { betterLine, broadcastScript, byKind, fixLine, fixRow, honestLines, isEstimate, isSetPiece, mistakeTitleKey, shareLine, verdictTitleKey, verdictVars, whoOf, why1Key } from "../lab/autopsy/script";
 import { clock, createStage, hasSavedView, slowAt, stepsOf, trialRows, type AutopsyStage, type Step } from "../lab/autopsy/stadium";
 import "../lab/autopsy/autopsy.css";
 import { useLab } from "../lab/data";
@@ -26,6 +26,8 @@ const getJson = async <T,>(url: string): Promise<T> => {
   return r.json();
 };
 const surname = (name: string) => name.split(" ").slice(-1)[0];
+/** a kit colour is drawn into a style: only a plain hex colour gets through */
+const safeColour = (c: string) => (/^#[0-9a-f]{3,8}$/i.test(c) ? c : "#888");
 /** who won the penalty: the man fouled, by name. A substitute plays in a starter's tracking slot,
  * so an honest answer's own record names him; a traced foul names the man it replayed. */
 const fouledOf = (a: Data) => {
@@ -70,17 +72,9 @@ export function Autopsy() {
   // the goal asked for in the link, else the first traced goal, else the first goal
   const goal = useMemo(() => {
     if (!goals.length) return null;
-    if (pick) {
-      const exact = goals.find((g) => g.id === pick);
-      if (exact) return exact;
-      const suffix = goals.find((g) => g.id.endsWith(pick) || pick.endsWith(g.id));
-      if (suffix) return suffix;
-      const secondMatch = goals.find((g) => pick.includes(String(g.s)) || g.id.includes(pick));
-      if (secondMatch) return secondMatch;
-      return null;
-    }
+    if (pick) return findGoal(goals, pick, id);
     return goals.find((g) => g.traced) ?? goals[0];
-  }, [goals, pick]);
+  }, [goals, pick, id]);
 
   const data = useMemo(() => {
     if (!ready || !goal) return null;
@@ -109,9 +103,7 @@ export function Autopsy() {
         <div className="grid h-full place-items-center px-6 text-center">
           <div className="autopsy-loader">
             <span className="autopsy-kicker">404</span>
-            <p className="!text-[17px] !font-semibold !text-chalk">
-              Goal &ldquo;{pick}&rdquo; not found in this match.
-            </p>
+            <p className="!text-[17px] !font-semibold !text-chalk">{t("autopsy.notFound", { id: pick })}</p>
             <button
               type="button"
               onClick={() => {
@@ -120,7 +112,7 @@ export function Autopsy() {
               }}
               className="autopsy-ghost rc-press"
             >
-              View Match Autopsy
+              {t("autopsy.backToAll")}
               <span aria-hidden><svg width="12" height="12" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
             </button>
           </div>
@@ -189,14 +181,19 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
         still: !!dev?.has("hold"),
         onView: setOwnView,
         mid: dev?.has("mid") ? { from: Number(dev.get("from") ?? n - 1), t: Number(dev.get("mid")) } : undefined,
-        onHover: (html, x, y) => {
+        onHover: (who, x, y) => {
           const el = hoverRef.current;
           if (!el) return;
-          el.hidden = !html;
-          if (!html) return;
+          el.hidden = !who;
+          if (!who) return;
           el.style.left = `${x}px`;
           el.style.top = `${y}px`;
-          el.innerHTML = html;
+          // built from text nodes, never markup: names may one day come from an upload or an API
+          const dot = document.createElement("i");
+          dot.style.background = safeColour(who.kit);
+          const small = document.createElement("small");
+          small.textContent = who.sub;
+          el.replaceChildren(dot, document.createTextNode(who.title), small);
         },
       });
     } catch {
@@ -227,12 +224,16 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [a, say, reduced]);
 
-  const goTo = useCallback((i: number, play = true) => {
+  // manual steps (Back, Next, the rail, the arrow keys) keep the play state: a paused autopsy
+  // stays paused on the step chosen, so a verdict can be read without it moving on
+  const playingRef = useRef(playing);
+  playingRef.current = playing;
+  const goTo = useCallback((i: number, play?: boolean) => {
     const k = Math.max(0, Math.min(steps.length - 1, i));
     setN(k);
     setElapsed(0);
     stage.current?.show(k);
-    const p = play && (!reduced || explicitPlay.current);
+    const p = (play ?? playingRef.current) && (!reduced || explicitPlay.current);
     setPlaying(p);
     stage.current?.setPlaying(p);
   }, [steps.length, reduced]);
@@ -247,7 +248,7 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
       const tt = s.time();
       if (now - lastPush > 120) { setElapsed(tt); lastPush = now; }
       if (!playing || tt < steps[n].dur - 0.01) return;
-      if (n < steps.length - 1) goTo(n + 1);
+      if (n < steps.length - 1) goTo(n + 1, true);
       else { setPlaying(false); s.setPlaying(false); }
     };
     raf = requestAnimationFrame(loop);
@@ -270,7 +271,7 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
 
   const done = n === steps.length - 1 && !playing && elapsed >= steps[n].dur - 0.05;
   function toggle() {
-    if (done) return goTo(0);
+    if (done) return goTo(0, true);
     const p = !playing;
     if (p) explicitPlay.current = true;
     setPlaying(p);
@@ -324,11 +325,11 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
                   type="button"
                   aria-pressed={g.id === a.id}
                   onClick={() => g.id !== a.id && onGoal(g)}
-                  aria-label={t("autopsy.goalChip", { clock: clock(g.s), name: surname(lab.names[g.scorer]) })}
+                  aria-label={t("autopsy.goalChip", { clock: clock(lab, g.s), name: surname(lab.names[g.scorer]) })}
                   className="autopsy-chip rc-press"
                 >
                   <i aria-hidden className={g.traced ? "is-traced" : ""} />
-                  <span className="tabular-nums">{clock(g.s)}</span>
+                  <span className="tabular-nums">{clock(lab, g.s)}</span>
                   <span className="font-semibold">{surname(lab.names[g.scorer])}</span>
                 </button>
               ))}
@@ -441,8 +442,8 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked }
         </div>
         {/* a penalty's replay ends at the foul: it is titled by the foul, and the kick is told after */}
         <Title>{a.endS < a.goalS
-          ? t("autopsy.goal.titlePenalty", { clock: clock(a.endS), fouled: fouledOf(a) })
-          : t("autopsy.goal.title", { clock: clock(a.goalS), scorer: lab.names[a.scorer] })}</Title>
+          ? t("autopsy.goal.titlePenalty", { clock: clock(lab, a.endS), fouled: fouledOf(a) })
+          : t("autopsy.goal.title", { clock: clock(lab, a.goalS), scorer: lab.names[a.scorer] })}</Title>
         <p className="autopsy-type" data-testid="goal-type">
           {t(`autopsy.goalTypes.${goalType(a.chance?.honest?.kind)}`)}
         </p>
@@ -453,7 +454,7 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked }
           <span>{away}<i aria-hidden style={{ background: lab.clubs[1].kit_primary }} /></span>
         </p>
         {a.endS < a.goalS
-          ? <Line>{t("autopsy.goal.penalty", { goal: clock(a.goalS), scorer: lab.names[a.scorer] })}</Line>
+          ? <Line>{t("autopsy.goal.penalty", { goal: clock(lab, a.goalS), scorer: lab.names[a.scorer] })}</Line>
           : a.kind === "traced" && <Line>{t("autopsy.goal.traced", { s: Math.round(a.goalS - a.j.culprit.second), count: Math.round(a.goalS - a.j.culprit.second) })}</Line>}
         {expert && a.chance && <Line dim>{`${a.chance.xg.toFixed(2)} xG · ${a.chance.distance_m.toFixed(1)} m`}</Line>}
       </>
@@ -466,7 +467,7 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked }
       <>
         <Kicker>{t("autopsy.move.k")}</Kicker>
         <Title>{t("autopsy.move.title")}</Title>
-        <Line>{t(a.endS < a.goalS ? "autopsy.move.bodyPenalty" : a.kind === "traced" ? "autopsy.move.body" : "autopsy.move.bodyHonest", v)}</Line>
+        <Line>{t(a.endS < a.goalS ? "autopsy.move.bodyPenalty" : isSetPiece(a) ? "autopsy.move.bodySetPiece" : a.kind === "traced" ? "autopsy.move.body" : "autopsy.move.bodyHonest", v)}</Line>
       </>
     );
   }
@@ -487,8 +488,10 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked }
       <>
         <Kicker>{t("autopsy.fix.k")}</Kicker>
         <Title>{t("autopsy.fix.title")}</Title>
-        <Line>{c.offside ? t("autopsy.fix.body", { ...v, m: v.by }) : t(c.kind === "line" ? "autopsy.fix.bodyOpen" : byKind(c, "autopsy.fix.body"), v)}</Line>
-        <Line dim>{t(byKind(c, "autopsy.verdict.why2Count"), v)}</Line>
+        {/* what the fix does: the replay shown, then how often the goal still comes */}
+        <Line>{fixLine(a, t)}</Line>
+        {c.offside && <Line dim>{t(byKind(c, "autopsy.verdict.why2Count"), v)}</Line>}
+        <AllFixes a={a} t={t} />
       </>
     );
   }
@@ -505,7 +508,7 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked }
     return (
       <>
         <Kicker>{t("autopsy.mistake.k", { n: st.k + 1, of: a.mistakes.length })}</Kicker>
-        <Title>{t(byKind(m.x, "autopsy.mistake.title"), { name: lab.names[m.x.player], m: m.x.behind.toFixed(1), ...whoOf(a, m.x) })}</Title>
+        <Title>{t(mistakeTitleKey(m.x), { name: lab.names[m.x.player], m: m.x.behind.toFixed(1), ...whoOf(a, m.x) })}</Title>
         <Line>{betterLine(a, st.k, t)}</Line>
         {expert && (
           <>
@@ -526,6 +529,8 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked }
         <Title>{t("autopsy.trial.title")}</Title>
         <Trial a={a} t={t} expert={expert} elapsed={elapsed} />
         <Line dim>{t("autopsy.trial.line")}</Line>
+        {a.j.culprit.base < a.j.culprit.trials && <Line dim>{t("autopsy.trial.whyBase")}</Line>}
+        {trialRows(a).some(isEstimate) && <Line dim>{t("autopsy.trial.estimate")}</Line>}
       </>
     );
   }
@@ -535,9 +540,11 @@ function Copy({ a, st, t, expert, elapsed, download, openEngine, wide, stacked }
     return (
       <>
         <Kicker>{t("autopsy.verdict.k")}</Kicker>
-        <Title>{t("autopsy.verdict.title", v)}</Title>
+        {/* the effect of the fix first; the share of the blame (among the fixes) second */}
+        <Title>{t(verdictTitleKey(c), v)}</Title>
+        <Line>{shareLine(a, t)}</Line>
         <Formula a={a} t={t} expert={expert} />
-        <Line>{t(byKind(c, "autopsy.verdict.why1"), v)}</Line>
+        <Line>{t(why1Key(a, c), v)}</Line>
         <Line>{t(c.offside && c.fixed === 0 ? "autopsy.verdict.why2" : byKind(c, "autopsy.verdict.why2Count"), v)}</Line>
         <Actions t={t} download={download} openEngine={openEngine} show={elapsed > 2} expert={expert} />
       </>
@@ -574,15 +581,16 @@ function Actions({ t, download, openEngine, show, expert }: { t: T; download: ()
 /** 200 replays per row as a 20 × 10 field: goals fill from the left (bright), no-goals stay hollow. */
 function Trial({ a, t, expert, elapsed }: { a: Traced; t: T; expert: boolean; elapsed: number }) {
   const rows = [
-    { key: "base", label: t("autopsy.trial.asPlayed"), g: a.j.culprit.base, n: a.j.culprit.trials, tone: "#f4f6ff", at: 0.4 },
-    ...trialRows(a).map((x, k) => ({ key: String(x.player), label: t(byKind(x, "autopsy.trial.fixed"), { name: surname(a.lab.names[x.player]) }), g: x.fixed, n: x.trials, tone: k === 0 ? "#c6ff4d" : "#9ecb42", at: 1.2 + 2.4 * k })),
+    { key: "base", label: t("autopsy.trial.asPlayed"), g: a.j.culprit.base, n: a.j.culprit.trials, tone: "#f4f6ff", at: 0.4, est: false },
+    // a lost duel's row is the analyst's estimate, not replays: dimmer, and marked "≈"
+    ...trialRows(a).map((x, k) => ({ key: String(x.player), label: t(byKind(x, "autopsy.trial.fixed"), { name: surname(a.lab.names[x.player]) }), g: x.fixed, n: x.trials, tone: isEstimate(x) ? "rgba(198,255,77,.45)" : k === 0 ? "#c6ff4d" : "#9ecb42", at: 1.2 + 2.4 * k, est: isEstimate(x) })),
   ];
   return (
     <div className="mt-3 grid gap-2.5">
       {rows.map((r) => (
         <div key={r.key} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1">
           <p className="truncate text-[13px] font-semibold text-chalk">{r.label}</p>
-          <p className="text-right text-[12.5px] tabular-nums text-chalk-faint">{expert ? t("autopsy.trial.count", { g: r.g, n: r.n }) : `${Math.round((100 * r.g) / r.n)}%`}</p>
+          <p className="text-right text-[12.5px] tabular-nums text-chalk-faint">{r.est ? "≈" : ""}{expert ? t("autopsy.trial.count", { g: r.g, n: r.n }) : `${Math.round((100 * r.g) / r.n)}%`}</p>
           <Field g={r.g} n={r.n} tone={r.tone} k={Math.max(0, Math.min(1, (elapsed - r.at) / 1.6))} />
         </div>
       ))}
@@ -635,18 +643,38 @@ function Formula({ a, t, expert }: { a: Traced; t: T; expert: boolean }) {
       <figcaption className="text-[12.5px] text-chalk-faint">{t("autopsy.verdict.formula")}</figcaption>
       <div className="mt-1.5 flex h-3 overflow-hidden rounded-full bg-white/10">
         {parts.map((x) => (
-          <i key={x.player} className={`autopsy-bar block h-full ${x === a.j.culprit ? "bg-[#c6ff4d]" : "bg-chalk/45"}`} style={{ width: on ? `${(100 * prevented(x)) / a.total}%` : "0%" }} />
+          <i key={x.player} className={`autopsy-bar block h-full ${x === a.j.culprit ? "bg-[#c6ff4d]" : "bg-chalk/45"} ${isEstimate(x) ? "autopsy-est" : ""}`} style={{ width: on ? `${(100 * prevented(x)) / a.total}%` : "0%" }} />
         ))}
       </div>
       <div className="mt-1.5 flex flex-wrap gap-x-4 text-[12.5px] text-chalk-dim">
         {parts.map((x) => (
           <span key={x.player} className={x === a.j.culprit ? "font-semibold text-[#c6ff4d]" : ""}>
-            {expert ? t("autopsy.verdict.prevented", { name: surname(a.lab.names[x.player]), n: prevented(x) }) : `${surname(a.lab.names[x.player])} ${Math.round(x.blame)}%`}
+            {expert ? t("autopsy.verdict.prevented", { name: surname(a.lab.names[x.player]), n: prevented(x) }) : `${surname(a.lab.names[x.player])} ${Math.round(x.blame)}%`}{isEstimate(x) ? " *" : ""}
           </span>
         ))}
         {expert && <span className="tabular-nums text-chalk-faint">{t("autopsy.verdict.formulaX", v)}</span>}
       </div>
+      {parts.some(isEstimate) && <p className="mt-1.5 text-[12px] leading-snug text-chalk-faint">* {t("autopsy.verdict.estimateNote")}</p>}
     </figure>
+  );
+}
+
+/** a goal with more than one mistake: each one's fix, its share of the blame and what it does to the
+ * 200 replays, biggest first */
+function AllFixes({ a, t }: { a: Traced; t: T }) {
+  const all = a.mistakes.map((m) => m.x).filter((x) => prevented(x) > 0).sort((p, q) => prevented(q) - prevented(p));
+  if (all.length < 2) return null;
+  return (
+    <div className="mt-3">
+      <p className="text-[12.5px] text-chalk-faint">{t("autopsy.fix.all")}</p>
+      <ul className="mt-1.5 space-y-1 text-[13.5px] leading-snug text-chalk-dim">
+        {all.map((x) => (
+          <li key={x.player} className={x === a.j.culprit ? "text-[#c6ff4d]" : ""}>
+            {fixRow(a, x, t)}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

@@ -14,6 +14,8 @@ import { ballPath, onFoot, type BallPath } from "./ball";
 import { buildArena } from "./arena";
 import { goalType, teamMotion } from "./motion";
 import { airborne } from "./possession";
+import { halfOf, type Lab } from "../data";
+import { matchMinute } from "../../lib/format";
 
 /**
  * The Goal Autopsy's 3D stage: a floodlit night stadium where one goal is taken apart, the way
@@ -34,7 +36,8 @@ export type StageOpts = {
   phone: boolean;
   dpr: number;
   say: (key: string, vars?: Record<string, string | number>) => string;
-  onHover: (html: string | null, x: number, y: number) => void;
+  /** the player under the pointer, as plain text (the page renders it; never as markup) */
+  onHover: (who: { kit: string; title: string; sub: string } | null, x: number, y: number) => void;
   /** screenshots: hold the picture at the given moment */
   still?: boolean;
   /** screenshots: hold the camera move into the step `t` (0 to 1) of the way from step `from` */
@@ -61,7 +64,14 @@ const GOLD = new THREE.Color("#e9c46a");
 const BUG = new THREE.Color("#c6ff4d");
 const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const clamp01 = (u: number) => Math.min(Math.max(u, 0), 1);
-export const clock = (s: number) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;
+const halves = new WeakMap<Lab, number>();
+/** the minute a fan would say (25′, 45+1′, 90+5′), as the Match page shows it: the data's clock
+ * runs on through half-time, so a second-half moment counts from the second half's first second */
+export const clock = (lab: Lab, s: number) => {
+  let h = halves.get(lab);
+  if (h == null) { h = halfOf(lab); halves.set(lab, h); }
+  return matchMinute(s, h);
+};
 const median = (a: number[]) => {
   const s = [...a].sort((x, y) => x - y), n = s.length;
   return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
@@ -117,7 +127,7 @@ export function stepsOf(a: Autopsy): Step[] {
     a.mistakes.forEach((_, k) => s.push({ beat: "mistake", k, dur: MISTAKE.dur }));
     if (shownOf(a).length) s.push({ beat: "runs", k: 0, dur: runsDur(a) });
     s.push({ beat: "trial", k: 0, dur: 7.5 });
-    s.push({ beat: "verdict", k: 0, dur: 7 });
+    s.push({ beat: "verdict", k: 0, dur: 10 });
     if (a.j.culprit.frames.length) s.push({ beat: "fix", k: 0, dur: fixDur(a.j.culprit) });
     s.push({ beat: "engine", k: 0, dur: 8 });
   } else s.push({ beat: "honest", k: 0, dur: 8 });
@@ -394,7 +404,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   const arena = buildArena({
     phone: opts.phone, pr: opts.dpr, home: kit(0), away: kit(1),
     logoFont: `"Anybody", "Arial Narrow", sans-serif`, boardFont: `"Hanken Grotesk", system-ui, sans-serif`,
-    screen: { score: `${lab.short[0]} ${a.score[0]}–${a.score[1]} ${lab.short[1]}`, line: `${clock(a.goalS)} · ${sur(a.scorer)}` },
+    screen: { score: `${lab.short[0]} ${a.score[0]}–${a.score[1]} ${lab.short[1]}`, line: `${clock(lab, a.goalS)} · ${sur(a.scorer)}` },
   });
   scene.add(arena.group);
   // where the stadium steps away, for the side-by-side pitches: a dark studio floor, a soft pool of
@@ -589,11 +599,13 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     runner: { ifFixed: "ifTight", tag: "lost", on: "onRunner" },
     collision: { ifFixed: "ifCover", tag: "collided", on: "onCover" },
     foul: { ifFixed: "ifHandsOff", tag: "fouled", on: "onHandsOff" },
+    duel: { ifFixed: "ifWon", tag: "beaten", on: "onWon" },
   };
   const namesOf = (x: Suspect) => ({ name: sur(x.player), runner: runnerSur(x), mate: x.partner == null ? "" : sur(x.partner) });
   const ifFixed = (x: Suspect) => say(WORDS[x.kind].ifFixed, namesOf(x));
-  const uA = S1 ? universe(ifFixed(S1), say("replaySub"), GOLD) : null;
-  const uB = S2 ? universe(ifFixed(S2), say("replaySub"), 0xf2a093) : null;
+  const subOf = (x: Suspect) => say(x.kind === "duel" ? "replaySubEst" : "replaySub");
+  const uA = S1 ? universe(ifFixed(S1), subOf(S1), GOLD) : null;
+  const uB = S2 ? universe(ifFixed(S2), subOf(S2), 0xf2a093) : null;
   real.head.visible = false;
   // every picture's ball flies the same flights (a cross, a header, a clearance), so a ball in the
   // air in the goal and the move is in the air in the mistakes, the test, the verdict and the fix too
@@ -665,7 +677,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     scene.add(m);
     return m;
   })();
-  const goalTitle = title(`${say("goalWord")}  ${a.score.join("–")}`, `${clock(a.goalS)} · ${lab.names[a.scorer]}`, "#ffffff");
+  const goalTitle = title(`${say("goalWord")}  ${a.score.join("–")}`, `${clock(lab, a.goalS)} · ${lab.names[a.scorer]}`, "#ffffff");
   goalTitle.position.set(30, 17, 0);
   real.g.add(goalTitle);
 
@@ -686,7 +698,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   real.g.add(mGhost, mGhostTag, mArrow, cells, spaceTag, mStem);
 
   // 200 replays each, falling into Goal and No goal
-  const binsFor = (u: Universe, goals: number, trials: number) => {
+  const binsFor = (u: Universe, goals: number, trials: number, est = false) => {
     const g = new THREE.Group();
     g.position.set(0, 26, 0);
     u.g.add(g);
@@ -716,9 +728,9 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       const goal = k < goals, n = goal ? gi++ : mi++;
       return { goal, x: (goal ? -12 : 12) + ((n % 8) - 3.5) * 2.2, z: ((Math.floor(n / 8) % 3) - 1) * 2.2, y: 0.7 + Math.floor(n / 24) * 1.5, delay: rnd() * 2.6 };
     });
-    return { g, balls, slots, count, trials };
+    return { g, balls, slots, count, trials, est };
   };
-  const bins = culprit && uA ? [binsFor(real, culprit.base, culprit.trials), binsFor(uA, S1!.fixed, S1!.trials), ...(uB ? [binsFor(uB, S2!.fixed, S2!.trials)] : [])] : [];
+  const bins = culprit && uA ? [binsFor(real, culprit.base, culprit.trials), binsFor(uA, S1!.fixed, S1!.trials, S1!.kind === "duel"), ...(uB ? [binsFor(uB, S2!.fixed, S2!.trials, S2!.kind === "duel")] : [])] : [];
   const m4 = new THREE.Matrix4();
   function rain(b: (typeof bins)[number], t: number) {
     let landed = 0, goals = 0;
@@ -969,7 +981,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       for (const m of marks) {
         const r = m.x.runner;
         // a collision or a foul is a moment, not a position: lit for a second or so either side of it
-        const on = m.x.kind === "collision" || m.x.kind === "foul"
+        const on = m.x.kind === "collision" || m.x.kind === "foul" || m.x.kind === "duel"
           ? Math.abs(s - m.x.second) < 1.5
           : m.x.kind === "runner" && r != null
             ? Math.hypot(f.pos[m.x.player][0] - f.pos[r][0], f.pos[m.x.player][1] - f.pos[r][1]) > 3
@@ -1046,7 +1058,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
         bins.forEach((x) => {
           x.g.visible = true;
           const r = rain(x, frozen ? 99 : sx - 0.4);
-          relabel(x.count, say("count", { g: r.goals, n: r.landed, count: r.goals }), { bg: "rgba(6,8,18,.8)", size: 56, h: 5.4, weight: 800 });
+          relabel(x.count, say(x.est ? "countEst" : "count", { g: r.goals, n: r.landed, count: r.goals }), { bg: "rgba(6,8,18,.8)", size: 56, h: 5.4, weight: 800 });
         });
       }
     } else if (b === "verdict") {
@@ -1149,7 +1161,8 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     if (!hit) return opts.onHover(null, 0, 0);
     const [i, x, y] = hit;
     const s = suspects.find((q) => q.player === i);
-    opts.onHover(`<i style="background:${lab.clubs[i < 11 ? 0 : 1].kit_primary}"></i>#${lab.numbers[i]} ${lab.names[i]}<small>${lab.clubs[i < 11 ? 0 : 1].name}${s ? ` · ${say("suspectTag", { p: Math.round(s.blame) })}` : ""}</small>`, x, y);
+    const club = lab.clubs[i < 11 ? 0 : 1];
+    opts.onHover({ kit: club.kit_primary, title: `#${lab.numbers[i]} ${lab.names[i]}`, sub: `${club.name}${s ? ` · ${say("suspectTag", { p: Math.round(s.blame) })}` : ""}` }, x, y);
   };
   const onLeave = () => opts.onHover(null, 0, 0);
   canvas.addEventListener("pointermove", onMove);

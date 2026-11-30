@@ -5,7 +5,7 @@ import { BugName } from "../components/bits";
 import { Scoreboard } from "../components/Header";
 import { StageView, useStageMode } from "../components/StageView";
 import { ReplayBar } from "../components/ReplayBar";
-import { clock, pct, playerInfo } from "../lib/format";
+import { matchMinute, pct, playerInfo } from "../lib/format";
 import { rootLink } from "../lib/geometry";
 import { useMatch } from "../store/matchStore";
 import { useLatestGoal, useSelectedEvidence } from "../store/selectors";
@@ -100,7 +100,7 @@ function GoalMoment() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
             >
-              {scorer?.name} · {scorer?.club?.short_name} · <span className="tabular-nums">{clock(goal.second)}</span>
+              {scorer?.name} · {scorer?.club?.short_name} · <span className="tabular-nums">{matchMinute(goal.second, meta?.half_s ?? null)}</span>
             </motion.div>
             <AnimatePresence>
               {phase === "tracing" && (
@@ -206,7 +206,7 @@ function Panel() {
     <aside className="flex min-h-0 flex-col" aria-labelledby="panel-h">
       <div className="px-5 pt-5 sm:px-6">
         <h2 id="panel-h" className="font-display text-[44px] leading-[0.95] text-chalk">
-          {ev && scorer ? t("panel.goalTitle", { club: scorer.club?.short_name ?? "", time: clock(ev.goal.second) }) : t("panel.label")}
+          {ev && scorer ? t("panel.goalTitle", { club: scorer.club?.short_name ?? "", time: matchMinute(ev.goal.second, meta?.half_s ?? null) }) : t("panel.label")}
         </h2>
         <p className="mt-2 text-[15px] leading-snug text-chalk-faint">{t(`panel.hint.${active}`)}</p>
       </div>

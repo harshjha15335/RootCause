@@ -150,7 +150,7 @@ const bundles = {
    "ch3BodyLost": "That's the second the mistake happened: one ribbon drifts away from the attacker it should be tracking.",
    "ch3Space": "On that layer, each cell is the patch of grass nearest to one player, so you can see the space the mistake opened.",
    "ch4Eyebrow": "Prove it",
-   "ch4Body": "The yellow ribbon is the same player without the mistake. Root Cause replays the attack 200 times with that one change. If the goal stops going in, that mistake is the root cause, measured, not guessed.",
+   "ch4Body": "The yellow ribbon is the same player without the mistake. Root Cause replays the attack 200 times with that one change. If the goal stops going in, that mistake is the root cause. The share is counted from the replays; the one exception, a lost duel, uses an analyst's estimate from the footage and is marked as one.",
    "tagGoal": "goal",
    "tagFault": "the mistake",
    "tagFix": "fixed · no goal"
@@ -302,7 +302,7 @@ const bundles = {
    "ch3BodyLost": "Es el segundo del error: una cinta se aleja del atacante al que debía seguir.",
    "ch3Space": "En esa capa, cada celda es el trozo de césped más cercano a un jugador, así se ve el espacio que abrió el error.",
    "ch4Eyebrow": "Demuéstralo",
-   "ch4Body": "La cinta amarilla es el mismo jugador sin el error. Root Cause repite el ataque 200 veces con ese único cambio. Si el gol deja de entrar, ese error es la causa raíz: medido, no supuesto.",
+   "ch4Body": "La cinta amarilla es el mismo jugador sin el error. Root Cause repite el ataque 200 veces con ese único cambio. Si el gol deja de entrar, ese error es la causa raíz. La parte se cuenta en las repeticiones; la única excepción, un duelo perdido, usa una estimación del analista a partir del vídeo y se marca como tal.",
    "tagGoal": "gol",
    "tagFault": "el error",
    "tagFix": "corregido · sin gol"
@@ -454,7 +454,7 @@ const bundles = {
    "ch3BodyLost": "यही वह सेकंड है जब ग़लती हुई: एक रिबन उस हमलावर से दूर चला जाता है जिसे उसे पकड़े रहना था।",
    "ch3Space": "उस परत पर हर सेल किसी एक खिलाड़ी के सबसे क़रीब की घास है, ताकि ग़लती से खुली जगह दिखे।",
    "ch4Eyebrow": "साबित करें",
-   "ch4Body": "पीला रिबन वही खिलाड़ी है, बिना ग़लती के। Root Cause उस एक बदलाव के साथ हमला 200 बार दोहराता है। अगर गोल होना बंद हो जाए, तो वही ग़लती रूट कॉज़ है: मापी हुई, अंदाज़ा नहीं।",
+   "ch4Body": "पीला रिबन वही खिलाड़ी है, बिना ग़लती के। Root Cause उस एक बदलाव के साथ हमला 200 बार दोहराता है। अगर गोल होना बंद हो जाए, तो वही ग़लती रूट कॉज़ है। हिस्सा रीप्ले से गिना जाता है; एकमात्र अपवाद, हारा हुआ डुएल, फ़ुटेज से विश्लेषक का अनुमान है और उस पर यही लिखा है।",
    "tagGoal": "गोल",
    "tagFault": "ग़लती",
    "tagFix": "ठीक की गई · गोल नहीं"

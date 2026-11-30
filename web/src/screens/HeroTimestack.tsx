@@ -8,7 +8,9 @@ import { go } from "../lib/nav";
 import { useMatch } from "../store/matchStore";
 import { demoHref, useDemos } from "../api/demos";
 import { useUi } from "../store/uiStore";
-import { LAYER, Timestack, stackPoint, type StackData, type StackLabel, type StackState } from "../three/timestackHero";
+import type { StackData, StackLabel, StackState } from "../three/timestackHero";
+
+type Hero3D = typeof import("../three/timestackHero");
 
 const WINDOW = 20; // seconds of build-up stacked under the goal
 
@@ -81,6 +83,18 @@ export function TimestackStory({ ev }: { ev: Evidence | null }) {
 
   useEffect(() => {
     if (!data || !canvas.current || !labels.current || !section.current || !culprit || !root || !ev) return;
+    // three.js loads with the hero's picture, not with the page: the copy paints first
+    let stop: (() => void) | null = null, gone = false;
+    void import("../three/timestackHero").then((mod) => {
+      if (gone || !canvas.current || !labels.current || !section.current) return;
+      stop = mount(mod, data, canvas.current, labels.current, section.current);
+    });
+    return () => {
+      gone = true;
+      stop?.();
+    };
+
+    function mount({ LAYER, Timestack, stackPoint }: Hero3D, data: StackData, cv: HTMLCanvasElement, lb: HTMLDivElement, el: HTMLElement) {
     const N = data.seconds.length;
     const iFault = data.seconds.indexOf(data.faultSecond);
     const cj = data.ids.indexOf(data.culprit);
@@ -103,7 +117,7 @@ export function TimestackStory({ ev }: { ev: Evidence | null }) {
       { text: t("stackp.tagFault"), bug: true, at: (s) => stackPoint(data.pos[iFault][cj][0], data.pos[iFault][cj][1], iFault, s.height), show: (s) => s.fault > 0.4 },
       ...(last ? [{ text: t("stackp.tagFix"), bug: true, at: (s: StackState) => stackPoint(last.ball[0], last.ball[1], last.second - data.seconds[0], s.height), show: (s: StackState) => s.patch > 0.7 }] : []),
           ];
-    const engine = new Timestack(canvas.current, labels.current, data, state, defs);
+    const engine = new Timestack(cv, lb, data, state, defs);
     let lastSecond = -1;
     engine.onSecond = (s) => {
       if (s !== lastSecond) setSecond((lastSecond = s));
@@ -113,7 +127,6 @@ export function TimestackStory({ ev }: { ev: Evidence | null }) {
     addEventListener("resize", onResize);
     let dragging = false;
     let lastX = 0;
-    const el = section.current;
     const down = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("a,button")) return;
       dragging = true;
@@ -165,6 +178,7 @@ export function TimestackStory({ ev }: { ev: Evidence | null }) {
       removeEventListener("pointerup", up);
       engine.dispose();
     };
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, reduced]);
 

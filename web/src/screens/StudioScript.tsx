@@ -11,6 +11,7 @@ import { useExplanation } from "../store/selectors";
  * (start/end seconds) and the lower-third fields from the evidence, ready for graphics.
  */
 export function StudioScript({ ev }: { ev: Evidence }) {
+  const half = useMatch((s) => s.meta?.half_s);
   const { t } = useTranslation();
   const meta = useMatch((s) => s.meta);
   const exp = useExplanation(ev.goal_id).data;
@@ -27,9 +28,9 @@ export function StudioScript({ ev }: { ev: Evidence }) {
           <dt className="text-chalk-dim">{t("studio.line1")}</dt>
           <dd className="font-semibold text-chalk">{info.name} ({info.number}), {info.club?.short_name}</dd>
           <dt className="text-chalk-dim">{t("studio.line2")}</dt>
-          <dd className="text-chalk">{t(`bug.${root.bug_type}`)} · {clock(root.second)} · {t("studio.blame", { blame: pct(root.blame_percent) })}</dd>
+          <dd className="text-chalk">{t(`bug.${root.bug_type}`)} · {clock(root.second, half)} · {t("studio.blame", { blame: pct(root.blame_percent) })}</dd>
           <dt className="text-chalk-dim">{t("studio.goal")}</dt>
-          <dd className="text-chalk">{scorer.name} · {clock(ev.goal.second)}</dd>
+          <dd className="text-chalk">{scorer.name} · {clock(ev.goal.second, half)}</dd>
         </dl>
       </section>
 
@@ -67,10 +68,11 @@ export function StudioScript({ ev }: { ev: Evidence }) {
 }
 
 function Cue({ at, to, label, children, evidenceId, playerId }: { at: number; to: number; label?: string; children?: React.ReactNode; evidenceId?: string; playerId?: string }) {
+  const half = useMatch((s) => s.meta?.half_s);
   return (
     <li className="flex gap-3 rounded-lg bg-turf-deep px-3 py-2.5 ring-1 ring-turf-edge">
       <MomentButton second={at} playerId={playerId} evidenceId={evidenceId} className="shrink-0 text-left font-trace text-[13px] text-chalk tabular-nums underline decoration-chalk-faint underline-offset-4 hover:decoration-flare">
-        {clock(at)}–{clock(to + 1)}
+        {clock(at, half)}–{clock(to + 1, half)}
       </MomentButton>
       <div className="min-w-0 text-[14px] leading-relaxed text-chalk">{label ?? children}</div>
     </li>

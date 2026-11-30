@@ -31688,7 +31688,7 @@
           "description": "Lost his runner: Bernardo let Silva go at 28:22 and was 14.0 m off him at 28:24. (metres from runner: 14.0)",
           "blame_percent": 100.0,
           "baseline_goals": 200,
-          "fixed_goals": 148,
+          "fixed_goals": 142,
           "trials": 200
         }
       ],
@@ -46162,8 +46162,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 59.4,
-            "y": 55.1
+            "x": 64.6,
+            "y": 55.6
           }
         },
         {
@@ -46210,16 +46210,16 @@
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 58.0,
-            "y": 24.7
+            "x": 62.7,
+            "y": 31.4
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 59.3,
-            "y": 27.2
+            "x": 65.5,
+            "y": 28.8
           }
         },
         {
@@ -46234,56 +46234,56 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 68.2,
-            "y": 25.1
+            "x": 71.9,
+            "y": 25.0
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 100.0,
-            "y": 33.6
+            "x": 100.3,
+            "y": 33.8
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 68.0,
-            "y": 16.5
+            "x": 72.0,
+            "y": 19.1
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 60.9,
-            "y": 21.8
+            "x": 65.7,
+            "y": 28.4
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 69.1,
-            "y": 31.6
+            "x": 73.3,
+            "y": 32.4
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 65.1,
-            "y": 37.7
+            "x": 69.6,
+            "y": 41.2
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 58.1,
-            "y": 29.8
+            "x": 62.6,
+            "y": 31.5
           }
         },
         {
@@ -46306,8 +46306,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 39.0,
-            "y": 17.5
+            "x": 47.8,
+            "y": 25.5
           }
         },
         {
@@ -46357,8 +46357,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 64.2,
-            "y": 54.3
+            "x": 72.3,
+            "y": 55.7
           }
         },
         {
@@ -46405,80 +46405,80 @@
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 61.4,
-            "y": 27.0
+            "x": 69.0,
+            "y": 39.2
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 64.1,
-            "y": 30.1
+            "x": 74.2,
+            "y": 31.9
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 56.7,
-            "y": 31.3
+            "x": 61.1,
+            "y": 33.8
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 66.2,
-            "y": 32.1
+            "x": 74.6,
+            "y": 28.4
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 98.8,
-            "y": 33.3
+            "x": 100.1,
+            "y": 33.8
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 66.3,
-            "y": 16.5
+            "x": 75.2,
+            "y": 21.7
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 61.5,
-            "y": 29.6
+            "x": 70.7,
+            "y": 38.9
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 66.6,
-            "y": 27.5
+            "x": 76.2,
+            "y": 31.1
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 72.1,
-            "y": 38.6
+            "x": 77.5,
+            "y": 45.1
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 58.3,
-            "y": 31.1
+            "x": 67.3,
+            "y": 33.7
           }
         },
         {
@@ -46501,8 +46501,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 46.7,
-            "y": 17.2
+            "x": 60.6,
+            "y": 33.4
           }
         },
         {
@@ -46552,8 +46552,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 68.9,
-            "y": 54.0
+            "x": 77.4,
+            "y": 56.3
           }
         },
         {
@@ -46600,80 +46600,80 @@
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 65.6,
-            "y": 30.1
+            "x": 73.9,
+            "y": 46.1
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 68.1,
-            "y": 32.3
+            "x": 80.3,
+            "y": 33.3
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 55.8,
-            "y": 29.8
+            "x": 65.0,
+            "y": 35.5
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 70.3,
-            "y": 33.7
+            "x": 79.8,
+            "y": 27.0
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 99.6,
-            "y": 35.8
+            "x": 101.0,
+            "y": 34.7
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 69.5,
-            "y": 19.0
+            "x": 80.5,
+            "y": 25.0
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 64.5,
-            "y": 37.5
+            "x": 76.1,
+            "y": 45.6
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 68.9,
-            "y": 29.8
+            "x": 81.6,
+            "y": 33.5
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 75.1,
-            "y": 41.6
+            "x": 81.0,
+            "y": 49.0
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 63.6,
-            "y": 35.1
+            "x": 73.1,
+            "y": 36.1
           }
         },
         {
@@ -46696,8 +46696,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 53.1,
-            "y": 19.3
+            "x": 69.2,
+            "y": 42.0
           }
         },
         {
@@ -46747,8 +46747,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 73.0,
-            "y": 53.7
+            "x": 80.3,
+            "y": 57.1
           }
         },
         {
@@ -46795,80 +46795,80 @@
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 69.5,
-            "y": 32.7
+            "x": 76.6,
+            "y": 51.5
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 72.9,
-            "y": 32.5
+            "x": 84.3,
+            "y": 33.7
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 59.0,
-            "y": 30.1
+            "x": 70.5,
+            "y": 38.5
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 72.4,
-            "y": 35.0
+            "x": 83.0,
+            "y": 24.7
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 99.9,
-            "y": 35.8
+            "x": 101.4,
+            "y": 34.4
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 74.3,
-            "y": 19.6
+            "x": 84.1,
+            "y": 27.0
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 68.2,
-            "y": 43.1
+            "x": 79.9,
+            "y": 48.3
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 73.6,
-            "y": 30.1
+            "x": 85.8,
+            "y": 34.7
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 79.8,
-            "y": 42.5
+            "x": 83.0,
+            "y": 51.5
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 68.7,
-            "y": 38.6
+            "x": 76.3,
+            "y": 36.4
           }
         },
         {
@@ -46891,8 +46891,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 60.9,
-            "y": 19.8
+            "x": 74.5,
+            "y": 49.6
           }
         },
         {
@@ -46942,8 +46942,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 77.4,
-            "y": 53.8
+            "x": 89.2,
+            "y": 55.7
           }
         },
         {
@@ -46982,88 +46982,88 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 73.8,
-            "y": 46.2
+            "x": 77.6,
+            "y": 42.9
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 74.0,
-            "y": 34.7
+            "x": 79.8,
+            "y": 53.5
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 78.0,
-            "y": 35.3
+            "x": 88.1,
+            "y": 34.1
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 61.6,
-            "y": 29.9
+            "x": 74.3,
+            "y": 41.3
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 76.2,
-            "y": 33.3
+            "x": 88.6,
+            "y": 27.2
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 100.9,
-            "y": 35.8
+            "x": 102.6,
+            "y": 35.7
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 74.5,
-            "y": 27.1
+            "x": 88.4,
+            "y": 27.8
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 75.0,
-            "y": 45.2
+            "x": 86.1,
+            "y": 48.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 77.5,
-            "y": 31.1
+            "x": 89.5,
+            "y": 34.9
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 84.5,
-            "y": 42.5
+            "x": 90.1,
+            "y": 52.0
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 73.3,
-            "y": 43.2
+            "x": 81.9,
+            "y": 38.2
           }
         },
         {
@@ -47086,8 +47086,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 63.3,
-            "y": 27.0
+            "x": 80.9,
+            "y": 52.3
           }
         },
         {
@@ -47137,8 +47137,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 81.8,
-            "y": 53.3
+            "x": 94.9,
+            "y": 51.4
           }
         },
         {
@@ -47177,88 +47177,88 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 79.3,
-            "y": 47.7
+            "x": 84.2,
+            "y": 40.4
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 77.0,
-            "y": 35.3
+            "x": 83.5,
+            "y": 54.3
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 83.2,
-            "y": 35.1
+            "x": 91.7,
+            "y": 34.9
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 62.1,
-            "y": 30.3
+            "x": 78.1,
+            "y": 41.8
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 81.2,
-            "y": 33.1
+            "x": 94.2,
+            "y": 29.8
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 101.1,
-            "y": 35.4
+            "x": 103.2,
+            "y": 36.7
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 80.5,
-            "y": 30.4
+            "x": 92.3,
+            "y": 29.5
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 81.3,
-            "y": 47.1
+            "x": 91.3,
+            "y": 47.6
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 83.6,
-            "y": 31.9
+            "x": 93.3,
+            "y": 35.1
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 89.6,
-            "y": 42.6
+            "x": 96.8,
+            "y": 50.7
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 79.2,
-            "y": 45.5
+            "x": 86.5,
+            "y": 39.3
           }
         },
         {
@@ -47281,8 +47281,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 69.3,
-            "y": 27.1
+            "x": 85.2,
+            "y": 54.5
           }
         },
         {
@@ -47332,8 +47332,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 86.2,
-            "y": 53.1
+            "x": 97.0,
+            "y": 47.8
           }
         },
         {
@@ -47372,88 +47372,88 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 84.7,
-            "y": 49.3
+            "x": 88.0,
+            "y": 37.1
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 77.5,
-            "y": 35.6
+            "x": 85.9,
+            "y": 53.3
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 88.2,
-            "y": 35.8
+            "x": 94.0,
+            "y": 34.9
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 62.1,
-            "y": 30.8
+            "x": 80.7,
+            "y": 42.4
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 87.2,
-            "y": 33.5
+            "x": 96.5,
+            "y": 31.2
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 101.0,
-            "y": 36.5
+            "x": 103.0,
+            "y": 37.6
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 87.9,
-            "y": 30.7
+            "x": 94.7,
+            "y": 30.6
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 86.4,
-            "y": 48.6
+            "x": 95.2,
+            "y": 46.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 85.4,
-            "y": 31.7
+            "x": 95.9,
+            "y": 35.6
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 94.5,
-            "y": 42.9
+            "x": 98.4,
+            "y": 48.0
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 85.2,
-            "y": 44.5
+            "x": 89.5,
+            "y": 39.5
           }
         },
         {
@@ -47476,8 +47476,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 64.4,
-            "y": 22.7
+            "x": 87.6,
+            "y": 54.9
           }
         },
         {
@@ -47527,8 +47527,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 90.8,
-            "y": 53.3
+            "x": 96.9,
+            "y": 47.8
           }
         },
         {
@@ -47567,88 +47567,88 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 90.1,
-            "y": 50.8
+            "x": 89.1,
+            "y": 33.0
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 77.3,
-            "y": 35.7
+            "x": 85.8,
+            "y": 53.3
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 87.5,
-            "y": 34.7
+            "x": 93.9,
+            "y": 34.9
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 63.1,
-            "y": 31.3
+            "x": 80.7,
+            "y": 42.5
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 92.5,
-            "y": 33.3
+            "x": 96.5,
+            "y": 31.2
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 101.5,
-            "y": 36.9
+            "x": 103.0,
+            "y": 37.6
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 92.4,
-            "y": 30.7
+            "x": 94.7,
+            "y": 30.6
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 91.0,
-            "y": 49.5
+            "x": 95.2,
+            "y": 46.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 89.9,
-            "y": 33.4
+            "x": 95.9,
+            "y": 35.6
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 99.8,
-            "y": 43.6
+            "x": 98.4,
+            "y": 48.0
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 91.3,
-            "y": 46.9
+            "x": 89.5,
+            "y": 39.5
           }
         },
         {
@@ -47671,8 +47671,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 65.3,
-            "y": 23.5
+            "x": 87.6,
+            "y": 54.9
           }
         },
         {
@@ -47722,8 +47722,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 95.5,
-            "y": 52.4
+            "x": 100.2,
+            "y": 49.4
           }
         },
         {
@@ -47762,88 +47762,88 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 85.0,
-            "y": 48.9
+            "x": 91.2,
+            "y": 32.1
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 77.4,
-            "y": 35.8
+            "x": 88.1,
+            "y": 51.2
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 87.4,
-            "y": 33.8
+            "x": 95.8,
+            "y": 34.9
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 62.6,
-            "y": 31.0
+            "x": 83.5,
+            "y": 42.3
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 97.7,
-            "y": 33.4
+            "x": 99.8,
+            "y": 31.4
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 102.5,
-            "y": 36.7
+            "x": 102.4,
+            "y": 37.1
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 96.0,
-            "y": 29.6
+            "x": 98.5,
+            "y": 31.9
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 95.8,
-            "y": 50.8
+            "x": 98.7,
+            "y": 44.1
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 92.4,
-            "y": 34.0
+            "x": 98.7,
+            "y": 36.7
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 104.6,
-            "y": 44.0
+            "x": 99.2,
+            "y": 46.7
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 96.1,
-            "y": 46.4
+            "x": 93.0,
+            "y": 38.5
           }
         },
         {
@@ -47866,8 +47866,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 65.8,
-            "y": 23.2
+            "x": 89.9,
+            "y": 53.9
           }
         },
         {
@@ -47917,8 +47917,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 91.1,
-            "y": 53.4
+            "x": 104.1,
+            "y": 48.7
           }
         },
         {
@@ -47957,88 +47957,88 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 80.4,
-            "y": 46.3
+            "x": 93.2,
+            "y": 31.3
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 77.2,
-            "y": 34.1
+            "x": 90.4,
+            "y": 47.7
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 88.3,
-            "y": 32.7
+            "x": 98.3,
+            "y": 35.0
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 62.8,
-            "y": 29.3
+            "x": 86.8,
+            "y": 41.8
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 99.8,
-            "y": 33.3
+            "x": 103.5,
+            "y": 30.0
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 103.7,
-            "y": 34.2
+            "x": 103.5,
+            "y": 35.0
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 101.1,
-            "y": 34.1
+            "x": 103.2,
+            "y": 32.4
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 98.2,
-            "y": 52.3
+            "x": 102.2,
+            "y": 40.4
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 98.3,
-            "y": 32.4
+            "x": 100.6,
+            "y": 34.6
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 104.3,
-            "y": 39.8
+            "x": 99.6,
+            "y": 43.4
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 101.1,
-            "y": 43.2
+            "x": 96.2,
+            "y": 37.2
           }
         },
         {
@@ -48061,8 +48061,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 65.6,
-            "y": 22.1
+            "x": 91.9,
+            "y": 52.1
           }
         },
         {
@@ -48140,8 +48140,8 @@
             "player_id": "H2",
             "team": "home",
             "position": {
-              "x": 91.1,
-              "y": 53.42
+              "x": 104.1,
+              "y": 48.7
             }
           },
           {
@@ -48180,88 +48180,88 @@
             "player_id": "H7",
             "team": "home",
             "position": {
-              "x": 80.43,
-              "y": 46.29
+              "x": 93.2,
+              "y": 31.3
             }
           },
           {
             "player_id": "H8",
             "team": "home",
             "position": {
-              "x": 77.18,
-              "y": 34.14
+              "x": 90.4,
+              "y": 47.7
             }
           },
           {
             "player_id": "H9",
             "team": "home",
             "position": {
-              "x": 88.28,
-              "y": 32.65
+              "x": 98.3,
+              "y": 35.0
             }
           },
           {
             "player_id": "H10",
             "team": "home",
             "position": {
-              "x": 62.8,
-              "y": 29.26
+              "x": 86.8,
+              "y": 41.8
             }
           },
           {
             "player_id": "H11",
             "team": "home",
             "position": {
-              "x": 99.8,
-              "y": 33.3
+              "x": 103.5,
+              "y": 30.0
             }
           },
           {
             "player_id": "A1",
             "team": "away",
             "position": {
-              "x": 103.66,
-              "y": 34.23
+              "x": 103.5,
+              "y": 35.0
             }
           },
           {
             "player_id": "A2",
             "team": "away",
             "position": {
-              "x": 101.07,
-              "y": 34.13
+              "x": 103.2,
+              "y": 32.4
             }
           },
           {
             "player_id": "A3",
             "team": "away",
             "position": {
-              "x": 98.22,
-              "y": 52.33
+              "x": 102.2,
+              "y": 40.4
             }
           },
           {
             "player_id": "A4",
             "team": "away",
             "position": {
-              "x": 98.3,
-              "y": 32.36
+              "x": 100.6,
+              "y": 34.6
             }
           },
           {
             "player_id": "A5",
             "team": "away",
             "position": {
-              "x": 104.34,
-              "y": 39.77
+              "x": 99.6,
+              "y": 43.4
             }
           },
           {
             "player_id": "A6",
             "team": "away",
             "position": {
-              "x": 101.07,
-              "y": 43.19
+              "x": 96.2,
+              "y": 37.2
             }
           },
           {
@@ -48284,8 +48284,8 @@
             "player_id": "A9",
             "team": "away",
             "position": {
-              "x": 65.65,
-              "y": 22.11
+              "x": 91.9,
+              "y": 52.1
             }
           },
           {
@@ -48310,23 +48310,34 @@
         {
           "evidence_id": "wlb-msb-2023-11-12-g3-l1",
           "player_id": "A2",
-          "second": 2183,
+          "second": 2180,
           "bug_type": "MARKING_LOST",
-          "description": "Lost his runner: Walker was 4.2 m off Sterling at 36:23. (metres from runner: 4.2)",
-          "blame_percent": 68.96551724137932,
-          "baseline_goals": 190,
-          "fixed_goals": 10,
+          "description": "Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23. (metres from runner: 1.4)",
+          "blame_percent": 50.98039215686274,
+          "baseline_goals": 200,
+          "fixed_goals": 148,
           "trials": 200
         },
         {
           "evidence_id": "wlb-msb-2023-11-12-g3-l2",
           "player_id": "A5",
-          "second": 2176,
-          "bug_type": "LATE_STEP_UP",
-          "description": "Late step-up: Gvardiol stood 5.6 m behind the rest of his back four at 36:16, keeping Sterling onside. (metres behind line: 5.6)",
-          "blame_percent": 31.03448275862069,
-          "baseline_goals": 190,
-          "fixed_goals": 109,
+          "second": 2181,
+          "bug_type": "DUEL_LOST",
+          "description": "Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 15% of replays (the analyst's estimate). (chance the move dies: 0.15)",
+          "blame_percent": 29.41176470588235,
+          "baseline_goals": 200,
+          "fixed_goals": 170,
+          "trials": 200
+        },
+        {
+          "evidence_id": "wlb-msb-2023-11-12-g3-l3",
+          "player_id": "A3",
+          "second": 2175,
+          "bug_type": "DUEL_LOST",
+          "description": "Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 10% of replays (the analyst's estimate). (chance the move dies: 0.1)",
+          "blame_percent": 19.607843137254903,
+          "baseline_goals": 200,
+          "fixed_goals": 180,
           "trials": 200
         }
       ],
@@ -48370,8 +48381,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 84.0,
-            "y": 53.5
+            "x": 104.1,
+            "y": 48.7
           }
         },
         {
@@ -48410,32 +48421,32 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 73.2,
-            "y": 46.9
+            "x": 93.2,
+            "y": 31.3
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 70.3,
-            "y": 31.8
+            "x": 90.4,
+            "y": 47.7
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 81.4,
-            "y": 34.3
+            "x": 98.3,
+            "y": 35.0
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 57.1,
-            "y": 29.3
+            "x": 86.8,
+            "y": 41.8
           }
         },
         {
@@ -48443,55 +48454,55 @@
           "team": "home",
           "position": {
             "x": 103.5,
-            "y": 33.4
+            "y": 30.0
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 101.3,
-            "y": 34.8
+            "x": 103.5,
+            "y": 35.0
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 98.6,
-            "y": 30.6
+            "x": 103.2,
+            "y": 32.4
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 93.3,
-            "y": 51.2
+            "x": 102.2,
+            "y": 40.4
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 92.6,
-            "y": 32.9
+            "x": 100.6,
+            "y": 34.6
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 100.0,
-            "y": 39.0
+            "x": 99.6,
+            "y": 43.4
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 97.2,
-            "y": 40.8
+            "x": 96.2,
+            "y": 37.2
           }
         },
         {
@@ -48514,8 +48525,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 64.1,
-            "y": 17.5
+            "x": 91.9,
+            "y": 52.1
           }
         },
         {
@@ -48565,8 +48576,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 75.8,
-            "y": 52.6
+            "x": 104.1,
+            "y": 48.7
           }
         },
         {
@@ -48605,88 +48616,88 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 65.4,
-            "y": 46.8
+            "x": 93.2,
+            "y": 31.3
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 63.4,
-            "y": 29.9
+            "x": 90.4,
+            "y": 47.7
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 73.8,
-            "y": 35.8
+            "x": 98.3,
+            "y": 35.0
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 52.2,
-            "y": 30.5
+            "x": 86.8,
+            "y": 41.8
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 103.0,
-            "y": 35.0
+            "x": 103.5,
+            "y": 30.0
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 102.3,
-            "y": 32.5
+            "x": 103.5,
+            "y": 35.0
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 95.8,
-            "y": 26.5
+            "x": 103.2,
+            "y": 32.4
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 90.2,
-            "y": 50.1
+            "x": 102.2,
+            "y": 40.4
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 91.9,
-            "y": 32.2
+            "x": 100.6,
+            "y": 34.6
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 95.1,
-            "y": 39.6
+            "x": 99.6,
+            "y": 43.4
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 92.7,
-            "y": 38.6
+            "x": 96.2,
+            "y": 37.2
           }
         },
         {
@@ -48709,8 +48720,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 62.1,
-            "y": 12.4
+            "x": 91.9,
+            "y": 52.1
           }
         },
         {
@@ -48760,8 +48771,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 68.8,
-            "y": 52.2
+            "x": 95.3,
+            "y": 49.6
           }
         },
         {
@@ -48800,88 +48811,88 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 57.6,
-            "y": 46.8
+            "x": 84.3,
+            "y": 35.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 61.3,
-            "y": 29.9
+            "x": 83.1,
+            "y": 43.2
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 66.7,
-            "y": 38.4
+            "x": 90.4,
+            "y": 35.9
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 48.9,
-            "y": 30.2
+            "x": 77.3,
+            "y": 38.9
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 102.0,
-            "y": 35.2
+            "x": 103.1,
+            "y": 31.3
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 102.8,
-            "y": 32.7
+            "x": 103.3,
+            "y": 34.4
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 93.6,
-            "y": 22.6
+            "x": 100.8,
+            "y": 29.9
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 89.6,
-            "y": 49.9
+            "x": 99.1,
+            "y": 42.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 91.4,
-            "y": 33.0
+            "x": 98.3,
+            "y": 34.2
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 89.9,
-            "y": 39.4
+            "x": 97.2,
+            "y": 42.4
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 88.4,
-            "y": 36.2
+            "x": 94.2,
+            "y": 37.0
           }
         },
         {
@@ -48904,8 +48915,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 60.9,
-            "y": 8.5
+            "x": 84.2,
+            "y": 41.2
           }
         },
         {
@@ -48955,8 +48966,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 61.4,
-            "y": 51.7
+            "x": 82.8,
+            "y": 50.2
           }
         },
         {
@@ -48995,47 +49006,47 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 50.8,
-            "y": 46.6
+            "x": 72.0,
+            "y": 38.9
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 61.9,
-            "y": 29.4
+            "x": 76.2,
+            "y": 38.5
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 65.3,
-            "y": 38.2
+            "x": 81.8,
+            "y": 36.6
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 49.3,
-            "y": 30.9
+            "x": 68.0,
+            "y": 36.4
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 100.6,
-            "y": 33.5
+            "x": 102.0,
+            "y": 31.7
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 102.7,
+            "x": 103.1,
             "y": 35.0
           }
         },
@@ -49043,40 +49054,40 @@
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 90.8,
-            "y": 18.1
+            "x": 97.0,
+            "y": 25.3
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 89.0,
-            "y": 50.4
+            "x": 95.6,
+            "y": 45.4
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 91.0,
-            "y": 33.1
+            "x": 95.8,
+            "y": 33.8
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 84.8,
-            "y": 38.6
+            "x": 92.2,
+            "y": 41.0
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 84.8,
-            "y": 33.5
+            "x": 90.5,
+            "y": 35.4
           }
         },
         {
@@ -49099,8 +49110,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 60.3,
-            "y": 8.3
+            "x": 76.1,
+            "y": 30.2
           }
         },
         {
@@ -49150,8 +49161,8 @@
           "player_id": "H2",
           "team": "home",
           "position": {
-            "x": 54.0,
-            "y": 51.2
+            "x": 66.5,
+            "y": 50.6
           }
         },
         {
@@ -49190,88 +49201,88 @@
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 50.9,
-            "y": 46.9
+            "x": 61.5,
+            "y": 43.0
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 62.2,
-            "y": 30.7
+            "x": 69.2,
+            "y": 35.0
           }
         },
         {
           "player_id": "H9",
           "team": "home",
           "position": {
-            "x": 65.5,
-            "y": 38.1
+            "x": 73.7,
+            "y": 37.3
           }
         },
         {
           "player_id": "H10",
           "team": "home",
           "position": {
-            "x": 48.9,
-            "y": 30.1
+            "x": 58.4,
+            "y": 33.0
           }
         },
         {
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 100.1,
-            "y": 33.8
+            "x": 101.0,
+            "y": 32.9
           }
         },
         {
           "player_id": "A1",
           "team": "away",
           "position": {
-            "x": 102.7,
-            "y": 33.7
+            "x": 102.9,
+            "y": 34.0
           }
         },
         {
           "player_id": "A2",
           "team": "away",
           "position": {
-            "x": 88.5,
-            "y": 15.0
+            "x": 92.2,
+            "y": 19.3
           }
         },
         {
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 88.9,
-            "y": 49.8
+            "x": 92.2,
+            "y": 47.5
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 90.2,
-            "y": 33.2
+            "x": 92.8,
+            "y": 33.5
           }
         },
         {
           "player_id": "A5",
           "team": "away",
           "position": {
-            "x": 79.7,
-            "y": 38.4
+            "x": 84.7,
+            "y": 39.7
           }
         },
         {
           "player_id": "A6",
           "team": "away",
           "position": {
-            "x": 80.5,
-            "y": 31.1
+            "x": 84.4,
+            "y": 32.7
           }
         },
         {
@@ -49294,8 +49305,8 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 59.7,
-            "y": 8.9
+            "x": 67.7,
+            "y": 19.7
           }
         },
         {
@@ -60273,48 +60284,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 15.8,
-            "y": 14.2
+            "x": 14.3,
+            "y": 16.5
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 10.7,
-            "y": 39.0
+            "x": 10.3,
+            "y": 38.3
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 18.7,
-            "y": 35.3
+            "x": 16.9,
+            "y": 35.5
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 21.1,
-            "y": 51.1
+            "x": 19.7,
+            "y": 49.5
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 17.2,
-            "y": 55.0
+            "x": 15.7,
+            "y": 52.4
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 36.3,
-            "y": 32.8
+            "x": 33.4,
+            "y": 34.4
           }
         },
         {
@@ -60337,8 +60348,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.1,
-            "y": 37.2
+            "x": 30.3,
+            "y": 39.5
           }
         },
         {
@@ -60361,16 +60372,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 49.2,
-            "y": 51.4
+            "x": 44.6,
+            "y": 49.3
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 50.9,
-            "y": 34.8
+            "x": 46.3,
+            "y": 34.4
           }
         },
         {
@@ -60394,7 +60405,7 @@
           "team": "away",
           "position": {
             "x": 23.6,
-            "y": 38.5
+            "y": 40.2
           }
         },
         {
@@ -60410,23 +60421,23 @@
           "team": "away",
           "position": {
             "x": 20.8,
-            "y": 10.2
+            "y": 12.5
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 22.8,
-            "y": 56.3
+            "x": 21.8,
+            "y": 56.9
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 13.0,
-            "y": 36.0
+            "x": 12.7,
+            "y": 35.9
           }
         }
       ]
@@ -60468,23 +60479,23 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.2,
-            "y": 14.6
+            "x": 13.2,
+            "y": 19.2
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 10.7,
-            "y": 38.1
+            "x": 9.9,
+            "y": 36.9
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 17.4,
+            "x": 14.0,
             "y": 37.5
           }
         },
@@ -60492,24 +60503,24 @@
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 17.8,
-            "y": 54.2
+            "x": 15.7,
+            "y": 50.2
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 21.8,
-            "y": 51.1
+            "x": 17.8,
+            "y": 46.7
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 36.6,
-            "y": 33.2
+            "x": 30.7,
+            "y": 36.2
           }
         },
         {
@@ -60532,8 +60543,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.7,
-            "y": 36.4
+            "x": 28.1,
+            "y": 41.2
           }
         },
         {
@@ -60556,16 +60567,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 49.8,
-            "y": 52.0
+            "x": 40.5,
+            "y": 47.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 51.0,
-            "y": 34.8
+            "x": 41.8,
+            "y": 34.0
           }
         },
         {
@@ -60589,7 +60600,7 @@
           "team": "away",
           "position": {
             "x": 23.2,
-            "y": 40.9
+            "y": 43.8
           }
         },
         {
@@ -60604,24 +60615,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 20.5,
-            "y": 10.4
+            "x": 20.7,
+            "y": 15.0
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 22.9,
-            "y": 56.2
+            "x": 20.8,
+            "y": 57.5
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.0,
-            "y": 35.5
+            "x": 13.1,
+            "y": 35.4
           }
         }
       ]
@@ -60663,48 +60674,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 15.7,
-            "y": 14.1
+            "x": 11.2,
+            "y": 21.2
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 17.5,
-            "y": 41.9
+            "x": 13.9,
+            "y": 38.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 11.5,
-            "y": 35.2
+            "x": 8.3,
+            "y": 35.9
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 21.7,
-            "y": 50.7
+            "x": 17.3,
+            "y": 45.8
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 17.8,
-            "y": 54.5
+            "x": 13.1,
+            "y": 46.7
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 36.8,
-            "y": 33.2
+            "x": 27.9,
+            "y": 37.7
           }
         },
         {
@@ -60727,8 +60738,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.7,
-            "y": 37.1
+            "x": 25.2,
+            "y": 44.1
           }
         },
         {
@@ -60751,16 +60762,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 49.2,
-            "y": 52.1
+            "x": 35.5,
+            "y": 45.6
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 52.0,
-            "y": 34.7
+            "x": 37.8,
+            "y": 33.6
           }
         },
         {
@@ -60783,8 +60794,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 22.2,
-            "y": 44.2
+            "x": 22.5,
+            "y": 47.4
           }
         },
         {
@@ -60799,24 +60810,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 20.7,
-            "y": 11.2
+            "x": 20.9,
+            "y": 17.7
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 23.1,
-            "y": 56.1
+            "x": 19.9,
+            "y": 58.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 13.5,
-            "y": 36.9
+            "x": 12.4,
+            "y": 36.3
           }
         }
       ]
@@ -60858,48 +60869,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 15.5,
-            "y": 14.6
+            "x": 9.7,
+            "y": 23.9
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 17.1,
-            "y": 44.2
+            "x": 12.6,
+            "y": 39.2
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 11.5,
-            "y": 35.9
+            "x": 7.3,
+            "y": 36.5
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 18.0,
-            "y": 54.8
+            "x": 13.8,
+            "y": 46.5
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 21.1,
-            "y": 50.4
+            "x": 13.4,
+            "y": 41.9
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 36.7,
-            "y": 32.6
+            "x": 24.9,
+            "y": 39.0
           }
         },
         {
@@ -60922,8 +60933,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 32.9,
-            "y": 37.0
+            "x": 22.0,
+            "y": 46.4
           }
         },
         {
@@ -60946,16 +60957,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.1,
-            "y": 52.7
+            "x": 31.4,
+            "y": 43.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 51.4,
-            "y": 34.5
+            "x": 32.7,
+            "y": 33.1
           }
         },
         {
@@ -60978,8 +60989,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 22.9,
-            "y": 46.7
+            "x": 23.1,
+            "y": 49.9
           }
         },
         {
@@ -60994,24 +61005,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 20.6,
-            "y": 9.8
+            "x": 20.9,
+            "y": 19.1
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.3,
-            "y": 60.3
+            "x": 17.8,
+            "y": 61.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.0,
-            "y": 36.7
+            "x": 12.4,
+            "y": 36.0
           }
         }
       ]
@@ -61053,48 +61064,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 15.8,
-            "y": 13.1
+            "x": 8.4,
+            "y": 25.5
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 23.2,
-            "y": 46.4
+            "x": 14.1,
+            "y": 38.9
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 11.4,
-            "y": 35.3
+            "x": 6.2,
+            "y": 36.4
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 17.7,
-            "y": 54.8
+            "x": 12.6,
+            "y": 44.4
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 20.9,
-            "y": 50.4
+            "x": 11.4,
+            "y": 39.7
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 36.6,
-            "y": 33.1
+            "x": 21.9,
+            "y": 40.8
           }
         },
         {
@@ -61117,8 +61128,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.2,
-            "y": 36.3
+            "x": 19.4,
+            "y": 48.4
           }
         },
         {
@@ -61141,16 +61152,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 49.8,
-            "y": 51.8
+            "x": 26.6,
+            "y": 41.2
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 51.4,
-            "y": 35.6
+            "x": 28.1,
+            "y": 33.2
           }
         },
         {
@@ -61173,8 +61184,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 23.5,
-            "y": 49.9
+            "x": 23.3,
+            "y": 52.1
           }
         },
         {
@@ -61189,24 +61200,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.1,
-            "y": 10.0
+            "x": 21.3,
+            "y": 21.6
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 20.9,
-            "y": 61.9
+            "x": 16.7,
+            "y": 62.0
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 13.6,
-            "y": 36.6
+            "x": 11.8,
+            "y": 35.8
           }
         }
       ]
@@ -61248,48 +61259,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.0,
-            "y": 13.5
+            "x": 6.9,
+            "y": 28.1
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 25.1,
-            "y": 46.5
+            "x": 13.0,
+            "y": 37.4
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 10.9,
-            "y": 36.0
+            "x": 5.0,
+            "y": 36.9
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 18.2,
-            "y": 54.3
+            "x": 11.8,
+            "y": 42.1
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 21.7,
-            "y": 50.6
+            "x": 9.8,
+            "y": 37.7
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 35.5,
-            "y": 33.2
+            "x": 18.6,
+            "y": 42.3
           }
         },
         {
@@ -61312,8 +61323,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.9,
-            "y": 37.2
+            "x": 16.9,
+            "y": 51.1
           }
         },
         {
@@ -61336,16 +61347,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.0,
-            "y": 52.1
+            "x": 22.0,
+            "y": 39.2
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 51.9,
-            "y": 35.2
+            "x": 23.6,
+            "y": 32.7
           }
         },
         {
@@ -61368,8 +61379,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 23.9,
-            "y": 53.1
+            "x": 23.4,
+            "y": 53.6
           }
         },
         {
@@ -61384,24 +61395,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 20.9,
-            "y": 10.8
+            "x": 21.2,
+            "y": 24.1
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 20.4,
-            "y": 62.0
+            "x": 15.7,
+            "y": 62.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 13.9,
-            "y": 36.0
+            "x": 11.5,
+            "y": 35.4
           }
         }
       ]
@@ -61443,48 +61454,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.5,
-            "y": 14.4
+            "x": 5.5,
+            "y": 30.7
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 25.8,
-            "y": 46.3
+            "x": 11.1,
+            "y": 35.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 10.8,
-            "y": 35.1
+            "x": 4.0,
+            "y": 36.8
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 22.1,
-            "y": 50.5
+            "x": 11.6,
+            "y": 39.2
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 18.6,
-            "y": 53.7
+            "x": 7.1,
+            "y": 36.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 36.6,
-            "y": 33.8
+            "x": 16.0,
+            "y": 44.0
           }
         },
         {
@@ -61507,8 +61518,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.5,
-            "y": 36.5
+            "x": 14.0,
+            "y": 53.3
           }
         },
         {
@@ -61531,16 +61542,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 49.9,
-            "y": 52.8
+            "x": 17.3,
+            "y": 37.2
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 51.7,
-            "y": 35.3
+            "x": 18.8,
+            "y": 32.3
           }
         },
         {
@@ -61563,8 +61574,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 23.8,
-            "y": 55.7
+            "x": 23.3,
+            "y": 54.3
           }
         },
         {
@@ -61579,24 +61590,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 20.5,
-            "y": 11.4
+            "x": 21.2,
+            "y": 26.5
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 20.8,
-            "y": 61.7
+            "x": 15.0,
+            "y": 62.0
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 13.8,
-            "y": 36.0
+            "x": 11.1,
+            "y": 35.3
           }
         }
       ]
@@ -61638,48 +61649,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 15.9,
-            "y": 14.9
+            "x": 3.9,
+            "y": 33.1
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 25.1,
-            "y": 46.7
+            "x": 8.9,
+            "y": 34.3
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 10.7,
-            "y": 35.0
+            "x": 3.1,
+            "y": 37.0
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 17.9,
-            "y": 54.5
+            "x": 9.6,
+            "y": 38.1
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 21.3,
-            "y": 50.3
+            "x": 5.7,
+            "y": 33.3
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 37.3,
-            "y": 34.0
+            "x": 13.1,
+            "y": 45.5
           }
         },
         {
@@ -61702,8 +61713,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 32.6,
-            "y": 36.7
+            "x": 11.1,
+            "y": 55.7
           }
         },
         {
@@ -61726,16 +61737,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.2,
-            "y": 51.9
+            "x": 12.7,
+            "y": 34.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 51.9,
-            "y": 34.9
+            "x": 14.1,
+            "y": 31.8
           }
         },
         {
@@ -61758,8 +61769,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 23.9,
-            "y": 55.7
+            "x": 23.3,
+            "y": 54.1
           }
         },
         {
@@ -61774,24 +61785,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 20.9,
-            "y": 10.2
+            "x": 21.3,
+            "y": 28.5
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.4,
-            "y": 61.6
+            "x": 14.3,
+            "y": 62.0
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.1,
-            "y": 36.1
+            "x": 10.7,
+            "y": 35.2
           }
         }
       ]
@@ -61833,48 +61844,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 15.9,
-            "y": 14.5
+            "x": 2.4,
+            "y": 35.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 25.8,
-            "y": 46.1
+            "x": 6.9,
+            "y": 32.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 11.4,
-            "y": 35.3
+            "x": 2.1,
+            "y": 37.3
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 22.0,
-            "y": 49.9
+            "x": 8.6,
+            "y": 36.0
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 18.4,
-            "y": 53.5
+            "x": 3.8,
+            "y": 31.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 36.4,
-            "y": 33.6
+            "x": 10.1,
+            "y": 46.9
           }
         },
         {
@@ -61897,8 +61908,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.9,
-            "y": 37.1
+            "x": 8.4,
+            "y": 58.1
           }
         },
         {
@@ -61921,16 +61932,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 49.9,
-            "y": 52.2
+            "x": 8.0,
+            "y": 32.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 52.1,
-            "y": 34.7
+            "x": 9.4,
+            "y": 31.4
           }
         },
         {
@@ -61953,8 +61964,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 24.1,
-            "y": 55.6
+            "x": 23.2,
+            "y": 53.9
           }
         },
         {
@@ -61969,24 +61980,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 20.6,
-            "y": 10.0
+            "x": 21.4,
+            "y": 30.8
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 20.9,
-            "y": 61.0
+            "x": 13.4,
+            "y": 62.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.0,
-            "y": 36.6
+            "x": 10.3,
+            "y": 35.1
           }
         }
       ]
@@ -62028,48 +62039,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.4,
-            "y": 14.6
+            "x": 2.4,
+            "y": 35.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 25.9,
-            "y": 46.4
+            "x": 6.9,
+            "y": 32.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 11.6,
-            "y": 36.0
+            "x": 2.1,
+            "y": 37.3
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 19.1,
-            "y": 54.0
+            "x": 8.6,
+            "y": 36.0
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 22.4,
-            "y": 50.1
+            "x": 3.8,
+            "y": 31.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 37.3,
-            "y": 33.5
+            "x": 10.1,
+            "y": 46.9
           }
         },
         {
@@ -62092,8 +62103,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.5,
-            "y": 36.0
+            "x": 8.4,
+            "y": 58.1
           }
         },
         {
@@ -62116,16 +62127,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.2,
-            "y": 51.6
+            "x": 8.0,
+            "y": 32.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 51.7,
-            "y": 34.8
+            "x": 9.4,
+            "y": 31.4
           }
         },
         {
@@ -62148,8 +62159,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 24.3,
-            "y": 55.5
+            "x": 23.2,
+            "y": 53.9
           }
         },
         {
@@ -62164,24 +62175,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.3,
-            "y": 10.5
+            "x": 21.4,
+            "y": 30.8
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 20.6,
-            "y": 61.9
+            "x": 13.4,
+            "y": 62.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.2,
-            "y": 35.9
+            "x": 10.3,
+            "y": 35.1
           }
         }
       ]
@@ -62223,48 +62234,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.8,
-            "y": 14.1
+            "x": 2.4,
+            "y": 35.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 26.2,
-            "y": 46.3
+            "x": 6.9,
+            "y": 32.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 12.0,
-            "y": 34.6
+            "x": 2.1,
+            "y": 37.3
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 18.4,
-            "y": 53.9
+            "x": 8.6,
+            "y": 36.0
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 23.2,
-            "y": 49.4
+            "x": 3.8,
+            "y": 31.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 36.9,
-            "y": 33.4
+            "x": 10.1,
+            "y": 46.9
           }
         },
         {
@@ -62287,8 +62298,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.6,
-            "y": 36.4
+            "x": 8.4,
+            "y": 58.1
           }
         },
         {
@@ -62311,16 +62322,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.9,
-            "y": 52.4
+            "x": 8.0,
+            "y": 32.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 51.6,
-            "y": 35.0
+            "x": 9.4,
+            "y": 31.4
           }
         },
         {
@@ -62343,8 +62354,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 24.4,
-            "y": 55.4
+            "x": 23.2,
+            "y": 53.9
           }
         },
         {
@@ -62359,24 +62370,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.0,
-            "y": 9.9
+            "x": 21.4,
+            "y": 30.8
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.1,
-            "y": 61.5
+            "x": 13.4,
+            "y": 62.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 13.8,
-            "y": 36.4
+            "x": 10.3,
+            "y": 35.1
           }
         }
       ]
@@ -62418,48 +62429,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.9,
-            "y": 14.0
+            "x": 2.4,
+            "y": 35.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 25.5,
-            "y": 46.3
+            "x": 6.9,
+            "y": 32.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 10.8,
-            "y": 35.7
+            "x": 2.1,
+            "y": 37.3
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 21.9,
-            "y": 50.2
+            "x": 8.6,
+            "y": 36.0
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 18.9,
-            "y": 54.4
+            "x": 3.8,
+            "y": 31.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 37.0,
-            "y": 32.8
+            "x": 10.1,
+            "y": 46.9
           }
         },
         {
@@ -62482,8 +62493,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.5,
-            "y": 36.7
+            "x": 8.4,
+            "y": 58.1
           }
         },
         {
@@ -62506,16 +62517,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.2,
-            "y": 52.2
+            "x": 8.0,
+            "y": 32.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 52.6,
-            "y": 34.9
+            "x": 9.4,
+            "y": 31.4
           }
         },
         {
@@ -62538,8 +62549,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 24.6,
-            "y": 55.3
+            "x": 23.2,
+            "y": 53.9
           }
         },
         {
@@ -62554,24 +62565,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.8,
-            "y": 10.5
+            "x": 21.4,
+            "y": 30.8
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.4,
-            "y": 62.3
+            "x": 13.4,
+            "y": 62.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.8,
-            "y": 36.3
+            "x": 10.3,
+            "y": 35.1
           }
         }
       ]
@@ -62613,48 +62624,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 17.7,
-            "y": 13.5
+            "x": 2.4,
+            "y": 35.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 25.7,
-            "y": 46.1
+            "x": 6.9,
+            "y": 32.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 11.6,
-            "y": 36.0
+            "x": 2.1,
+            "y": 37.3
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 19.5,
-            "y": 53.8
+            "x": 8.6,
+            "y": 36.0
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 22.3,
-            "y": 49.9
+            "x": 3.8,
+            "y": 31.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 36.1,
-            "y": 33.6
+            "x": 10.1,
+            "y": 46.9
           }
         },
         {
@@ -62677,8 +62688,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 34.1,
-            "y": 36.4
+            "x": 8.4,
+            "y": 58.1
           }
         },
         {
@@ -62701,16 +62712,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.5,
-            "y": 51.1
+            "x": 8.0,
+            "y": 32.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 52.1,
-            "y": 34.6
+            "x": 9.4,
+            "y": 31.4
           }
         },
         {
@@ -62733,8 +62744,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 24.8,
-            "y": 55.2
+            "x": 23.2,
+            "y": 53.9
           }
         },
         {
@@ -62750,23 +62761,23 @@
           "team": "away",
           "position": {
             "x": 21.4,
-            "y": 10.1
+            "y": 30.8
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.6,
-            "y": 61.5
+            "x": 13.4,
+            "y": 62.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.2,
-            "y": 36.4
+            "x": 10.3,
+            "y": 35.1
           }
         }
       ]
@@ -62808,48 +62819,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.7,
-            "y": 14.0
+            "x": 2.4,
+            "y": 35.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 26.3,
-            "y": 45.7
+            "x": 6.9,
+            "y": 32.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 11.7,
-            "y": 35.2
+            "x": 2.1,
+            "y": 37.3
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 19.7,
-            "y": 54.1
+            "x": 8.6,
+            "y": 36.0
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 22.5,
-            "y": 49.7
+            "x": 3.8,
+            "y": 31.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 37.6,
-            "y": 33.6
+            "x": 10.1,
+            "y": 46.9
           }
         },
         {
@@ -62872,8 +62883,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 34.3,
-            "y": 36.2
+            "x": 8.4,
+            "y": 58.1
           }
         },
         {
@@ -62896,16 +62907,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.1,
-            "y": 52.7
+            "x": 8.0,
+            "y": 32.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 44.9,
-            "y": 35.3
+            "x": 9.4,
+            "y": 31.4
           }
         },
         {
@@ -62928,8 +62939,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 24.9,
-            "y": 55.1
+            "x": 23.2,
+            "y": 53.9
           }
         },
         {
@@ -62944,15 +62955,15 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.2,
-            "y": 10.7
+            "x": 21.4,
+            "y": 30.8
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.1,
+            "x": 13.4,
             "y": 62.1
           }
         },
@@ -62960,8 +62971,8 @@
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.5,
-            "y": 36.0
+            "x": 10.3,
+            "y": 35.1
           }
         }
       ]
@@ -63003,48 +63014,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.4,
-            "y": 14.5
+            "x": 2.4,
+            "y": 35.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 26.2,
-            "y": 45.8
+            "x": 6.9,
+            "y": 32.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 11.9,
-            "y": 35.0
+            "x": 2.1,
+            "y": 37.3
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 19.2,
-            "y": 53.8
+            "x": 8.6,
+            "y": 36.0
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 22.7,
-            "y": 50.1
+            "x": 3.8,
+            "y": 31.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 37.1,
-            "y": 33.1
+            "x": 10.1,
+            "y": 46.9
           }
         },
         {
@@ -63067,8 +63078,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 32.8,
-            "y": 36.6
+            "x": 8.4,
+            "y": 58.1
           }
         },
         {
@@ -63091,16 +63102,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.5,
-            "y": 51.7
+            "x": 8.0,
+            "y": 32.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 37.2,
-            "y": 36.2
+            "x": 9.4,
+            "y": 31.4
           }
         },
         {
@@ -63123,8 +63134,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 25.1,
-            "y": 55.0
+            "x": 23.2,
+            "y": 53.9
           }
         },
         {
@@ -63139,24 +63150,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.5,
-            "y": 10.4
+            "x": 21.4,
+            "y": 30.8
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.3,
-            "y": 62.0
+            "x": 13.4,
+            "y": 62.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.3,
-            "y": 35.9
+            "x": 10.3,
+            "y": 35.1
           }
         }
       ]
@@ -63198,48 +63209,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.8,
-            "y": 14.2
+            "x": 2.4,
+            "y": 35.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 26.0,
-            "y": 45.6
+            "x": 6.9,
+            "y": 32.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 12.0,
-            "y": 35.3
+            "x": 2.1,
+            "y": 37.3
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 24.0,
-            "y": 50.2
+            "x": 8.6,
+            "y": 36.0
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 20.3,
-            "y": 54.0
+            "x": 3.8,
+            "y": 31.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 34.7,
-            "y": 35.7
+            "x": 10.1,
+            "y": 46.9
           }
         },
         {
@@ -63262,8 +63273,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 34.3,
-            "y": 31.3
+            "x": 8.4,
+            "y": 58.1
           }
         },
         {
@@ -63286,16 +63297,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.2,
-            "y": 51.6
+            "x": 8.0,
+            "y": 32.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 29.6,
-            "y": 36.9
+            "x": 9.4,
+            "y": 31.4
           }
         },
         {
@@ -63318,8 +63329,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 25.3,
-            "y": 54.9
+            "x": 23.2,
+            "y": 53.9
           }
         },
         {
@@ -63334,24 +63345,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.7,
-            "y": 10.4
+            "x": 21.4,
+            "y": 30.8
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.7,
-            "y": 62.2
+            "x": 13.4,
+            "y": 62.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.4,
-            "y": 36.6
+            "x": 10.3,
+            "y": 35.1
           }
         }
       ]
@@ -63393,48 +63404,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.8,
-            "y": 13.8
+            "x": 2.4,
+            "y": 35.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 26.0,
-            "y": 45.6
+            "x": 6.9,
+            "y": 32.8
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 12.1,
-            "y": 35.9
+            "x": 2.1,
+            "y": 37.3
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 19.7,
-            "y": 54.1
+            "x": 8.6,
+            "y": 36.0
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 23.1,
-            "y": 49.3
+            "x": 3.8,
+            "y": 31.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 29.8,
-            "y": 36.1
+            "x": 10.1,
+            "y": 46.9
           }
         },
         {
@@ -63457,8 +63468,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 34.4,
-            "y": 29.8
+            "x": 8.4,
+            "y": 58.1
           }
         },
         {
@@ -63481,16 +63492,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.5,
-            "y": 52.5
+            "x": 8.0,
+            "y": 32.7
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 22.2,
-            "y": 38.0
+            "x": 9.4,
+            "y": 31.4
           }
         },
         {
@@ -63513,8 +63524,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 25.4,
-            "y": 54.8
+            "x": 23.2,
+            "y": 53.9
           }
         },
         {
@@ -63529,24 +63540,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.9,
-            "y": 10.2
+            "x": 21.4,
+            "y": 30.8
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.3,
-            "y": 62.4
+            "x": 13.4,
+            "y": 62.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 15.0,
-            "y": 36.6
+            "x": 10.3,
+            "y": 35.1
           }
         }
       ]
@@ -63588,48 +63599,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.8,
-            "y": 13.8
+            "x": 3.0,
+            "y": 30.6
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 26.8,
-            "y": 46.1
+            "x": 6.7,
+            "y": 32.6
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 12.3,
-            "y": 35.7
+            "x": 2.0,
+            "y": 37.2
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 20.3,
-            "y": 52.7
+            "x": 8.4,
+            "y": 36.2
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 23.6,
-            "y": 49.4
+            "x": 3.6,
+            "y": 31.3
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 24.2,
-            "y": 36.8
+            "x": 8.5,
+            "y": 46.3
           }
         },
         {
@@ -63652,8 +63663,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 34.3,
-            "y": 31.9
+            "x": 8.0,
+            "y": 58.1
           }
         },
         {
@@ -63676,16 +63687,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.7,
-            "y": 52.1
+            "x": 2.3,
+            "y": 35.4
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 14.6,
-            "y": 38.5
+            "x": 9.4,
+            "y": 31.8
           }
         },
         {
@@ -63708,8 +63719,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 25.6,
-            "y": 54.8
+            "x": 22.5,
+            "y": 54.4
           }
         },
         {
@@ -63724,24 +63735,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.2,
-            "y": 10.3
+            "x": 21.1,
+            "y": 30.9
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.5,
-            "y": 62.1
+            "x": 13.0,
+            "y": 62.6
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.9,
-            "y": 35.7
+            "x": 10.2,
+            "y": 34.6
           }
         }
       ]
@@ -63783,48 +63794,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.8,
-            "y": 14.1
+            "x": 3.5,
+            "y": 25.9
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 27.5,
-            "y": 45.6
+            "x": 6.5,
+            "y": 32.4
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 12.6,
-            "y": 34.8
+            "x": 2.6,
+            "y": 37.9
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 23.7,
-            "y": 49.5
+            "x": 7.3,
+            "y": 36.5
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 19.7,
-            "y": 53.2
+            "x": 3.4,
+            "y": 31.4
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 18.7,
-            "y": 37.9
+            "x": 7.6,
+            "y": 45.6
           }
         },
         {
@@ -63847,8 +63858,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 34.1,
-            "y": 30.8
+            "x": 8.6,
+            "y": 57.9
           }
         },
         {
@@ -63871,16 +63882,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 51.0,
-            "y": 52.1
+            "x": 2.7,
+            "y": 33.5
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 15.0,
-            "y": 38.7
+            "x": 8.0,
+            "y": 32.0
           }
         },
         {
@@ -63903,8 +63914,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 25.8,
-            "y": 54.7
+            "x": 22.6,
+            "y": 54.2
           }
         },
         {
@@ -63919,24 +63930,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 21.7,
-            "y": 10.4
+            "x": 21.0,
+            "y": 31.0
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.5,
-            "y": 61.8
+            "x": 12.8,
+            "y": 62.7
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.9,
-            "y": 36.1
+            "x": 7.8,
+            "y": 37.4
           }
         }
       ]
@@ -63978,48 +63989,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 17.0,
-            "y": 15.0
+            "x": 6.4,
+            "y": 28.1
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 26.9,
-            "y": 45.2
+            "x": 7.2,
+            "y": 32.1
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 12.5,
-            "y": 35.2
+            "x": 6.5,
+            "y": 39.9
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 20.6,
-            "y": 53.9
+            "x": 5.1,
+            "y": 40.4
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 24.6,
-            "y": 49.2
+            "x": 4.8,
+            "y": 32.3
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 19.2,
-            "y": 38.2
+            "x": 10.1,
+            "y": 46.1
           }
         },
         {
@@ -64042,8 +64053,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.3,
-            "y": 30.7
+            "x": 10.0,
+            "y": 58.3
           }
         },
         {
@@ -64066,16 +64077,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.8,
-            "y": 51.9
+            "x": 4.0,
+            "y": 33.0
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 15.3,
-            "y": 39.1
+            "x": 7.6,
+            "y": 32.3
           }
         },
         {
@@ -64098,7 +64109,7 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 25.9,
+            "x": 23.3,
             "y": 54.6
           }
         },
@@ -64115,23 +64126,23 @@
           "team": "away",
           "position": {
             "x": 21.7,
-            "y": 10.3
+            "y": 31.7
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 21.8,
-            "y": 62.1
+            "x": 12.6,
+            "y": 60.5
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 15.3,
-            "y": 36.3
+            "x": 5.8,
+            "y": 40.0
           }
         }
       ]
@@ -64173,48 +64184,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.9,
-            "y": 13.7
+            "x": 9.4,
+            "y": 27.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 27.0,
-            "y": 46.0
+            "x": 10.1,
+            "y": 33.0
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 12.3,
-            "y": 36.3
+            "x": 9.1,
+            "y": 40.5
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 20.6,
-            "y": 54.1
+            "x": 8.3,
+            "y": 40.1
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 23.6,
-            "y": 49.6
+            "x": 6.4,
+            "y": 36.4
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 19.6,
-            "y": 37.2
+            "x": 14.1,
+            "y": 48.2
           }
         },
         {
@@ -64237,8 +64248,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 34.2,
-            "y": 30.7
+            "x": 11.6,
+            "y": 55.4
           }
         },
         {
@@ -64261,16 +64272,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.9,
-            "y": 51.7
+            "x": 6.2,
+            "y": 31.4
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 15.5,
-            "y": 39.2
+            "x": 7.1,
+            "y": 32.7
           }
         },
         {
@@ -64293,8 +64304,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 26.1,
-            "y": 54.5
+            "x": 22.8,
+            "y": 54.1
           }
         },
         {
@@ -64309,24 +64320,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 22.2,
-            "y": 10.1
+            "x": 22.8,
+            "y": 33.4
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 22.2,
-            "y": 61.7
+            "x": 11.9,
+            "y": 56.4
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 14.9,
-            "y": 35.5
+            "x": 5.9,
+            "y": 40.7
           }
         }
       ]
@@ -64368,48 +64379,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.9,
-            "y": 13.7
+            "x": 10.0,
+            "y": 30.6
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 26.4,
-            "y": 45.7
+            "x": 13.0,
+            "y": 33.9
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 12.1,
-            "y": 35.0
+            "x": 10.1,
+            "y": 40.5
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 23.6,
-            "y": 50.0
+            "x": 10.3,
+            "y": 41.2
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 20.6,
-            "y": 53.7
+            "x": 9.8,
+            "y": 34.7
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 19.1,
-            "y": 38.3
+            "x": 17.0,
+            "y": 49.1
           }
         },
         {
@@ -64432,8 +64443,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 34.3,
-            "y": 30.3
+            "x": 11.6,
+            "y": 55.4
           }
         },
         {
@@ -64456,16 +64467,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 50.8,
-            "y": 52.1
+            "x": 7.7,
+            "y": 30.3
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 15.1,
-            "y": 38.8
+            "x": 9.7,
+            "y": 32.6
           }
         },
         {
@@ -64488,8 +64499,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 26.2,
-            "y": 54.4
+            "x": 20.2,
+            "y": 52.9
           }
         },
         {
@@ -64504,24 +64515,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 22.4,
-            "y": 9.5
+            "x": 23.2,
+            "y": 35.5
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 22.5,
-            "y": 61.3
+            "x": 10.9,
+            "y": 52.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 15.0,
-            "y": 36.2
+            "x": 7.1,
+            "y": 40.2
           }
         }
       ]
@@ -64563,48 +64574,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 15.4,
-            "y": 12.4
+            "x": 10.6,
+            "y": 33.8
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 19.0,
-            "y": 43.5
+            "x": 12.7,
+            "y": 34.4
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 8.1,
-            "y": 38.0
+            "x": 7.3,
+            "y": 36.5
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 29.1,
-            "y": 44.1
+            "x": 12.4,
+            "y": 42.3
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 20.0,
-            "y": 57.5
+            "x": 9.8,
+            "y": 34.7
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 12.9,
-            "y": 38.6
+            "x": 18.2,
+            "y": 48.7
           }
         },
         {
@@ -64627,8 +64638,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 33.3,
-            "y": 28.8
+            "x": 11.6,
+            "y": 55.4
           }
         },
         {
@@ -64651,16 +64662,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 46.1,
-            "y": 50.2
+            "x": 7.5,
+            "y": 31.1
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 9.5,
-            "y": 38.8
+            "x": 6.4,
+            "y": 32.6
           }
         },
         {
@@ -64683,8 +64694,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 25.7,
-            "y": 49.4
+            "x": 21.5,
+            "y": 51.6
           }
         },
         {
@@ -64699,24 +64710,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 17.4,
-            "y": 8.9
+            "x": 23.0,
+            "y": 35.4
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 17.1,
-            "y": 60.3
+            "x": 11.4,
+            "y": 48.3
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 10.5,
-            "y": 34.5
+            "x": 8.3,
+            "y": 39.4
           }
         }
       ]
@@ -64786,48 +64797,48 @@
             "player_id": "H3",
             "team": "home",
             "position": {
-              "x": 15.43,
-              "y": 12.42
+              "x": 10.6,
+              "y": 33.8
             }
           },
           {
             "player_id": "H4",
             "team": "home",
             "position": {
-              "x": 19.04,
-              "y": 43.48
+              "x": 12.7,
+              "y": 34.4
             }
           },
           {
             "player_id": "H5",
             "team": "home",
             "position": {
-              "x": 8.12,
-              "y": 37.98
+              "x": 7.35,
+              "y": 36.5
             }
           },
           {
             "player_id": "H6",
             "team": "home",
             "position": {
-              "x": 29.14,
-              "y": 44.12
+              "x": 12.4,
+              "y": 42.3
             }
           },
           {
             "player_id": "H7",
             "team": "home",
             "position": {
-              "x": 20.01,
-              "y": 57.52
+              "x": 9.8,
+              "y": 34.7
             }
           },
           {
             "player_id": "H8",
             "team": "home",
             "position": {
-              "x": 12.92,
-              "y": 38.56
+              "x": 18.2,
+              "y": 48.7
             }
           },
           {
@@ -64850,8 +64861,8 @@
             "player_id": "H11",
             "team": "home",
             "position": {
-              "x": 33.3,
-              "y": 28.8
+              "x": 11.6,
+              "y": 55.4
             }
           },
           {
@@ -64874,16 +64885,16 @@
             "player_id": "A3",
             "team": "away",
             "position": {
-              "x": 46.09,
-              "y": 50.15
+              "x": 7.5,
+              "y": 31.1
             }
           },
           {
             "player_id": "A4",
             "team": "away",
             "position": {
-              "x": 9.5,
-              "y": 38.8
+              "x": 6.4,
+              "y": 32.6
             }
           },
           {
@@ -64906,8 +64917,8 @@
             "player_id": "A7",
             "team": "away",
             "position": {
-              "x": 25.75,
-              "y": 49.43
+              "x": 21.5,
+              "y": 51.6
             }
           },
           {
@@ -64922,24 +64933,24 @@
             "player_id": "A9",
             "team": "away",
             "position": {
-              "x": 17.4,
-              "y": 8.91
+              "x": 23.0,
+              "y": 35.4
             }
           },
           {
             "player_id": "A10",
             "team": "away",
             "position": {
-              "x": 17.08,
-              "y": 60.33
+              "x": 11.4,
+              "y": 48.3
             }
           },
           {
             "player_id": "A11",
             "team": "away",
             "position": {
-              "x": 10.5,
-              "y": 34.52
+              "x": 8.3,
+              "y": 39.4
             }
           }
         ]
@@ -64947,35 +64958,24 @@
       "links": [
         {
           "evidence_id": "wlb-msb-2023-11-12-g4-l1",
-          "player_id": "H8",
-          "second": 2720,
-          "bug_type": "MARKING_LOST",
-          "description": "Lost his runner: Gallagher let Akanji go at 45:20 and was 4.1 m off him at 45:26. (metres from runner: 4.1)",
-          "blame_percent": 52.21238938053097,
-          "baseline_goals": 79,
-          "fixed_goals": 20,
-          "trials": 200
-        },
-        {
-          "evidence_id": "wlb-msb-2023-11-12-g4-l2",
           "player_id": "H4",
           "second": 2700,
           "bug_type": "LATE_STEP_UP",
           "description": "Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00. (metres behind line: 5.4)",
-          "blame_percent": 29.20353982300885,
-          "baseline_goals": 79,
-          "fixed_goals": 46,
+          "blame_percent": 72.58883248730965,
+          "baseline_goals": 200,
+          "fixed_goals": 57,
           "trials": 200
         },
         {
-          "evidence_id": "wlb-msb-2023-11-12-g4-l3",
-          "player_id": "H5",
-          "second": 2707,
-          "bug_type": "LATE_STEP_UP",
-          "description": "Late step-up: Silva stood 5.1 m behind the rest of his back four at 45:07, keeping Akanji onside. (metres behind line: 5.1)",
-          "blame_percent": 18.58407079646018,
-          "baseline_goals": 79,
-          "fixed_goals": 58,
+          "evidence_id": "wlb-msb-2023-11-12-g4-l2",
+          "player_id": "H6",
+          "second": 2712,
+          "bug_type": "MARKING_LOST",
+          "description": "Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27. (metres from runner: 11.4)",
+          "blame_percent": 27.411167512690355,
+          "baseline_goals": 200,
+          "fixed_goals": 146,
           "trials": 200
         }
       ],
@@ -65027,40 +65027,40 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 16.4,
-            "y": 17.2
+            "x": 10.6,
+            "y": 33.8
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 13.4,
-            "y": 42.5
+            "x": 12.7,
+            "y": 34.4
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 10.2,
-            "y": 33.0
+            "x": 4.6,
+            "y": 32.5
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 25.5,
-            "y": 40.3
+            "x": 12.4,
+            "y": 42.3
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 24.5,
-            "y": 54.2
+            "x": 9.8,
+            "y": 34.7
           }
         },
         {
@@ -65068,7 +65068,7 @@
           "team": "home",
           "position": {
             "x": 18.2,
-            "y": 36.6
+            "y": 48.7
           }
         },
         {
@@ -65091,8 +65091,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 36.7,
-            "y": 25.1
+            "x": 11.6,
+            "y": 55.4
           }
         },
         {
@@ -65115,16 +65115,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 51.1,
-            "y": 50.5
+            "x": 7.1,
+            "y": 30.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 15.9,
-            "y": 37.7
+            "x": 6.8,
+            "y": 33.4
           }
         },
         {
@@ -65147,8 +65147,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 32.9,
-            "y": 46.1
+            "x": 22.2,
+            "y": 48.5
           }
         },
         {
@@ -65163,24 +65163,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 24.7,
-            "y": 10.7
+            "x": 22.3,
+            "y": 34.5
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 24.4,
-            "y": 58.5
+            "x": 11.6,
+            "y": 45.9
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 4.1,
-            "y": 34.7
+            "x": 8.2,
+            "y": 39.2
           }
         }
       ]
@@ -65222,48 +65222,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 17.4,
-            "y": 21.7
+            "x": 10.6,
+            "y": 33.8
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 13.7,
-            "y": 42.0
+            "x": 12.7,
+            "y": 34.4
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 12.2,
-            "y": 27.8
+            "x": 4.6,
+            "y": 32.5
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 25.1,
-            "y": 38.4
+            "x": 12.4,
+            "y": 42.3
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 29.0,
-            "y": 51.8
+            "x": 9.8,
+            "y": 34.7
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 23.5,
-            "y": 36.4
+            "x": 18.2,
+            "y": 48.7
           }
         },
         {
@@ -65286,8 +65286,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 39.1,
-            "y": 21.1
+            "x": 11.6,
+            "y": 55.4
           }
         },
         {
@@ -65310,16 +65310,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 56.2,
-            "y": 50.8
+            "x": 7.1,
+            "y": 30.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 22.4,
-            "y": 34.2
+            "x": 6.8,
+            "y": 33.4
           }
         },
         {
@@ -65342,8 +65342,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 40.5,
-            "y": 43.1
+            "x": 22.2,
+            "y": 48.5
           }
         },
         {
@@ -65358,24 +65358,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 31.9,
-            "y": 12.2
+            "x": 22.3,
+            "y": 34.5
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 31.8,
-            "y": 56.3
+            "x": 11.6,
+            "y": 45.9
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 3.8,
-            "y": 34.6
+            "x": 8.2,
+            "y": 39.2
           }
         }
       ]
@@ -65417,48 +65417,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 18.1,
-            "y": 21.5
+            "x": 11.4,
+            "y": 32.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 13.7,
-            "y": 42.7
+            "x": 12.8,
+            "y": 35.3
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 13.9,
-            "y": 26.2
+            "x": 5.6,
+            "y": 31.8
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 25.0,
-            "y": 38.3
+            "x": 13.8,
+            "y": 41.9
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 33.0,
-            "y": 49.9
+            "x": 12.4,
+            "y": 36.4
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 28.4,
-            "y": 35.9
+            "x": 19.3,
+            "y": 47.3
           }
         },
         {
@@ -65481,8 +65481,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 42.5,
-            "y": 16.9
+            "x": 15.0,
+            "y": 51.1
           }
         },
         {
@@ -65505,16 +65505,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 61.1,
-            "y": 51.2
+            "x": 13.1,
+            "y": 33.1
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 29.2,
-            "y": 33.3
+            "x": 9.3,
+            "y": 33.4
           }
         },
         {
@@ -65537,8 +65537,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 46.8,
-            "y": 40.1
+            "x": 24.9,
+            "y": 47.6
           }
         },
         {
@@ -65553,24 +65553,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 38.7,
-            "y": 14.5
+            "x": 24.1,
+            "y": 32.3
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 39.1,
-            "y": 53.5
+            "x": 14.7,
+            "y": 46.7
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 4.4,
-            "y": 35.0
+            "x": 7.8,
+            "y": 38.7
           }
         }
       ]
@@ -65612,48 +65612,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 18.1,
-            "y": 21.3
+            "x": 12.3,
+            "y": 31.0
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 13.5,
-            "y": 42.3
+            "x": 12.9,
+            "y": 36.2
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 13.8,
-            "y": 26.7
+            "x": 6.6,
+            "y": 31.2
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 25.9,
-            "y": 38.4
+            "x": 15.4,
+            "y": 41.4
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 37.1,
-            "y": 47.4
+            "x": 15.9,
+            "y": 37.5
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 33.1,
-            "y": 35.2
+            "x": 21.5,
+            "y": 45.7
           }
         },
         {
@@ -65676,8 +65676,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 45.3,
-            "y": 12.7
+            "x": 19.1,
+            "y": 45.9
           }
         },
         {
@@ -65700,16 +65700,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 60.9,
-            "y": 50.5
+            "x": 19.0,
+            "y": 35.2
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 36.8,
-            "y": 31.6
+            "x": 13.5,
+            "y": 33.0
           }
         },
         {
@@ -65732,8 +65732,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 49.7,
-            "y": 37.9
+            "x": 28.3,
+            "y": 46.1
           }
         },
         {
@@ -65748,24 +65748,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 45.5,
-            "y": 16.6
+            "x": 27.5,
+            "y": 30.5
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 46.5,
-            "y": 51.2
+            "x": 19.4,
+            "y": 47.1
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 5.1,
-            "y": 33.4
+            "x": 7.5,
+            "y": 37.9
           }
         }
       ]
@@ -65807,48 +65807,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 18.6,
-            "y": 21.7
+            "x": 13.3,
+            "y": 29.8
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 14.2,
-            "y": 42.2
+            "x": 13.2,
+            "y": 37.0
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 14.0,
-            "y": 26.5
+            "x": 7.7,
+            "y": 30.5
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 25.9,
-            "y": 37.7
+            "x": 16.9,
+            "y": 40.8
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 41.7,
-            "y": 45.1
+            "x": 20.4,
+            "y": 38.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 37.9,
-            "y": 34.9
+            "x": 24.8,
+            "y": 44.1
           }
         },
         {
@@ -65871,8 +65871,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 46.1,
-            "y": 13.4
+            "x": 23.1,
+            "y": 41.4
           }
         },
         {
@@ -65895,16 +65895,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 60.8,
-            "y": 51.7
+            "x": 25.0,
+            "y": 37.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 44.3,
-            "y": 30.2
+            "x": 19.3,
+            "y": 32.3
           }
         },
         {
@@ -65927,8 +65927,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 49.9,
-            "y": 38.0
+            "x": 31.4,
+            "y": 45.0
           }
         },
         {
@@ -65943,24 +65943,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 48.9,
-            "y": 17.2
+            "x": 31.2,
+            "y": 28.7
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 48.8,
-            "y": 50.7
+            "x": 24.0,
+            "y": 47.5
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 5.7,
-            "y": 34.1
+            "x": 7.4,
+            "y": 37.5
           }
         }
       ]
@@ -66002,48 +66002,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 19.4,
-            "y": 21.7
+            "x": 14.5,
+            "y": 28.4
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 15.0,
-            "y": 42.4
+            "x": 13.7,
+            "y": 38.0
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 15.1,
-            "y": 26.7
+            "x": 9.3,
+            "y": 29.9
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 25.0,
-            "y": 37.6
+            "x": 18.0,
+            "y": 40.2
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 43.0,
-            "y": 45.0
+            "x": 24.6,
+            "y": 39.3
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 42.0,
-            "y": 34.0
+            "x": 28.8,
+            "y": 42.1
           }
         },
         {
@@ -66066,8 +66066,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 45.4,
-            "y": 13.3
+            "x": 26.6,
+            "y": 36.7
           }
         },
         {
@@ -66090,16 +66090,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 60.7,
-            "y": 51.6
+            "x": 30.9,
+            "y": 40.1
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 51.8,
-            "y": 29.1
+            "x": 26.8,
+            "y": 31.5
           }
         },
         {
@@ -66122,8 +66122,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 49.8,
-            "y": 38.9
+            "x": 34.5,
+            "y": 44.2
           }
         },
         {
@@ -66138,24 +66138,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 49.2,
-            "y": 18.1
+            "x": 34.3,
+            "y": 27.2
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 49.1,
-            "y": 50.6
+            "x": 28.3,
+            "y": 48.0
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 5.7,
-            "y": 33.8
+            "x": 7.1,
+            "y": 36.8
           }
         }
       ]
@@ -66197,48 +66197,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 20.0,
-            "y": 21.2
+            "x": 15.8,
+            "y": 26.8
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 15.7,
-            "y": 42.5
+            "x": 14.4,
+            "y": 38.9
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 15.2,
-            "y": 26.9
+            "x": 10.5,
+            "y": 29.4
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 26.0,
-            "y": 37.1
+            "x": 20.0,
+            "y": 39.4
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 43.7,
-            "y": 44.6
+            "x": 28.6,
+            "y": 40.2
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 42.3,
-            "y": 33.8
+            "x": 31.6,
+            "y": 40.4
           }
         },
         {
@@ -66261,8 +66261,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 46.4,
-            "y": 13.1
+            "x": 30.9,
+            "y": 31.9
           }
         },
         {
@@ -66285,16 +66285,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 60.8,
-            "y": 50.9
+            "x": 36.9,
+            "y": 42.0
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 56.5,
-            "y": 28.4
+            "x": 34.4,
+            "y": 30.6
           }
         },
         {
@@ -66317,8 +66317,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 50.0,
-            "y": 38.1
+            "x": 37.6,
+            "y": 42.7
           }
         },
         {
@@ -66333,24 +66333,24 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 48.5,
-            "y": 18.3
+            "x": 36.8,
+            "y": 25.5
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 49.3,
-            "y": 50.3
+            "x": 32.6,
+            "y": 48.3
           }
         },
         {
           "player_id": "A11",
           "team": "away",
           "position": {
-            "x": 7.4,
-            "y": 33.5
+            "x": 7.8,
+            "y": 36.0
           }
         }
       ]
@@ -66392,48 +66392,48 @@
           "player_id": "H3",
           "team": "home",
           "position": {
-            "x": 20.1,
-            "y": 22.0
+            "x": 16.9,
+            "y": 25.9
           }
         },
         {
           "player_id": "H4",
           "team": "home",
           "position": {
-            "x": 16.5,
-            "y": 43.1
+            "x": 15.2,
+            "y": 40.2
           }
         },
         {
           "player_id": "H5",
           "team": "home",
           "position": {
-            "x": 16.2,
-            "y": 26.4
+            "x": 12.4,
+            "y": 28.5
           }
         },
         {
           "player_id": "H6",
           "team": "home",
           "position": {
-            "x": 26.8,
-            "y": 38.2
+            "x": 22.0,
+            "y": 39.6
           }
         },
         {
           "player_id": "H7",
           "team": "home",
           "position": {
-            "x": 43.4,
-            "y": 44.7
+            "x": 32.2,
+            "y": 41.4
           }
         },
         {
           "player_id": "H8",
           "team": "home",
           "position": {
-            "x": 43.2,
-            "y": 33.7
+            "x": 34.9,
+            "y": 38.7
           }
         },
         {
@@ -66456,8 +66456,8 @@
           "player_id": "H11",
           "team": "home",
           "position": {
-            "x": 46.4,
-            "y": 12.8
+            "x": 34.8,
+            "y": 27.0
           }
         },
         {
@@ -66480,16 +66480,16 @@
           "player_id": "A3",
           "team": "away",
           "position": {
-            "x": 60.6,
-            "y": 51.9
+            "x": 42.8,
+            "y": 44.8
           }
         },
         {
           "player_id": "A4",
           "team": "away",
           "position": {
-            "x": 60.7,
-            "y": 28.4
+            "x": 42.7,
+            "y": 30.1
           }
         },
         {
@@ -66512,8 +66512,8 @@
           "player_id": "A7",
           "team": "away",
           "position": {
-            "x": 50.0,
-            "y": 38.5
+            "x": 40.7,
+            "y": 41.9
           }
         },
         {
@@ -66528,16 +66528,16 @@
           "player_id": "A9",
           "team": "away",
           "position": {
-            "x": 48.8,
-            "y": 18.3
+            "x": 39.9,
+            "y": 23.7
           }
         },
         {
           "player_id": "A10",
           "team": "away",
           "position": {
-            "x": 49.1,
-            "y": 50.0
+            "x": 36.6,
+            "y": 48.7
           }
         },
         {
@@ -66545,7 +66545,7 @@
           "team": "away",
           "position": {
             "x": 8.3,
-            "y": 33.7
+            "y": 35.6
           }
         }
       ]

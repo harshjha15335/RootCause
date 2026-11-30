@@ -14,6 +14,7 @@ import { useTrace } from "../store/traceStore";
  * recorded match and one recorded fixed replay; the grid shows all 200 replays as counts.
  */
 export function Counterfactual({ ev }: { ev: Evidence }) {
+  const half = useMatch((s) => s.meta?.half_s);
   const { t } = useTranslation();
   const morph = useTrace((s) => s.morphTarget);
   const morphId = useTrace((s) => s.morphEvidenceId);
@@ -102,7 +103,7 @@ export function Counterfactual({ ev }: { ev: Evidence }) {
           <p className="mt-2 text-[15px] leading-relaxed text-chalk-dim">
             {t("whatif.oneReplay")}{" "}
             <MomentButton second={brk.second} playerId={link.player_id} evidenceId={link.evidence_id} className="font-semibold text-chalk underline decoration-flare decoration-2 underline-offset-4">
-              {t(`note.${brk.note}`, { time: clock(brk.second) })}
+              {t(`note.${brk.note}`, { time: clock(brk.second, half) })}
             </MomentButton>
           </p>
         )}
@@ -113,9 +114,10 @@ export function Counterfactual({ ev }: { ev: Evidence }) {
 }
 
 function LinkLabel({ l }: { l: Link }) {
+  const half = useMatch((s) => s.meta?.half_s);
   return (
     <>
-      <span className="tabular-nums">{clock(l.second)}</span> <BugName code={l.bug_type} />
+      <span className="tabular-nums">{clock(l.second, half)}</span> <BugName code={l.bug_type} />
     </>
   );
 }

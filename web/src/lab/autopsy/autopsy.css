@@ -286,6 +286,8 @@
 .autopsy-fade { animation: autopsy-fade 0.5s ease both; }
 @keyframes autopsy-fade { from { opacity: 0; } }
 .autopsy-bar { transition: width 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* an analyst's estimate (a lost duel), not a replay count: hatched */
+.autopsy-est { background-image: repeating-linear-gradient(135deg, rgba(4, 6, 15, 0.55) 0 3px, transparent 3px 6px); }
 @media (prefers-reduced-motion: reduce) {
   .autopsy-card, .autopsy-fade, .autopsy-eyebrow i { animation: none; }
   .autopsy-loader-ring { animation-duration: 3s; }

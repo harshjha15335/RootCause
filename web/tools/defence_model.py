@@ -55,6 +55,8 @@ TRIALS = 200
 OFFSIDE_TOL_M = 1.0  # 1 Hz positions with ~0.35 m noise: smaller margins are too close to call
 LATE_GAP_M = 4.0  # deeper than this behind his back four's median = out of line (debugger/chain.py)
 LOST_MARK_M = 3.0  # further than this from his runner at a pass or the shot = lost him
+BEATEN_TO_IT_M = 0.5  # a called marker whose man is this much nearer the goal than him has lost him too
+BEHIND_FINISH_M = 0.5  # on footage, a defender further than this behind the scorer cannot block the finish
 MIN_PREVENTED = 3  # a fix that prevents fewer goals than this explains nothing
 
 
@@ -761,20 +763,28 @@ def find_suspects(w: "World", evs: list[Event], att: int, start: int, goal_s: in
         target = e.receiver if e.type == "pass" else e.player
         if target is None or target // 11 != att:
             continue
-        # off his runner: the marker paired with the receiver / shooter is far from him
-        if float(depth(f[target, 0], attack_dir(att, period))) > 0.66:
+        # off his runner: the marker paired with the receiver / shooter is far from him, or (a
+        # marking job the footage settles) on the wrong side of him: his man nearer the goal
+        ad = attack_dir(att, period)
+        if float(depth(f[target, 0], ad)) > 0.66:
             m = (marks or {}).get(target, responsible(w, e.s, dfd).get(target))
             if m is not None and m % 11 != 0:
+                called = target in (marks or {})
+
+                def off(row) -> bool:
+                    far = float(np.hypot(*(row[m] - row[target]))) >= LOST_MARK_M
+                    ahead = called and (float(depth(row[target][0], ad)) - float(depth(row[m][0], ad))) * PX > BEATEN_TO_IT_M
+                    return far or ahead
+
                 gap = float(np.hypot(*(f[m] - f[target])))
                 # the man responsible is the one assigned to him when the ball reaches him last
-                if gap >= LOST_MARK_M and (target not in lost or e.s >= (lost[target].seen or 0)):
+                if off(f) and (target not in lost or e.s >= (lost[target].seen or 0)):
                     # the mistake starts when he let his man go in the final third, not when the ball arrived
-                    ad = attack_dir(att, period)
                     onset = e.s
                     while (
                         onset - 1 >= max(start, e.s - 15)
                         and float(depth(pos[onset - 1][target][0], ad)) > 0.66
-                        and float(np.hypot(*(pos[onset - 1][m] - pos[onset - 1][target]))) >= LOST_MARK_M
+                        and off(pos[onset - 1])
                     ):
                         onset -= 1
                     if direct_corner:
@@ -819,7 +829,18 @@ def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_f
     p_orig = {id(e): safety(e.origin, e.end, final[e.s][di[1:]]) for e in evs if e.type == "pass" and e.receiver is not None}
     shot = next((e for e in evs if e.type == "shot" and e.s == goal_s), None)
     free = np.array([i for i in di[1:] if i not in busy])
-    q_orig = shot_quality(final[goal_s][shot.player], final[goal_s][free]) if shot else 1.0
+    ad = attack_dir(att, period)
+
+    def contest(rows: np.ndarray, shooter: int) -> np.ndarray:
+        """Who can block the finish: on footage, a defender a step behind the scorer cannot reach
+        it (his man got ahead of him), so only those level with him or goal-side count."""
+        d = rows[free]
+        if not filmed:
+            return d
+        ahead = (depth(d[:, 0], ad) - float(depth(rows[shooter][0], ad))) * PX > -BEHIND_FINISH_M
+        return d[ahead] if ahead.any() else (rows[shooter] + 50.0)[None]  # nobody can: a stand-in far away
+
+    q_orig = shot_quality(final[goal_s][shot.player], contest(final[goal_s], shot.player)) if shot else 1.0
     goals, shown = 0, None  # shown: the recorded run (frames, note, stop second, offside, run index)
     for r in range(runs):
         cur = final[start].copy()
@@ -852,7 +873,7 @@ def replay_attack(w: World, att, goal_s, start, ov_base, fix, runs, seed, keep_f
                     scored, note, stop_s, off = False, "offside", s, (rb[e].receiver, round(o, 1))
                     break
                 elif e.type == "shot" and e.s == goal_s:
-                    q_new = shot_quality(cur[e.player], cur[free])
+                    q_new = shot_quality(cur[e.player], contest(cur, e.player))
                     if u[1] >= min(1.0, q_new / max(q_orig, 1e-9)):
                         scored, note, stop_s = False, "saved", s
             if not scored:
@@ -910,6 +931,23 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
         if x.prevented < MIN_PREVENTED:
             continue
         x.replay = {"frames": frames, "note": note, "stop_s": stop_s, "offside": off, "fix": fix.kind, "run": run}
+        kept.append(x)
+    # duels the footage shows lost (a ball missed, a man beaten one-on-one): fixed, he wins it, and
+    # the move dies in `p` of the replays (the analyst's estimate, in the goal's spec, as the
+    # penalty's TACKLE_WIN_P is the model's); otherwise the attack goes on as it happened and scores
+    for dl in goal.get("duels", []):
+        by, on, ds, p = slot(dl["by"]), slot(dl["on"]), int(dl["second"]), float(dl["p"])
+        x = Suspect(by, "DUEL_LOST", ds, round(p, 2), on)
+        x.prevented = int(round(base * p))
+        x.fixed_goals = base - x.prevented
+        dd = attack_dir(1 - att, period)
+        rows = []
+        for s in range(max(0, ds - 6), ds + 1):
+            row = final[s].copy()
+            if s >= ds - 1:
+                row[by] = goal_side(final[s][by], final[s][on], dd)  # on him, between him and the goal
+            rows.append((s, row))
+        x.replay = {"frames": rows, "note": "won", "stop_s": ds, "offside": None, "fix": "WIN_DUEL", "run": 0}
         kept.append(x)
     kept.sort(key=lambda x: x.prevented, reverse=True)
     # one entry per defender: his mistake whose fix matters most

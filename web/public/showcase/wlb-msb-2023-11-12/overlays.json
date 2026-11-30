@@ -83,6 +83,20 @@
     }
   },
   {
+    "in_s": 2177,
+    "out_s": 2187,
+    "kind": "root_cause",
+    "text": "ROOT CAUSE DETECTED: A2 (Kyle Walker) · MARKING_LOST (51.0% blame)",
+    "data": {
+      "goal_id": "wlb-msb-2023-11-12-g3",
+      "evidence_id": "wlb-msb-2023-11-12-g3-l1",
+      "culprit_id": "A2",
+      "culprit_name": "Kyle Walker",
+      "bug_type": "MARKING_LOST",
+      "blame_percent": 51.0
+    }
+  },
+  {
     "in_s": 2178,
     "out_s": 2194,
     "kind": "goal",
@@ -100,17 +114,17 @@
     }
   },
   {
-    "in_s": 2180,
-    "out_s": 2190,
+    "in_s": 2697,
+    "out_s": 2707,
     "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: A2 (Kyle Walker) · MARKING_LOST (69.0% blame)",
+    "text": "ROOT CAUSE DETECTED: H4 (Axel Disasi) · LATE_STEP_UP (72.6% blame)",
     "data": {
-      "goal_id": "wlb-msb-2023-11-12-g3",
-      "evidence_id": "wlb-msb-2023-11-12-g3-l1",
-      "culprit_id": "A2",
-      "culprit_name": "Kyle Walker",
-      "bug_type": "MARKING_LOST",
-      "blame_percent": 69.0
+      "goal_id": "wlb-msb-2023-11-12-g4",
+      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
+      "culprit_id": "H4",
+      "culprit_name": "Axel Disasi",
+      "bug_type": "LATE_STEP_UP",
+      "blame_percent": 72.6
     }
   },
   {
@@ -121,20 +135,6 @@
     "data": {
       "type": "halftime",
       "period": 1
-    }
-  },
-  {
-    "in_s": 2717,
-    "out_s": 2727,
-    "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: H8 (Conor Gallagher) · MARKING_LOST (52.2% blame)",
-    "data": {
-      "goal_id": "wlb-msb-2023-11-12-g4",
-      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
-      "culprit_id": "H8",
-      "culprit_name": "Conor Gallagher",
-      "bug_type": "MARKING_LOST",
-      "blame_percent": 52.2
     }
   },
   {

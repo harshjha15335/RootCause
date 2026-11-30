@@ -5,6 +5,7 @@
   "competition": "Premier League 2023/24",
   "stadium": "Stamford Bridge, London",
   "duration_s": 6420,
+  "half_s": 3120,
   "event_coordinate_frame": "attacking-right",
   "home": {
     "id": "CHE",

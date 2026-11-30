@@ -76,19 +76,34 @@ const indexOf = (id: string) => (id[0] === "H" ? 0 : 11) + Number(id.slice(1)) -
 const mean = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 export const prevented = (x: { base: number; fixed: number }) => Math.max(0, x.base - x.fixed);
 export const meetingOf = (id: string) => DEMO_MATCHES.indexOf(id as (typeof DEMO_MATCHES)[number]) + 1;
-/** a goal the Debugger did not trace has no goal_id: it is named by its second */
-export const honestId = (match: string, s: number) => `${match}-s${s}`;
+/** a goal the Debugger did not trace has no trace of its own: it takes the same <match>-gN id the
+ * manifest and the Match page give it (its place in the match, in time order) */
+export const honestId = (match: string, n: number) => `${match}-g${n}`;
 
 /** Every goal in the match, traced or not, in time order. */
 export function goalsOf(lab: Lab, traces: Evidence[]): GoalRef[] {
   const traced = new Map(traces.map((e) => [e.goal.second, e]));
+  const taken = new Set(traces.map((e) => e.goal_id));
   return lab.actions
     .filter((a) => a.type === "shot" && a.outcome === "goal")
-    .map((a) => {
+    .sort((a, b) => a.s - b.s)
+    .map((a, k) => {
       const ev = traced.get(a.s);
-      return { id: ev ? ev.goal_id : honestId(lab.id, a.s), s: a.s, team: a.team, scorer: a.player, traced: !!ev };
-    })
-    .sort((a, b) => a.s - b.s);
+      const own = honestId(lab.id, k + 1);
+      // never reuse a traced goal's id; fall back to the old second-based name
+      const id = ev ? ev.goal_id : taken.has(own) ? `${lab.id}-s${a.s}` : own;
+      return { id, s: a.s, team: a.team, scorer: a.player, traced: !!ev };
+    });
+}
+
+/** the goal a link names: its id (<match>-gN), or the legacy <match>-s<second> form for an
+ * untraced goal. No fuzzy matching: "?goal=1" names no goal, so it gets the not-found page. */
+export function findGoal(goals: GoalRef[], pick: string, match?: string): GoalRef | null {
+  const exact = goals.find((g) => g.id === pick);
+  if (exact) return exact;
+  const legacy = /^(.*)-s(\d+)$/.exec(pick);
+  if (legacy && (!match || legacy[1] === match)) return goals.find((g) => g.s === Number(legacy[2])) ?? null;
+  return null;
 }
 
 const observedPlans = new WeakMap<Lab, Map<number, Pt[]>>();
@@ -231,7 +246,7 @@ export function buildAutopsy(
           // a lost runner: the fix is tight on him, goal-side (the defenders defend x = 105);
           // a collision or a foul: where the recorded fixed replay has him at that second
           const fixedAt = x.frames.find((q) => q.s === x.second)?.pos[x.player];
-          const ghost: Pt = (x.kind === "collision" || x.kind === "foul") && fixedAt
+          const ghost: Pt = (x.kind === "collision" || x.kind === "foul" || x.kind === "duel") && fixedAt
             ? fixedAt
             : x.kind === "runner" && x.runner != null
               ? [Math.min(f.pos[x.runner][0] + 1.5, PX - 0.5), f.pos[x.runner][1]]

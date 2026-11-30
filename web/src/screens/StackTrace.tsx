@@ -13,6 +13,7 @@ import { useUi } from "../store/uiStore";
  * read upward from the root.
  */
 export function StackTrace({ ev }: { ev: Evidence }) {
+  const half = useMatch((s) => s.meta?.half_s);
   const { t } = useTranslation();
   const mode = useUi((s) => s.mode);
   const meta = useMatch((s) => s.meta);
@@ -36,7 +37,7 @@ export function StackTrace({ ev }: { ev: Evidence }) {
               <span className="text-chalk">
                 <span className="text-chalk-faint">{t("trace.goalFrame")}</span> {scorer.club?.short_name ?? ev.goal.team} #{scorer.number}
               </span>
-              <span className="tabular-nums text-chalk-dim">{clock(ev.goal.second)}</span>
+              <span className="tabular-nums text-chalk-dim">{clock(ev.goal.second, half)}</span>
             </div>
             <div className="mt-1 text-[15px] text-chalk">{t("trace.goalLine", { name: scorer.name })}</div>
           </MomentButton>
@@ -60,7 +61,7 @@ export function StackTrace({ ev }: { ev: Evidence }) {
                     {analyst ? l.bug_type.toLowerCase() : <BugName code={l.bug_type} />}
                     {analyst && <span className="text-chalk-faint">({l.player_id})</span>}
                   </span>
-                  <span className="tabular-nums text-chalk-dim">{clock(l.second)}</span>
+                  <span className="tabular-nums text-chalk-dim">{clock(l.second, half)}</span>
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 text-[15px] text-chalk">
                   <PlayerName id={l.player_id} />

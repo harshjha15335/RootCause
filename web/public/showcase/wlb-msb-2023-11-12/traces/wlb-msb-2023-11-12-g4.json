@@ -34,48 +34,48 @@
         "player_id": "H3",
         "team": "home",
         "position": {
-          "x": 15.43,
-          "y": 12.42
+          "x": 10.6,
+          "y": 33.8
         }
       },
       {
         "player_id": "H4",
         "team": "home",
         "position": {
-          "x": 19.04,
-          "y": 43.48
+          "x": 12.7,
+          "y": 34.4
         }
       },
       {
         "player_id": "H5",
         "team": "home",
         "position": {
-          "x": 8.12,
-          "y": 37.98
+          "x": 7.35,
+          "y": 36.5
         }
       },
       {
         "player_id": "H6",
         "team": "home",
         "position": {
-          "x": 29.14,
-          "y": 44.12
+          "x": 12.4,
+          "y": 42.3
         }
       },
       {
         "player_id": "H7",
         "team": "home",
         "position": {
-          "x": 20.01,
-          "y": 57.52
+          "x": 9.8,
+          "y": 34.7
         }
       },
       {
         "player_id": "H8",
         "team": "home",
         "position": {
-          "x": 12.92,
-          "y": 38.56
+          "x": 18.2,
+          "y": 48.7
         }
       },
       {
@@ -98,8 +98,8 @@
         "player_id": "H11",
         "team": "home",
         "position": {
-          "x": 33.3,
-          "y": 28.8
+          "x": 11.6,
+          "y": 55.4
         }
       },
       {
@@ -122,16 +122,16 @@
         "player_id": "A3",
         "team": "away",
         "position": {
-          "x": 46.09,
-          "y": 50.15
+          "x": 7.5,
+          "y": 31.1
         }
       },
       {
         "player_id": "A4",
         "team": "away",
         "position": {
-          "x": 9.5,
-          "y": 38.8
+          "x": 6.4,
+          "y": 32.6
         }
       },
       {
@@ -154,8 +154,8 @@
         "player_id": "A7",
         "team": "away",
         "position": {
-          "x": 25.75,
-          "y": 49.43
+          "x": 21.5,
+          "y": 51.6
         }
       },
       {
@@ -170,24 +170,24 @@
         "player_id": "A9",
         "team": "away",
         "position": {
-          "x": 17.4,
-          "y": 8.91
+          "x": 23.0,
+          "y": 35.4
         }
       },
       {
         "player_id": "A10",
         "team": "away",
         "position": {
-          "x": 17.08,
-          "y": 60.33
+          "x": 11.4,
+          "y": 48.3
         }
       },
       {
         "player_id": "A11",
         "team": "away",
         "position": {
-          "x": 10.5,
-          "y": 34.52
+          "x": 8.3,
+          "y": 39.4
         }
       }
     ]
@@ -195,35 +195,24 @@
   "links": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
-      "player_id": "H8",
-      "second": 2720,
-      "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Gallagher let Akanji go at 45:20 and was 4.1 m off him at 45:26. (metres from runner: 4.1)",
-      "blame_percent": 52.21238938053097,
-      "baseline_goals": 79,
-      "fixed_goals": 20,
-      "trials": 200
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g4-l2",
       "player_id": "H4",
       "second": 2700,
       "bug_type": "LATE_STEP_UP",
       "description": "Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00. (metres behind line: 5.4)",
-      "blame_percent": 29.20353982300885,
-      "baseline_goals": 79,
-      "fixed_goals": 46,
+      "blame_percent": 72.58883248730965,
+      "baseline_goals": 200,
+      "fixed_goals": 57,
       "trials": 200
     },
     {
-      "evidence_id": "wlb-msb-2023-11-12-g4-l3",
-      "player_id": "H5",
-      "second": 2707,
-      "bug_type": "LATE_STEP_UP",
-      "description": "Late step-up: Silva stood 5.1 m behind the rest of his back four at 45:07, keeping Akanji onside. (metres behind line: 5.1)",
-      "blame_percent": 18.58407079646018,
-      "baseline_goals": 79,
-      "fixed_goals": 58,
+      "evidence_id": "wlb-msb-2023-11-12-g4-l2",
+      "player_id": "H6",
+      "second": 2712,
+      "bug_type": "MARKING_LOST",
+      "description": "Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27. (metres from runner: 11.4)",
+      "blame_percent": 27.411167512690355,
+      "baseline_goals": 200,
+      "fixed_goals": 146,
       "trials": 200
     }
   ],

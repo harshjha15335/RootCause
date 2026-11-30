@@ -4,7 +4,7 @@ import { fetchJson, HttpError, MalformedJsonError } from "../src/api/rest";
 import type { Analysis } from "../src/api/analysis";
 import type { Evidence } from "../src/api/types";
 import { loadLab } from "../src/lab/data";
-import { buildAutopsy, goalsOf } from "../src/lab/autopsy/model";
+import { buildAutopsy, findGoal, goalsOf } from "../src/lab/autopsy/model";
 
 const root = "public/showcase"; // vitest runs from web/
 const MATCHES = ["wlb-msb-2023-11-12", "p-1008", "p-1009", "p-1014", "p-1017"];
@@ -70,11 +70,17 @@ describe("Goal Autopsy", () => {
           const r = a.frame(c.second).pos[c.runner!];
           expect(m.ghost[0]).toBeGreaterThan(r[0]);
           expect(Math.hypot(m.ghost[0] - r[0], m.ghost[1] - r[1])).toBeLessThan(c.kind === "foul" ? 2.5 : 6);
+        } else if (c.kind === "duel") {
+          // he lost the ball to a man he was on: the fix wins it, goal-side of him and close
+          const r = a.frame(c.second).pos[c.runner!];
+          expect(Math.hypot(m.real[0] - r[0], m.real[1] - r[1])).toBeLessThan(6);
+          expect(Math.hypot(m.ghost[0] - r[0], m.ghost[1] - r[1])).toBeLessThan(2.5);
         } else {
-          // tight on the runner he lost, goal-side of him
+          // tight on the runner he lost, goal-side of him; as played he was off him, or the runner
+          // was ahead of him toward goal (the defenders defend x = 105)
           const r = a.frame(c.second).pos[c.runner!];
           expect(Math.hypot(m.ghost[0] - r[0], m.ghost[1] - r[1])).toBeLessThan(2.5);
-          expect(Math.hypot(m.real[0] - r[0], m.real[1] - r[1])).toBeGreaterThan(2.5);
+          expect(Math.hypot(m.real[0] - r[0], m.real[1] - r[1]) > 2.5 || r[0] > m.real[0] + 0.5).toBe(true);
         }
         // a line mistake always opens space behind it; a marker who has only just let his man go may not yet
         if (c.kind === "line") expect(m.cells.length).toBeGreaterThan(0);
@@ -159,9 +165,15 @@ describe("Goal Autopsy", () => {
 
       // Untraced goal navigation resolves cleanly to honest autopsy
       // (the deflected strike: no defender's fix stops it)
-      const deflected = goals.find((g) => g.id === "wlb-msb-2023-11-12-s5554");
+      // untraced goals share the manifest's -gN ids; the old -s<second> link still resolves
+      const deflected = goals.find((g) => g.id === "wlb-msb-2023-11-12-g7");
       expect(deflected).toBeDefined();
       expect(deflected?.traced).toBe(false);
+      expect(deflected?.s).toBe(5554);
+      expect(findGoal(goals, "wlb-msb-2023-11-12-s5554")).toBe(deflected);
+      expect(findGoal(goals, "wlb-msb-2023-11-12-g8")?.s).toBe(6085);
+      // no fuzzy matching: "1" is not a goal
+      expect(findGoal(goals, "1")).toBeNull();
 
       // Nonexistent goal
       const missing = goals.find((g) => g.id === "nonexistent-goal-999");

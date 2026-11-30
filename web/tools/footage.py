@@ -60,6 +60,8 @@ LANDMARKS = {
     "six_left_goal": (105.0, 24.84), "six_left": (99.5, 24.84),
     "post_right": (105.0, 37.66), "post_left": (105.0, 30.34),
     "spot": (94.0, 34.0), "box_mid": (88.5, 34.0),
+    # the D: where the penalty arc meets the edge of the box, and its farthest point
+    "d_top": (88.5, 41.31), "d_bottom": (88.5, 26.69), "d_apex": (84.85, 34.0),
 }
 # Pitch lines an angle may show only part of: (axis, value) in the same frame. Any points along one
 # pin the camera as well as a corner would.

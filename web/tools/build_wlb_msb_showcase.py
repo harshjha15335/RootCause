@@ -43,6 +43,8 @@ import defence_model as dm  # noqa: E402
 PITCH_X = 105.0
 PITCH_Y = 68.0
 DURATION_S = 6420
+# the first second of the second half: the data's clock runs on through the 52-minute first half
+HALF_S = 3120
 STRIDE = 49
 
 HOME_STARTERS = [
@@ -649,6 +651,7 @@ def build_meta() -> dict:
         "competition": "Premier League 2023/24",
         "stadium": STADIUM,
         "duration_s": DURATION_S,
+        "half_s": HALF_S,
         "event_coordinate_frame": "attacking-right",
         "home": {
             "id": "CHE",
@@ -965,11 +968,18 @@ def footage_plays() -> None:
         k = json.loads(keys.read_text(encoding="utf-8"))
         play = g.setdefault("play", {})
         play["players"] = {p: [tuple(x) for x in ks] for p, ks in k["players"].items()}
+        if "corner" in g.get("kind", ""):
+            # at a corner the model has players far from the box they stand in: ease in slowly
+            play.setdefault("blend_s", 8)
         calls = json.loads(spec.read_text(encoding="utf-8")).get("calls", {}) if spec.exists() else {}
         if "marks" in calls:
             g["marks"] = calls["marks"]
-        if "net" in calls and g.get("corner"):
-            g["corner"]["net"] = tuple(calls["net"])
+        if "duels" in calls:
+            g["duels"] = calls["duels"]
+        if "net" in calls:
+            g["net"] = tuple(calls["net"])
+            if g.get("corner"):
+                g["corner"]["net"] = g["net"]
         n = sum(len(v) for v in play["players"].values())
         print(f"[OK] {g['goal_id']}: {n} keyframes from the footage ({', '.join(k.get('angles', []))})")
 
@@ -1094,6 +1104,11 @@ def reconstruct_fouls(tracking: np.ndarray, events: list) -> None:
         fr = (105.0 - flag[0], 68.0 - flag[1]) if flip else tuple(flag)
         events.append([kick, "pass", team, idx_of(corner["taker"]), shot[3], round(fr[0], 1), round(fr[1], 1),
                        shot[5], shot[6], "complete", 0.05, 1.6])
+    for g in GOALS_INFO:
+        if g.get("net") and not g.get("corner"):
+            # where the footage has the ball go in: the shot ends there (the pages aim the ball at it)
+            shot = next(e for e in events if e[0] == g["second"] and e[1] == "shot")
+            shot[7], shot[8] = g["net"]
     events.sort(key=lambda e: e[0])
 
 
@@ -1232,6 +1247,11 @@ def describe(x: "dm.Suspect") -> str:
             f"Collision: {name} went to {surname(pid_of(x.runner))} as well instead of covering {mate}'s challenge; "
             f"they ran into each other at {at} and the ball broke loose. (metres from {mate}: {x.metres})"
         )
+    if x.kind == "DUEL_LOST":
+        return (
+            f"Lost the duel: {name} lost the ball to {surname(pid_of(x.runner))} at {at}; won, the move dies in "
+            f"{round(100 * x.metres)}% of replays (the analyst's estimate). (chance the move dies: {x.metres})"
+        )
     if x.kind == "FOUL_IN_BOX":
         return (
             f"Foul in the box: {name} held {surname(pid_of(x.runner))}'s shirt at {at} as the cross came in; "
@@ -1362,6 +1382,8 @@ def refresh_positional_analysis(analysis: dict, world: "dm.World", results: dict
         if g.get("play", {}).get("players"):
             # positions measured from the footage: the pages draw them, not an illustrative set-piece
             honest["filmed"] = True
+            # the first second the footage measured: the pages start the move there, so all of it is filmed
+            honest["filmed_from"] = min(k[0] for ks in g["play"]["players"].values() for k in ks)
         r = results[g["goal_id"]]
         if g.get("deflected_off"):
             honest["deflected_off"] = surname(g["deflected_off"])
@@ -1382,10 +1404,15 @@ def refresh_positional_analysis(analysis: dict, world: "dm.World", results: dict
             honest["offside"] = g["offside"]
         elif not r.get("suspects") and r.get("baseline") is not None:
             # no single fix stopped it: the fewest goals any tested fix left
-            honest["tested"] = {
-                "base": min([x.fixed_goals for x in r.get("considered", [])] or [r["baseline"]]),
-                "trials": dm.TRIALS,
-            }
+            # only when a defender was actually fixed and replayed: with none considered there is
+            # nothing to claim ("fixing any one defender ...")
+            considered = r.get("considered") or []
+            if considered:
+                honest["tested"] = {
+                    "base": min(x.fixed_goals for x in considered),
+                    "trials": dm.TRIALS,
+                    "n_tested": len(considered),
+                }
 
     # mistakes: the measured root cause of every traced goal
     analysis["mistakes"] = [
@@ -1766,7 +1793,7 @@ def build_traces_replays_and_narratives(world: "dm.World", results: dict) -> tup
                 "chain_start_s": r["t0"],
                 "frames": frames,
                 "source": "counterfactual-replay",
-                "runner_id": pid_of(x.runner) if x.kind in ("MARKING_LOST", "COLLISION", "FOUL_IN_BOX") and x.runner is not None else None,
+                "runner_id": pid_of(x.runner) if x.kind in ("MARKING_LOST", "COLLISION", "FOUL_IN_BOX", "DUEL_LOST") and x.runner is not None else None,
                 **({"partner_id": pid_of(rep["partner"])} if rep.get("partner") is not None else {}),
                 **({"offside": {"player_id": pid_of(rep["offside"][0]), "by_m": rep["offside"][1]}} if rep["offside"] else {}),
             }

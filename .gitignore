@@ -15,3 +15,7 @@ exports/*.parquet
 
 # detector weights for web/tools/footage.py (downloaded, not committed)
 web/tools/models/
+
+# local agent state and personal hand-off notes: never commit
+.claude/
+HANDOFF.md
