@@ -1,0 +1,201 @@
+{
+  "goal_id": "wlb-msb-2023-11-12-g2",
+  "match_id": "wlb-msb-2023-11-12",
+  "status": "pending",
+  "source": "evidence-only",
+  "root_cause_evidence_id": "wlb-msb-2023-11-12-g2-l1",
+  "paragraphs": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g2-l1",
+      "sentences": [
+        {
+          "text": "A7: अपने खिलाड़ी को छोड़ा: Bernardo ने 28:09 पर Silva को जाने दिया और 28:24 पर उनसे 14.2 मीटर दूर थे।",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A7: (खिलाड़ी से मीटर: 14.2)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "इंजन ने 100% दोष A7 को दिया।",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "attribution"
+        },
+        {
+          "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 200/200 से घटकर 160/200 हो गए।",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g2-l1"
+          ],
+          "kind": "counterfactual"
+        }
+      ]
+    }
+  ],
+  "root_summary": [
+    {
+      "text": "मूल कारण A7 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g2-l1"
+      ],
+      "kind": "root"
+    }
+  ],
+  "highlights": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g2-l1",
+      "start_second": 1689,
+      "end_second": 1689,
+      "caption": {
+        "text": "A7: अपने खिलाड़ी को छोड़ा: Bernardo ने 28:09 पर Silva को जाने दिया और 28:24 पर उनसे 14.2 मीटर दूर थे।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "description"
+      }
+    }
+  ],
+  "recaps": {
+    "fan": [
+      {
+        "text": "मूल कारण A7 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "root"
+      },
+      {
+        "text": "A7: अपने खिलाड़ी को छोड़ा: Bernardo ने 28:09 पर Silva को जाने दिया और 28:24 पर उनसे 14.2 मीटर दूर थे।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A7: (खिलाड़ी से मीटर: 14.2)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "इंजन ने 100% दोष A7 को दिया।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "attribution"
+      }
+    ],
+    "analyst": [
+      {
+        "text": "मूल कारण A7 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "root"
+      },
+      {
+        "text": "A7: अपने खिलाड़ी को छोड़ा: Bernardo ने 28:09 पर Silva को जाने दिया और 28:24 पर उनसे 14.2 मीटर दूर थे।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A7: (खिलाड़ी से मीटर: 14.2)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "इंजन ने 100% दोष A7 को दिया।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "attribution"
+      },
+      {
+        "text": "इस गलती को सुधारने से प्रदान किए गए रीप्ले में गोल 200/200 से घटकर 160/200 हो गए।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "counterfactual"
+      }
+    ],
+    "studio": [
+      {
+        "text": "मूल कारण A7 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "root"
+      },
+      {
+        "text": "A7: अपने खिलाड़ी को छोड़ा: Bernardo ने 28:09 पर Silva को जाने दिया और 28:24 पर उनसे 14.2 मीटर दूर थे।",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A7: (खिलाड़ी से मीटर: 14.2)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g2-l1"
+        ],
+        "kind": "description"
+      }
+    ]
+  },
+  "blame_order": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g2-l1",
+      "player_id": "A7",
+      "second": 1689,
+      "bug_type": "MARKING_LOST",
+      "description": "Lost his runner: Bernardo let Silva go at 28:09 and was 14.2 m off him at 28:24. (metres from runner: 14.2)",
+      "blame_percent": 100.0,
+      "baseline_goals": 200,
+      "fixed_goals": 160,
+      "trials": 200
+    }
+  ],
+  "latency_ms": 0.0,
+  "warnings": [],
+  "mode": "studio",
+  "lang": "hi",
+  "requested_lang": "hi",
+  "text": "मूल कारण A7 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g2-l1]\nA7: अपने खिलाड़ी को छोड़ा: Bernardo ने 28:09 पर Silva को जाने दिया और 28:24 पर उनसे 14.2 मीटर दूर थे। [wlb-msb-2023-11-12-g2-l1]\nA7: (खिलाड़ी से मीटर: 14.2) [wlb-msb-2023-11-12-g2-l1]",
+  "translation_warning": null,
+  "audio_available": false,
+  "sentences": [
+    {
+      "text": "मूल कारण A7 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा।",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g2-l1"
+      ],
+      "kind": "root"
+    },
+    {
+      "text": "A7: अपने खिलाड़ी को छोड़ा: Bernardo ने 28:09 पर Silva को जाने दिया और 28:24 पर उनसे 14.2 मीटर दूर थे।",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g2-l1"
+      ],
+      "kind": "description"
+    },
+    {
+      "text": "A7: (खिलाड़ी से मीटर: 14.2)",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g2-l1"
+      ],
+      "kind": "description"
+    }
+  ]
+}

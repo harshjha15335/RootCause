@@ -1,0 +1,210 @@
+{
+  "goal_id": "wlb-msb-2023-11-12-g2",
+  "match_id": "wlb-msb-2023-11-12",
+  "source": "synthetic-fixture",
+  "goal": {
+    "id": "wlb-msb-2023-11-12-e1704",
+    "match_id": "wlb-msb-2023-11-12",
+    "second": 1704,
+    "type": "goal",
+    "team": "home",
+    "player_id": "H5",
+    "ball": {
+      "x": 99.8,
+      "y": 41.5
+    },
+    "players": [
+      {
+        "player_id": "H1",
+        "team": "home",
+        "position": {
+          "x": 10.01,
+          "y": 34.5
+        }
+      },
+      {
+        "player_id": "H2",
+        "team": "home",
+        "position": {
+          "x": 84.0,
+          "y": 23.6
+        }
+      },
+      {
+        "player_id": "H3",
+        "team": "home",
+        "position": {
+          "x": 99.1,
+          "y": 40.7
+        }
+      },
+      {
+        "player_id": "H4",
+        "team": "home",
+        "position": {
+          "x": 99.2,
+          "y": 32.85
+        }
+      },
+      {
+        "player_id": "H5",
+        "team": "home",
+        "position": {
+          "x": 99.8,
+          "y": 41.5
+        }
+      },
+      {
+        "player_id": "H6",
+        "team": "home",
+        "position": {
+          "x": 82.6,
+          "y": 41.3
+        }
+      },
+      {
+        "player_id": "H7",
+        "team": "home",
+        "position": {
+          "x": 98.6,
+          "y": 38.3
+        }
+      },
+      {
+        "player_id": "H8",
+        "team": "home",
+        "position": {
+          "x": 102.4,
+          "y": 67.3
+        }
+      },
+      {
+        "player_id": "H9",
+        "team": "home",
+        "position": {
+          "x": 101.4,
+          "y": 29.8
+        }
+      },
+      {
+        "player_id": "H10",
+        "team": "home",
+        "position": {
+          "x": 101.2,
+          "y": 49.8
+        }
+      },
+      {
+        "player_id": "H11",
+        "team": "home",
+        "position": {
+          "x": 89.2,
+          "y": 55.9
+        }
+      },
+      {
+        "player_id": "A1",
+        "team": "away",
+        "position": {
+          "x": 104.5,
+          "y": 35.6
+        }
+      },
+      {
+        "player_id": "A2",
+        "team": "away",
+        "position": {
+          "x": 98.0,
+          "y": 33.1
+        }
+      },
+      {
+        "player_id": "A3",
+        "team": "away",
+        "position": {
+          "x": 98.9,
+          "y": 35.4
+        }
+      },
+      {
+        "player_id": "A4",
+        "team": "away",
+        "position": {
+          "x": 99.0,
+          "y": 37.8
+        }
+      },
+      {
+        "player_id": "A5",
+        "team": "away",
+        "position": {
+          "x": 100.6,
+          "y": 30.8
+        }
+      },
+      {
+        "player_id": "A6",
+        "team": "away",
+        "position": {
+          "x": 96.05,
+          "y": 31.92
+        }
+      },
+      {
+        "player_id": "A7",
+        "team": "away",
+        "position": {
+          "x": 92.6,
+          "y": 29.3
+        }
+      },
+      {
+        "player_id": "A8",
+        "team": "away",
+        "position": {
+          "x": 100.4,
+          "y": 45.8
+        }
+      },
+      {
+        "player_id": "A9",
+        "team": "away",
+        "position": {
+          "x": 97.6,
+          "y": 52.4
+        }
+      },
+      {
+        "player_id": "A10",
+        "team": "away",
+        "position": {
+          "x": 92.9,
+          "y": 47.2
+        }
+      },
+      {
+        "player_id": "A11",
+        "team": "away",
+        "position": {
+          "x": 99.0,
+          "y": 43.2
+        }
+      }
+    ]
+  },
+  "links": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g2-l1",
+      "player_id": "A7",
+      "second": 1689,
+      "bug_type": "MARKING_LOST",
+      "description": "Lost his runner: Bernardo let Silva go at 28:09 and was 14.2 m off him at 28:24. (metres from runner: 14.2)",
+      "blame_percent": 100.0,
+      "baseline_goals": 200,
+      "fixed_goals": 160,
+      "trials": 200
+    }
+  ],
+  "events": [],
+  "root_cause_evidence_id": "wlb-msb-2023-11-12-g2-l1"
+}

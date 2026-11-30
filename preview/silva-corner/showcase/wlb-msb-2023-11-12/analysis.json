@@ -18147,11 +18147,7 @@
         "kind": "corner_header",
         "xg": 0.085,
         "distance_m": 9.1,
-        "filmed": true,
-        "tested": {
-          "base": 198,
-          "trials": 200
-        }
+        "filmed": true
       }
     },
     {
@@ -31741,6 +31737,16 @@
       "bug": "FOUL_IN_BOX",
       "params": {
         "metres": 0.1
+      }
+    },
+    {
+      "goal_id": "wlb-msb-2023-11-12-g2",
+      "second": 1689,
+      "goal_second": 1704,
+      "player_id": "A7",
+      "bug": "MARKING_LOST",
+      "params": {
+        "metres": 14.2
       }
     },
     {
