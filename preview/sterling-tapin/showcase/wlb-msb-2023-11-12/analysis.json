@@ -16910,6 +16910,7 @@
         "xg": 0.76,
         "distance_m": 10.5,
         "filmed": true,
+        "filmed_from": 1205,
         "penalty": {
           "by": "Cucurella",
           "on": "Haaland",
@@ -18147,7 +18148,8 @@
         "kind": "corner_header",
         "xg": 0.085,
         "distance_m": 9.1,
-        "filmed": true
+        "filmed": true,
+        "filmed_from": 1691
       }
     },
     {
@@ -19990,7 +19992,8 @@
         "kind": "open_play",
         "xg": 0.534,
         "distance_m": 5.2,
-        "filmed": true
+        "filmed": true,
+        "filmed_from": 2178
       }
     },
     {
