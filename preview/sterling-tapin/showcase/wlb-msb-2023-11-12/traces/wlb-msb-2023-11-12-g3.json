@@ -1,0 +1,232 @@
+{
+  "goal_id": "wlb-msb-2023-11-12-g3",
+  "match_id": "wlb-msb-2023-11-12",
+  "source": "synthetic-fixture",
+  "goal": {
+    "id": "wlb-msb-2023-11-12-e2184",
+    "match_id": "wlb-msb-2023-11-12",
+    "second": 2184,
+    "type": "goal",
+    "team": "home",
+    "player_id": "H11",
+    "ball": {
+      "x": 99.8,
+      "y": 33.3
+    },
+    "players": [
+      {
+        "player_id": "H1",
+        "team": "home",
+        "position": {
+          "x": 10.11,
+          "y": 33.82
+        }
+      },
+      {
+        "player_id": "H2",
+        "team": "home",
+        "position": {
+          "x": 104.1,
+          "y": 48.7
+        }
+      },
+      {
+        "player_id": "H3",
+        "team": "home",
+        "position": {
+          "x": 54.49,
+          "y": 21.44
+        }
+      },
+      {
+        "player_id": "H4",
+        "team": "home",
+        "position": {
+          "x": 50.21,
+          "y": 42.69
+        }
+      },
+      {
+        "player_id": "H5",
+        "team": "home",
+        "position": {
+          "x": 50.06,
+          "y": 26.52
+        }
+      },
+      {
+        "player_id": "H6",
+        "team": "home",
+        "position": {
+          "x": 61.35,
+          "y": 38.31
+        }
+      },
+      {
+        "player_id": "H7",
+        "team": "home",
+        "position": {
+          "x": 93.2,
+          "y": 31.3
+        }
+      },
+      {
+        "player_id": "H8",
+        "team": "home",
+        "position": {
+          "x": 90.4,
+          "y": 47.7
+        }
+      },
+      {
+        "player_id": "H9",
+        "team": "home",
+        "position": {
+          "x": 98.3,
+          "y": 35.0
+        }
+      },
+      {
+        "player_id": "H10",
+        "team": "home",
+        "position": {
+          "x": 86.8,
+          "y": 41.8
+        }
+      },
+      {
+        "player_id": "H11",
+        "team": "home",
+        "position": {
+          "x": 103.5,
+          "y": 30.0
+        }
+      },
+      {
+        "player_id": "A1",
+        "team": "away",
+        "position": {
+          "x": 103.5,
+          "y": 35.0
+        }
+      },
+      {
+        "player_id": "A2",
+        "team": "away",
+        "position": {
+          "x": 103.2,
+          "y": 32.4
+        }
+      },
+      {
+        "player_id": "A3",
+        "team": "away",
+        "position": {
+          "x": 102.2,
+          "y": 40.4
+        }
+      },
+      {
+        "player_id": "A4",
+        "team": "away",
+        "position": {
+          "x": 100.6,
+          "y": 34.6
+        }
+      },
+      {
+        "player_id": "A5",
+        "team": "away",
+        "position": {
+          "x": 99.6,
+          "y": 43.4
+        }
+      },
+      {
+        "player_id": "A6",
+        "team": "away",
+        "position": {
+          "x": 96.2,
+          "y": 37.2
+        }
+      },
+      {
+        "player_id": "A7",
+        "team": "away",
+        "position": {
+          "x": 82.39,
+          "y": 36.46
+        }
+      },
+      {
+        "player_id": "A8",
+        "team": "away",
+        "position": {
+          "x": 67.89,
+          "y": 39.65
+        }
+      },
+      {
+        "player_id": "A9",
+        "team": "away",
+        "position": {
+          "x": 91.9,
+          "y": 52.1
+        }
+      },
+      {
+        "player_id": "A10",
+        "team": "away",
+        "position": {
+          "x": 87.01,
+          "y": 48.97
+        }
+      },
+      {
+        "player_id": "A11",
+        "team": "away",
+        "position": {
+          "x": 68.0,
+          "y": 30.88
+        }
+      }
+    ]
+  },
+  "links": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l1",
+      "player_id": "A5",
+      "second": 2181,
+      "bug_type": "DUEL_LOST",
+      "description": "Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate). (chance the move dies: 0.35)",
+      "blame_percent": 40.69767441860465,
+      "baseline_goals": 200,
+      "fixed_goals": 130,
+      "trials": 200
+    },
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
+      "player_id": "A2",
+      "second": 2180,
+      "bug_type": "MARKING_LOST",
+      "description": "Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23. (metres from runner: 1.4)",
+      "blame_percent": 30.232558139534884,
+      "baseline_goals": 200,
+      "fixed_goals": 148,
+      "trials": 200
+    },
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l3",
+      "player_id": "A3",
+      "second": 2175,
+      "bug_type": "DUEL_LOST",
+      "description": "Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate). (chance the move dies: 0.25)",
+      "blame_percent": 29.069767441860463,
+      "baseline_goals": 200,
+      "fixed_goals": 150,
+      "trials": 200
+    }
+  ],
+  "events": [],
+  "root_cause_evidence_id": "wlb-msb-2023-11-12-g3-l1"
+}

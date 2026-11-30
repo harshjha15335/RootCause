@@ -98,6 +98,84 @@
       "translation_warning": null
     },
     {
+      "goal_id": "wlb-msb-2023-11-12-g3",
+      "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate). [wlb-msb-2023-11-12-g3-l1]\nA5: (chance the move dies: 0.35) [wlb-msb-2023-11-12-g3-l1]\nThe engine attributes 40.6977% of the blame to A5. [wlb-msb-2023-11-12-g3-l1]\nA2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23. [wlb-msb-2023-11-12-g3-l2]\nA2: (metres from runner: 1.4) [wlb-msb-2023-11-12-g3-l2]\nThe engine attributes 30.2326% of the blame to A2. [wlb-msb-2023-11-12-g3-l2]\nA3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate). [wlb-msb-2023-11-12-g3-l3]\nA3: (chance the move dies: 0.25) [wlb-msb-2023-11-12-g3-l3]\nThe engine attributes 29.0698% of the blame to A3. [wlb-msb-2023-11-12-g3-l3]",
+      "sentences": [
+        {
+          "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l1"
+          ],
+          "kind": "root"
+        },
+        {
+          "text": "A5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate).",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A5: (chance the move dies: 0.35)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "The engine attributes 40.6977% of the blame to A5.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l1"
+          ],
+          "kind": "attribution"
+        },
+        {
+          "text": "A2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l2"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A2: (metres from runner: 1.4)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l2"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "The engine attributes 30.2326% of the blame to A2.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l2"
+          ],
+          "kind": "attribution"
+        },
+        {
+          "text": "A3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate).",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l3"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A3: (chance the move dies: 0.25)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l3"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "The engine attributes 29.0698% of the blame to A3.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l3"
+          ],
+          "kind": "attribution"
+        }
+      ],
+      "lang": "en",
+      "translation_warning": "Translation unavailable; showing English"
+    },
+    {
       "goal_id": "wlb-msb-2023-11-12-g4",
       "text": "मूल कारण H8 की गलती है, जिसे Debugger ने मापी गई गोल-दर में कमी के आधार पर पहले स्थान पर रखा। [wlb-msb-2023-11-12-g4-l1]\nH8: अपने खिलाड़ी को छोड़ा: Gallagher ने 45:20 पर Akanji को जाने दिया और 45:26 पर उनसे 4.1 मीटर दूर थे। [wlb-msb-2023-11-12-g4-l1]\nH8: (खिलाड़ी से मीटर: 4.1) [wlb-msb-2023-11-12-g4-l1]\nइंजन ने 52.2124% दोष H8 को दिया। [wlb-msb-2023-11-12-g4-l1]\nH4: देर से आगे बढ़ना: 45:00 पर Disasi अपनी बैक फ़ोर से 5.4 मीटर पीछे रहे। [wlb-msb-2023-11-12-g4-l2]\nH4: (लाइन के पीछे मीटर: 5.4) [wlb-msb-2023-11-12-g4-l2]\nइंजन ने 29.2035% दोष H4 को दिया। [wlb-msb-2023-11-12-g4-l2]\nH5: देर से आगे बढ़ना: 45:07 पर Silva अपनी बैक फ़ोर से 5.1 मीटर पीछे रहे, जिससे Akanji ऑनसाइड रहे। [wlb-msb-2023-11-12-g4-l3]\nH5: (लाइन के पीछे मीटर: 5.1) [wlb-msb-2023-11-12-g4-l3]\nइंजन ने 18.5841% दोष H5 को दिया। [wlb-msb-2023-11-12-g4-l3]",
       "sentences": [
@@ -272,19 +350,22 @@
   "patterns": {
     "FOUL_IN_BOX": 1,
     "COLLISION": 1,
-    "MARKING_LOST": 5,
+    "MARKING_LOST": 6,
+    "DUEL_LOST": 2,
     "LATE_STEP_UP": 2
   },
   "top_causes": [
     "FOUL_IN_BOX",
     "COLLISION",
     "MARKING_LOST",
+    "DUEL_LOST",
     "LATE_STEP_UP"
   ],
   "provisional": false,
   "highlight_order": [
     "wlb-msb-2023-11-12-g1",
     "wlb-msb-2023-11-12-g2",
+    "wlb-msb-2023-11-12-g3",
     "wlb-msb-2023-11-12-g4",
     "wlb-msb-2023-11-12-g5",
     "wlb-msb-2023-11-12-g6"

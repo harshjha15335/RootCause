@@ -1,0 +1,509 @@
+{
+  "goal_id": "wlb-msb-2023-11-12-g3",
+  "match_id": "wlb-msb-2023-11-12",
+  "status": "pending",
+  "source": "evidence-only",
+  "root_cause_evidence_id": "wlb-msb-2023-11-12-g3-l1",
+  "paragraphs": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l1",
+      "sentences": [
+        {
+          "text": "A5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate).",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A5: (chance the move dies: 0.35)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "The engine attributes 40.6977% of the blame to A5.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l1"
+          ],
+          "kind": "attribution"
+        },
+        {
+          "text": "Fixing this mistake changed goals from 200/200 to 130/200 in the supplied replays.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l1"
+          ],
+          "kind": "counterfactual"
+        }
+      ]
+    },
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
+      "sentences": [
+        {
+          "text": "A2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l2"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A2: (metres from runner: 1.4)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l2"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "The engine attributes 30.2326% of the blame to A2.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l2"
+          ],
+          "kind": "attribution"
+        },
+        {
+          "text": "Fixing this mistake changed goals from 200/200 to 148/200 in the supplied replays.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l2"
+          ],
+          "kind": "counterfactual"
+        }
+      ]
+    },
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l3",
+      "sentences": [
+        {
+          "text": "A3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate).",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l3"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "A3: (chance the move dies: 0.25)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l3"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "The engine attributes 29.0698% of the blame to A3.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l3"
+          ],
+          "kind": "attribution"
+        },
+        {
+          "text": "Fixing this mistake changed goals from 200/200 to 150/200 in the supplied replays.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g3-l3"
+          ],
+          "kind": "counterfactual"
+        }
+      ]
+    }
+  ],
+  "root_summary": [
+    {
+      "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l1"
+      ],
+      "kind": "root"
+    }
+  ],
+  "highlights": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l1",
+      "start_second": 2181,
+      "end_second": 2181,
+      "caption": {
+        "text": "A5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "description"
+      }
+    },
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
+      "start_second": 2180,
+      "end_second": 2180,
+      "caption": {
+        "text": "A2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "description"
+      }
+    },
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l3",
+      "start_second": 2175,
+      "end_second": 2175,
+      "caption": {
+        "text": "A3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "description"
+      }
+    }
+  ],
+  "recaps": {
+    "fan": [
+      {
+        "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "root"
+      },
+      {
+        "text": "A5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A5: (chance the move dies: 0.35)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "The engine attributes 40.6977% of the blame to A5.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "attribution"
+      },
+      {
+        "text": "A2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A2: (metres from runner: 1.4)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "The engine attributes 30.2326% of the blame to A2.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "attribution"
+      },
+      {
+        "text": "A3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A3: (chance the move dies: 0.25)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "The engine attributes 29.0698% of the blame to A3.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "attribution"
+      }
+    ],
+    "analyst": [
+      {
+        "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "root"
+      },
+      {
+        "text": "A5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A5: (chance the move dies: 0.35)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "The engine attributes 40.6977% of the blame to A5.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "attribution"
+      },
+      {
+        "text": "Fixing this mistake changed goals from 200/200 to 130/200 in the supplied replays.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "counterfactual"
+      },
+      {
+        "text": "A2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A2: (metres from runner: 1.4)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "The engine attributes 30.2326% of the blame to A2.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "attribution"
+      },
+      {
+        "text": "Fixing this mistake changed goals from 200/200 to 148/200 in the supplied replays.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "counterfactual"
+      },
+      {
+        "text": "A3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A3: (chance the move dies: 0.25)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "The engine attributes 29.0698% of the blame to A3.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "attribution"
+      },
+      {
+        "text": "Fixing this mistake changed goals from 200/200 to 150/200 in the supplied replays.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "counterfactual"
+      }
+    ],
+    "studio": [
+      {
+        "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "root"
+      },
+      {
+        "text": "A5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A5: (chance the move dies: 0.35)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A2: (metres from runner: 1.4)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l2"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "A3: (chance the move dies: 0.25)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g3-l3"
+        ],
+        "kind": "description"
+      }
+    ]
+  },
+  "blame_order": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l1",
+      "player_id": "A5",
+      "second": 2181,
+      "bug_type": "DUEL_LOST",
+      "description": "Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate). (chance the move dies: 0.35)",
+      "blame_percent": 40.69767441860465,
+      "baseline_goals": 200,
+      "fixed_goals": 130,
+      "trials": 200
+    },
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l2",
+      "player_id": "A2",
+      "second": 2180,
+      "bug_type": "MARKING_LOST",
+      "description": "Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23. (metres from runner: 1.4)",
+      "blame_percent": 30.232558139534884,
+      "baseline_goals": 200,
+      "fixed_goals": 148,
+      "trials": 200
+    },
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g3-l3",
+      "player_id": "A3",
+      "second": 2175,
+      "bug_type": "DUEL_LOST",
+      "description": "Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate). (chance the move dies: 0.25)",
+      "blame_percent": 29.069767441860463,
+      "baseline_goals": 200,
+      "fixed_goals": 150,
+      "trials": 200
+    }
+  ],
+  "latency_ms": 0.0,
+  "warnings": [],
+  "mode": "analyst",
+  "lang": "en",
+  "requested_lang": "es",
+  "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g3-l1]\nA5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate). [wlb-msb-2023-11-12-g3-l1]\nA5: (chance the move dies: 0.35) [wlb-msb-2023-11-12-g3-l1]\nThe engine attributes 40.6977% of the blame to A5. [wlb-msb-2023-11-12-g3-l1]\nFixing this mistake changed goals from 200/200 to 130/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l1]\nA2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23. [wlb-msb-2023-11-12-g3-l2]\nA2: (metres from runner: 1.4) [wlb-msb-2023-11-12-g3-l2]\nThe engine attributes 30.2326% of the blame to A2. [wlb-msb-2023-11-12-g3-l2]\nFixing this mistake changed goals from 200/200 to 148/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l2]\nA3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate). [wlb-msb-2023-11-12-g3-l3]\nA3: (chance the move dies: 0.25) [wlb-msb-2023-11-12-g3-l3]\nThe engine attributes 29.0698% of the blame to A3. [wlb-msb-2023-11-12-g3-l3]\nFixing this mistake changed goals from 200/200 to 150/200 in the supplied replays. [wlb-msb-2023-11-12-g3-l3]",
+  "translation_warning": "Translation unavailable; showing English",
+  "audio_available": false,
+  "sentences": [
+    {
+      "text": "The root cause is the mistake by A5, ranked first by the Debugger's measured goal-rate reduction.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l1"
+      ],
+      "kind": "root"
+    },
+    {
+      "text": "A5: Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate).",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l1"
+      ],
+      "kind": "description"
+    },
+    {
+      "text": "A5: (chance the move dies: 0.35)",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l1"
+      ],
+      "kind": "description"
+    },
+    {
+      "text": "The engine attributes 40.6977% of the blame to A5.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l1"
+      ],
+      "kind": "attribution"
+    },
+    {
+      "text": "Fixing this mistake changed goals from 200/200 to 130/200 in the supplied replays.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l1"
+      ],
+      "kind": "counterfactual"
+    },
+    {
+      "text": "A2: Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l2"
+      ],
+      "kind": "description"
+    },
+    {
+      "text": "A2: (metres from runner: 1.4)",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l2"
+      ],
+      "kind": "description"
+    },
+    {
+      "text": "The engine attributes 30.2326% of the blame to A2.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l2"
+      ],
+      "kind": "attribution"
+    },
+    {
+      "text": "Fixing this mistake changed goals from 200/200 to 148/200 in the supplied replays.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l2"
+      ],
+      "kind": "counterfactual"
+    },
+    {
+      "text": "A3: Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate).",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l3"
+      ],
+      "kind": "description"
+    },
+    {
+      "text": "A3: (chance the move dies: 0.25)",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l3"
+      ],
+      "kind": "description"
+    },
+    {
+      "text": "The engine attributes 29.0698% of the blame to A3.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l3"
+      ],
+      "kind": "attribution"
+    },
+    {
+      "text": "Fixing this mistake changed goals from 200/200 to 150/200 in the supplied replays.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g3-l3"
+      ],
+      "kind": "counterfactual"
+    }
+  ]
+}

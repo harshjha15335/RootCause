@@ -30,7 +30,7 @@
           "kind": "attribution"
         },
         {
-          "text": "Corregir este error cambió los goles de 200/200 a 148/200 en las repeticiones suministradas.",
+          "text": "Corregir este error cambió los goles de 200/200 a 142/200 en las repeticiones suministradas.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g2-l1"
           ],
@@ -123,7 +123,7 @@
         "kind": "attribution"
       },
       {
-        "text": "Corregir este error cambió los goles de 200/200 a 148/200 en las repeticiones suministradas.",
+        "text": "Corregir este error cambió los goles de 200/200 a 142/200 en las repeticiones suministradas.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g2-l1"
         ],
@@ -163,7 +163,7 @@
       "description": "Lost his runner: Bernardo let Silva go at 28:22 and was 14.0 m off him at 28:24. (metres from runner: 14.0)",
       "blame_percent": 100.0,
       "baseline_goals": 200,
-      "fixed_goals": 148,
+      "fixed_goals": 142,
       "trials": 200
     }
   ],

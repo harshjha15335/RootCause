@@ -14,15 +14,12 @@
   "traced": [
     "wlb-msb-2023-11-12-g1",
     "wlb-msb-2023-11-12-g2",
+    "wlb-msb-2023-11-12-g3",
     "wlb-msb-2023-11-12-g4",
     "wlb-msb-2023-11-12-g5",
     "wlb-msb-2023-11-12-g6"
   ],
   "untraced": [
-    {
-      "event_id": "wlb-msb-2023-11-12-e2184",
-      "reason": "wlb-msb-2023-11-12-g3: No single defender's fix stopped the goal in 200 replays (as played it scores in 200 of 200)."
-    },
     {
       "event_id": "wlb-msb-2023-11-12-e5554",
       "reason": "wlb-msb-2023-11-12-g7: Wicked double deflection off defensive block changed ball trajectory beyond physical simulation."

@@ -84,6 +84,20 @@
   },
   {
     "in_s": 2178,
+    "out_s": 2188,
+    "kind": "root_cause",
+    "text": "ROOT CAUSE DETECTED: A5 (Joško Gvardiol) · DUEL_LOST (40.7% blame)",
+    "data": {
+      "goal_id": "wlb-msb-2023-11-12-g3",
+      "evidence_id": "wlb-msb-2023-11-12-g3-l1",
+      "culprit_id": "A5",
+      "culprit_name": "Joško Gvardiol",
+      "bug_type": "DUEL_LOST",
+      "blame_percent": 40.7
+    }
+  },
+  {
+    "in_s": 2178,
     "out_s": 2194,
     "kind": "goal",
     "text": "GOAL! Raheem Sterling scores (36') for CHE (2 - 1)",
