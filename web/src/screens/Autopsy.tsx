@@ -9,7 +9,7 @@ import { DepthSwitch } from "../components/DepthSwitch";
 import { registerAutopsyWords } from "../lab/autopsy/i18n";
 import { buildAutopsy, goalsOf, prevented, type Autopsy as Data, type GoalRef, type StacksDossier, type Traced } from "../lab/autopsy/model";
 import { betterLine, broadcastScript, byKind, honestLines, verdictVars, whoOf } from "../lab/autopsy/script";
-import { clock, createStage, slowAt, stepsOf, trialRows, type AutopsyStage, type Step } from "../lab/autopsy/stadium";
+import { clock, createStage, hasSavedView, slowAt, stepsOf, trialRows, type AutopsyStage, type Step } from "../lab/autopsy/stadium";
 import "../lab/autopsy/autopsy.css";
 import { useLab } from "../lab/data";
 import { goalType } from "../lab/autopsy/motion";
@@ -146,6 +146,8 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
   const dev = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
   const [n, setN] = useState(() => Math.min(Number(dev?.get("step") ?? 0), steps.length - 1));
   const [playing, setPlaying] = useState(() => !reduced && !dev?.has("hold"));
+  // the viewer turned the camera: their angle holds across steps until they reset it
+  const [ownView, setOwnView] = useState(hasSavedView);
   const explicitPlay = useRef(false);
   const [glFailed, setGlFailed] = useState(false);
   const [engine, setEngine] = useState(false);
@@ -185,6 +187,7 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
         dpr: quality.dpr,
         say,
         still: !!dev?.has("hold"),
+        onView: setOwnView,
         mid: dev?.has("mid") ? { from: Number(dev.get("from") ?? n - 1), t: Number(dev.get("mid")) } : undefined,
         onHover: (html, x, y) => {
           const el = hoverRef.current;
@@ -336,6 +339,11 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
           {/* one depth switch at a time (here on wide screens, in the card otherwise): two would share
               one animated pill, which then hung in mid-air between them */}
           {wide && <LayoutGroup id="autopsy-depth-bar"><DepthSwitch className="autopsy-depth bg-[#070a1d]/55 backdrop-blur-xl" /></LayoutGroup>}
+          {ownView && (
+            <button type="button" onClick={() => stage.current?.resetView()} className="autopsy-play rc-press" title={t("autopsy.resetViewHint")}>
+              <span>{t("autopsy.resetView")}</span>
+            </button>
+          )}
           <button type="button" onClick={toggle} className="autopsy-play group rc-press">
             <span>{done ? t("autopsy.again") : playing ? t("autopsy.pause") : t("autopsy.play")}</span>
             <span aria-hidden className="autopsy-play-icon">

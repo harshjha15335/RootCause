@@ -39,14 +39,23 @@ export type StageOpts = {
   still?: boolean;
   /** screenshots: hold the camera move into the step `t` (0 to 1) of the way from step `from` */
   mid?: { from: number; t: number };
+  /** the viewer turned the camera themself (true) or went back to the steps' own angles (false) */
+  onView?: (custom: boolean) => void;
 };
 export type AutopsyStage = {
   show(step: number, t?: number): void;
   setPlaying(p: boolean): void;
   time(): number;
+  /** back to each step's own camera angle */
+  resetView(): void;
   resize(w: number, h: number, inset: Inset): void;
   dispose(): void;
 };
+
+/** The angle the viewer turned the camera to, kept for every later step (and goal) until they reset
+ * it: each step used to fly back to its own angle, so a view had to be found again every time. */
+let savedView: { pos: number[]; at: number[] } | null = null;
+export const hasSavedView = () => savedView != null;
 
 const GOLD = new THREE.Color("#e9c46a");
 const BUG = new THREE.Color("#c6ff4d");
@@ -354,6 +363,13 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   controls.enableDamping = true;
   controls.autoRotateSpeed = 0.5;
   controls.maxDistance = 650;
+  // the viewer's own angle: grabbing the camera stops any move under way, and letting go keeps it
+  let grabbed = false;
+  controls.addEventListener("start", () => { grabbed = true; controls.autoRotate = false; });
+  controls.addEventListener("end", () => {
+    savedView = { pos: camera.position.toArray(), at: controls.target.toArray() };
+    opts.onView?.(true);
+  });
   controls.minDistance = 18;
   controls.maxPolarAngle = Math.PI * 0.48;
 
@@ -789,6 +805,9 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     }
     return SHOTS[b]!;
   };
+  // the viewer's angle wins, except on the steps that lay two pitches side by side: those need their
+  // own wide shot, and the viewer's angle comes back on the step after
+  const viewFor = (i: number) => (savedView && !multi(beatOf(i)) ? savedView : shotOf(i));
 
   let step = 0, since = 0, trans = 1, playing = false, shift = 1, motionRequested = false;
   let from: { cam: THREE.Vector3; at: THREE.Vector3; lay: Layout } | null = null;
@@ -818,10 +837,12 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     const frozen = opts.reduced && !motionRequested;
     const sx = frozen ? keyTime(b) : since;
     const T = opts.reduced || (opts.still && !opts.mid) ? 1 : clamp01(trans / 2.4), e = ease(T);
-    const shot = shotOf(step), to = layoutOf(b);
+    const shot = viewFor(step), to = layoutOf(b);
     if (from) {
-      camera.position.lerpVectors(from.cam, new THREE.Vector3(...shot.pos), e);
-      controls.target.lerpVectors(from.at, new THREE.Vector3(...shot.at), e);
+      if (!grabbed) {
+        camera.position.lerpVectors(from.cam, new THREE.Vector3(...shot.pos), e);
+        controls.target.lerpVectors(from.at, new THREE.Vector3(...shot.at), e);
+      }
       for (const key of ["real", "a", "b"] as const) lay[key] = from.lay[key].map((v, n) => v + (to[key][n] - v) * e) as Lay;
       if (T >= 1) from = null;
     }
@@ -1032,7 +1053,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       verdictScene(sx);
     } else if (b === "engine") {
       verdictScene(99);
-      controls.autoRotate = !opts.reduced && !opts.still && !from;
+      controls.autoRotate = !opts.reduced && !opts.still && !from && !savedView;
     } else if (b === "fix" && uA && S1) {
       // the culprit's replay: level with the line, and the move dies
       const fs = fixSpan(S1);
@@ -1168,8 +1189,9 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       step = Math.max(0, Math.min(steps.length - 1, i));
       since = t;
       trans = 0;
+      grabbed = false;
       if (instant) {
-        const shot = shotOf(step);
+        const shot = viewFor(step);
         camera.position.set(shot.pos[0], shot.pos[1], shot.pos[2]);
         controls.target.set(shot.at[0], shot.at[1], shot.at[2]);
         lay = JSON.parse(JSON.stringify(layoutOf(beatOf(step))));
@@ -1188,6 +1210,13 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       playing = p;
     },
     time: () => since,
+    resetView() {
+      savedView = null;
+      grabbed = false;
+      from = { cam: camera.position.clone(), at: controls.target.clone(), lay: JSON.parse(JSON.stringify(lay)) };
+      trans = opts.reduced || opts.still ? 99 : 0;
+      opts.onView?.(false);
+    },
     resize(width, height, ins) {
       w = Math.max(width, 1);
       h = Math.max(height, 1);
