@@ -7,7 +7,7 @@
  "crop": [0, 0, 1914, 940],
  "steps": [
   {"id": "move", "kind": "move", "seg": [3.0, 19.8], "speed": 1.0},
-  {"id": "dias", "who": "A3", "runner": "H10", "seg": [7.2, 10.8], "speed": 0.5, "freeze": 9.0, "hold": 3.5,
+  {"id": "dias", "who": "A3", "runner": "H10", "seg": [7.2, 10.8], "speed": 0.5, "freeze": 9.0, "hold": 3.5, "zoom": {"center": [1370, 540], "k": 1.6},
    "marks": [
     {"ring": [1228, 612], "r": 34, "who": "Dias", "tone": "fault", "label_y": 420},
     {"arrow": [[1238, 493], [1400, 560], [1525, 655]], "tone": "ball", "dash": true},
@@ -19,13 +19,15 @@
     {"ring": [1505, 900], "r": 95, "who": "Gvardiol", "tone": "fault", "label_y": 180},
     {"arrow": [[1153, 748], [1450, 690], [1720, 600]], "tone": "ball", "dash": true}
    ]},
-  {"id": "walker", "who": "A2", "runner": "H11", "seg": [34.0, 38.9], "speed": 0.6, "freeze": 36.5, "hold": 4.0,
+  {"id": "walker", "who": "A2", "runner": "H11", "seg": [34.0, 38.9], "speed": 0.6, "freeze": 36.5, "hold": 4.0, "zoom": {"center": [860, 520], "k": 1.9},
    "marks": [
     {"ring": [945, 594], "r": 30, "who": "Sterling", "tone": "runner", "label_y": 470},
     {"ring": [1040, 614], "r": 30, "who": "Walker", "tone": "fault", "label_y": 660},
     {"gap": [[945, 594], [1040, 614]], "tone": "fault"},
     {"arrow": [[945, 594], [820, 590], [700, 565]], "tone": "runner"},
-    {"arrow": [[1010, 332], [880, 460], [720, 568]], "tone": "ball", "dash": true}
+    {"arrow": [[1010, 332], [880, 460], [720, 568]], "tone": "ball", "dash": true},
+    {"move": {"box": [1008, 526, 1064, 621], "from": [1040, 615], "to": [900, 597]}, "who": "Walker", "tone": "should", "label_y": 700,
+     "about": "Where Walker should be: goal-side of Sterling, about a metre off him, between him and the near post"}
    ]},
   {"id": "goal", "kind": "verdict", "seg": [37.6, 39.0], "speed": 0.5}
  ]

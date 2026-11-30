@@ -17,7 +17,7 @@ export type Film = {
   attack: string;
   defence: string;
   names: Record<string, string>;
-  steps: { id: string; video: string; poster: string; seconds: number; who?: string; kind: "move" | "mistake" | "verdict" }[];
+  steps: { id: string; video: string; poster: string; seconds: number; who?: string; kind: "move" | "mistake" | "verdict"; moved?: boolean }[];
   shares: { player_id: string; kind: string; share: number; stops: number; trials: number; estimate: number | null; runner?: string }[];
 };
 
@@ -40,7 +40,8 @@ const en = {
     other: { title: "{{name}}'s mistake.", body: "Fixing it stops {{stops}} of {{trials}} replays of this move." },
   },
   verdict: { k: "The verdict", title: "Most of the blame: {{name}}.", body: "Each share is how much of the goal fixing that one mistake would undo, compared with the others.", est: "estimate" },
-  legend: { fault: "mistake", runner: "attacker", ball: "ball" },
+  legend: { fault: "mistake", runner: "attacker", ball: "ball", should: "where he should be" },
+  should: "The green figure is {{name}} moved to where he should have been.",
   source: "Broadcast footage, slowed and annotated. Who did what is the analyst's call; the shares come from the replay engine.",
   back: "Back",
   next: "Next",
@@ -67,7 +68,8 @@ const hi: Dict = {
     other: { title: "{{name}} की ग़लती।", body: "इसे ठीक करने से इस मूव के {{trials}} में से {{stops}} रीप्ले रुकते हैं।" },
   },
   verdict: { k: "फ़ैसला", title: "सबसे ज़्यादा दोष: {{name}}.", body: "हर हिस्सा बताता है कि सिर्फ़ वह एक ग़लती ठीक करने से गोल कितना टलता, बाक़ियों के मुक़ाबले।", est: "अनुमान" },
-  legend: { fault: "ग़लती", runner: "हमलावर", ball: "गेंद" },
+  legend: { fault: "ग़लती", runner: "हमलावर", ball: "गेंद", should: "जहाँ होना चाहिए" },
+  should: "हरा खिलाड़ी {{name}} हैं, उस जगह पर जहाँ उन्हें होना चाहिए था।",
   source: "प्रसारण फ़ुटेज, धीमा करके और निशान लगाकर। किसने क्या किया, यह विश्लेषक का फ़ैसला है; हिस्से रीप्ले इंजन से आते हैं।",
   back: "पीछे",
   next: "आगे",
@@ -93,7 +95,8 @@ const es: Dict = {
     other: { title: "El error de {{name}}.", body: "Corregirlo evita {{stops}} de {{trials}} repeticiones de la jugada." },
   },
   verdict: { k: "El veredicto", title: "La mayor parte de la culpa: {{name}}.", body: "Cada parte es cuánto del gol se evitaría corrigiendo solo ese error, frente a los demás.", est: "estimación" },
-  legend: { fault: "error", runner: "atacante", ball: "balón" },
+  legend: { fault: "error", runner: "atacante", ball: "balón", should: "dónde debía estar" },
+  should: "La figura verde es {{name}} movido a donde debía estar.",
   source: "Imágenes de la retransmisión, ralentizadas y anotadas. Quién hizo qué es criterio del analista; las partes salen del motor de repeticiones.",
   back: "Atrás",
   next: "Siguiente",
@@ -237,6 +240,7 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
               <span><i className="is-fault" />{t("film.legend.fault")}</span>
               <span><i className="is-runner" />{t("film.legend.runner")}</span>
               <span><i className="is-ball" />{t("film.legend.ball")}</span>
+              {step.moved && <span><i className="is-should" />{t("film.legend.should")}</span>}
             </p>
             <p className="mt-3 border-t border-white/[0.08] pt-3 text-[11.5px] leading-relaxed text-chalk-faint">{t("film.source")}</p>
           </div>
@@ -293,6 +297,7 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
           <Kicker>{t("film.mistake.k", { i: mistakes.indexOf(step) + 1, n: mistakes.length, p: s?.share ?? 0 })}</Kicker>
           <Title>{t(`film.mistake.${kind}.title`, vars)}</Title>
           <Line>{t(`film.mistake.${kind}.body`, vars)}</Line>
+          {step.moved && <Line>{t("film.should", { name: vars.name })}</Line>}
         </>
       );
     }

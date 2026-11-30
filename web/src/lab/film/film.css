@@ -55,6 +55,7 @@
 .film-legend i { width: 14px; height: 7px; border-radius: 999px; border: 2px solid; }
 .film-legend i.is-fault { border-color: #ff4d4d; }
 .film-legend i.is-runner { border-color: #ffc83d; }
+.film-legend i.is-should { border-color: #6cf08a; background: rgba(108, 240, 138, 0.35); }
 .film-legend i.is-ball { border-color: #fff; border-style: dashed; }
 
 .film-shares { margin-top: 14px; display: grid; gap: 10px; }
