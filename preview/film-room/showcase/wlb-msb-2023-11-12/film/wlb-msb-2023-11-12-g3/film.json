@@ -40,7 +40,8 @@
    "poster": "film/wlb-msb-2023-11-12-g3/move.jpg",
    "seconds": 16.8,
    "who": null,
-   "kind": "move"
+   "kind": "move",
+   "moved": false
   },
   {
    "id": "dias",
@@ -48,7 +49,8 @@
    "poster": "film/wlb-msb-2023-11-12-g3/dias.jpg",
    "seconds": 12.33,
    "who": "A3",
-   "kind": "mistake"
+   "kind": "mistake",
+   "moved": false
   },
   {
    "id": "james",
@@ -56,15 +58,17 @@
    "poster": "film/wlb-msb-2023-11-12-g3/james.jpg",
    "seconds": 12.8,
    "who": "A5",
-   "kind": "mistake"
+   "kind": "mistake",
+   "moved": false
   },
   {
    "id": "walker",
    "video": "film/wlb-msb-2023-11-12-g3/walker.mp4",
    "poster": "film/wlb-msb-2023-11-12-g3/walker.jpg",
-   "seconds": 14.5,
+   "seconds": 15.97,
    "who": "A2",
-   "kind": "mistake"
+   "kind": "mistake",
+   "moved": true
   },
   {
    "id": "goal",
@@ -72,7 +76,8 @@
    "poster": "film/wlb-msb-2023-11-12-g3/goal.jpg",
    "seconds": 2.8,
    "who": null,
-   "kind": "verdict"
+   "kind": "verdict",
+   "moved": false
   }
  ],
  "shares": [
