@@ -12,3 +12,6 @@ frontend/node_modules/
 *.evaluation.sentences.jsonl
 matches/
 exports/*.parquet
+
+# detector weights for web/tools/footage.py (downloaded, not committed)
+web/tools/models/

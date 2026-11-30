@@ -3,6 +3,7 @@
     python web/tools/footage.py sheet <goal_id>     contact sheet of the clip, one frame a second
     python web/tools/footage.py track <goal_id>     measure every angle, cross-check, write the keyframes
     python web/tools/footage.py check <goal_id>     the site's positions drawn back onto the footage
+    python web/tools/footage.py bench <goal_id>     score the detectors against the spec's hand-checked feet
 
 A goal is described once, in source/<match>/footage/<goal_id>.json (see FOOTAGE.md):
 
@@ -12,7 +13,8 @@ A goal is described once, in source/<match>/footage/<goal_id>.json (see FOOTAGE.
   picked in the image. Every other frame of the angle follows the camera from its nearest anchor
   by feature matching on the stands and pitch.
 - who is who, once: in one angle, at one moment, each player's feet. Players are then followed
-  frame to frame (by kit colour and position, never by reading shirt numbers), and every other
+  frame to frame (a trained detector finds them, their shirt colour gives the side, position does
+  the rest; never shirt numbers), and every other
   angle is matched to the first by where its players stand at the same match second.
 - the football calls only the footage can settle (who marks whom, where the ball went in): they
   go to the build, which uses them for the verdict.
@@ -200,6 +202,92 @@ def detect(f: np.ndarray, H: np.ndarray, kits: dict[int, str], ignore: list) -> 
 
 FOOT_BIAS_M = 1.1  # blobs end at the shins in the high replay; measured against hand-picked feet at 28:24
 
+# ---------- detection with a trained detector ----------
+
+MODELS = Path(__file__).resolve().parent / "models"  # git-ignored; yolov8s.pt from ultralytics' releases
+GK = 2  # team code for a keeper (yellow): matched to the defending keeper by position
+_yolo = None
+
+
+def _detector():
+    global _yolo
+    if _yolo is None:
+        from ultralytics import YOLO
+
+        weights = MODELS / "yolov8s.pt"
+        if not weights.exists():
+            raise SystemExit(f"no detector at {weights}: download yolov8s.pt from github.com/ultralytics/assets releases")
+        _yolo = YOLO(str(weights))
+    return _yolo
+
+
+def shirt_colour(f: np.ndarray, box) -> np.ndarray | None:
+    """The shirt's colour in Lab: the median of the upper body's pixels that are not grass."""
+    x0, y0, x1, y1 = map(int, box)
+    h, w = y1 - y0, x1 - x0
+    shirt = f[y0 + int(0.15 * h): y0 + int(0.5 * h), x0 + int(0.2 * w): x1 - int(0.2 * w)]
+    if shirt.size == 0:
+        return None
+    hsv = cv2.cvtColor(shirt, cv2.COLOR_BGR2HSV).reshape(-1, 3)
+    lab = cv2.cvtColor(shirt, cv2.COLOR_BGR2LAB).reshape(-1, 3).astype(float)
+    grass = (hsv[:, 0] > 30) & (hsv[:, 0] < 85) & (hsv[:, 1] > 60) & (hsv[:, 2] < 200)
+    body = lab[~grass]
+    return np.median(body, axis=0) if len(body) >= 12 else None
+
+
+def kit_refs(f: np.ndarray, boxes: list, teams: list[int]) -> dict[int, np.ndarray]:
+    """Each side's shirt colour (and the keepers'), learnt from players already named in this frame:
+    no colour ranges to tune, whatever the kits."""
+    refs: dict[int, list] = {}
+    for b, t in zip(boxes, teams):
+        c = shirt_colour(f, b)
+        if c is not None:
+            refs.setdefault(t, []).append(c)
+    return {t: np.median(v, axis=0) for t, v in refs.items()}
+
+
+def kit_of(f: np.ndarray, box, refs: dict[int, np.ndarray], max_d: float = 38.0) -> int | None:
+    """The side whose learnt shirt colour is nearest; None for anyone far from all (referee, steward)."""
+    c = shirt_colour(f, box)
+    if c is None or not refs:
+        return None
+    team, ref = min(refs.items(), key=lambda kv: float(np.linalg.norm(c - kv[1])))
+    return team if float(np.linalg.norm(c - ref)) <= max_d else None
+
+
+def people(f: np.ndarray, ignore: list) -> list[np.ndarray]:
+    """Every person's box the detector finds outside the ignored overlays (feet inside the picture)."""
+    res = _detector().predict(f, imgsz=1920, classes=[0], conf=0.2, verbose=False)[0]
+    keep = _mask(f, ignore)
+    return [b for b in res.boxes.xyxy.cpu().numpy()
+            if keep[min(int(b[3]), f.shape[0] - 1), min(int((b[0] + b[2]) / 2), f.shape[1] - 1)]]
+
+
+def learn_kits(f: np.ndarray, H: np.ndarray, ignore: list, named: dict[str, tuple]) -> dict[int, np.ndarray]:
+    """Shirt colours from the boxes whose feet land within 1.5 m of a named player (on the pitch)."""
+    boxes, teams = [], []
+    for b in people(f, ignore):
+        p = cv2.perspectiveTransform(np.float32([[((b[0] + b[2]) / 2, b[3])]]), H)[0][0]
+        pid, d = min(((k, np.hypot(p[0] - v[0], p[1] - v[1])) for k, v in named.items()), key=lambda kv: kv[1])
+        if d < 1.5:
+            boxes.append(b)
+            teams.append(GK if pid[1:] == "1" else (0 if pid[0] == "H" else 1))
+    return kit_refs(f, boxes, teams)
+
+
+def detect_people(f: np.ndarray, H: np.ndarray, refs: dict[int, np.ndarray], ignore: list) -> list[tuple[int, float, float]]:
+    """(team, x, y) on the pitch for every player the detector finds: feet at the bottom of his box."""
+    out = []
+    for (x0, y0, x1, y1) in people(f, ignore):
+        foot = ((x0 + x1) / 2, y1)
+        team = kit_of(f, (x0, y0, x1, y1), refs)
+        if team is None:
+            continue
+        p = cv2.perspectiveTransform(np.float32([[foot]]), H)[0][0]
+        if 70 < p[0] < 108 and -2 < p[1] < 72:
+            out.append((team, float(p[0]), float(p[1])))
+    return out
+
 
 # ---------- tracking ----------
 
@@ -282,22 +370,45 @@ def track(goal_id: str) -> None:
     clip = Clip(sp["clip"])
     kits = {0: sp.get("kits", {}).get("home", "royal"), 1: sp.get("kits", {}).get("away", "sky")}
     ignore = sp.get("ignore", [])
+    detector = sp.get("detector", "yolo")  # "colour": the kit-colour blobs, without the trained detector
+    keeper = sp.get("keeper")  # the defending keeper's id, followed by his yellow shirt
     angles = [Angle(a["name"], tuple(a["seg"]), a["offset"], a["anchors"], a.get("seeds")) for a in sp["angles"]]
     per_angle: dict[str, dict[str, dict[int, tuple]]] = {}
     for ang in angles:
         print(f"{ang.name}: clip {ang.seg[0]}-{ang.seg[1]} s = match {ang.seg[0] + ang.offset:.1f}-{ang.seg[1] + ang.offset:.1f}")
         fr = angle_frames(clip, ang, ignore, per_angle)
-        samples = [(t, detect(f, H, kits, ignore)) for t, f, H in fr]
+        named = None
         if ang.seeds:
             # who is who, picked once: feet in the image at the seed moment
-            t0 = ang.seeds["t"]
-            H0 = next(H for t, _, H in fr if abs(t - t0) < 1e-6)
-            start = {p: tuple(map(float, cv2.perspectiveTransform(np.float32([[xy]]), H0)[0][0])) for p, xy in ang.seeds["players"].items()}
+            ts = ang.seeds["t"]
+            H0 = next(H for t, _, H in fr if abs(t - ts) < 1e-6)
+            named = {p: tuple(map(float, cv2.perspectiveTransform(np.float32([[xy]]), H0)[0][0])) for p, xy in ang.seeds["players"].items()}
+        if detector == "colour":
+            samples = [(t, detect(f, H, kits, ignore)) for t, f, H in fr]
+        else:
+            # learn both kits (and the keeper's) from players already named in one of this angle's frames
+            tk, fk, Hk = (next(x for x in fr if abs(x[0] - ang.seeds["t"]) < 1e-6) if named
+                          else min(fr, key=lambda x: abs(x[0] - ang.anchors[0]["t"])))
+            refs = learn_kits(fk, Hk, ignore, named or known_at(per_angle, tk + ang.offset))
+            if len(refs) < 2:
+                raise SystemExit(f"{ang.name}: could not learn the kits from the named players at {tk} s")
+            samples = [(t, detect_people(f, H, refs, ignore)) for t, f, H in fr]
+        if named:
+            start, t0 = named, ang.seeds["t"]
         else:
             # identities from an angle already measured: whoever stands where they stood
             start = match_identities(per_angle, samples, ang)
             t0 = start.pop("__t")
         tracks = link(samples, start, t0, ang.offset)
+        if keeper:
+            # the defending keeper: his shirt colour, in front of his own goal
+            # (within 8 m of the middle of his goal, nearest to where he just was)
+            last = np.array((104.0, 34.0))
+            for t, dets in sorted(samples):
+                gk = [np.array(d[1:]) for d in dets if d[0] == GK and np.hypot(d[1] - 105.0, d[2] - 34.0) < 8.0]
+                if gk:
+                    last = min(gk, key=lambda p: float(np.hypot(*(p - last))))
+                    tracks.setdefault(keeper, {})[t] = tuple(map(float, last))
         per_angle[ang.name] = to_seconds(tracks, ang.offset)
         seen = sum(len(v) for v in per_angle[ang.name].values())
         print(f"  {len(start)} players followed, {seen} player-seconds")
@@ -324,7 +435,9 @@ def track(goal_id: str) -> None:
 
 def match_identities(per_angle: dict, samples: list, ang: Angle) -> dict:
     """Name this angle's players from an angle already measured: at the first moment both saw,
-    each detection takes the name of the player standing nearest (one-to-one, by team)."""
+    each detection takes the name of the player standing nearest (one-to-one, by team). The moment
+    where the most players can be named wins."""
+    best: dict = {}
     for t, dets in samples:
         ref = known_at(per_angle, t + ang.offset)
         start = {"__t": t}
@@ -338,8 +451,10 @@ def match_identities(per_angle: dict, samples: list, ang: Angle) -> dict:
             for i, j in zip(r, c):
                 if C[i, j] < 2.5:
                     start[P[i]] = (D[j][1], D[j][2])
-        if len(start) > 8:
-            return start
+        if len(start) > len(best):
+            best = start
+    if len(best) > 7:
+        return best
     raise SystemExit(f"{ang.name}: no moment shared with a measured angle; give it seeds")
 
 
@@ -457,9 +572,37 @@ def above(pos, ball, flip, by_id, s) -> np.ndarray:
     return img
 
 
+def bench(goal_id: str) -> None:
+    """How well each detector finds the players picked by hand (`truth` in the spec): the share it finds
+    within 1.5 m on the right side, and how far off those are."""
+    sp = spec_of(goal_id)
+    clip = Clip(sp["clip"])
+    ignore = sp.get("ignore", [])
+    kits = {0: sp.get("kits", {}).get("home", "royal"), 1: sp.get("kits", {}).get("away", "sky")}
+    frames = []
+    for tr in sp["truth"]["frames"]:
+        ang = next(a for a in sp["angles"] if a["name"] == tr["angle"])
+        ta, Ha, _ = min(((a["t"], *anchor_h(a)) for a in ang["anchors"] if "players" not in a), key=lambda a: abs(a[0] - tr["t"]))
+        f = clip.at(tr["t"])
+        H = Ha if abs(tr["t"] - ta) < 1e-6 else Ha @ follow(f, clip.at(ta), ignore)[0]
+        frames.append((f, H, tr["players"]))
+    refs = learn_kits(frames[0][0], frames[0][1], ignore, frames[0][2])
+    for name, run in (("colour blobs", lambda f, H: detect(f, H, kits, ignore)), ("detector", lambda f, H: detect_people(f, H, refs, ignore))):
+        errs, miss = [], []
+        for f, H, truth in frames:
+            dets = run(f, H)
+            for pid, (x, y) in truth.items():
+                side = GK if pid[1:] == "1" else (0 if pid[0] == "H" else 1)
+                d = min((float(np.hypot(x - a, y - b)) for t, a, b in dets if t == side), default=99.0)
+                (errs.append(d) if d <= 1.5 else miss.append(pid))
+        n = len(errs) + len(miss)
+        print(f"{name:13s} found {len(errs)}/{n} ({100 * len(errs) / n:.0f}%) within 1.5 m; "
+              f"median {np.median(errs):.2f} m, 90% within {np.percentile(errs, 90):.2f} m; missed {', '.join(miss) or 'none'}")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("sheet", "track", "check"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("sheet", "track", "check", "bench"):
         print(__doc__)
         raise SystemExit(2)
     FOOTAGE_DIR.mkdir(parents=True, exist_ok=True)
-    {"sheet": sheet, "track": track, "check": check}[sys.argv[1]](sys.argv[2])
+    {"sheet": sheet, "track": track, "check": check, "bench": bench}[sys.argv[1]](sys.argv[2])
