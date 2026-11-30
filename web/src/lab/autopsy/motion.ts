@@ -33,7 +33,9 @@ export type Play = { lab: Lab; goalS: number; moveFrom: number; att: 0 | 1; scor
 export function teamMotion(a: Play): (s: number) => Snap {
   // A corner measured from the footage plays exactly as filmed: no stock set-up, and none of the
   // illustrative support runs below, which would move players who really were standing still.
-  if (goalType(a.chance?.honest?.kind) === "corner") return a.chance?.honest?.filmed ? a.frame : cornerMotion(a);
+  // The ball flies the same flights as every other step (airborne): off the flag, up and down to
+  // the scorer's head, never rolling along the grass.
+  if (goalType(a.chance?.honest?.kind) === "corner") return a.chance?.honest?.filmed ? airborne(a, a.frame) : cornerMotion(a);
   const start = Math.max(a.moveFrom, a.goalS - 24), end = a.goalS + 1.5, dt = 0.1;
   // Some imported goals put the scorer's event on another same-team tracking slot.
   // Reconcile only an unambiguous finish (exact endpoint, scorer far away), without

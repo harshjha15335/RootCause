@@ -1,6 +1,9 @@
 import type { Pt, Snap } from "../journey/model";
 import type { Play } from "./motion";
 
+/** the finish is struck this long before the goal second (the ball is in the net by then) */
+export const CONTACT_LEAD_S = 0.4;
+
 const clamp = (x: number, lo: number, hi: number) => Math.min(Math.max(x, lo), hi);
 const mix = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 /** seconds an unrecorded lay-off takes to reach the next passer */
@@ -22,7 +25,7 @@ export function loftOf(from: Pt, to: Pt): number {
  * the finish leaves the displayed scorer. Display-only: source events/stats stay intact.
  */
 export function possessionBall(a: Play, players: (s: number) => Snap): (s: number) => Snap {
-  const contact = a.goalS - 0.4;
+  const contact = a.goalS - CONTACT_LEAD_S;
   // events are recorded with the home side attacking right; the replay has the scorers attacking right
   const M = (p: Pt): Pt => (a.att ? [105 - p[0], 68 - p[1]] : p);
   const foot = (i: number, s: number): Pt => {
@@ -128,9 +131,13 @@ export function flightsOf(a: Play): Flight[] {
     // flies until the next touch; with none close behind (a clearance before a stoppage), at a
     // clearance's pace, never until whatever happens a minute later
     const bound = !!next && next.s - e.s <= 4;
-    const arrival = bound ? next!.s : e.s + Math.max(0.8, d / 14);
+    // a cross finished first time (a header at goal) is met at the moment the finish is struck,
+    // possessionBall's `contact`, and at head height, not on the grass a moment later
+    const finished = bound && next!.type === "shot" && next!.s === a.goalS;
+    const arrival = finished ? a.goalS - CONTACT_LEAD_S : bound ? next!.s : e.s + Math.max(0.8, d / 14);
     const owned = e.team === a.att && e.outcome === "complete" && e.receiver != null;
-    return { release: e.s, arrival, loft: loftOf(from, to), h0: 0.75, h1: 0.75, from, to, bound, owned };
+    const loft = loftOf(from, to);
+    return { release: e.s, arrival, loft, h0: 0.75, h1: finished && loft ? HEAD_M : 0.75, from, to, bound, owned };
   });
   for (const f of flights) {
     if (!f.loft) continue;
