@@ -1,0 +1,107 @@
+{
+ "goal_id": "wlb-msb-2023-11-12-g3",
+ "scorer": "H11",
+ "minute": "37'",
+ "attack": "Chelsea",
+ "defence": "Manchester City",
+ "names": {
+  "H1": "Robert Sánchez",
+  "H2": "Reece James",
+  "H3": "Marc Cucurella",
+  "H4": "Axel Disasi",
+  "H5": "Thiago Silva",
+  "H6": "Moisés Caicedo",
+  "H7": "Cole Palmer",
+  "H8": "Conor Gallagher",
+  "H9": "Nicolas Jackson",
+  "H10": "Enzo Fernández",
+  "H11": "Raheem Sterling",
+  "H12": "Malo Gusto",
+  "H13": "Mykhailo Mudryk",
+  "H14": "Armando Broja",
+  "A1": "Ederson",
+  "A2": "Kyle Walker",
+  "A3": "Rúben Dias",
+  "A4": "Manuel Akanji",
+  "A5": "Joško Gvardiol",
+  "A6": "Rodri",
+  "A7": "Bernardo",
+  "A8": "Julián Álvarez",
+  "A9": "Phil Foden",
+  "A10": "Jérémy Doku",
+  "A11": "Erling Haaland",
+  "A12": "Mateo Kovačić",
+  "A13": "Jack Grealish"
+ },
+ "steps": [
+  {
+   "id": "move",
+   "video": "film/wlb-msb-2023-11-12-g3/move.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g3/move.jpg",
+   "seconds": 16.8,
+   "who": null,
+   "kind": "move"
+  },
+  {
+   "id": "dias",
+   "video": "film/wlb-msb-2023-11-12-g3/dias.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g3/dias.jpg",
+   "seconds": 12.33,
+   "who": "A3",
+   "kind": "mistake"
+  },
+  {
+   "id": "james",
+   "video": "film/wlb-msb-2023-11-12-g3/james.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g3/james.jpg",
+   "seconds": 12.8,
+   "who": "A5",
+   "kind": "mistake"
+  },
+  {
+   "id": "walker",
+   "video": "film/wlb-msb-2023-11-12-g3/walker.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g3/walker.jpg",
+   "seconds": 14.5,
+   "who": "A2",
+   "kind": "mistake"
+  },
+  {
+   "id": "goal",
+   "video": "film/wlb-msb-2023-11-12-g3/goal.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g3/goal.jpg",
+   "seconds": 2.8,
+   "who": null,
+   "kind": "verdict"
+  }
+ ],
+ "shares": [
+  {
+   "player_id": "A2",
+   "kind": "MARKING_LOST",
+   "share": 51,
+   "stops": 52,
+   "trials": 200,
+   "estimate": null,
+   "runner": "H11"
+  },
+  {
+   "player_id": "A5",
+   "kind": "DUEL_LOST",
+   "share": 29,
+   "stops": 30,
+   "trials": 200,
+   "estimate": 15,
+   "runner": "H2"
+  },
+  {
+   "player_id": "A3",
+   "kind": "DUEL_LOST",
+   "share": 20,
+   "stops": 20,
+   "trials": 200,
+   "estimate": 10,
+   "runner": "H10"
+  }
+ ]
+}

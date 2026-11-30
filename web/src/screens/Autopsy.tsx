@@ -17,6 +17,7 @@ import { quality } from "../lib/device";
 import { go, goalParam, pageHref } from "../lib/nav";
 import { useFullTime } from "../store/selectors";
 import { useUi } from "../store/uiStore";
+import { FilmRoom, type Film } from "../lab/film/FilmRoom";
 
 registerAutopsyWords();
 
@@ -82,6 +83,14 @@ export function Autopsy() {
     const ev = full.traces.find((e: Evidence) => e.goal_id === goal.id) ?? null;
     return buildAutopsy(lab.data!, goal, ev, replays.data![goal.id] ?? {}, all, stacks.data?.dossier ?? null);
   }, [ready, goal, full.traces, lab.data, replays.data, stacks.data]);
+  // a goal with a film (tools/film.py) opens on its footage; the 3D model is one switch away
+  const film = useQuery({
+    queryKey: ["film", id, goal?.id],
+    enabled: !!id && !!goal,
+    staleTime: Infinity,
+    queryFn: () => fetch(`${import.meta.env.BASE_URL}showcase/${id}/film/${goal!.id}/film.json`).then((r) => (r.ok ? r.json() as Promise<Film> : null)).catch(() => null),
+  });
+  const [mode, setMode] = useState<"film" | "model">("film");
   const failed = lab.error || replays.error || analyses.some((q) => q.error) || full.error;
   const choose = (g: GoalRef) => {
     setPick(g.id);
@@ -120,13 +129,26 @@ export function Autopsy() {
       ) : !data ? (
         <p className="grid h-full place-items-center px-6 text-center text-[17px] text-chalk-dim">{t("autopsy.noGoals")}</p>
       ) : (
-        <Theatre key={data.id} a={data} goals={goals} onGoal={choose} />
+        film.data && mode === "film" ? (
+          <FilmRoom
+            key={data.id}
+            film={film.data}
+            base={`${import.meta.env.BASE_URL}showcase/${id}/`}
+            current={data.id}
+            chips={goals.map((g) => ({ id: g.id, clock: clock(lab.data!, g.s), name: surname(lab.data!.names[g.scorer]), traced: g.traced }))}
+            onGoal={(gid) => { const g = goals.find((x) => x.id === gid); if (g) choose(g); }}
+            onModel={() => setMode("model")}
+            matchLine={t("autopsy.matchLine", { home: lab.data!.clubs[0].name, away: lab.data!.clubs[1].name })}
+          />
+        ) : (
+          <Theatre key={data.id} a={data} goals={goals} onGoal={choose} onFilm={film.data ? () => setMode("film") : undefined} />
+        )
       )}
     </section>
   );
 }
 
-function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: GoalRef) => void }) {
+function Theatre({ a, goals, onGoal, onFilm }: { a: Data; goals: GoalRef[]; onGoal: (g: GoalRef) => void; onFilm?: () => void }) {
   const { t, i18n } = useTranslation();
   const reduced = useUi((s) => s.reducedMotion) || quality.reducedMotion;
   const expert = useUi((s) => s.depth) === "expert";
@@ -340,6 +362,12 @@ function Theatre({ a, goals, onGoal }: { a: Data; goals: GoalRef[]; onGoal: (g: 
           {/* one depth switch at a time (here on wide screens, in the card otherwise): two would share
               one animated pill, which then hung in mid-air between them */}
           {wide && <LayoutGroup id="autopsy-depth-bar"><DepthSwitch className="autopsy-depth bg-[#070a1d]/55 backdrop-blur-xl" /></LayoutGroup>}
+          {onFilm && (
+            <div role="radiogroup" className="film-mode">
+              <button type="button" role="radio" aria-checked="false" title={t("film.filmHint")} onClick={onFilm}>{t("film.film")}</button>
+              <button type="button" role="radio" aria-checked="true" title={t("film.modelHint")}>{t("film.model")}</button>
+            </div>
+          )}
           {ownView && (
             <button type="button" onClick={() => stage.current?.resetView()} className="autopsy-play rc-press" title={t("autopsy.resetViewHint")}>
               <span>{t("autopsy.resetView")}</span>
