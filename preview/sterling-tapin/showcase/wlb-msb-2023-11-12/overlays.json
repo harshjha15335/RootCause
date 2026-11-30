@@ -83,17 +83,17 @@
     }
   },
   {
-    "in_s": 2178,
-    "out_s": 2188,
+    "in_s": 2177,
+    "out_s": 2187,
     "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: A5 (Joško Gvardiol) · DUEL_LOST (40.7% blame)",
+    "text": "ROOT CAUSE DETECTED: A2 (Kyle Walker) · MARKING_LOST (51.0% blame)",
     "data": {
       "goal_id": "wlb-msb-2023-11-12-g3",
       "evidence_id": "wlb-msb-2023-11-12-g3-l1",
-      "culprit_id": "A5",
-      "culprit_name": "Joško Gvardiol",
-      "bug_type": "DUEL_LOST",
-      "blame_percent": 40.7
+      "culprit_id": "A2",
+      "culprit_name": "Kyle Walker",
+      "bug_type": "MARKING_LOST",
+      "blame_percent": 51.0
     }
   },
   {

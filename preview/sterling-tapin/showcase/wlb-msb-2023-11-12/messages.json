@@ -48309,24 +48309,24 @@
       "links": [
         {
           "evidence_id": "wlb-msb-2023-11-12-g3-l1",
-          "player_id": "A5",
-          "second": 2181,
-          "bug_type": "DUEL_LOST",
-          "description": "Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 35% of replays (the analyst's estimate). (chance the move dies: 0.35)",
-          "blame_percent": 40.69767441860465,
-          "baseline_goals": 200,
-          "fixed_goals": 130,
-          "trials": 200
-        },
-        {
-          "evidence_id": "wlb-msb-2023-11-12-g3-l2",
           "player_id": "A2",
           "second": 2180,
           "bug_type": "MARKING_LOST",
           "description": "Lost his runner: Walker let Sterling go at 36:20 and was 1.4 m off him at 36:23. (metres from runner: 1.4)",
-          "blame_percent": 30.232558139534884,
+          "blame_percent": 50.98039215686274,
           "baseline_goals": 200,
           "fixed_goals": 148,
+          "trials": 200
+        },
+        {
+          "evidence_id": "wlb-msb-2023-11-12-g3-l2",
+          "player_id": "A5",
+          "second": 2181,
+          "bug_type": "DUEL_LOST",
+          "description": "Lost the duel: Gvardiol lost the ball to James at 36:21; won, the move dies in 15% of replays (the analyst's estimate). (chance the move dies: 0.15)",
+          "blame_percent": 29.41176470588235,
+          "baseline_goals": 200,
+          "fixed_goals": 170,
           "trials": 200
         },
         {
@@ -48334,10 +48334,10 @@
           "player_id": "A3",
           "second": 2175,
           "bug_type": "DUEL_LOST",
-          "description": "Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 25% of replays (the analyst's estimate). (chance the move dies: 0.25)",
-          "blame_percent": 29.069767441860463,
+          "description": "Lost the duel: Dias lost the ball to Fernández at 36:15; won, the move dies in 10% of replays (the analyst's estimate). (chance the move dies: 0.1)",
+          "blame_percent": 19.607843137254903,
           "baseline_goals": 200,
-          "fixed_goals": 150,
+          "fixed_goals": 180,
           "trials": 200
         }
       ],

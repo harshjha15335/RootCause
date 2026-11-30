@@ -31755,12 +31755,12 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g3",
-      "second": 2181,
+      "second": 2180,
       "goal_second": 2184,
-      "player_id": "A5",
-      "bug": "DUEL_LOST",
+      "player_id": "A2",
+      "bug": "MARKING_LOST",
       "params": {
-        "metres": 0.35
+        "metres": 1.4
       }
     },
     {
