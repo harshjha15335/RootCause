@@ -1,0 +1,160 @@
+{
+ "match_id": "wlb-msb-2023-11-12",
+ "goal_id": "wlb-msb-2023-11-12-g2",
+ "about": "29' Thiago Silva from Gallagher's corner. Live pictures for the goal; the high replay for the runs as the corner is struck (Dias points Walker and Bernardo at Disasi and Silva; Walker goes with Disasi, Bernardo stays and Silva runs off him); behind the goal for the header into the far post.",
+ "minute": "29'",
+ "clip": "Thiago Silva Second goal.mp4",
+ "crop": [
+  0,
+  0,
+  1912,
+  940
+ ],
+ "clean": [
+  [
+   853,
+   474,
+   893,
+   514
+  ],
+  [
+   933,
+   474,
+   973,
+   514
+  ],
+  [
+   1013,
+   474,
+   1053,
+   514
+  ]
+ ],
+ "steps": [
+  {
+   "id": "move",
+   "kind": "move",
+   "seg": [
+    0.0,
+    5.6
+   ],
+   "speed": 1.0
+  },
+  {
+   "id": "bernardo",
+   "who": "A7",
+   "runner": "H5",
+   "seg": [
+    19.4,
+    22.8
+   ],
+   "speed": 0.5,
+   "freeze": 21.6,
+   "hold": 1.0,
+   "about": "The corner is struck: Silva runs off Bernardo toward the six-yard box; Walker is with Disasi",
+   "zoom": {
+    "center": [
+     870,
+     500
+    ],
+    "k": 2.3
+   },
+   "marks": [
+    {
+     "ring": [
+      880,
+      457
+     ],
+     "r": 20,
+     "who": "Silva",
+     "tone": "runner",
+     "label_y": 395
+    },
+    {
+     "ring": [
+      953,
+      594
+     ],
+     "r": 20,
+     "who": "Bernardo",
+     "tone": "fault",
+     "label_y": 548,
+     "label_x": 1015
+    },
+    {
+     "gap": [
+      [
+       880,
+       457
+      ],
+      [
+       953,
+       594
+      ]
+     ],
+     "tone": "fault"
+    },
+    {
+     "ring": [
+      849,
+      556
+     ],
+     "r": 20,
+     "who": "Disasi",
+     "tone": "runner",
+     "label_y": 566,
+     "label_x": 780
+    },
+    {
+     "arrow": [
+      [
+       880,
+       457
+      ],
+      [
+       822,
+       427
+      ],
+      [
+       766,
+       401
+      ]
+     ],
+     "tone": "runner"
+    },
+    {
+     "move": {
+      "box": [
+       936,
+       532,
+       976,
+       600
+      ],
+      "from": [
+       953,
+       594
+      ],
+      "to": [
+       851,
+       470
+      ]
+     },
+     "who": "Bernardo",
+     "tone": "should",
+     "label_y": 500,
+     "label_x": 772,
+     "about": "Where Bernardo should be: with Silva, goal-side of him"
+    }
+   ]
+  },
+  {
+   "id": "goal",
+   "kind": "verdict",
+   "seg": [
+    28.4,
+    31.2
+   ],
+   "speed": 0.6
+  }
+ ]
+}

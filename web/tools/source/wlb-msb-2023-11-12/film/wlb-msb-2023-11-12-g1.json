@@ -1,0 +1,150 @@
+{
+ "match_id": "wlb-msb-2023-11-12",
+ "goal_id": "wlb-msb-2023-11-12-g1",
+ "about": "25' Haaland penalty. Live pictures for the move (20:14 on the scoreboard at 6 s of the clip) and James running into Caicedo at 20:19; the close replay for Cucurella holding Haaland at 20:25. The clip ends before the kick: the film, like the autopsy, is told by the foul.",
+ "minute": "25'",
+ "clip": "HAALAND PENALTY FIRST GOAL.mp4",
+ "crop": [
+  0,
+  0,
+  1916,
+  940
+ ],
+ "steps": [
+  {
+   "id": "move",
+   "kind": "move",
+   "seg": [
+    4.0,
+    19.5
+   ],
+   "speed": 1.0
+  },
+  {
+   "id": "james",
+   "who": "H2",
+   "runner": "A10",
+   "seg": [
+    9.4,
+    12.6
+   ],
+   "speed": 0.5,
+   "freeze": 11.1,
+   "hold": 1.0,
+   "about": "James goes to Doku as well instead of covering Caicedo's challenge, and runs into him",
+   "zoom": {
+    "center": [
+     720,
+     440
+    ],
+    "k": 2.0
+   },
+   "marks": [
+    {
+     "ring": [
+      733,
+      486
+     ],
+     "r": 22,
+     "who": "Doku",
+     "tone": "runner",
+     "label_y": 548,
+     "label_x": 772
+    },
+    {
+     "ring": [
+      713,
+      471
+     ],
+     "r": 22,
+     "who": "Caicedo",
+     "tone": "ally",
+     "label_y": 548,
+     "label_x": 700
+    },
+    {
+     "ring": [
+      691,
+      468
+     ],
+     "r": 22,
+     "who": "James",
+     "tone": "fault",
+     "label_y": 520,
+     "label_x": 636
+    },
+    {
+     "move": {
+      "from": [
+       691,
+       468
+      ],
+      "to": [
+       842,
+       482
+      ]
+     },
+     "who": "James",
+     "tone": "should",
+     "label_y": 530,
+     "label_x": 860,
+     "about": "Where James should be: covering a few metres goal-side of Caicedo's challenge"
+    }
+   ],
+   "caption": "top"
+  },
+  {
+   "id": "cucurella",
+   "who": "H3",
+   "runner": "A11",
+   "seg": [
+    38.5,
+    41.4
+   ],
+   "speed": 0.6,
+   "freeze": 40.0,
+   "hold": 1.0,
+   "about": "The close replay: Cucurella holds Haaland as the cross comes in",
+   "marks": [
+    {
+     "ring": [
+      360,
+      843
+     ],
+     "r": 60,
+     "who": "Haaland",
+     "tone": "runner",
+     "label_y": 690
+    },
+    {
+     "ring": [
+      747,
+      858
+     ],
+     "r": 60,
+     "who": "Cucurella",
+     "tone": "fault",
+     "label_y": 690
+    },
+    {
+     "ring": [
+      592,
+      436
+     ],
+     "r": 34,
+     "tone": "fault"
+    }
+   ],
+   "caption": "top"
+  },
+  {
+   "id": "goal",
+   "kind": "verdict",
+   "seg": [
+    42.6,
+    45.2
+   ],
+   "speed": 0.7
+  }
+ ]
+}

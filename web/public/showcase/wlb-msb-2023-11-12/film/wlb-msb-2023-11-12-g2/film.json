@@ -1,0 +1,81 @@
+{
+ "goal_id": "wlb-msb-2023-11-12-g2",
+ "scorer": "H5",
+ "minute": "29'",
+ "attack": "Chelsea",
+ "defence": "Manchester City",
+ "names": {
+  "H1": "Robert Sánchez",
+  "H2": "Reece James",
+  "H3": "Marc Cucurella",
+  "H4": "Axel Disasi",
+  "H5": "Thiago Silva",
+  "H6": "Moisés Caicedo",
+  "H7": "Cole Palmer",
+  "H8": "Conor Gallagher",
+  "H9": "Nicolas Jackson",
+  "H10": "Enzo Fernández",
+  "H11": "Raheem Sterling",
+  "H12": "Malo Gusto",
+  "H13": "Mykhailo Mudryk",
+  "H14": "Armando Broja",
+  "A1": "Ederson",
+  "A2": "Kyle Walker",
+  "A3": "Rúben Dias",
+  "A4": "Manuel Akanji",
+  "A5": "Joško Gvardiol",
+  "A6": "Rodri",
+  "A7": "Bernardo",
+  "A8": "Julián Álvarez",
+  "A9": "Phil Foden",
+  "A10": "Jérémy Doku",
+  "A11": "Erling Haaland",
+  "A12": "Mateo Kovačić",
+  "A13": "Jack Grealish"
+ },
+ "steps": [
+  {
+   "id": "move",
+   "video": "film/wlb-msb-2023-11-12-g2/move.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g2/move.jpg",
+   "seconds": 5.6,
+   "who": null,
+   "kind": "move",
+   "moved": false,
+   "note": null
+  },
+  {
+   "id": "bernardo",
+   "video": "film/wlb-msb-2023-11-12-g2/bernardo.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g2/bernardo.jpg",
+   "pause_at": 8.15,
+   "caption": "top",
+   "seconds": 12.13,
+   "who": "A7",
+   "kind": "mistake",
+   "moved": true,
+   "note": null
+  },
+  {
+   "id": "goal",
+   "video": "film/wlb-msb-2023-11-12-g2/goal.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g2/goal.jpg",
+   "seconds": 4.67,
+   "who": null,
+   "kind": "verdict",
+   "moved": false,
+   "note": null
+  }
+ ],
+ "shares": [
+  {
+   "player_id": "A7",
+   "kind": "MARKING_LOST",
+   "share": 100,
+   "stops": 58,
+   "trials": 200,
+   "estimate": null,
+   "runner": "H5"
+  }
+ ]
+}
