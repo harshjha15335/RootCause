@@ -1,0 +1,215 @@
+{
+  "goal_id": "wlb-msb-2023-11-12-g4",
+  "match_id": "wlb-msb-2023-11-12",
+  "status": "pending",
+  "source": "evidence-only",
+  "root_cause_evidence_id": "wlb-msb-2023-11-12-g4-l1",
+  "paragraphs": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
+      "sentences": [
+        {
+          "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g4-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "H5: (chance the move dies: 0.85)",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g4-l1"
+          ],
+          "kind": "description"
+        },
+        {
+          "text": "The engine attributes 100% of the blame to H5.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g4-l1"
+          ],
+          "kind": "attribution"
+        },
+        {
+          "text": "Fixing this mistake changed goals from 200/200 to 30/200 in the supplied replays.",
+          "evidence_ids": [
+            "wlb-msb-2023-11-12-g4-l1"
+          ],
+          "kind": "counterfactual"
+        }
+      ]
+    }
+  ],
+  "root_summary": [
+    {
+      "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g4-l1"
+      ],
+      "kind": "root"
+    }
+  ],
+  "highlights": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
+      "start_second": 2727,
+      "end_second": 2727,
+      "caption": {
+        "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "description"
+      }
+    }
+  ],
+  "recaps": {
+    "fan": [
+      {
+        "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "root"
+      },
+      {
+        "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "H5: (chance the move dies: 0.85)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "The engine attributes 100% of the blame to H5.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "attribution"
+      }
+    ],
+    "analyst": [
+      {
+        "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "root"
+      },
+      {
+        "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "H5: (chance the move dies: 0.85)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "The engine attributes 100% of the blame to H5.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "attribution"
+      },
+      {
+        "text": "Fixing this mistake changed goals from 200/200 to 30/200 in the supplied replays.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "counterfactual"
+      }
+    ],
+    "studio": [
+      {
+        "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "root"
+      },
+      {
+        "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "description"
+      },
+      {
+        "text": "H5: (chance the move dies: 0.85)",
+        "evidence_ids": [
+          "wlb-msb-2023-11-12-g4-l1"
+        ],
+        "kind": "description"
+      }
+    ]
+  },
+  "blame_order": [
+    {
+      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
+      "player_id": "H5",
+      "second": 2727,
+      "bug_type": "DUEL_LOST",
+      "description": "Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate). (chance the move dies: 0.85)",
+      "blame_percent": 100.0,
+      "baseline_goals": 200,
+      "fixed_goals": 30,
+      "trials": 200
+    }
+  ],
+  "latency_ms": 0.0,
+  "warnings": [],
+  "mode": "analyst",
+  "lang": "en",
+  "requested_lang": "hi",
+  "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g4-l1]\nH5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate). [wlb-msb-2023-11-12-g4-l1]\nH5: (chance the move dies: 0.85) [wlb-msb-2023-11-12-g4-l1]\nThe engine attributes 100% of the blame to H5. [wlb-msb-2023-11-12-g4-l1]\nFixing this mistake changed goals from 200/200 to 30/200 in the supplied replays. [wlb-msb-2023-11-12-g4-l1]",
+  "translation_warning": "Translation unavailable; showing English",
+  "audio_available": false,
+  "sentences": [
+    {
+      "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g4-l1"
+      ],
+      "kind": "root"
+    },
+    {
+      "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g4-l1"
+      ],
+      "kind": "description"
+    },
+    {
+      "text": "H5: (chance the move dies: 0.85)",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g4-l1"
+      ],
+      "kind": "description"
+    },
+    {
+      "text": "The engine attributes 100% of the blame to H5.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g4-l1"
+      ],
+      "kind": "attribution"
+    },
+    {
+      "text": "Fixing this mistake changed goals from 200/200 to 30/200 in the supplied replays.",
+      "evidence_ids": [
+        "wlb-msb-2023-11-12-g4-l1"
+      ],
+      "kind": "counterfactual"
+    }
+  ]
+}
