@@ -13,11 +13,13 @@
     {"arrow": [[1238, 493], [1400, 560], [1525, 655]], "tone": "ball", "dash": true},
     {"ring": [1525, 662], "r": 34, "who": "Enzo", "tone": "runner", "label_y": 470}
    ]},
-  {"id": "james", "who": "A5", "runner": "H2", "seg": [49.0, 53.6], "speed": 0.6, "freeze": 51.5, "hold": 3.5,
+  {"id": "james", "who": "A5", "runner": "H2", "seg": [14.6, 17.8], "speed": 0.6, "freeze": 16.6, "hold": 3.5,
+   "about": "The live wide angle: Gvardiol dives in at the edge of the box and James goes past him",
+   "zoom": {"center": [1190, 440], "k": 2.0},
    "marks": [
-    {"ring": [880, 845], "r": 130, "who": "James", "tone": "runner", "label_y": 30},
-    {"ring": [1505, 900], "r": 95, "who": "Gvardiol", "tone": "fault", "label_y": 180},
-    {"arrow": [[1153, 748], [1450, 690], [1720, 600]], "tone": "ball", "dash": true}
+    {"ring": [1145, 440], "r": 24, "who": "Gvardiol", "tone": "fault", "label_y": 478},
+    {"ring": [1225, 423], "r": 24, "who": "James", "tone": "runner", "label_y": 338},
+    {"arrow": [[1225, 423], [1175, 452], [1105, 470]], "tone": "runner", "dash": true}
    ]},
   {"id": "walker", "who": "A2", "runner": "H11", "seg": [34.0, 38.9], "speed": 0.6, "freeze": 36.5, "hold": 4.0, "zoom": {"center": [860, 520], "k": 1.9},
    "marks": [
