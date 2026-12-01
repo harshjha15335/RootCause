@@ -1,0 +1,104 @@
+{
+ "goal_id": "wlb-msb-2023-11-12-g4",
+ "scorer": "A4",
+ "minute": "45+1'",
+ "attack": "Manchester City",
+ "defence": "Chelsea",
+ "names": {
+  "H1": "Robert Sánchez",
+  "H2": "Reece James",
+  "H3": "Marc Cucurella",
+  "H4": "Axel Disasi",
+  "H5": "Thiago Silva",
+  "H6": "Moisés Caicedo",
+  "H7": "Cole Palmer",
+  "H8": "Conor Gallagher",
+  "H9": "Nicolas Jackson",
+  "H10": "Enzo Fernández",
+  "H11": "Raheem Sterling",
+  "H12": "Malo Gusto",
+  "H13": "Mykhailo Mudryk",
+  "H14": "Armando Broja",
+  "A1": "Ederson",
+  "A2": "Kyle Walker",
+  "A3": "Rúben Dias",
+  "A4": "Manuel Akanji",
+  "A5": "Joško Gvardiol",
+  "A6": "Rodri",
+  "A7": "Bernardo",
+  "A8": "Julián Álvarez",
+  "A9": "Phil Foden",
+  "A10": "Jérémy Doku",
+  "A11": "Erling Haaland",
+  "A12": "Mateo Kovačić",
+  "A13": "Jack Grealish"
+ },
+ "steps": [
+  {
+   "id": "move",
+   "video": "film/wlb-msb-2023-11-12-g4/move.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g4/move.jpg",
+   "seconds": 10.5,
+   "who": null,
+   "kind": "move",
+   "moved": false,
+   "note": null
+  },
+  {
+   "id": "enzo",
+   "video": "film/wlb-msb-2023-11-12-g4/enzo.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g4/enzo.jpg",
+   "pause_at": 6.0,
+   "caption": "bottom",
+   "seconds": 7.93,
+   "who": null,
+   "kind": "note",
+   "moved": false,
+   "note": {
+    "title": {
+     "en": "Enzo leaves Akanji, and he's right to.",
+     "hi": "एंज़ो अकांजी को छोड़ते हैं, और सही करते हैं।",
+     "es": "Enzo deja a Akanji, y hace bien."
+    },
+    "body": {
+     "en": "Enzo was marking Akanji. When the short corner went to Bernardo, Walker and Foden were free at the edge of the box, so Enzo had to leave his man and cover, or City had a free shot. Akanji was left alone and scored, but that isn't Enzo's mistake. This is the analyst's reading, not a blamed mistake.",
+     "hi": "एंज़ो अकांजी को मार्क कर रहे थे। जब छोटा कॉर्नर बर्नार्डो को गया, तो वॉकर और फ़ोडेन बॉक्स के किनारे पर अकेले थे, इसलिए एंज़ो को अपना आदमी छोड़कर उन्हें कवर करना पड़ा, वरना सिटी को खुला शॉट मिलता। अकांजी अकेले रह गए और गोल किया, पर यह एंज़ो की ग़लती नहीं है। यह विश्लेषक की राय है, दोष नहीं।",
+     "es": "Enzo marcaba a Akanji. Cuando el córner en corto llegó a Bernardo, Walker y Foden estaban solos en la frontal, así que Enzo tuvo que dejar a su hombre y cubrir, o el City tenía un disparo libre. Akanji se quedó solo y marcó, pero no es un error de Enzo. Es la lectura del analista, no un error con culpa."
+    }
+   }
+  },
+  {
+   "id": "silva",
+   "video": "film/wlb-msb-2023-11-12-g4/silva.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g4/silva.jpg",
+   "pause_at": 5.7,
+   "caption": "bottom",
+   "seconds": 9.6,
+   "who": "H5",
+   "kind": "mistake",
+   "moved": false,
+   "note": null
+  },
+  {
+   "id": "goal",
+   "video": "film/wlb-msb-2023-11-12-g4/goal.mp4",
+   "poster": "film/wlb-msb-2023-11-12-g4/goal.jpg",
+   "seconds": 6.67,
+   "who": null,
+   "kind": "verdict",
+   "moved": false,
+   "note": null
+  }
+ ],
+ "shares": [
+  {
+   "player_id": "H5",
+   "kind": "DUEL_LOST",
+   "share": 100,
+   "stops": 170,
+   "trials": 200,
+   "estimate": 85,
+   "runner": "A4"
+  }
+ ]
+}
