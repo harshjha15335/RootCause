@@ -114,20 +114,6 @@
     }
   },
   {
-    "in_s": 2697,
-    "out_s": 2707,
-    "kind": "root_cause",
-    "text": "ROOT CAUSE DETECTED: H4 (Axel Disasi) · LATE_STEP_UP (72.6% blame)",
-    "data": {
-      "goal_id": "wlb-msb-2023-11-12-g4",
-      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
-      "culprit_id": "H4",
-      "culprit_name": "Axel Disasi",
-      "bug_type": "LATE_STEP_UP",
-      "blame_percent": 72.6
-    }
-  },
-  {
     "in_s": 2700,
     "out_s": 2715,
     "kind": "milestone",
@@ -152,6 +138,20 @@
         2,
         2
       ]
+    }
+  },
+  {
+    "in_s": 2724,
+    "out_s": 2734,
+    "kind": "root_cause",
+    "text": "ROOT CAUSE DETECTED: H5 (Thiago Silva) · DUEL_LOST (100.0% blame)",
+    "data": {
+      "goal_id": "wlb-msb-2023-11-12-g4",
+      "evidence_id": "wlb-msb-2023-11-12-g4-l1",
+      "culprit_id": "H5",
+      "culprit_name": "Thiago Silva",
+      "bug_type": "DUEL_LOST",
+      "blame_percent": 100.0
     }
   },
   {

@@ -135,40 +135,26 @@
     },
     {
       "goal_id": "wlb-msb-2023-11-12-g4",
-      "text": "The root cause is the mistake by H4, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g4-l1]\nH4: Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00. [wlb-msb-2023-11-12-g4-l1]\nH4: (metres behind line: 5.4) [wlb-msb-2023-11-12-g4-l1]\nH6: Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27. [wlb-msb-2023-11-12-g4-l2]\nH6: (metres from runner: 11.4) [wlb-msb-2023-11-12-g4-l2]",
+      "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g4-l1]\nH5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate). [wlb-msb-2023-11-12-g4-l1]\nH5: (chance the move dies: 0.85) [wlb-msb-2023-11-12-g4-l1]",
       "sentences": [
         {
-          "text": "The root cause is the mistake by H4, ranked first by the Debugger's measured goal-rate reduction.",
+          "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
           ],
           "kind": "root"
         },
         {
-          "text": "H4: Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00.",
+          "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "H4: (metres behind line: 5.4)",
+          "text": "H5: (chance the move dies: 0.85)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "H6: Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "H6: (metres from runner: 11.4)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l2"
           ],
           "kind": "description"
         }
@@ -252,16 +238,14 @@
   "patterns": {
     "FOUL_IN_BOX": 1,
     "COLLISION": 1,
-    "MARKING_LOST": 6,
-    "DUEL_LOST": 2,
-    "LATE_STEP_UP": 1
+    "MARKING_LOST": 5,
+    "DUEL_LOST": 3
   },
   "top_causes": [
     "FOUL_IN_BOX",
     "COLLISION",
     "MARKING_LOST",
-    "DUEL_LOST",
-    "LATE_STEP_UP"
+    "DUEL_LOST"
   ],
   "provisional": false,
   "highlight_order": [
