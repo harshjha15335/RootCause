@@ -9,63 +9,30 @@
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
       "sentences": [
         {
-          "text": "H4: Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00.",
+          "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "H4: (metres behind line: 5.4)",
+          "text": "H5: (chance the move dies: 0.85)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "The engine attributes 72.5888% of the blame to H4.",
+          "text": "The engine attributes 100% of the blame to H5.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
           ],
           "kind": "attribution"
         },
         {
-          "text": "Fixing this mistake changed goals from 200/200 to 57/200 in the supplied replays.",
+          "text": "Fixing this mistake changed goals from 200/200 to 30/200 in the supplied replays.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g4-l1"
-          ],
-          "kind": "counterfactual"
-        }
-      ]
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g4-l2",
-      "sentences": [
-        {
-          "text": "H6: Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "H6: (metres from runner: 11.4)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "The engine attributes 27.4112% of the blame to H6.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l2"
-          ],
-          "kind": "attribution"
-        },
-        {
-          "text": "Fixing this mistake changed goals from 200/200 to 146/200 in the supplied replays.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g4-l2"
           ],
           "kind": "counterfactual"
         }
@@ -74,7 +41,7 @@
   ],
   "root_summary": [
     {
-      "text": "The root cause is the mistake by H4, ranked first by the Debugger's measured goal-rate reduction.",
+      "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g4-l1"
       ],
@@ -84,24 +51,12 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
-      "start_second": 2700,
-      "end_second": 2700,
+      "start_second": 2727,
+      "end_second": 2727,
       "caption": {
-        "text": "H4: Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00.",
+        "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
-        ],
-        "kind": "description"
-      }
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g4-l2",
-      "start_second": 2712,
-      "end_second": 2712,
-      "caption": {
-        "text": "H6: Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
         ],
         "kind": "description"
       }
@@ -110,153 +65,90 @@
   "recaps": {
     "fan": [
       {
-        "text": "The root cause is the mistake by H4, ranked first by the Debugger's measured goal-rate reduction.",
+        "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "H4: Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00.",
+        "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H4: (metres behind line: 5.4)",
+        "text": "H5: (chance the move dies: 0.85)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "The engine attributes 72.5888% of the blame to H4.",
+        "text": "The engine attributes 100% of the blame to H5.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "H6: Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "H6: (metres from runner: 11.4)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "The engine attributes 27.4112% of the blame to H6.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
         ],
         "kind": "attribution"
       }
     ],
     "analyst": [
       {
-        "text": "The root cause is the mistake by H4, ranked first by the Debugger's measured goal-rate reduction.",
+        "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "H4: Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00.",
+        "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H4: (metres behind line: 5.4)",
+        "text": "H5: (chance the move dies: 0.85)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "The engine attributes 72.5888% of the blame to H4.",
+        "text": "The engine attributes 100% of the blame to H5.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
         "kind": "attribution"
       },
       {
-        "text": "Fixing this mistake changed goals from 200/200 to 57/200 in the supplied replays.",
+        "text": "Fixing this mistake changed goals from 200/200 to 30/200 in the supplied replays.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
-        ],
-        "kind": "counterfactual"
-      },
-      {
-        "text": "H6: Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "H6: (metres from runner: 11.4)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "The engine attributes 27.4112% of the blame to H6.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "Fixing this mistake changed goals from 200/200 to 146/200 in the supplied replays.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
         ],
         "kind": "counterfactual"
       }
     ],
     "studio": [
       {
-        "text": "The root cause is the mistake by H4, ranked first by the Debugger's measured goal-rate reduction.",
+        "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
         "kind": "root"
       },
       {
-        "text": "H4: Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00.",
+        "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "H4: (metres behind line: 5.4)",
+        "text": "H5: (chance the move dies: 0.85)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g4-l1"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "H6: Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "H6: (metres from runner: 11.4)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g4-l2"
         ],
         "kind": "description"
       }
@@ -265,24 +157,13 @@
   "blame_order": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g4-l1",
-      "player_id": "H4",
-      "second": 2700,
-      "bug_type": "LATE_STEP_UP",
-      "description": "Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00. (metres behind line: 5.4)",
-      "blame_percent": 72.58883248730965,
+      "player_id": "H5",
+      "second": 2727,
+      "bug_type": "DUEL_LOST",
+      "description": "Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate). (chance the move dies: 0.85)",
+      "blame_percent": 100.0,
       "baseline_goals": 200,
-      "fixed_goals": 57,
-      "trials": 200
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g4-l2",
-      "player_id": "H6",
-      "second": 2712,
-      "bug_type": "MARKING_LOST",
-      "description": "Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27. (metres from runner: 11.4)",
-      "blame_percent": 27.411167512690355,
-      "baseline_goals": 200,
-      "fixed_goals": 146,
+      "fixed_goals": 30,
       "trials": 200
     }
   ],
@@ -291,56 +172,35 @@
   "mode": "fan",
   "lang": "en",
   "requested_lang": "en",
-  "text": "The root cause is the mistake by H4, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g4-l1]\nH4: Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00. [wlb-msb-2023-11-12-g4-l1]\nH4: (metres behind line: 5.4) [wlb-msb-2023-11-12-g4-l1]\nThe engine attributes 72.5888% of the blame to H4. [wlb-msb-2023-11-12-g4-l1]\nH6: Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27. [wlb-msb-2023-11-12-g4-l2]\nH6: (metres from runner: 11.4) [wlb-msb-2023-11-12-g4-l2]\nThe engine attributes 27.4112% of the blame to H6. [wlb-msb-2023-11-12-g4-l2]",
+  "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction. [wlb-msb-2023-11-12-g4-l1]\nH5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate). [wlb-msb-2023-11-12-g4-l1]\nH5: (chance the move dies: 0.85) [wlb-msb-2023-11-12-g4-l1]\nThe engine attributes 100% of the blame to H5. [wlb-msb-2023-11-12-g4-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
     {
-      "text": "The root cause is the mistake by H4, ranked first by the Debugger's measured goal-rate reduction.",
+      "text": "The root cause is the mistake by H5, ranked first by the Debugger's measured goal-rate reduction.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g4-l1"
       ],
       "kind": "root"
     },
     {
-      "text": "H4: Late step-up: Disasi stood 5.4 m behind the rest of his back four at 45:00.",
+      "text": "H5: Lost the duel: Silva lost the ball to Akanji at 45:27; won, the move dies in 85% of replays (the analyst's estimate).",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g4-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "H4: (metres behind line: 5.4)",
+      "text": "H5: (chance the move dies: 0.85)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g4-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "The engine attributes 72.5888% of the blame to H4.",
+      "text": "The engine attributes 100% of the blame to H5.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g4-l1"
-      ],
-      "kind": "attribution"
-    },
-    {
-      "text": "H6: Lost his runner: Caicedo let Akanji go at 45:12 and was 11.4 m off him at 45:27.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g4-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "H6: (metres from runner: 11.4)",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g4-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "The engine attributes 27.4112% of the blame to H6.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g4-l2"
       ],
       "kind": "attribution"
     }

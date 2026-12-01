@@ -14,6 +14,8 @@ The spec (tools/source/<match>/film/<goal>.json) names the clip and lists steps.
   speed   playback speed (0.5 = half speed)
   freeze  second at which to stop and draw (optional)
   hold    seconds to hold the drawing (default 3)
+  kind    "move" | "mistake" | "note" | "verdict"; a note is the analyst's reading with no blame,
+          its words in "note": {"title": {"en": ..}, "body": {"en": ..}}
   marks   drawings, in the clip's own pixels (1914 x 1024 for a screen recording):
           {"ring": [x, y], "r": 40, "who": "Walker", "tone": "fault|runner|ball|ally"}
             x, y is the player's feet
@@ -232,14 +234,23 @@ def cutout(img: Image.Image, box) -> tuple[Image.Image, Image.Image]:
     """The player inside box (pixels of img), lifted off the grass: his picture and a soft mask."""
     crop = img.crop(tuple(int(round(v)) for v in box)).convert("RGB")
     hsv = cv2.cvtColor(np.asarray(crop), cv2.COLOR_RGB2HSV)
-    grass = (hsv[..., 0] >= 30) & (hsv[..., 0] <= 90) & (hsv[..., 1] >= 50) & (hsv[..., 2] >= 35)
+    # grass is green and never bright: white socks and shorts under floodlights turn yellow-green
+    # but stay far brighter than the turf, so they are kept
+    grass = (hsv[..., 0] >= 30) & (hsv[..., 0] <= 90) & (hsv[..., 1] >= 50) & (hsv[..., 2] >= 35) & (hsv[..., 2] <= 190)
     mask = (~grass).astype(np.uint8) * 255
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     n, lab, stats, _ = cv2.connectedComponentsWithStats(mask)
-    if n > 1:  # the player is the biggest blob; stray lines and boots of others go
-        keep = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-        mask = np.where(lab == keep, 255, 0).astype(np.uint8)
+    if n > 1:
+        # the player is the biggest blob plus his own pieces (legs the grass splits off): pieces of a
+        # fair size whose middle sits inside the box's middle; stray lines and others' boots go
+        big = int(stats[1:, cv2.CC_STAT_AREA].max())
+        w = mask.shape[1]
+        keep = [i for i in range(1, n)
+                if stats[i, cv2.CC_STAT_AREA] >= 0.06 * big
+                and 0.15 * w <= stats[i, cv2.CC_STAT_LEFT] + stats[i, cv2.CC_STAT_WIDTH] / 2 <= 0.85 * w]
+        mask = np.where(np.isin(lab, keep), 255, 0).astype(np.uint8)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
         mask = cv2.dilate(mask, np.ones((2, 2), np.uint8))
     m = Image.fromarray(mask).filter(ImageFilter.GaussianBlur(0.8))
     return crop, m
@@ -368,14 +379,54 @@ class Writer:
         self.gen.close()
 
 
-def render_step(clip: Clip, step: dict, out: Path) -> float:
+HOLD_AFTER_S = 1.0  # the player itself pauses at the settled drawing; the clip only holds a beat after it
+
+
+BAR_SHARE = 0.34  # how much of the picture the caption bar covers (film.css)
+
+
+def caption_side(clip: Clip, marks: list[dict], zoom) -> str:
+    """Where the caption bar goes on the frozen picture: the half (top or bottom) the drawings use less."""
+    v = View(clip, rect_for(clip, zoom, 1.0))
+    H = clip.size[1]
+    ys = []
+    for m in marks:
+        for key in ("ring", "gap", "arrow"):
+            if key in m:
+                pts = [m[key]] if key == "ring" else m[key]
+                ys += [v.pt(q)[1] for q in pts]
+        if "move" in m:
+            ys += [v.pt(m["move"]["from"])[1], v.pt(m["move"]["to"])[1]]
+        if "label_y" in m:
+            ys.append(v.pt((0, m["label_y"]))[1])
+    top = sum(1 for y in ys if y < H * 0.38)
+    bottom = sum(1 for y in ys if y > H * 0.62)
+    return "top" if bottom > top else "bottom"
+
+
+def clear_of_bar(clip: Clip, zoom, side: str):
+    """The zoom, aimed so the action sits in the part of the picture the caption bar leaves free:
+    with the bar at the bottom the camera looks a little lower, so the players ride up the
+    picture (and the other way round). The picture's own edges still stop it."""
+    if not zoom:
+        return zoom
+    x0, y0, x1, y1 = clip.crop
+    view_h = (y1 - y0) / zoom.get("k", 1.8)
+    shift = BAR_SHARE / 2 * view_h * (1 if side == "bottom" else -1)
+    return {**zoom, "center": [zoom["center"][0], zoom["center"][1] + shift]}
+
+
+def render_step(clip: Clip, step: dict, out: Path) -> dict:
+    """Write one step's clip; say how long it is and, for a freeze, the moment its drawing has
+    settled (the player pauses there for the reader) and which side its caption belongs on."""
     a, b = step["seg"]
     speed = step.get("speed", 1.0)
     freeze = step.get("freeze")
-    hold = step.get("hold", 3.0)
+    hold = min(step.get("hold", 3.0), HOLD_AFTER_S)
     marks = step.get("marks", [])
     w = Writer(out.with_suffix(".mp4"), clip.size)
     n = 0
+    info: dict = {}
 
     def put(img: Image.Image):
         nonlocal n
@@ -396,7 +447,11 @@ def render_step(clip: Clip, step: dict, out: Path) -> float:
         play(a, freeze)
         still = clip.full(freeze)
         zoom = step.get("zoom")  # {"center": [x, y] clip pixels, "k": 1.8}: push in on the action while frozen
-        frames = int((hold + drawn_for(marks) + 0.3) * FPS)
+        settled = max(drawn_for(marks), 0.8 if zoom else 0.0) + 0.25
+        info["pause_at"] = round(n / FPS + settled, 2)
+        info["caption"] = step.get("caption", caption_side(clip, marks, zoom))
+        zoom = clear_of_bar(clip, zoom, info["caption"])
+        frames = int((settled + hold + 0.6) * FPS)
         for i in range(frames):
             t = i / FPS
             z = min(ease(t / 0.8), ease((frames / FPS - t) / 0.6)) if zoom else 0.0
@@ -405,7 +460,8 @@ def render_step(clip: Clip, step: dict, out: Path) -> float:
         if b > freeze:
             play(freeze, b)
     w.release()
-    return n / FPS
+    info["seconds"] = round(n / FPS, 2)
+    return info
 
 
 def main(spec_path: str):
@@ -416,10 +472,11 @@ def main(spec_path: str):
     out_dir.mkdir(parents=True, exist_ok=True)
     steps = []
     for s in spec["steps"]:
-        dur = render_step(clip, s, out_dir / s["id"])
+        info = render_step(clip, s, out_dir / s["id"])
+        dur = info["seconds"]
         steps.append({"id": s["id"], "video": f"film/{goal}/{s['id']}.mp4", "poster": f"film/{goal}/{s['id']}.jpg",
-                      "seconds": round(dur, 2), "who": s.get("who"), "kind": s.get("kind", "mistake"),
-                      "moved": any("move" in m for m in s.get("marks", []))})
+                      **info, "who": s.get("who"), "kind": s.get("kind", "mistake"),
+                      "moved": any("move" in m for m in s.get("marks", [])), "note": s.get("note")})
         print(f"  {s['id']}: {dur:.1f} s")
     trace = json.loads((PUBLIC / match / "traces" / f"{goal}.json").read_text(encoding="utf8"))
     meta = json.loads((PUBLIC / match / "meta.json").read_text(encoding="utf8"))

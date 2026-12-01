@@ -1,0 +1,207 @@
+{
+ "match_id": "wlb-msb-2023-11-12",
+ "goal_id": "wlb-msb-2023-11-12-g4",
+ "about": "45+1' Akanji. Live pictures for the move (45:17 to 45:27 on the scoreboard), the high replay for the header, the low angle behind the goal for the finish. The analyst's call: nobody is at fault in the build-up; Thiago Silva should have won the header.",
+ "minute": "45+1'",
+ "clip": "akanji 4th goal.mp4",
+ "crop": [
+  0,
+  0,
+  1918,
+  940
+ ],
+ "steps": [
+  {
+   "id": "move",
+   "kind": "move",
+   "seg": [
+    0.0,
+    10.5
+   ],
+   "speed": 1.0
+  },
+  {
+   "id": "enzo",
+   "kind": "note",
+   "seg": [
+    16.6,
+    18.6
+   ],
+   "speed": 0.6,
+   "freeze": 18.4,
+   "hold": 5.0,
+   "about": "The analyst's reading: Enzo was marking Akanji; when the short corner went to Bernardo, Walker and Foden were free at the edge of the box, so Enzo left his man to cover the shot. Not a mistake.",
+   "zoom": {
+    "center": [
+     690,
+     380
+    ],
+    "k": 1.15
+   },
+   "marks": [
+    {
+     "ring": [
+      577,
+      214
+     ],
+     "r": 20,
+     "who": "Bernardo",
+     "tone": "runner",
+     "label_y": 140
+    },
+    {
+     "ring": [
+      1140,
+      478
+     ],
+     "r": 22,
+     "who": "Akanji",
+     "tone": "runner",
+     "label_y": 392
+    },
+    {
+     "ring": [
+      1023,
+      468
+     ],
+     "r": 22,
+     "who": "Enzo",
+     "tone": "ally",
+     "label_y": 392
+    },
+    {
+     "gap": [
+      [
+       1023,
+       468
+      ],
+      [
+       1140,
+       478
+      ]
+     ],
+     "tone": "ally"
+    },
+    {
+     "ring": [
+      523,
+      463
+     ],
+     "r": 22,
+     "who": "Foden",
+     "tone": "runner",
+     "label_y": 372
+    },
+    {
+     "ring": [
+      207,
+      513
+     ],
+     "r": 22,
+     "who": "Walker",
+     "tone": "runner",
+     "label_y": 412
+    },
+    {
+     "arrow": [
+      [
+       1005,
+       466
+      ],
+      [
+       860,
+       468
+      ],
+      [
+       610,
+       464
+      ]
+     ],
+     "tone": "ally",
+     "dash": true
+    }
+   ],
+   "note": {
+    "title": {
+     "en": "Enzo leaves Akanji, and he's right to.",
+     "hi": "एंज़ो अकांजी को छोड़ते हैं, और सही करते हैं।",
+     "es": "Enzo deja a Akanji, y hace bien."
+    },
+    "body": {
+     "en": "Enzo was marking Akanji. When the short corner went to Bernardo, Walker and Foden were free at the edge of the box, so Enzo had to leave his man and cover, or City had a free shot. Akanji was left alone and scored, but that isn't Enzo's mistake. This is the analyst's reading, not a blamed mistake.",
+     "hi": "एंज़ो अकांजी को मार्क कर रहे थे। जब छोटा कॉर्नर बर्नार्डो को गया, तो वॉकर और फ़ोडेन बॉक्स के किनारे पर अकेले थे, इसलिए एंज़ो को अपना आदमी छोड़कर उन्हें कवर करना पड़ा, वरना सिटी को खुला शॉट मिलता। अकांजी अकेले रह गए और गोल किया, पर यह एंज़ो की ग़लती नहीं है। यह विश्लेषक की राय है, दोष नहीं।",
+     "es": "Enzo marcaba a Akanji. Cuando el córner en corto llegó a Bernardo, Walker y Foden estaban solos en la frontal, así que Enzo tuvo que dejar a su hombre y cubrir, o el City tenía un disparo libre. Akanji se quedó solo y marcó, pero no es un error de Enzo. Es la lectura del analista, no un error con culpa."
+    }
+   }
+  },
+  {
+   "id": "silva",
+   "who": "H5",
+   "runner": "A4",
+   "seg": [
+    17.8,
+    21.0
+   ],
+   "speed": 0.5,
+   "freeze": 19.85,
+   "hold": 4.0,
+   "about": "Akanji rises at the near post and beats Silva to Bernardo's cross",
+   "zoom": {
+    "center": [
+     1120,
+     400
+    ],
+    "k": 2.0
+   },
+   "marks": [
+    {
+     "ring": [
+      1062,
+      412
+     ],
+     "r": 20,
+     "who": "Silva",
+     "tone": "fault",
+     "label_y": 470
+    },
+    {
+     "ring": [
+      1118,
+      437
+     ],
+     "r": 20,
+     "who": "Akanji",
+     "tone": "runner",
+     "label_y": 296
+    },
+    {
+     "arrow": [
+      [
+       1132,
+       352
+      ],
+      [
+       1290,
+       318
+      ],
+      [
+       1415,
+       335
+      ]
+     ],
+     "tone": "ball",
+     "dash": true
+    }
+   ]
+  },
+  {
+   "id": "goal",
+   "kind": "verdict",
+   "seg": [
+    29.6,
+    33.6
+   ],
+   "speed": 0.6
+  }
+ ]
+}

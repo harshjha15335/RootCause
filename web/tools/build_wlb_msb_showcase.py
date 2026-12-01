@@ -976,6 +976,8 @@ def footage_plays() -> None:
             g["marks"] = calls["marks"]
         if "duels" in calls:
             g["duels"] = calls["duels"]
+        if calls.get("analyst_only"):
+            g["analyst_only"] = True
         if "net" in calls:
             g["net"] = tuple(calls["net"])
             if g.get("corner"):

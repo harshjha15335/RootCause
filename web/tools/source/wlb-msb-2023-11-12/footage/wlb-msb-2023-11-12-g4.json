@@ -156,7 +156,17 @@
   "about": "Points the detector cannot give, read by hand."
  },
  "calls": {
-  "about": "No analyst input yet. The model's suspects stand until the analyst says who should have marked Akanji."
+  "about": "The analyst's reading: nobody is really at fault in the build-up; the corner is recycled and Bernardo crosses. The one mistake is Thiago Silva losing the header to Akanji at the near post. `p` is the analyst's estimate that the move dies if Silva wins it (a near-post header won by the defender is almost always cleared). `analyst_only`: the model's own suspects (Disasi's line at 45:00, Caicedo's marking) are not charged.",
+  "analyst_only": true,
+  "duels": [
+   {
+    "by": "H5",
+    "on": "A4",
+    "second": 2727,
+    "p": 0.85,
+    "about": "Silva loses the header to Akanji at the near post"
+   }
+  ]
  },
  "check": [
   {

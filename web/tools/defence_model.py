@@ -910,6 +910,11 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
     slot = lambda p: (0 if p[0] == "H" else 11) + int(p[1:]) - 1
     marks = {slot(a): slot(d) for a, d in goal.get("marks", {}).items()}
     sus = find_suspects(w, evs, att, start, gs, marks=marks)
+    considered = list(sus)
+    if goal.get("analyst_only"):
+        # the analyst has watched it and named the mistakes himself (the spec's duels): the model's
+        # own suspects are kept as considered but none is charged
+        sus = []
     t0 = max(start, min(((x.seen or x.second) - (TRACK_FROM_S if x.kind == "MARKING_LOST" else 3) for x in sus), default=gs) - 1)
     seed = 1000 + goal["n"]
     filmed = bool(goal.get("play", {}).get("players"))
@@ -942,10 +947,17 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
         x.fixed_goals = base - x.prevented
         dd = attack_dir(1 - att, period)
         rows = []
+        shot = next((e for e in evs if e.type == "shot" and e.s == gs), None)
         for s in range(max(0, ds - 6), ds + 1):
             row = final[s].copy()
             if s >= ds - 1:
-                row[by] = goal_side(final[s][by], final[s][on], dd)  # on him, between him and the goal
+                man = final[s][on]
+                if s == gs and shot is not None and shot.player == on:
+                    # at the goal second the site draws the scorer where the shot was struck: the
+                    # fixed defender wins it there, not where the tracking had him a moment before
+                    man = np.array(shot.origin)
+                    row[on] = man
+                row[by] = goal_side(final[s][by], man, dd)  # on him, between him and the goal
             rows.append((s, row))
         x.replay = {"frames": rows, "note": "won", "stop_s": ds, "offside": None, "fix": "WIN_DUEL", "run": 0}
         kept.append(x)
@@ -953,7 +965,7 @@ def analyse_goal(w: World, goal: dict, plants: list[Override]) -> dict:
     # one entry per defender: his mistake whose fix matters most
     seen: set[int] = set()
     kept = [x for x in kept if not (x.player in seen or seen.add(x.player))]
-    return {"start": start, "t0": t0, "baseline": base, "suspects": kept, "considered": sus}
+    return {"start": start, "t0": t0, "baseline": base, "suspects": kept, "considered": considered}
 
 
 # A one-on-one challenge on the edge of the box is won about half the time (a model assumption,
