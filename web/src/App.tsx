@@ -16,8 +16,9 @@ const Autopsy = lazyPage(() => import("./screens/Autopsy").then((m) => ({ defaul
 const Story = lazyPage(() => import("./screens/Story").then((m) => ({ default: m.Story })));
 const TacticsLab = lazyPage(() => import("./screens/TacticsLab").then((m) => ({ default: m.TacticsLab })));
 const Explore = lazyPage(() => import("./screens/MatchScreen").then((m) => ({ default: m.MatchScreen })));
+const Clip = lazyPage(() => import("./lab/upload/Upload").then((m) => ({ default: m.Upload })));
 
-const PAGES = { story: Story, match: Match, autopsy: Autopsy, lab: TacticsLab, explore: Explore } as const;
+const PAGES = { story: Story, match: Match, autopsy: Autopsy, lab: TacticsLab, explore: Explore, clip: Clip } as const;
 
 export default function App() {
   useBroadcast();

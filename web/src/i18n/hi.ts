@@ -30,6 +30,7 @@ const hi: Dict = {
     explore: "खोजें",
     report: "मैच रिपोर्ट",
     analysis: "विश्लेषण",
+    clip: "आपकी क्लिप",
     main: "मुख्य",
   },
   replay: {

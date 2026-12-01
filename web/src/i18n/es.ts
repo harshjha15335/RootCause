@@ -30,6 +30,7 @@ const es: Dict = {
     explore: "Explorar",
     report: "Informe del partido",
     analysis: "Análisis",
+    clip: "Tu clip",
     main: "Principal",
   },
   replay: {

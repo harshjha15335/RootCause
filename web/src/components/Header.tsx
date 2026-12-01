@@ -83,6 +83,7 @@ const NAV: { key: Screen; also: Screen[] }[] = [
   { key: "match", also: ["explore"] },
   { key: "autopsy", also: [] },
   { key: "lab", also: [] },
+  { key: "clip", also: [] },
 ];
 
 function NavLinks() {

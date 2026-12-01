@@ -42,12 +42,14 @@ const en = {
     DUEL_LOST: { title: "{{name}} loses the duel to {{runner}}.", body: "Win it and the move dies about {{chance}}% of the time. That figure is an analyst's estimate, not a replay count." },
     MARKING_LOST: { title: "{{name}} lets {{runner}} go.", body: "{{runner}} gets goal-side and {{name}} never closes the gap. Staying tight stops {{stops}} of {{trials}} replays of this move." },
     LATE_STEP_UP: { title: "{{name}} doesn't step up with his line.", body: "He stays deeper than the rest of the back four and leaves {{runner}} room to attack the ball. Stepping up with them stops {{stops}} of {{trials}} replays of this move." },
+    COLLISION: { title: "{{name}} runs into his own team-mate.", body: "{{name}} goes to {{runner}} as well instead of covering, the two {{def}} players collide and the ball breaks loose. Covering instead stops {{stops}} of {{trials}} replays of this move." },
+    FOUL_IN_BOX: { title: "{{name}} holds {{runner}}.", body: "As the cross comes in {{name}} grabs {{runner}}, and a half-chance becomes a penalty. Hands off, it stays a contested cross: that stops {{stops}} of {{trials}} replays." },
     other: { title: "{{name}}'s mistake.", body: "Fixing it stops {{stops}} of {{trials}} replays of this move." },
   },
   verdict: { k: "The verdict", title: "Most of the blame: {{name}}.", body: "Each share is how much of the goal fixing that one mistake would undo, compared with the others.", est: "estimate", titleOne: "One mistake: {{name}}.", bodyOne: "Nobody else is at fault. The whole goal comes down to this one moment." },
   legend: { fault: "mistake", runner: "attacker", ball: "ball", should: "where he should be", ally: "defender" },
   note: { k: "Analyst's note · not a mistake", rail: "Note" },
-  should: "The green figure is {{name}} moved to where he should have been.",
+  should: "Green marks where {{name}} should have been.",
   source: "Broadcast footage, slowed and annotated. Who did what is the analyst's call; the shares come from the replay engine.",
   back: "Back",
   cont: "Continue",
@@ -74,12 +76,14 @@ const hi: Dict = {
     DUEL_LOST: { title: "{{name}} {{runner}} से मुक़ाबला हार जाते हैं।", body: "गेंद जीतते तो लगभग {{chance}}% बार मूव वहीं ख़त्म होता। यह विश्लेषक का अनुमान है, रीप्ले की गिनती नहीं।" },
     MARKING_LOST: { title: "{{name}} {{runner}} को छोड़ देते हैं।", body: "{{runner}} गोल की ओर आगे निकल जाते हैं और {{name}} दूरी कम नहीं करते। साथ रहते तो इस मूव के {{trials}} में से {{stops}} रीप्ले रुकते।" },
     LATE_STEP_UP: { title: "{{name}} अपनी लाइन के साथ आगे नहीं आते।", body: "वह बाक़ी डिफ़ेंडरों से पीछे रह जाते हैं और {{runner}} को गेंद पर जाने की जगह मिल जाती है। साथ आगे आते तो इस मूव के {{trials}} में से {{stops}} रीप्ले रुकते।" },
+    COLLISION: { title: "{{name}} अपने ही साथी से टकरा जाते हैं।", body: "{{name}} कवर करने के बजाय {{runner}} की ओर ही जाते हैं, {{def}} के दोनों खिलाड़ी टकराते हैं और गेंद छूट जाती है। कवर करते तो इस मूव के {{trials}} में से {{stops}} रीप्ले रुकते।" },
+    FOUL_IN_BOX: { title: "{{name}} {{runner}} को पकड़ लेते हैं।", body: "क्रॉस आते ही {{name}} {{runner}} को पकड़ते हैं, और एक आधा मौक़ा पेनल्टी बन जाता है। हाथ दूर रखते तो यह एक मुक़ाबले वाला क्रॉस रहता: इससे {{trials}} में से {{stops}} रीप्ले रुकते।" },
     other: { title: "{{name}} की ग़लती।", body: "इसे ठीक करने से इस मूव के {{trials}} में से {{stops}} रीप्ले रुकते हैं।" },
   },
   verdict: { k: "फ़ैसला", title: "सबसे ज़्यादा दोष: {{name}}.", body: "हर हिस्सा बताता है कि सिर्फ़ वह एक ग़लती ठीक करने से गोल कितना टलता, बाक़ियों के मुक़ाबले।", est: "अनुमान", titleOne: "एक ही ग़लती: {{name}}.", bodyOne: "और किसी की ग़लती नहीं। पूरा गोल इसी एक पल पर टिका है।" },
   legend: { fault: "ग़लती", runner: "हमलावर", ball: "गेंद", should: "जहाँ होना चाहिए", ally: "डिफ़ेंडर" },
   note: { k: "विश्लेषक की राय · ग़लती नहीं", rail: "राय" },
-  should: "हरा खिलाड़ी {{name}} हैं, उस जगह पर जहाँ उन्हें होना चाहिए था।",
+  should: "हरा निशान बताता है कि {{name}} को कहाँ होना चाहिए था।",
   source: "प्रसारण फ़ुटेज, धीमा करके और निशान लगाकर। किसने क्या किया, यह विश्लेषक का फ़ैसला है; हिस्से रीप्ले इंजन से आते हैं।",
   back: "पीछे",
   cont: "आगे बढ़ें",
@@ -105,12 +109,14 @@ const es: Dict = {
     DUEL_LOST: { title: "{{name}} pierde el duelo con {{runner}}.", body: "Si lo gana, la jugada muere en torno al {{chance}}% de las veces. Es una estimación del analista, no un recuento de repeticiones." },
     MARKING_LOST: { title: "{{name}} deja ir a {{runner}}.", body: "{{runner}} gana la posición y {{name}} nunca cierra la distancia. Pegado a él se evitan {{stops}} de {{trials}} repeticiones de la jugada." },
     LATE_STEP_UP: { title: "{{name}} no sube con su línea.", body: "Se queda más atrás que el resto de la defensa y le deja a {{runner}} espacio para atacar el balón. Subiendo con ellos se evitan {{stops}} de {{trials}} repeticiones de la jugada." },
+    COLLISION: { title: "{{name}} choca con su propio compañero.", body: "{{name}} va también a por {{runner}} en vez de cubrir, los dos jugadores del {{def}} chocan y el balón queda suelto. Cubriendo se evitan {{stops}} de {{trials}} repeticiones de la jugada." },
+    FOUL_IN_BOX: { title: "{{name}} agarra a {{runner}}.", body: "Cuando llega el centro {{name}} agarra a {{runner}} y media ocasión se convierte en penalti. Sin agarrar, sigue siendo un centro disputado: así se evitan {{stops}} de {{trials}} repeticiones." },
     other: { title: "El error de {{name}}.", body: "Corregirlo evita {{stops}} de {{trials}} repeticiones de la jugada." },
   },
   verdict: { k: "El veredicto", title: "La mayor parte de la culpa: {{name}}.", body: "Cada parte es cuánto del gol se evitaría corrigiendo solo ese error, frente a los demás.", est: "estimación", titleOne: "Un solo error: {{name}}.", bodyOne: "Nadie más tiene culpa. Todo el gol depende de este momento." },
   legend: { fault: "error", runner: "atacante", ball: "balón", should: "dónde debía estar", ally: "defensor" },
   note: { k: "Nota del analista · no es un error", rail: "Nota" },
-  should: "La figura verde es {{name}} movido a donde debía estar.",
+  should: "En verde, dónde debía estar {{name}}.",
   source: "Imágenes de la retransmisión, ralentizadas y anotadas. Quién hizo qué es criterio del analista; las partes salen del motor de repeticiones.",
   back: "Atrás",
   cont: "Continuar",
@@ -181,8 +187,8 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
     if (s.kind === "note" && s.note) return { k: t("film.note.k"), title: pick(s.note.title), body: pick(s.note.body) };
     if (s.kind === "mistake") {
       const sh = shareOf(s.who);
-      const kind = sh && ["DUEL_LOST", "MARKING_LOST", "LATE_STEP_UP"].includes(sh.kind) ? sh.kind : "other";
-      const vars = { name: name(s.who), runner: name(sh?.runner), chance: sh?.estimate ?? 0, stops: sh?.stops ?? 0, trials: sh?.trials ?? 200 };
+      const kind = sh && ["DUEL_LOST", "MARKING_LOST", "LATE_STEP_UP", "COLLISION", "FOUL_IN_BOX"].includes(sh.kind) ? sh.kind : "other";
+      const vars = { def: film.defence, name: name(s.who), runner: name(sh?.runner), chance: sh?.estimate ?? 0, stops: sh?.stops ?? 0, trials: sh?.trials ?? 200 };
       const body = t(`film.mistake.${kind}.body`, vars) + (s.moved ? ` ${t("film.should", { name: vars.name })}` : "");
       return { k: t("film.mistake.k", { i: mistakes.indexOf(s) + 1, n: mistakes.length, p: sh?.share ?? 0 }), title: t(`film.mistake.${kind}.title`, vars), body };
     }

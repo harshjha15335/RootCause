@@ -29,6 +29,7 @@ const en = {
     explore: "Explore",
     report: "Match report",
     analysis: "Analysis",
+    clip: "Your clip",
     main: "Main",
   },
   replay: {

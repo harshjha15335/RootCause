@@ -19,3 +19,5 @@ web/tools/models/
 # local agent state and personal hand-off notes: never commit
 .claude/
 HANDOFF.md
+web/tools/auto_out/
+web/tools/jobs/

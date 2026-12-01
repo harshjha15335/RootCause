@@ -69,15 +69,25 @@ def ease(u: float) -> float:
 
 
 class Clip:
-    def __init__(self, name: str, crop: list[int]):
+    def __init__(self, name: str, crop: list[int], clean: list | None = None):
         self.cap = cv2.VideoCapture(str(CLIPS / name))
         if not self.cap.isOpened():
             raise SystemExit(f"cannot open {CLIPS / name}")
         self.fps = self.cap.get(cv2.CAP_PROP_FPS)
         self.crop = crop  # x0, y0, x1, y1 of the picture (drops a taskbar or player controls)
+        # boxes (clip pixels) painted out of every frame: a screen recording's own player buttons
+        self.clean = clean or []
         x0, y0, x1, y1 = crop
         self.k = OUT_W / (x1 - x0)
         self.size = (OUT_W, int(round((y1 - y0) * self.k / 2)) * 2)
+
+    def tidy(self, f):
+        if not self.clean:
+            return f
+        mask = np.zeros(f.shape[:2], np.uint8)
+        for x0, y0, x1, y1 in self.clean:
+            mask[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2] = 255
+        return cv2.inpaint(f, mask, 4, cv2.INPAINT_TELEA)
 
     def full(self, t: float) -> Image.Image:
         """The picture at t at the clip's own resolution (zooms and cut-outs start from this)."""
@@ -86,7 +96,7 @@ class Clip:
         if not ok:
             raise SystemExit(f"no frame at {t:.2f}s")
         x0, y0, x1, y1 = self.crop
-        return Image.fromarray(cv2.cvtColor(f[y0:y1, x0:x1], cv2.COLOR_BGR2RGB))
+        return Image.fromarray(cv2.cvtColor(self.tidy(f)[y0:y1, x0:x1], cv2.COLOR_BGR2RGB))
 
     def at(self, t: float) -> Image.Image:
         self.cap.set(cv2.CAP_PROP_POS_FRAMES, round(t * self.fps))
@@ -94,7 +104,7 @@ class Clip:
         if not ok:
             raise SystemExit(f"no frame at {t:.2f}s")
         x0, y0, x1, y1 = self.crop
-        f = cv2.resize(f[y0:y1, x0:x1], self.size, interpolation=cv2.INTER_AREA)
+        f = cv2.resize(self.tidy(f)[y0:y1, x0:x1], self.size, interpolation=cv2.INTER_AREA)
         return Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
 
     def run(self, t0: float, t1: float, n: int):
@@ -112,7 +122,7 @@ class Clip:
                 frame, have = f, have + 1
             if frame is None:
                 raise SystemExit(f"no frame at {t0:.2f}s")
-            f = cv2.resize(frame[y0:y1, x0:x1], self.size, interpolation=cv2.INTER_AREA)
+            f = cv2.resize(self.tidy(frame)[y0:y1, x0:x1], self.size, interpolation=cv2.INTER_AREA)
             yield cv2.cvtColor(f, cv2.COLOR_BGR2RGB)
 
 
@@ -256,7 +266,7 @@ def cutout(img: Image.Image, box) -> tuple[Image.Image, Image.Image]:
     return crop, m
 
 
-def tag(d: ImageDraw.ImageDraw, v: View, x, y, r, colour, a, who, label_y=None, lift=120):
+def tag(d: ImageDraw.ImageDraw, v: View, x, y, r, colour, a, who, label_y=None, lift=120, label_x=None):
     s = v.k
     px = 1.5 * s  # one "pixel" of the label's own layout, at this drawing size
     f = font(max(15, int(26 * s * 1.3)))
@@ -264,15 +274,17 @@ def tag(d: ImageDraw.ImageDraw, v: View, x, y, r, colour, a, who, label_y=None, 
     h = f.size
     # the name tag sits at label_y (a clip pixel row, so it follows a zoom) or lift above the feet
     by = v.pt((0, label_y))[1] if label_y is not None else y - lift * v.m - h - 10 * px
-    bx = x - tw / 2 - 12 * px
+    # label_x (a clip pixel column) slides the tag sideways off a crowd; the line then runs to the ring
+    cx = v.pt((label_x, 0))[0] if label_x is not None else x
+    bx = cx - tw / 2 - 12 * px
     pad_y = 7 * px
     d.rounded_rectangle([bx, by, bx + tw + 24 * px, by + h + 2 * pad_y], radius=int((h + 2 * pad_y) / 2), fill=(*colour, a))
     d.text((bx + 12 * px, by + pad_y + h / 2), who, font=f, fill=(12, 14, 20, a), anchor="lm")
     width = max(2, int(3 * s))
     if by < y:
-        d.line([(x, by + h + 2 * pad_y), (x, y - r * 0.42)], fill=(*colour, a), width=width)
+        d.line([(cx, by + h + 2 * pad_y), (x, y - r * 0.42)], fill=(*colour, a), width=width)
     else:
-        d.line([(x, by), (x, y + r * 0.42)], fill=(*colour, a), width=width)
+        d.line([(cx, by), (x, y + r * 0.42)], fill=(*colour, a), width=width)
 
 
 def ring(d, x, y, r, colour, a, s, dash=False):
@@ -312,7 +324,7 @@ def draw(still: Image.Image, clip: Clip, marks: list[dict], t: float, rect=None)
             a = int(255 * u)
             ring(d, x, y, r, colour, a, s)
             if m.get("who"):
-                tag(d, vs, x, y, r, colour, a, m["who"], m.get("label_y"), m.get("lift", 120))
+                tag(d, vs, x, y, r, colour, a, m["who"], m.get("label_y"), m.get("lift", 120), m.get("label_x"))
         elif "move" in m:
             mv = m["move"]
             (fx, fy), (tx, ty) = vs.pt(mv["from"]), vs.pt(mv["to"])
@@ -320,9 +332,10 @@ def draw(still: Image.Image, clip: Clip, marks: list[dict], t: float, rect=None)
             # the path, then the empty spot he should fill, then the player sliding along it
             dashed(d, partial([(fx, fy), (tx, ty)], min(1.0, u * 1.6)), (*colour, 230), max(3, int(5 * s * 1.3)), on=15 * s, off=11 * s)
             ring(d, tx, ty, r, colour, int(255 * min(1.0, u * 2)), s, dash=u < 0.999)
-            ghosts.append((mv, ease((t - start - 0.3) / (MOVE_S - 0.3))))
+            if "box" in mv:  # no box: the spot alone, where players stand too close to lift one out
+                ghosts.append((mv, ease((t - start - 0.3) / (MOVE_S - 0.3))))
             if u > 0.999 and m.get("who"):
-                tag(d, vs, tx, ty, r, colour, 255, m["who"], m.get("label_y"), m.get("lift", 120))
+                tag(d, vs, tx, ty, r, colour, 255, m["who"], m.get("label_y"), m.get("lift", 120), m.get("label_x"))
         elif "arrow" in m:
             pts = smooth([vs.pt(p) for p in m["arrow"]])
             part = partial(pts, u)
@@ -467,7 +480,7 @@ def render_step(clip: Clip, step: dict, out: Path) -> dict:
 def main(spec_path: str):
     spec = json.loads(Path(spec_path).read_text(encoding="utf8"))
     match, goal = spec["match_id"], spec["goal_id"]
-    clip = Clip(spec["clip"], spec.get("crop", [0, 0, 1914, 958]))
+    clip = Clip(spec["clip"], spec.get("crop", [0, 0, 1914, 958]), spec.get("clean"))
     out_dir = PUBLIC / match / "film" / goal
     out_dir.mkdir(parents=True, exist_ok=True)
     steps = []

@@ -2,10 +2,10 @@ import { create } from "zustand";
 import type { Lang, Mode } from "../api/types";
 
 export type Tab = "live" | "trace" | "whatif" | "cause" | "script";
-export type Screen = "home" | "story" | "match" | "autopsy" | "lab" | "explore";
+export type Screen = "home" | "story" | "match" | "autopsy" | "lab" | "explore" | "clip";
 /** How much a page shows: visuals and one line, or every number, formula and link. */
 export type Depth = "simple" | "expert";
-const SCREENS: Screen[] = ["home", "story", "match", "autopsy", "lab", "explore"];
+const SCREENS: Screen[] = ["home", "story", "match", "autopsy", "lab", "explore", "clip"];
 /** Old links keep working: Analysis and Report became the Match page, and the match library went
  *  when the site came down to its one match, Chelsea v Manchester City. */
 export const ALIASES: Record<string, Screen> = { analysis: "match", report: "match", matches: "match" };
