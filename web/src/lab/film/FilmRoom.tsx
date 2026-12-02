@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "../autopsy/autopsy.css";
 import "./film.css";
+import { IconAgain, IconPause, IconPlay } from "./icons";
 
 /**
  * Film room: a goal told on its own broadcast footage, slowed into each mistake, frozen, with the
@@ -59,6 +60,9 @@ const en = {
   pause: "Pause",
   again: "Watch again",
   steps: "Film steps",
+  restart: "Watch this moment again",
+  toggle: "Play or pause",
+  seeMistake: "Watch {{name}}'s mistake",
   goalsLabel: "Goals in this match",
 };
 type Dict = typeof en;
@@ -93,6 +97,9 @@ const hi: Dict = {
   pause: "रोकें",
   again: "फिर देखें",
   steps: "फ़िल्म के चरण",
+  restart: "यह पल फिर देखें",
+  toggle: "चलाएँ या रोकें",
+  seeMistake: "{{name}} की ग़लती देखें",
   goalsLabel: "इस मैच के गोल",
 };
 
@@ -126,6 +133,9 @@ const es: Dict = {
   pause: "Pausa",
   again: "Ver otra vez",
   steps: "Pasos del vídeo",
+  restart: "Ver este momento otra vez",
+  toggle: "Reproducir o pausar",
+  seeMistake: "Ver el error de {{name}}",
   goalsLabel: "Goles de este partido",
 };
 
@@ -169,6 +179,8 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
   // the reader's pause: the clip has stopped on its drawing and the caption is up
   const [reading, setReading] = useState(false);
   const [readT, setReadT] = useState(0);
+  // bumped every time a step is chosen, so choosing the step already on screen restarts it
+  const [take, setTake] = useState(0);
   const held = useRef(false);
   const video = useRef<HTMLVideoElement>(null);
   const step = film.steps[n];
@@ -198,24 +210,30 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
   const copy = copyOf(step);
   const readS = readFor(`${copy.title} ${copy.body}`);
 
-  const goTo = useCallback((i: number) => {
+  /** show step i from its start; `play` starts it playing (a click on a step or a name always does) */
+  const goTo = useCallback((i: number, play?: boolean) => {
     const k = Math.max(0, Math.min(film.steps.length - 1, i));
     held.current = false;
     setReading(false);
     setReadT(0);
     setN(k);
+    setTake((x) => x + 1);
     setDone(false);
     setProgress(0);
+    if (play) setPlaying(true);
   }, [film.steps.length]);
 
-  // a new step loads its clip and plays it if the film is playing
+  // a chosen step (a new one, or the same one again) starts from the top
   useEffect(() => {
     const v = video.current;
     if (!v) return;
     v.currentTime = 0;
     if (playing) v.play().catch(() => setPlaying(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [n]);
+  }, [n, take]);
+
+  /** the mistake step a player's share belongs to, if the film shows it */
+  const stepOf = (playerId: string) => film.steps.findIndex((s) => s.kind === "mistake" && s.who === playerId);
 
   /** after the reader's pause: the clip plays on (its zoom eases out and play resumes) */
   const resume = useCallback(() => {
@@ -254,14 +272,16 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
     if (!v) return;
     if (done) {
       setDone(false);
-      setPlaying(true);
-      goTo(0);
+      goTo(0, true);
       return;
     }
     if (reading) { setPlaying(!playing); return; }
     if (playing) { v.pause(); setPlaying(false); }
     else { v.play().catch(() => undefined); setPlaying(true); }
   };
+
+  const toggleRef = useRef(toggle);
+  toggleRef.current = toggle;
 
   const time = (v: HTMLVideoElement) => {
     setProgress(v.currentTime / (v.duration || step.seconds));
@@ -290,6 +310,8 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
       if (e.key === "ArrowRight") goTo(n + 1);
       else if (e.key === "ArrowLeft") goTo(n - 1);
       else if ((e.key === "Enter" || e.key === " ") && reading && step.kind !== "verdict") { e.preventDefault(); resume(); }
+      else if (e.key === " " || e.key === "k") { e.preventDefault(); toggleRef.current(); }
+      else if (e.key === "r") goTo(n, true);
     };
     addEventListener("keydown", key);
     return () => removeEventListener("keydown", key);
@@ -314,7 +336,14 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
           <ul className="film-shares">
             {[...film.shares].sort((a, b) => b.share - a.share).map((s) => (
               <li key={s.player_id}>
-                <span className="film-share-name">{name(s.player_id)}{s.estimate != null && <em>{t("film.verdict.est")}</em>}</span>
+                {stepOf(s.player_id) >= 0 ? (
+                  <button type="button" className="film-share-name film-share-link rc-press" title={t("film.seeMistake", { name: name(s.player_id) })}
+                    onClick={() => goTo(stepOf(s.player_id), true)}>
+                    {name(s.player_id)}{s.estimate != null && <em>{t("film.verdict.est")}</em>}
+                  </button>
+                ) : (
+                  <span className="film-share-name">{name(s.player_id)}{s.estimate != null && <em>{t("film.verdict.est")}</em>}</span>
+                )}
                 <span className="film-share-bar"><i className={s.estimate != null ? "is-est" : ""} style={{ width: `${s.share}%` }} /></span>
                 <b className="tabular-nums">{s.share}%</b>
               </li>
@@ -363,6 +392,15 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
             onEnded={ended}
             onTimeUpdate={(e) => time(e.currentTarget)}
           />
+          {!reading && (
+            <button type="button" className="film-hit" aria-label={t("film.toggle")} onClick={toggle}>
+              {(!playing || done) && (
+                <span className="film-bigplay" aria-hidden>
+                  {done ? <IconAgain size={30} /> : <IconPlay size={30} />}
+                </span>
+              )}
+            </button>
+          )}
           {/* while it plays, only a small chip says what this step is */}
           {wide && !reading && (
             <p key={`${step.id}-chip`} className="film-chip"><b>{String(n + 1).padStart(2, "0")}</b>{step.kind === "mistake" || step.kind === "note" ? `${copy.k.split(" · ")[0]} · ${label(step)}` : copy.k}</p>
@@ -395,15 +433,19 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
             <button type="button" role="radio" aria-checked="true" title={t("film.filmHint")}>{t("film.film")}</button>
             <button type="button" role="radio" aria-checked="false" title={t("film.modelHint")} onClick={onModel}>{t("film.model")}</button>
           </div>
-          <button type="button" onClick={toggle} className="autopsy-play rc-press">
-            <span>{done ? t("film.again") : playing ? t("film.pause") : t("film.play")}</span>
+          <button type="button" onClick={() => goTo(n, true)} aria-label={t("film.restart")} title={t("film.restart")} className="film-ctl rc-press">
+            <IconAgain size={16} />
+          </button>
+          <button type="button" onClick={toggle} className="autopsy-play rc-press" aria-label={done ? t("film.again") : playing ? t("film.pause") : t("film.play")}>
+            <span className="hidden sm:inline">{done ? t("film.again") : playing && !reading ? t("film.pause") : t("film.play")}</span>
+            <span className="autopsy-play-icon">{done ? <IconAgain size={14} /> : playing && !reading ? <IconPause size={14} /> : <IconPlay size={14} />}</span>
           </button>
         </div>
       </header>
 
       <nav aria-label={t("film.steps")} className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-b from-transparent to-[#04060f]/85 px-3 pb-3 pt-6 sm:px-6 sm:pb-4">
         <div className="autopsy-dock pointer-events-auto flex items-center gap-2 sm:gap-3">
-          <button type="button" onClick={() => goTo(n - 1)} disabled={n === 0} aria-label={t("film.back")} className="autopsy-step rc-press">
+          <button type="button" onClick={() => goTo(n - 1, true)} disabled={n === 0} aria-label={t("film.back")} className="autopsy-step rc-press">
             <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           <ol className="flex min-w-0 flex-1 gap-1.5 sm:gap-2">
@@ -411,7 +453,7 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
               const fill = i < n ? 1 : i === n ? progress : 0;
               return (
                 <li key={s.id} className="min-w-0" style={{ flex: `${Math.max(s.seconds, total * 0.1)} 1 0` }}>
-                  <button type="button" onClick={() => goTo(i)} aria-label={label(s)} aria-current={i === n ? "step" : undefined} className={`autopsy-seg ${i === n ? "is-here" : i < n ? "is-done" : ""}`}>
+                  <button type="button" onClick={() => goTo(i, true)} aria-label={label(s)} aria-current={i === n ? "step" : undefined} className={`autopsy-seg ${i === n ? "is-here" : i < n ? "is-done" : ""}`}>
                     <span className="hidden truncate md:block">{label(s)}</span>
                     <span className="autopsy-track"><i className={s.kind === "mistake" || s.kind === "verdict" ? "is-lime" : ""} style={{ transform: `scaleX(${fill})` }} /></span>
                   </button>
@@ -419,7 +461,7 @@ export function FilmRoom({ film, base, chips, current, onGoal, onModel, matchLin
               );
             })}
           </ol>
-          <button type="button" onClick={() => goTo(n + 1)} disabled={n === film.steps.length - 1} aria-label={t("film.next")} className="autopsy-step rc-press">
+          <button type="button" onClick={() => goTo(n + 1, true)} disabled={n === film.steps.length - 1} aria-label={t("film.next")} className="autopsy-step rc-press">
             <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>

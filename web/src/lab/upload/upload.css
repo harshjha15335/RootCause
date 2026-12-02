@@ -91,3 +91,13 @@
 .clip-pick { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 14px; border-radius: 12px; cursor: crosshair; background: rgba(4, 6, 15, 0.18); box-shadow: inset 0 0 0 2px #ffc83d; }
 .clip-pick span { padding: 7px 14px; border-radius: 999px; background: rgba(4, 6, 15, 0.85); color: #ffc83d; font-size: 14px; font-weight: 700; pointer-events: none; }
 .clip-dot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 999px; border: 3px solid #ffc83d; box-shadow: 0 0 0 3px rgba(4, 6, 15, 0.6); pointer-events: none; }
+
+/* the film's transport: restart, play/pause, the step's progress, where we are */
+.clip-transport { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.clip-playbtn { display: grid; place-items: center; width: 46px; height: 46px; padding-left: 2px; border-radius: 999px; background: #f4f6ff; color: #070a1d; box-shadow: 0 10px 26px -12px rgba(244, 246, 255, 0.6); }
+.clip-playbtn:hover { background: #c6ff4d; }
+.clip-scrub { flex: 1; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.clip-scrub i { display: block; height: 100%; background: #c6ff4d; transform-origin: left; }
+.clip-count { font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.55); }
+.clip-steps button svg { opacity: 0.7; }
+.film-shares li.is-on .film-share-link { color: #c6ff4d; }

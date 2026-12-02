@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "../autopsy/autopsy.css";
 import "../film/film.css";
+import { IconAgain, IconPause, IconPlay } from "../film/icons";
 import "./upload.css";
 import "./words";
 
@@ -262,7 +263,12 @@ function Film({ result, api, onAgain }: { result: Result; api: string; onAgain: 
   const { t } = useTranslation();
   const steps = result.steps;
   const [n, setN] = useState(0);
+  // bumped every time a step is chosen, so choosing the step already on screen restarts it
+  const [take, setTake] = useState(0);
+  const [playing, setPlaying] = useState(true);
   const [reading, setReading] = useState(false);
+  const [done, setDone] = useState(false);
+  const [progress, setProgress] = useState(0);
   const held = useRef(false);
   const video = useRef<HTMLVideoElement>(null);
   const step = steps[n];
@@ -271,19 +277,45 @@ function Film({ result, api, onAgain }: { result: Result; api: string; onAgain: 
   const goTo = useCallback((i: number) => {
     held.current = false;
     setReading(false);
+    setDone(false);
+    setProgress(0);
+    setPlaying(true);
     setN(Math.max(0, Math.min(steps.length - 1, i)));
+    setTake((x) => x + 1);
   }, [steps.length]);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    v.currentTime = 0;
+    v.play().catch(() => setPlaying(false));
+  }, [n, take]);
 
   const resume = () => {
     setReading(false);
+    setPlaying(true);
     video.current?.play().catch(() => undefined);
   };
+
+  const toggle = () => {
+    const v = video.current;
+    if (!v) return;
+    if (done) { goTo(0); return; }
+    if (reading) { resume(); return; }
+    if (v.paused) { v.play().catch(() => undefined); setPlaying(true); }
+    else { v.pause(); setPlaying(false); }
+  };
+
+  /** the first step that shows call k (its main angle) */
+  const stepOfCall = (c: Call) => steps.findIndex((s) => s.kind !== "move" && !s.view && s.who === c.who && s.runner === c.runner);
 
   const title = (s: Step) => {
     if (s.kind === "move") return t("clip.film.move");
     if (s.view) return t("clip.film.again");
     return t(`clip.kind.${s.kind}`, { who: `#${s.who}`, runner: `#${s.runner}` });
   };
+  const label = (s: Step) => (s.kind === "move" ? t("clip.film.k") : s.view ? t("clip.film.again") : `#${s.who}`);
+  const stopped = !playing || done;
 
   return (
     <section className="mt-8">
@@ -302,19 +334,42 @@ function Film({ result, api, onAgain }: { result: Result; api: string; onAgain: 
             poster={`${api}${step.poster}`}
             muted
             playsInline
-            autoPlay
+            autoPlay={playing}
             controls={false}
+            onPlay={() => setPlaying(true)}
             onTimeUpdate={(e) => {
               const v = e.currentTarget;
+              setProgress(v.currentTime / (v.duration || step.seconds));
               if (step.pause_at != null && !held.current && v.currentTime >= step.pause_at) {
                 held.current = true;
                 v.pause();
                 setReading(true);
               }
             }}
-            onEnded={() => n < steps.length - 1 && goTo(n + 1)}
+            onEnded={() => {
+              if (n < steps.length - 1) goTo(n + 1);
+              else { setPlaying(false); setDone(true); }
+            }}
           />
+          {!reading && (
+            <button type="button" className="film-hit" aria-label={t("clip.toggle")} onClick={toggle}>
+              {stopped && <span className="film-bigplay" aria-hidden>{done ? <IconAgain size={30} /> : <IconPlay size={30} />}</span>}
+            </button>
+          )}
         </div>
+
+        {/* the transport: restart this moment, play/pause, and where we are in the step */}
+        <div className="clip-transport">
+          <button type="button" className="film-ctl rc-press" aria-label={t("clip.restart")} title={t("clip.restart")} onClick={() => goTo(n)}>
+            <IconAgain size={16} />
+          </button>
+          <button type="button" className="clip-playbtn rc-press" aria-label={stopped || reading ? t("clip.play") : t("clip.pause")} onClick={toggle}>
+            {done ? <IconAgain size={18} /> : stopped || reading ? <IconPlay size={18} /> : <IconPause size={18} />}
+          </button>
+          <span className="clip-scrub" aria-hidden><i style={{ transform: `scaleX(${Math.min(1, progress)})` }} /></span>
+          <span className="clip-count tabular-nums">{String(n + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</span>
+        </div>
+
         <section aria-live="polite" className="film-caption is-below">
           <div className="film-caption-inner">
             <div className="film-caption-head">
@@ -336,18 +391,17 @@ function Film({ result, api, onAgain }: { result: Result; api: string; onAgain: 
             </div>
           </div>
         </section>
-        <ol className="clip-steps">
+        <ol className="clip-steps" aria-label={t("clip.stepsLabel")}>
           {steps.map((s, i) => (
             <li key={s.id}>
-              <button type="button" aria-current={i === n ? "step" : undefined} onClick={() => goTo(i)} className="rc-press">
+              <button type="button" aria-current={i === n ? "step" : undefined} onClick={() => goTo(i)} className="rc-press"
+                title={i === n ? t("clip.restart") : undefined}>
                 <b className="tabular-nums">{String(i + 1).padStart(2, "0")}</b>
-                <span>{s.kind === "move" ? t("clip.film.k") : s.view ? t("clip.film.again") : `#${s.who}`}</span>
+                <span>{label(s)}</span>
+                {i === n && <IconAgain size={12} />}
               </button>
             </li>
           ))}
-          <li className="ml-auto">
-            <button type="button" onClick={() => { const v = video.current; if (v) { v.currentTime = 0; held.current = false; setReading(false); v.play().catch(() => undefined); } }} className="rc-press">{t("clip.replay")}</button>
-          </li>
         </ol>
       </div>
 
@@ -358,13 +412,23 @@ function Film({ result, api, onAgain }: { result: Result; api: string; onAgain: 
             <p className="mt-2 text-[15px] text-chalk-dim">{t("clip.result.none")}</p>
           ) : (
             <ul className="film-shares mt-4">
-              {calls.map((c) => (
-                <li key={`${c.kind}-${c.who}-${c.runner}`}>
-                  <span className="film-share-name">#{c.who}<em>{t(`clip.kindShort.${c.kind}`)} · #{c.runner}{(c.angles_seen ?? 1) > 1 && ` · ${t("clip.result.seen", { n: c.angles_seen })}`}</em></span>
-                  <span className="film-share-bar"><i className="is-est" style={{ width: `${c.share}%` }} /></span>
-                  <b className="tabular-nums">{c.share}%</b>
-                </li>
-              ))}
+              {calls.map((c) => {
+                const at = stepOfCall(c);
+                const words = <>#{c.who}<em>{t(`clip.kindShort.${c.kind}`)} · #{c.runner}{(c.angles_seen ?? 1) > 1 && ` · ${t("clip.result.seen", { n: c.angles_seen })}`}</em></>;
+                return (
+                  <li key={`${c.kind}-${c.who}-${c.runner}`} className={at >= 0 && at === n ? "is-on" : ""}>
+                    {at >= 0 ? (
+                      <button type="button" className="film-share-name film-share-link rc-press" title={t("clip.seeMistake", { who: `#${c.who}` })} onClick={() => goTo(at)}>
+                        {words}
+                      </button>
+                    ) : (
+                      <span className="film-share-name">{words}</span>
+                    )}
+                    <span className="film-share-bar"><i className="is-est" style={{ width: `${c.share}%` }} /></span>
+                    <b className="tabular-nums">{c.share}%</b>
+                  </li>
+                );
+              })}
             </ul>
           )}
           <p className="clip-small mt-4">{t("clip.result.est")}</p>
