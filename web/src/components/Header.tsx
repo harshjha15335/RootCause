@@ -5,7 +5,7 @@ import { clock } from "../lib/format";
 import { source } from "../store/broadcast";
 import { useMatch } from "../store/matchStore";
 import { useTrace } from "../store/traceStore";
-import { useUi, type Screen } from "../store/uiStore";
+import { CLIP_ON, useUi, type Screen } from "../store/uiStore";
 import type { Lang } from "../api/types";
 import { Badge } from "./bits";
 import { go } from "../lib/nav";
@@ -83,7 +83,7 @@ const NAV: { key: Screen; also: Screen[] }[] = [
   { key: "match", also: ["explore"] },
   { key: "autopsy", also: [] },
   { key: "lab", also: [] },
-  { key: "clip", also: [] },
+  ...(CLIP_ON ? [{ key: "clip" as Screen, also: [] }] : []),
 ];
 
 function NavLinks() {
@@ -99,7 +99,10 @@ function NavLinks() {
             href={key === "home" ? "#/" : `#/${key}`}
             aria-current={screen === key ? "page" : on ? "true" : undefined}
             onClick={(e) => (e.preventDefault(), go(key))}
-            className={`rc-press relative flex min-h-[44px] shrink-0 items-center px-[7px] text-[14px] transition-colors duration-300 sm:px-3 ${
+            className={`rc-press relative min-h-[44px] shrink-0 items-center px-[6px] text-[14px] transition-colors max-[359px]:px-[2px] max-[359px]:text-[12.5px] duration-300 sm:px-2 lg:px-3 ${
+              // on phones the wordmark is the home link, which leaves room for Tactics Lab beside the menus
+              key === "home" ? "hidden sm:flex" : "flex"
+            } ${
               on ? "text-chalk" : "text-chalk-faint hover:text-chalk"
             }`}
           >

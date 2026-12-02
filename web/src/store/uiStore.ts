@@ -5,7 +5,11 @@ export type Tab = "live" | "trace" | "whatif" | "cause" | "script";
 export type Screen = "home" | "story" | "match" | "autopsy" | "lab" | "explore" | "clip";
 /** How much a page shows: visuals and one line, or every number, formula and link. */
 export type Depth = "simple" | "expert";
-const SCREENS: Screen[] = ["home", "story", "match", "autopsy", "lab", "explore", "clip"];
+/** "Your clip" needs the clip server, which only runs on the owner's PC: the live site leaves it out.
+ *  It shows in dev, in a build made with VITE_SHOW_CLIP=1, or when the page is given ?clips=<server>. */
+const env = (import.meta as { env?: Record<string, string | boolean> }).env ?? {};
+export const CLIP_ON = env.DEV === true || env.VITE_SHOW_CLIP === "1" || /[?&]clips=/.test(location.search);
+const SCREENS: Screen[] = ["home", "story", "match", "autopsy", "lab", "explore", ...(CLIP_ON ? (["clip"] as Screen[]) : [])];
 /** Old links keep working: Analysis and Report became the Match page, and the match library went
  *  when the site came down to its one match, Chelsea v Manchester City. */
 export const ALIASES: Record<string, Screen> = { analysis: "match", report: "match", matches: "match" };

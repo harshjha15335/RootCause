@@ -350,6 +350,8 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // Reading back every program's link status forces the browser to finish compiling it on the spot.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
 
   const scene = new THREE.Scene();
   const sky = document.createElement("canvas");
@@ -1193,7 +1195,16 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
     scene.background = bg;
     camera.layers.set(0);
   };
-  raf = requestAnimationFrame(tick);
+  // Compile the scene's shaders in parallel (KHR_parallel_shader_compile) before the first frame,
+  // instead of freezing the page while the first render links them one by one.
+  let disposed = false;
+  const start = () => {
+    if (disposed) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+  if (renderer.extensions.has("KHR_parallel_shader_compile")) renderer.compileAsync(scene, camera).then(start, start);
+  else start();
 
   return {
     show(i, t = 0) {
@@ -1243,6 +1254,7 @@ export function createStage(canvas: HTMLCanvasElement, a: Autopsy, opts: StageOp
       arena.resize(h, camera.fov);
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf);
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("pointermove", onMove);

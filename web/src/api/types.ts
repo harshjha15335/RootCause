@@ -166,7 +166,8 @@ export type ClubMeta = {
 
 export type MatchMeta = {
   match_id: string;
-  seed: number;
+  /** Engine matches only; a hand-built fixture has none (and no ground truth). */
+  seed?: number;
   /** a real fixture's line: "Premier League 2023/24", "2023-11-12", "Stamford Bridge, London" */
   competition?: string;
   date?: string;
