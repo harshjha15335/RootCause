@@ -8,6 +8,8 @@ const en = {
   drop: "Drop a clip here, or choose one",
   limits: "Broadcast picture, landscape, up to {{s}} s and {{mb}} MB",
   markShot: "Mark the shot here",
+  pickScorer: "Now click the scorer",
+  shotAndScorer: "Shot at {{s}} s, scorer marked",
   shotAt: "Shot at {{s}} s",
   clearShot: "Clear the shot moment",
   other: "Choose another",
@@ -27,9 +29,9 @@ const en = {
     pitch: "The pitch lines are found in every frame (PnLCalib), so each player's feet can be placed in metres.",
     players: "Every player is detected (YOLO), followed from frame to frame, and put on a side by shirt colour; keepers, referees and stewards are set apart.",
     ball: "The ball is followed to find who had it and when it was hit.",
-    calls: "The shooter's marker is checked: off him by more than 3 m, or beaten goal-side, is a call. Blame is the share of the chance the right position would have taken away.",
+    calls: "Only when the shot is seen (or you mark it): the scorer's marker is checked, and off him by more than 3 m, or beaten goal-side, is a call. Blame is the share of the chance the right position would have taken away.",
     film: "The moment is frozen and drawn: the defender in red, his man in yellow, and the defender lifted to where he should have been, in green.",
-    tips: "Works best on the main wide camera. For a header or a volley, mark the moment of the shot: a ball in the air can't be placed from one camera. Your clip is deleted once the film is made.",
+    tips: "Works best on the main wide camera. For the most reliable call, pause on the moment of the shot, press Mark the shot here, and click the scorer. Without it the model only blames anyone when it sees the shot itself. Your clip is deleted once the film is made.",
   },
   film: {
     k: "The move",
@@ -60,8 +62,8 @@ const en = {
     ids: "Players are numbered by the tracker (#7 is the seventh person it followed), not by shirt number.",
   },
   guess: {
-    title: "The model couldn't see the shot.",
-    body: "No camera angle showed the ball going in (a header or a volley can't be placed from one camera), so these calls are a guess. Play your clip, pause at the moment of the shot, press Mark the shot here, and upload it again.",
+    title: "The model couldn't see the shot, so it blames nobody.",
+    body: "No camera angle showed an attacker on the ball as it went in (a header or a volley can't be placed from one camera). Rather than guess, it makes no call. Play your clip, pause on the moment of the shot, press Mark the shot here, click the scorer, and upload it again.",
   },
   err: { type: "That file isn't a video.", size: "The clip is over {{mb}} MB." },
 };
@@ -73,6 +75,8 @@ const hi: typeof en = {
   drop: "क्लिप यहाँ छोड़ें, या चुनें",
   limits: "ब्रॉडकास्ट तस्वीर, लैंडस्केप, {{s}} सेकंड और {{mb}} MB तक",
   markShot: "शॉट यहाँ चिह्नित करें",
+  pickScorer: "अब गोल करने वाले पर क्लिक करें",
+  shotAndScorer: "शॉट {{s}} सेकंड पर, स्कोरर चिह्नित",
   shotAt: "शॉट {{s}} सेकंड पर",
   clearShot: "शॉट का समय हटाएँ",
   other: "दूसरी चुनें",
@@ -94,7 +98,7 @@ const hi: typeof en = {
     ball: "गेंद फ़ॉलो होती है, ताकि पता चले वह किसके पास थी और कब मारी गई।",
     calls: "शूटर का मार्कर जाँचा जाता है: 3 मीटर से ज़्यादा दूर, या गोल की तरफ़ से पिछड़ा, तो गलती। दोष उतना हिस्सा है जितना सही जगह से मौका घटता।",
     film: "वह पल रोका और बनाया जाता है: डिफ़ेंडर लाल में, उसका आदमी पीले में, और डिफ़ेंडर उठकर वहाँ जाता है जहाँ उसे होना चाहिए था, हरे में।",
-    tips: "मुख्य वाइड कैमरे पर सबसे अच्छा। हेडर या वॉली के लिए शॉट का पल चिह्नित करें: हवा में गेंद एक कैमरे से नहीं रखी जा सकती। फ़िल्म बनते ही आपकी क्लिप मिटा दी जाती है।",
+    tips: "मुख्य वाइड कैमरे पर सबसे अच्छा। सबसे भरोसेमंद नतीजे के लिए शॉट के पल पर रोकें, शॉट यहाँ चिह्नित करें दबाएँ, और गोल करने वाले पर क्लिक करें। इसके बिना मॉडल तभी किसी को दोष देता है जब उसे शॉट खुद दिखे। फ़िल्म बनते ही आपकी क्लिप मिटा दी जाती है।",
   },
   film: {
     k: "मूव",
@@ -125,8 +129,8 @@ const hi: typeof en = {
     ids: "खिलाड़ियों के नंबर ट्रैकर के हैं (#7 यानी सातवाँ व्यक्ति जिसे उसने फ़ॉलो किया), शर्ट नंबर नहीं।",
   },
   guess: {
-    title: "मॉडल को शॉट नहीं दिखा।",
-    body: "किसी भी कैमरा एंगल में गेंद अंदर जाती नहीं दिखी (हेडर या वॉली एक कैमरे से नहीं रखी जा सकती), इसलिए ये नतीजे अंदाज़ा हैं। क्लिप चलाएँ, शॉट के पल पर रोकें, शॉट यहाँ चिह्नित करें दबाएँ, और फिर से अपलोड करें।",
+    title: "मॉडल को शॉट नहीं दिखा, इसलिए वह किसी को दोष नहीं देता।",
+    body: "किसी भी कैमरा एंगल में गेंद पर कोई अटैकर अंदर जाते समय नहीं दिखा (हेडर या वॉली एक कैमरे से नहीं रखी जा सकती)। अंदाज़ा लगाने के बजाय वह कोई नतीजा नहीं देता। क्लिप चलाएँ, शॉट के पल पर रोकें, शॉट यहाँ चिह्नित करें दबाएँ, गोल करने वाले पर क्लिक करें, और फिर से अपलोड करें।",
   },
   err: { type: "यह फ़ाइल वीडियो नहीं है।", size: "क्लिप {{mb}} MB से बड़ी है।" },
 };
@@ -138,6 +142,8 @@ const es: typeof en = {
   drop: "Suelta un clip aquí o elige uno",
   limits: "Imagen de televisión, horizontal, hasta {{s}} s y {{mb}} MB",
   markShot: "Marcar el disparo aquí",
+  pickScorer: "Ahora haz clic en el goleador",
+  shotAndScorer: "Disparo en {{s}} s, goleador marcado",
   shotAt: "Disparo en {{s}} s",
   clearShot: "Quitar el momento del disparo",
   other: "Elegir otro",
@@ -159,7 +165,7 @@ const es: typeof en = {
     ball: "Se sigue el balón para saber quién lo tenía y cuándo se disparó.",
     calls: "Se revisa al marcador del goleador: a más de 3 m, o superado hacia la portería, es un error. La culpa es la parte de la ocasión que la posición correcta habría quitado.",
     film: "El momento se congela y se dibuja: el defensa en rojo, su hombre en amarillo, y el defensa llevado a donde debía estar, en verde.",
-    tips: "Funciona mejor con la cámara principal abierta. Para un cabezazo o una volea, marca el momento del disparo: un balón en el aire no se puede situar con una sola cámara. Tu clip se borra en cuanto se hace el vídeo.",
+    tips: "Funciona mejor con la cámara principal abierta. Para el resultado más fiable, pausa en el momento del disparo, pulsa Marcar el disparo aquí y haz clic en el goleador. Sin eso, el modelo solo culpa a alguien cuando ve el disparo. Tu clip se borra en cuanto se hace el vídeo.",
   },
   film: {
     k: "La jugada",
@@ -190,8 +196,8 @@ const es: typeof en = {
     ids: "Los jugadores llevan el número del rastreador (#7 es la séptima persona que siguió), no el dorsal.",
   },
   guess: {
-    title: "El modelo no vio el disparo.",
-    body: "Ningún ángulo de cámara mostró el balón entrando (un cabezazo o una volea no se pueden situar con una sola cámara), así que estos errores son una suposición. Reproduce tu clip, páralo en el momento del disparo, pulsa Marcar el disparo aquí y súbelo otra vez.",
+    title: "El modelo no vio el disparo, así que no culpa a nadie.",
+    body: "Ningún ángulo de cámara mostró a un atacante con el balón al entrar (un cabezazo o una volea no se pueden situar con una sola cámara). En vez de adivinar, no señala a nadie. Reproduce tu clip, páralo en el momento del disparo, pulsa Marcar el disparo aquí, haz clic en el goleador y súbelo otra vez.",
   },
   err: { type: "Ese archivo no es un vídeo.", size: "El clip pasa de {{mb}} MB." },
 };

@@ -122,7 +122,11 @@ def work(jid: str) -> None:
                        progress=lambda done, total: set_job(jid, progress=round(min(1.0, done / max(1, total)) * 0.75, 3)))
     pos_path = pos_dir / "positions.json"
     set_job(jid, stage="mistakes", progress=0.78)
-    result = analyst.analyse(pos_path, job.get("shot"), None)
+    click = None
+    if job.get("scorer") and job.get("size"):
+        # the uploader's click, as a fraction of the picture, in the clip's own pixels
+        click = (job["scorer"][0] * job["size"][0], job["scorer"][1] * job["size"][1])
+    result = analyst.analyse(pos_path, job.get("shot"), None, click)
     (folder / "analysis.json").write_text(json.dumps(result, indent=1), encoding="utf8")
     set_job(jid, stage="film", progress=0.82)
     film_dir = analyst.render(result, pos_path)
@@ -179,7 +183,7 @@ def health() -> dict:
 
 
 @app.post("/api/jobs")
-async def create(clip: UploadFile = File(...), shot: str | None = Form(None)) -> dict:
+async def create(clip: UploadFile = File(...), shot: str | None = Form(None), scorer: str | None = Form(None)) -> dict:
     if waiting.qsize() >= MAX_QUEUE:
         raise HTTPException(503, "the queue is full; try again in a few minutes")
     ext = Path(clip.filename or "").suffix.lower()
@@ -191,6 +195,15 @@ async def create(clip: UploadFile = File(...), shot: str | None = Form(None)) ->
             shot_t = float(shot)
         except ValueError:
             raise HTTPException(422, "the shot moment must be a number of seconds")
+    scorer_at = None
+    if scorer not in (None, ""):
+        try:
+            sx, sy = (float(v) for v in scorer.split(","))
+        except ValueError:
+            raise HTTPException(422, "the scorer must be x,y fractions of the picture")
+        if not (0 <= sx <= 1 and 0 <= sy <= 1) or shot_t is None:
+            raise HTTPException(422, "click the scorer on the paused picture, after marking the shot")
+        scorer_at = [sx, sy]
     jid = uuid.uuid4().hex
     folder = JOBS / jid
     folder.mkdir(parents=True)
@@ -225,7 +238,7 @@ async def create(clip: UploadFile = File(...), shot: str | None = Form(None)) ->
         raise HTTPException(422, problem)
     with lock:
         jobs[jid] = {"id": jid, "state": "queued", "stage": "queued", "progress": 0.0, "file": path.name,
-                     "seconds": round(seconds, 2), "shot": shot_t, "made": time.time()}
+                     "seconds": round(seconds, 2), "shot": shot_t, "scorer": scorer_at, "size": [w, h], "made": time.time()}
     waiting.put(jid)
     return public(jobs[jid])
 

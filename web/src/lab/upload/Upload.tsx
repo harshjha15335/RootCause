@@ -54,6 +54,9 @@ export function Upload() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [shot, setShot] = useState<number | null>(null);
+  // the scorer, clicked on the paused picture, as fractions of its width and height
+  const [scorer, setScorer] = useState<[number, number] | null>(null);
+  const [picking, setPicking] = useState(false);
   const [job, setJob] = useState<Job | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
@@ -89,6 +92,8 @@ export function Upload() {
     if (health && health !== "down" && f.size > health.max_mb * 1024 * 1024) { setError(t("clip.err.size", { mb: health.max_mb })); return; }
     setFile(f);
     setShot(null);
+    setScorer(null);
+    setPicking(false);
     setPreview(URL.createObjectURL(f));
   };
 
@@ -99,6 +104,7 @@ export function Upload() {
     const body = new FormData();
     body.append("clip", file);
     if (shot != null) body.append("shot", shot.toFixed(2));
+    if (shot != null && scorer) body.append("scorer", `${scorer[0].toFixed(4)},${scorer[1].toFixed(4)}`);
     try {
       const r = await fetch(`${api}/api/jobs`, { method: "POST", body });
       const j = await r.json();
@@ -117,6 +123,8 @@ export function Upload() {
     setJob(null);
     setFile(null);
     setShot(null);
+    setScorer(null);
+    setPicking(false);
     setPreview(null);
     setError(null);
   };
@@ -154,15 +162,44 @@ export function Upload() {
               </label>
             ) : (
               <div className="clip-preview">
-                <video ref={local} src={preview} controls muted playsInline className="w-full rounded-xl bg-black" />
+                <div className="relative">
+                  <video ref={local} src={preview} controls={!picking} muted playsInline className="w-full rounded-xl bg-black"
+                    onSeeking={() => { if (shot != null && !picking) { setShot(null); setScorer(null); } }} />
+                  {picking && (
+                    <button
+                      type="button"
+                      aria-label={t("clip.pickScorer")}
+                      className="clip-pick"
+                      onClick={(e) => {
+                        const r = e.currentTarget.getBoundingClientRect();
+                        setScorer([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]);
+                        setPicking(false);
+                      }}
+                    >
+                      <span>{t("clip.pickScorer")}</span>
+                    </button>
+                  )}
+                  {scorer && !picking && <i aria-hidden className="clip-dot" style={{ left: `${scorer[0] * 100}%`, top: `${scorer[1] * 100}%` }} />}
+                </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <button type="button" className="clip-btn is-ghost rc-press" onClick={() => local.current && setShot(Number(local.current.currentTime.toFixed(2)))}>
+                  <button
+                    type="button"
+                    className="clip-btn is-ghost rc-press"
+                    onClick={() => {
+                      const v = local.current;
+                      if (!v) return;
+                      v.pause();
+                      setShot(Number(v.currentTime.toFixed(2)));
+                      setScorer(null);
+                      setPicking(true);
+                    }}
+                  >
                     {t("clip.markShot")}
                   </button>
                   {shot != null && (
                     <span className="clip-pill">
-                      {t("clip.shotAt", { s: shot.toFixed(1) })}
-                      <button type="button" aria-label={t("clip.clearShot")} onClick={() => setShot(null)}>×</button>
+                      {scorer ? t("clip.shotAndScorer", { s: shot.toFixed(1) }) : t("clip.shotAt", { s: shot.toFixed(1) })}
+                      <button type="button" aria-label={t("clip.clearShot")} onClick={() => { setShot(null); setScorer(null); setPicking(false); }}>×</button>
                     </span>
                   )}
                   <button type="button" className="clip-btn is-ghost rc-press ml-auto" onClick={reset}>{t("clip.other")}</button>
