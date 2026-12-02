@@ -12,20 +12,14 @@
     "wlb-msb-2023-11-12-e6085"
   ],
   "traced": [
+    "wlb-msb-2023-11-12-g1",
     "wlb-msb-2023-11-12-g2",
     "wlb-msb-2023-11-12-g3",
+    "wlb-msb-2023-11-12-g4",
     "wlb-msb-2023-11-12-g5",
     "wlb-msb-2023-11-12-g6"
   ],
   "untraced": [
-    {
-      "event_id": "wlb-msb-2023-11-12-e1444",
-      "reason": "wlb-msb-2023-11-12-g1: Penalty kick conceded under isolated individual contact in the box; no systemic tracking counterfactual simulated."
-    },
-    {
-      "event_id": "wlb-msb-2023-11-12-e2727",
-      "reason": "wlb-msb-2023-11-12-g4: Set-piece cross headed from central cluster; tracking noise exceeds counterfactual resolution threshold."
-    },
     {
       "event_id": "wlb-msb-2023-11-12-e5554",
       "reason": "wlb-msb-2023-11-12-g7: Wicked double deflection off defensive block changed ball trajectory beyond physical simulation."

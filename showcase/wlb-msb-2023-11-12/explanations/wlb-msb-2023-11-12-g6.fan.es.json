@@ -9,63 +9,30 @@
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "sentences": [
         {
-          "text": "A3: Vacilación en el despeje del rebote en el área: Ruben Diales no logra despejar el balón rechazado.",
+          "text": "A3: Perdió a su marca: Dias estaba a 6.8 m de Gallagher en el 73:21.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "A3: (metros detrás de la línea: 5.2)",
+          "text": "A3: (metros del rival: 6.8)",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "description"
         },
         {
-          "text": "El motor atribuye el 81.3793% de la culpa a A3.",
+          "text": "El motor atribuye el 100% de la culpa a A3.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
           ],
           "kind": "attribution"
         },
         {
-          "text": "Corregir este error cambió los goles de 140/200 a 22/200 en las repeticiones suministradas.",
+          "text": "Corregir este error cambió los goles de 126/200 a 30/200 en las repeticiones suministradas.",
           "evidence_ids": [
             "wlb-msb-2023-11-12-g6-l1"
-          ],
-          "kind": "counterfactual"
-        }
-      ]
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "sentences": [
-        {
-          "text": "A4: Demora en el segundo despeje: Manuel Akendo es sorprendido a contrapié en el segundo rebote.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "A4: (metros detrás de la línea: 3.8)",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "description"
-        },
-        {
-          "text": "El motor atribuye el 18.6207% de la culpa a A4.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
-          ],
-          "kind": "attribution"
-        },
-        {
-          "text": "Corregir este error cambió los goles de 140/200 a 113/200 en las repeticiones suministradas.",
-          "evidence_ids": [
-            "wlb-msb-2023-11-12-g6-l2"
           ],
           "kind": "counterfactual"
         }
@@ -84,24 +51,12 @@
   "highlights": [
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
-      "start_second": 4397,
-      "end_second": 4397,
+      "start_second": 4401,
+      "end_second": 4401,
       "caption": {
-        "text": "A3: Vacilación en el despeje del rebote en el área: Ruben Diales no logra despejar el balón rechazado.",
+        "text": "A3: Perdió a su marca: Dias estaba a 6.8 m de Gallagher en el 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "description"
-      }
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "start_second": 4394,
-      "end_second": 4394,
-      "caption": {
-        "text": "A4: Demora en el segundo despeje: Manuel Akendo es sorprendido a contrapié en el segundo rebote.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "description"
       }
@@ -117,44 +72,23 @@
         "kind": "root"
       },
       {
-        "text": "A3: Vacilación en el despeje del rebote en el área: Ruben Diales no logra despejar el balón rechazado.",
+        "text": "A3: Perdió a su marca: Dias estaba a 6.8 m de Gallagher en el 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A3: (metros detrás de la línea: 5.2)",
+        "text": "A3: (metros del rival: 6.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "El motor atribuye el 81.3793% de la culpa a A3.",
+        "text": "El motor atribuye el 100% de la culpa a A3.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "A4: Demora en el segundo despeje: Manuel Akendo es sorprendido a contrapié en el segundo rebote.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A4: (metros detrás de la línea: 3.8)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "El motor atribuye el 18.6207% de la culpa a A4.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "attribution"
       }
@@ -168,58 +102,30 @@
         "kind": "root"
       },
       {
-        "text": "A3: Vacilación en el despeje del rebote en el área: Ruben Diales no logra despejar el balón rechazado.",
+        "text": "A3: Perdió a su marca: Dias estaba a 6.8 m de Gallagher en el 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A3: (metros detrás de la línea: 5.2)",
+        "text": "A3: (metros del rival: 6.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "El motor atribuye el 81.3793% de la culpa a A3.",
+        "text": "El motor atribuye el 100% de la culpa a A3.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "attribution"
       },
       {
-        "text": "Corregir este error cambió los goles de 140/200 a 22/200 en las repeticiones suministradas.",
+        "text": "Corregir este error cambió los goles de 126/200 a 30/200 en las repeticiones suministradas.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "counterfactual"
-      },
-      {
-        "text": "A4: Demora en el segundo despeje: Manuel Akendo es sorprendido a contrapié en el segundo rebote.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A4: (metros detrás de la línea: 3.8)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "El motor atribuye el 18.6207% de la culpa a A4.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "attribution"
-      },
-      {
-        "text": "Corregir este error cambió los goles de 140/200 a 113/200 en las repeticiones suministradas.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "counterfactual"
       }
@@ -233,30 +139,16 @@
         "kind": "root"
       },
       {
-        "text": "A3: Vacilación en el despeje del rebote en el área: Ruben Diales no logra despejar el balón rechazado.",
+        "text": "A3: Perdió a su marca: Dias estaba a 6.8 m de Gallagher en el 73:21.",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
         ],
         "kind": "description"
       },
       {
-        "text": "A3: (metros detrás de la línea: 5.2)",
+        "text": "A3: (metros del rival: 6.8)",
         "evidence_ids": [
           "wlb-msb-2023-11-12-g6-l1"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A4: Demora en el segundo despeje: Manuel Akendo es sorprendido a contrapié en el segundo rebote.",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
-        ],
-        "kind": "description"
-      },
-      {
-        "text": "A4: (metros detrás de la línea: 3.8)",
-        "evidence_ids": [
-          "wlb-msb-2023-11-12-g6-l2"
         ],
         "kind": "description"
       }
@@ -266,23 +158,12 @@
     {
       "evidence_id": "wlb-msb-2023-11-12-g6-l1",
       "player_id": "A3",
-      "second": 4397,
-      "bug_type": "REBOUND_UNCHECKED",
-      "description": "Hesitation on rebound box clearance: Ruben Diales fails to clear parried strike. (metres behind line: 5.2)",
-      "blame_percent": 81.37931034482759,
-      "baseline_goals": 140,
-      "fixed_goals": 22,
-      "trials": 200
-    },
-    {
-      "evidence_id": "wlb-msb-2023-11-12-g6-l2",
-      "player_id": "A4",
-      "second": 4394,
-      "bug_type": "REBOUND_UNCHECKED",
-      "description": "Secondary clearance delay: Manuel Akendo caught flat-footed on secondary rebound. (metres behind line: 3.8)",
-      "blame_percent": 18.620689655172413,
-      "baseline_goals": 140,
-      "fixed_goals": 113,
+      "second": 4401,
+      "bug_type": "MARKING_LOST",
+      "description": "Lost his runner: Dias was 6.8 m off Gallagher at 73:21. (metres from runner: 6.8)",
+      "blame_percent": 100.0,
+      "baseline_goals": 126,
+      "fixed_goals": 30,
       "trials": 200
     }
   ],
@@ -291,7 +172,7 @@
   "mode": "fan",
   "lang": "es",
   "requested_lang": "es",
-  "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g6-l1]\nA3: Vacilación en el despeje del rebote en el área: Ruben Diales no logra despejar el balón rechazado. [wlb-msb-2023-11-12-g6-l1]\nA3: (metros detrás de la línea: 5.2) [wlb-msb-2023-11-12-g6-l1]\nEl motor atribuye el 81.3793% de la culpa a A3. [wlb-msb-2023-11-12-g6-l1]\nA4: Demora en el segundo despeje: Manuel Akendo es sorprendido a contrapié en el segundo rebote. [wlb-msb-2023-11-12-g6-l2]\nA4: (metros detrás de la línea: 3.8) [wlb-msb-2023-11-12-g6-l2]\nEl motor atribuye el 18.6207% de la culpa a A4. [wlb-msb-2023-11-12-g6-l2]",
+  "text": "La causa raíz es el error de A3, clasificado primero por la reducción medida de goles del Debugger. [wlb-msb-2023-11-12-g6-l1]\nA3: Perdió a su marca: Dias estaba a 6.8 m de Gallagher en el 73:21. [wlb-msb-2023-11-12-g6-l1]\nA3: (metros del rival: 6.8) [wlb-msb-2023-11-12-g6-l1]\nEl motor atribuye el 100% de la culpa a A3. [wlb-msb-2023-11-12-g6-l1]",
   "translation_warning": null,
   "audio_available": false,
   "sentences": [
@@ -303,44 +184,23 @@
       "kind": "root"
     },
     {
-      "text": "A3: Vacilación en el despeje del rebote en el área: Ruben Diales no logra despejar el balón rechazado.",
+      "text": "A3: Perdió a su marca: Dias estaba a 6.8 m de Gallagher en el 73:21.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "A3: (metros detrás de la línea: 5.2)",
+      "text": "A3: (metros del rival: 6.8)",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
       ],
       "kind": "description"
     },
     {
-      "text": "El motor atribuye el 81.3793% de la culpa a A3.",
+      "text": "El motor atribuye el 100% de la culpa a A3.",
       "evidence_ids": [
         "wlb-msb-2023-11-12-g6-l1"
-      ],
-      "kind": "attribution"
-    },
-    {
-      "text": "A4: Demora en el segundo despeje: Manuel Akendo es sorprendido a contrapié en el segundo rebote.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "A4: (metros detrás de la línea: 3.8)",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
-      ],
-      "kind": "description"
-    },
-    {
-      "text": "El motor atribuye el 18.6207% de la culpa a A4.",
-      "evidence_ids": [
-        "wlb-msb-2023-11-12-g6-l2"
       ],
       "kind": "attribution"
     }
