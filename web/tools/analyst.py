@@ -23,6 +23,10 @@ What it calls, each with the numbers behind it:
   DUEL_LOST    as LOST_RUNNER, but the marker was within DUEL_M of the shooter: he was there, he lost it
   OUT_OF_LINE  a defender deeper than his back line by more than LATE_GAP_M, keeping an attacker onside
                who would have been offside with the line held
+A clip with several camera angles (the live picture, then replays) is read one angle at a time: every
+angle that shows the shot is analysed on its own, and the calls are matched across angles by where the
+two players stand on the pitch at the shot (the tracker's numbers differ per angle). A call seen from
+more than one angle says so, and its share is the average over the angles that saw the shot.
 Each call's share is an estimate: how much of the chance the fix removes (the danger with the defender
 moved, re-scored), not a replay. Writes analysis.json beside the positions, and with --film a film
 (the same drawings as the analyst films) in auto_out/<name>/film/.
@@ -58,14 +62,19 @@ BEHIND_M = 0.5  # a defender further than this behind the shooter can't block (d
 BEATEN_M = 0.5  # a runner this much nearer goal than his marker has got goal-side of him (BEATEN_TO_IT_M)
 MOUTH_M = 3.0  # the ball within this of the goal line, between the posts (with a margin): it reached goal
 SHOT_TOUCH_M = 2.5  # the finish: a looser touch radius, the ball moves fast at a shot
+ARRIVE_NEAR_M = 6.0  # an attacker this near the ball as it reaches goal may have touched it between samples
+MIN_ANGLE_SAMPLES = 8  # an angle shorter than this (2 s at 0.25 s) is too short to read
+MERGE_M = 4.0  # two angles' calls on players this close (at the shot, on the pitch) are one call
+FOUND_SHOT = ("goal", "touch", "arrival", "marked")  # how an angle's shot was found; anything else is a guess
 
 
 # --- reading the tracks ---------------------------------------------------------------------------------
 
 class Tracks:
-    def __init__(self, data: dict):
+    def __init__(self, data: dict, seg: int | None = None):
         self.data = data
-        self.frames = [f for f in data["frames"] if f.get("placed")]
+        self.seg = seg
+        self.frames = [f for f in data["frames"] if f.get("placed") and (seg is None or f.get("seg") == seg)]
         self.times = np.array([f["t"] for f in self.frames])
         self.info = {t["id"]: t for t in data["tracks"]}
 
@@ -302,12 +311,14 @@ def lost_runner(tr: Tracks, shot_t: float, goal_x: float, defending: int, shoote
                 break
             opened = f["t"]
         others = [q for k, q in defs.items() if k != d]
-        chance = shot_chance(him, goal_x) * freedom(him, others + [me], goal_x)
+        # he lost his man (or the contest), so he didn't stop the shot: the chance he allowed is the one
+        # without him, and the fix puts him goal-side of his man
+        chance = shot_chance(him, goal_x) * freedom(him, others, goal_x)
         after = shot_chance(him, goal_x) * freedom(him, others + [goal_side_spot(him, goal_x)], goal_x)
         kind = "DUEL_LOST" if a == shooter and gap <= DUEL_M and ahead <= DUEL_AHEAD_M else "LOST_RUNNER"
         calls.append({"kind": kind, "who": d, "runner": a, "shooter": a == shooter, "at": fr["t"], "opened": opened,
                       "gap_m": round(gap, 1), "goal_side_by_m": round(ahead, 1), "chance": round(chance, 3),
-                      "chance_fixed": round(after, 3), "where": me.round(2).tolist(),
+                      "chance_fixed": round(after, 3), "where": me.round(2).tolist(), "runner_at": him.round(2).tolist(),
                       "should": goal_side_spot(him, goal_x).round(2).tolist()})
     return calls
 
@@ -334,28 +345,26 @@ def out_of_line(tr: Tracks, shot_t: float, goal_x: float, defending: int) -> lis
             held = others[1] if len(others) > 1 else median  # the second-last defender without him
             for a, ap in atts.items():
                 if held + OFFSIDE_TOL_M < depth(ap) <= depth(p):
-                    seen.setdefault((d, a), []).append((fr["t"], p, depth(p) - median))
+                    seen.setdefault((d, a), []).append((fr["t"], p, depth(p) - median, ap))
     calls = []
     for (d, a), hits in seen.items():
         if len(hits) < 3:  # under about three-quarters of a second at 0.25 s: noise, not a position
             continue
-        t, p, behind = hits[len(hits) // 2]
+        t, p, behind, ap = hits[len(hits) // 2]
         should = p.copy()
         should[0] -= (behind - 1.0) * (-1.0 if goal_x == 0.0 else 1.0)
         calls.append({"kind": "OUT_OF_LINE", "who": d, "runner": a, "at": t, "opened": hits[0][0],
-                      "behind_m": round(float(behind), 1), "where": p.round(2).tolist(), "should": should.round(2).tolist()})
+                      "behind_m": round(float(behind), 1), "where": p.round(2).tolist(), "runner_at": ap.round(2).tolist(),
+                      "should": should.round(2).tolist()})
     return calls
 
 
-def analyse(pos_path: Path, shot: float | None, defending: int | None) -> dict:
-    data = json.loads(pos_path.read_text(encoding="utf8"))
-    tr = Tracks(data)
-    if not tr.frames:
-        raise SystemExit("no placed frames: the pitch was never found")
+def analyse_angle(tr: Tracks, shot: float | None, defending: int | None) -> dict:
+    """One camera angle: the sides, the shot and the calls, each call's share out of this angle's."""
     given_shot = shot is not None
     ball = ball_path(tr)
     on_ball = touches(tr, ball)
-    how = {}
+    how, found = {}, None
     # the attacking side is the one on the ball most; without a ball, the old guess from the line
     if defending is None and on_ball:
         votes = [sum(1 for _, _, tm in on_ball if tm == k) for k in (0, 1)]
@@ -369,26 +378,40 @@ def analyse(pos_path: Path, shot: float | None, defending: int | None) -> dict:
         if in_mouth:
             arrive = in_mouth[0]
             how["goal"] = f"the ball reaches the goal mouth at {arrive:.2f} s"
-            for t, q in sorted(((t, q) for t, q in ball.items() if arrive - 1.0 <= t <= arrive), key=lambda tq: -tq[0]):
+            # everyone at the ball in the second before it reaches goal; the finisher is the one with the
+            # best chance from where he stands (a low cross across the six-yard box reaches the goal
+            # mouth too, but the crosser, out wide, has almost none)
+            at_ball = []
+            for t, q in ((t, q) for t, q in ball.items() if arrive - 1.0 <= t <= arrive + 0.5):
                 fr = tr.at(t)
-                cand = [(float(np.hypot(p["x"] - q[0], p["y"] - q[1])), p) for p in fr["players"]
-                        if p["role"] == "player" and (defending is None or p["team"] == 1 - defending)]
-                if cand and min(cand, key=lambda c: c[0])[0] <= SHOT_TOUCH_M:
-                    shot, shooter = t, min(cand, key=lambda c: c[0])[1]["id"]
-                    how["shot"] = f"#{shooter} at the ball just before it reaches goal"
-                    break
+                for p in fr["players"]:
+                    if p["role"] == "player" and (defending is None or p["team"] == 1 - defending):
+                        if float(np.hypot(p["x"] - q[0], p["y"] - q[1])) <= SHOT_TOUCH_M:
+                            at_ball.append((shot_chance(np.array([p["x"], p["y"]]), goal_x), t, p["id"], "touch"))
+            # a tap-in can fall between samples: whoever is near the ball as it arrives is a candidate too
+            arrive_q = ball[arrive]
+            for p in tr.at(arrive)["players"]:
+                if p["role"] == "player" and (defending is None or p["team"] == 1 - defending):
+                    if float(np.hypot(p["x"] - arrive_q[0], p["y"] - arrive_q[1])) <= ARRIVE_NEAR_M:
+                        at_ball.append((shot_chance(np.array([p["x"], p["y"]]), goal_x) - 1e-6, arrive, p["id"], "arrival"))
+            if at_ball:
+                _, shot, shooter, src = max(at_ball, key=lambda c: c[0])
+                late = src == "arrival"
+                how["shot"], found = (f"#{shooter} near the ball as it reaches goal (the touch fell between samples)" if late
+                                      else f"#{shooter} at the ball just before it reaches goal"), ("arrival" if late else "touch")
             if shot is None:
-                shot, how["shot"] = arrive, "the ball reaching goal (no touch seen)"
+                shot, how["shot"], found = arrive, "the ball reaching goal (no touch seen)", "goal"
+    elif given_shot:
+        found = "marked"
     if shot is None and defending is not None:
         last = [(t, i) for t, i, tm in on_ball if tm == 1 - defending]
         if last:
-            (shot, shooter), how["shot"] = last[-1], "the attacking side's last touch"
+            (shot, shooter), how["shot"], found = last[-1], "the attacking side's last touch", "last touch"
     shot_t = shot if shot is not None else float(tr.times[-1])
     how.setdefault("shot", "marked by the uploader" if given_shot else "the last placed sample")
     if defending is None:
         defending, how["sides"] = defending_team(tr, shot_t, goal_x), "more players nearest the goal line (no ball seen)"
-    d_team = defending
-    calls = lost_runner(tr, shot_t, goal_x, d_team, shooter) + out_of_line(tr, shot_t, goal_x, d_team)
+    calls = lost_runner(tr, shot_t, goal_x, defending, shooter) + out_of_line(tr, shot_t, goal_x, defending)
     # shares: each call's chance removed, out of all the calls' (an estimate, said so on the film)
     gains = []
     for c in calls:
@@ -397,10 +420,83 @@ def analyse(pos_path: Path, shot: float | None, defending: int | None) -> dict:
     total = sum(gains) or 1.0
     for c, g in zip(calls, gains):
         c["share"] = round(100 * g / total)
+        c["seg"] = tr.seg
+        c["seen_touch"] = found in ("touch", "marked")
     calls.sort(key=lambda c: -c["share"])
-    return {"positions": str(pos_path), "clip": data["clip"], "shot_t": shot_t, "shooter": shooter, "goal_x": goal_x,
-            "defending": d_team, "how": how, "ball": {f"{t:.2f}": q.round(2).tolist() for t, q in sorted(ball.items())},
+    return {"seg": tr.seg, "from": float(tr.times[0]), "to": float(tr.times[-1]), "samples": len(tr.frames),
+            "shot_t": shot_t, "found": found, "shooter": shooter, "goal_x": goal_x, "defending": defending, "how": how,
+            "ball": {f"{t:.2f}": q.round(2).tolist() for t, q in sorted(ball.items())},
             "touches": [{"t": t, "id": i, "team": tm} for t, i, tm in on_ball], "calls": calls}
+
+
+def to_attack(xy, goal_x: float) -> np.ndarray:
+    """A pitch position turned so the attacked goal is at x = 105 (angles may see opposite ends)."""
+    q = np.array(xy, float)
+    return q if goal_x == PX else np.array([PX - q[0], PY - q[1]])
+
+
+def merge_angles(angles: list[dict]) -> list[dict]:
+    """One list of calls from every angle that saw the shot: two angles' calls on the same two players
+    (matched by where they stand at the shot, within MERGE_M) are one call seen twice. A call's share is
+    its angles' average, counting 0 for an angle that saw the shot but not this; then out of 100."""
+    groups: list[list[dict]] = []
+    for a in angles:
+        for c in a["calls"]:
+            me, him = to_attack(c["where"], a["goal_x"]), to_attack(c["runner_at"], a["goal_x"])
+            for g in groups:
+                g0 = g[0]
+                if (g0["seg"] != c["seg"] and np.hypot(*(g0["_me"] - me)) <= MERGE_M and np.hypot(*(g0["_him"] - him)) <= MERGE_M
+                        and all(v["seg"] != c["seg"] for v in g)):
+                    g.append({**c, "_me": me, "_him": him})
+                    break
+            else:
+                groups.append([{**c, "_me": me, "_him": him}])
+    n = max(1, len(angles))
+    raw = [sum(v["share"] for v in g) / n for g in groups]
+    total = sum(raw) or 1.0
+    merged = []
+    for g, r in zip(groups, raw):
+        # the angle that saw the touch itself says what happened; then the one that blames him most
+        g.sort(key=lambda v: (not v.get("seen_touch"), -v["share"]))
+        lead = {k: v for k, v in g[0].items() if not k.startswith("_")}
+        # the kind most angles agree on (a duel in one, beaten to it in another: the lead angle's word)
+        merged.append({**lead, "share": round(100 * r / total), "angles_seen": len(g), "angles_total": n,
+                       "views": [{k: v for k, v in x.items() if not k.startswith("_")} for x in g]})
+    merged.sort(key=lambda c: -c["share"])
+    return merged
+
+
+def analyse(pos_path: Path, shot: float | None, defending: int | None) -> dict:
+    data = json.loads(pos_path.read_text(encoding="utf8"))
+    if not any(f.get("placed") for f in data["frames"]):
+        raise SystemExit("no placed frames: the pitch was never found")
+    segs = data.get("segments") or [{"id": None, "from": data["from"], "to": data["to"]}]
+    angles, skipped = [], []
+    for sg in segs:
+        tr = Tracks(data, sg["id"])
+        if len(tr.frames) < MIN_ANGLE_SAMPLES:
+            continue
+        # a marked shot belongs to the angle it was marked in; the others find their own
+        mine = shot if shot is not None and sg["from"] - 0.3 <= shot <= sg["to"] + 0.3 else None
+        a = analyse_angle(tr, mine, defending)
+        (angles if a["found"] in FOUND_SHOT else skipped).append(a)
+    guess = not angles
+    if not angles:
+        # no angle showed the shot clearly: the longest angle, read to its end, is the best guess
+        if not skipped:
+            raise SystemExit("no camera angle was long enough to read (each needs 2 s of pitch in view)")
+        angles = [max(skipped, key=lambda a: a["samples"])]
+        skipped = [a for a in skipped if a is not angles[0]]
+    calls = merge_angles(angles)
+    # the summary speaks for the angle the main call is named from, so its numbers match the list
+    by_seg = {a["seg"]: a for a in angles}
+    lead = by_seg.get(calls[0]["seg"]) if calls else None
+    lead = lead or max(angles, key=lambda a: (sum(c["share"] for c in a["calls"] if c.get("shooter")), a["samples"]))
+    return {"positions": str(pos_path), "clip": data["clip"],
+            "shot_t": lead["shot_t"], "shooter": lead["shooter"], "goal_x": lead["goal_x"], "defending": lead["defending"],
+            "how": {**lead["how"], "angles": f"{len(angles)} of {len(angles) + len(skipped)} camera angles show the shot"},
+            "shot_guess": guess, "angles": angles, "skipped": [{k: a[k] for k in ("seg", "from", "to", "samples", "how")} for a in skipped],
+            "calls": calls}
 
 
 # --- the film -------------------------------------------------------------------------------------------
@@ -417,46 +513,79 @@ def overlap(a: list, b: list) -> float:
     return w * h / max(1.0, (a[2] - a[0]) * (a[3] - a[1]))
 
 
-def film_spec(result: dict, tr: Tracks, width: int, height: int) -> dict:
-    """The analyst-film spec (film.py) for the calls: the move, then each call frozen at the moment it
-    went wrong, the two players ringed, the gap drawn, and the defender lifted to where he should be."""
-    first = float(tr.times[0])
+def freeze_step(data: dict, view: dict, goal_x: float, sid: str, width: int, height: int) -> dict | None:
+    """One call frozen in one angle: the two players ringed, the gap drawn, and the defender lifted to
+    where he should have been."""
+    tr = Tracks(data, view.get("seg"))
+    c = view
+    # frozen where it is plain to see: a second before the shot, or when it opened if that was later
+    t = {"LOST_RUNNER": max(c["opened"], c["at"] - 1.0), "DUEL_LOST": c["at"]}.get(c["kind"], c["at"])
+    fr = tr.at(t)
+    me = next((p for p in fr["players"] if p["id"] == c["who"]), None)
+    him = next((p for p in fr["players"] if p["id"] == c["runner"]), None)
+    if me is None or him is None:
+        return None
+    should = goal_side_spot(np.array([him["x"], him["y"]]), goal_x) if c["kind"] in ("LOST_RUNNER", "DUEL_LOST") else np.array(c["should"])
+    to = to_px(fr["H"], should.tolist())
+    r = max(18, min(40, (me["box"][3] - me["box"][1]) * 0.35))
+    pts = [me["px"], him["px"], to]
+    cx, cy = np.mean([p[0] for p in pts]), np.mean([p[1] for p in pts])
+    span = max(max(p[0] for p in pts) - min(p[0] for p in pts), (max(p[1] for p in pts) - min(p[1] for p in pts)) * 2) + 6 * r
+    k = float(np.clip(width / span * 0.55, 1.0, 2.2))
+    lab = lambda p: max(60, p[1] - 4 * r)  # noqa: E731
+    marks = [
+        {"ring": him["px"], "r": r, "who": f"#{him['id']}", "tone": "runner", "label_y": lab(him["px"])},
+        {"ring": me["px"], "r": r, "who": f"#{me['id']}", "tone": "fault", "label_y": min(height - 60, me["px"][1] + 3 * r)},
+        {"gap": [him["px"], me["px"]], "tone": "fault"},
+        {"move": {"from": me["px"], "to": to}, "tone": "should"},
+    ]
+    # lift him out of the picture only if nobody stands across him (else the cut-out takes both)
+    if all(overlap(me["box"], p["box"]) < 0.15 for p in fr["players"] if p["id"] != me["id"]):
+        marks[-1]["move"]["box"] = me["box"]
+    return {"id": sid, "who": c["who"], "runner": c["runner"], "kind": c["kind"], "angle": c.get("seg"),
+            "seg": [max(float(tr.times[0]), fr["t"] - 1.5), min(float(tr.times[-1]), fr["t"] + 1.0)], "speed": 0.6,
+            "freeze": fr["t"], "hold": 4.0, "zoom": {"center": [round(float(cx)), round(float(cy))], "k": round(k, 2)},
+            "marks": marks}
+
+
+MAX_FILM_CALLS = 3  # the film shows the biggest calls; the rest are in the list beside it
+MAX_VIEWS = 2  # each call from at most this many angles
+MOVE_S = 15.0  # the longest build-up the film plays before the first call
+
+
+def film_spec(result: dict, data: dict, width: int, height: int) -> dict:
+    """The analyst-film spec (film.py): the move from the first angle that shows the shot, then each
+    call frozen at the moment it went wrong, from each angle that saw it."""
+    goal_of = {a["seg"]: a["goal_x"] for a in result["angles"]}
     steps = []
-    for n, c in enumerate(result["calls"]):
-        # frozen where it is plain to see: a second before the shot, or when it opened if that was later
-        t = {"LOST_RUNNER": max(c["opened"], c["at"] - 1.0), "DUEL_LOST": c["at"]}.get(c["kind"], c["at"])
-        fr = tr.at(t)
-        me = next((p for p in fr["players"] if p["id"] == c["who"]), None)
-        him = next((p for p in fr["players"] if p["id"] == c["runner"]), None)
-        if me is None or him is None:
-            continue
-        should = goal_side_spot(np.array([him["x"], him["y"]]), result["goal_x"]) if c["kind"] in ("LOST_RUNNER", "DUEL_LOST") else np.array(c["should"])
-        to = to_px(fr["H"], should.tolist())
-        r = max(18, min(40, (me["box"][3] - me["box"][1]) * 0.35))
-        pts = [me["px"], him["px"], to]
-        cx, cy = np.mean([p[0] for p in pts]), np.mean([p[1] for p in pts])
-        span = max(max(p[0] for p in pts) - min(p[0] for p in pts), (max(p[1] for p in pts) - min(p[1] for p in pts)) * 2) + 6 * r
-        k = float(np.clip(width / span * 0.55, 1.0, 2.2))
-        lab = lambda p: max(60, p[1] - 4 * r)  # noqa: E731
-        marks = [
-            {"ring": him["px"], "r": r, "who": f"#{him['id']}", "tone": "runner", "label_y": lab(him["px"])},
-            {"ring": me["px"], "r": r, "who": f"#{me['id']}", "tone": "fault", "label_y": min(height - 60, me["px"][1] + 3 * r)},
-            {"gap": [him["px"], me["px"]], "tone": "fault"},
-            {"move": {"from": me["px"], "to": to}, "tone": "should"},
-        ]
-        # lift him out of the picture only if nobody stands across him (else the cut-out takes both)
-        if all(overlap(me["box"], p["box"]) < 0.15 for p in fr["players"] if p["id"] != me["id"]):
-            marks[-1]["move"]["box"] = me["box"]
-        steps.append({"id": f"call{n + 1}", "who": c["who"], "runner": c["runner"], "kind": c["kind"],
-                      "seg": [max(first, fr["t"] - 1.5), min(float(tr.times[-1]), fr["t"] + 1.0)], "speed": 0.6,
-                      "freeze": fr["t"], "hold": 4.0, "zoom": {"center": [round(float(cx)), round(float(cy))], "k": round(k, 2)},
-                      "marks": marks})
-    move_end = min([s["seg"][0] for s in steps], default=float(tr.times[-1]))
+    for n, c in enumerate(result["calls"][:MAX_FILM_CALLS]):
+        for m, v in enumerate(c["views"][:MAX_VIEWS]):
+            st = freeze_step(data, v, goal_of.get(v.get("seg"), result["goal_x"]), f"call{n + 1}" + (f"_{m + 1}" if m else ""), width, height)
+            if st:
+                st["call"], st["view"] = n, m
+                steps.append(st)
+    # the move: the clip as broadcast, from up to MOVE_S before the first angle's freeze (the build-up
+    # often comes from an angle that never shows the shot)
+    first_angle = min(result["angles"], key=lambda a: a["from"])
+    ends = [s["seg"][0] for s in steps if s.get("angle") == first_angle["seg"]]
+    move_end = min(ends) if ends else first_angle["to"]
+    start = min(f["t"] for f in data["frames"] if f.get("placed"))
+    first = max(start, move_end - MOVE_S)
     lead = [{"id": "move", "kind": "move", "seg": [first, max(first + 0.5, move_end)], "speed": 1.0}] if move_end - first > 1.0 else []
     return {"clip": result["clip"], "crop": [0, 0, width, height], "steps": lead + steps}
 
 
-def caption(c: dict) -> str:
+def caption(c: dict, view: int = 0) -> str:
+    if view:
+        v = c["views"][view]
+        return (f"The same moment from another camera angle. The tracker numbers players per angle: "
+                f"#{v['who']} and #{v['runner']} here are #{c['who']} and #{c['runner']}.")
+    seen = c.get("angles_seen", 1)
+    tail = f" Seen from {seen} angles." if seen > 1 else ""
+    return caption_kind(c) + tail
+
+
+def caption_kind(c: dict) -> str:
     if c["kind"] == "DUEL_LOST":
         return (f"#{c['who']} is with #{c['runner']} ({c['gap_m']} m away) but #{c['runner']} gets there first, "
                 f"{c['goal_side_by_m']} m nearer goal. First to the ball, the chance drops from {c['chance'] * 100:.0f}% "
@@ -471,23 +600,22 @@ def caption(c: dict) -> str:
 def render(result: dict, pos_path: Path) -> Path:
     from film import Clip, render_step  # the film tools load fonts and video writers: only when filming
     data = json.loads(pos_path.read_text(encoding="utf8"))
-    tr = Tracks(data)
     probe = Clip(data["clip"], [0, 0, 16, 16])
     w = int(probe.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     h = data.get("crop_h") or int(probe.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     probe.cap.release()
-    spec = film_spec(result, tr, w - w % 2, h - h % 2)
+    spec = film_spec(result, data, w - w % 2, h - h % 2)
     clip = Clip(data["clip"], spec["crop"])
     out = pos_path.parent / "film"
     out.mkdir(exist_ok=True)
     steps = []
-    calls = {f"call{n + 1}": c for n, c in enumerate(result["calls"])}
     for s in spec["steps"]:
         info = render_step(clip, s, out / s["id"])
-        c = calls.get(s["id"])
+        c = result["calls"][s["call"]] if "call" in s else None
+        view = s.get("view", 0)
         steps.append({"id": s["id"], "video": f"{s['id']}.mp4", "poster": f"{s['id']}.jpg", **info,
-                      "kind": s["kind"], "who": s.get("who"), "runner": s.get("runner"),
-                      "text": caption(c) if c else None, "share": c["share"] if c else None})
+                      "kind": s["kind"], "who": s.get("who"), "runner": s.get("runner"), "view": view,
+                      "angle": s.get("angle"), "text": caption(c, view) if c else None, "share": c["share"] if c else None})
         print(f"  {s['id']}: {info['seconds']:.1f} s")
     (out / "spec.json").write_text(json.dumps(spec, indent=1), encoding="utf8")
     (out / "film.json").write_text(json.dumps({"auto": True, "steps": steps}, indent=1), encoding="utf8")
@@ -504,15 +632,20 @@ def main() -> None:
     pos_path = Path(a.positions)
     result = analyse(pos_path, a.shot, a.defending)
     (pos_path.parent / "analysis.json").write_text(json.dumps(result, indent=1), encoding="utf8")
-    print(f"attacking the goal at x = {result['goal_x']:g}, team {result['defending']} defending ({result['how'].get('sides')}), "
-          f"shot at {result['shot_t']:.2f} s ({result['how']['shot']}); ball seen in {len(result['ball'])} samples, "
-          f"touches: " + " ".join(f"{x['t']:.2f}:#{x['id']}" for x in result["touches"]))
+    for ag in result["angles"]:
+        print(f"angle {ag['seg']} ({ag['from']:.2f}-{ag['to']:.2f} s): goal x = {ag['goal_x']:g}, team {ag['defending']} defending "
+              f"({ag['how'].get('sides')}), shot at {ag['shot_t']:.2f} s ({ag['how']['shot']}); ball in {len(ag['ball'])} samples")
+        for c in ag["calls"]:
+            print(f"    {c['kind']:12s} #{c['who']} on #{c['runner']}  {c['share']}%")
+    for ag in result["skipped"]:
+        print(f"angle {ag['seg']} ({ag['from']:.2f}-{ag['to']:.2f} s): no shot seen ({ag['how']['shot']})")
+    print("merged:")
     for c in result["calls"]:
-        print(f"  {c['kind']:12s} #{c['who']} on #{c['runner']}  at {c['at']:.2f} s (from {c['opened']:.2f} s)  share {c['share']}%  "
+        print(f"  {c['kind']:12s} #{c['who']} on #{c['runner']} (angle {c['seg']})  share {c['share']}%  seen from {c['angles_seen']}/{c['angles_total']}  "
               + ", ".join(f"{k} {v}" for k, v in c.items() if k in ("gap_m", "goal_side_by_m", "behind_m", "chance", "chance_fixed")))
     if not result["calls"]:
         print("  no calls: nobody was clearly off his man or out of line")
-    if a.film and result["calls"]:
+    if a.film:
         print(f"wrote {render(result, pos_path)}")
 
 

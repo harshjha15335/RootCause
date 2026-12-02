@@ -4,7 +4,7 @@ import i18n from "i18next";
 const en = {
   eyebrow: "Your clip",
   title: "Upload a goal. The model finds who lost whom.",
-  lead: "Send a broadcast clip of a goal, up to 25 seconds. A pitch model finds the camera, a detector finds every player and the ball, and the analyst checks the scorer's marker at the shot. The mistake comes back drawn on your footage: who it was, and where he should have been.",
+  lead: "Send a broadcast clip of a goal, up to two minutes, replays from other cameras included. A pitch model finds the camera, a detector finds every player and the ball, and the analyst checks the scorer's marker at the shot. Each camera angle is read on its own and the calls are matched across them. The mistake comes back drawn on your footage: who it was, and where he should have been.",
   drop: "Drop a clip here, or choose one",
   limits: "Broadcast picture, landscape, up to {{s}} s and {{mb}} MB",
   markShot: "Mark the shot here",
@@ -15,7 +15,7 @@ const en = {
   sending: "Uploading…",
   again: "Try another clip",
   failed: "The clip couldn't be analysed",
-  wait: "Most clips take under a minute on the graphics card. You can leave this page open; the result is kept for a day.",
+  wait: "About two seconds of work per second of clip on the graphics card (a minute of footage takes two or three minutes). You can leave this page open; the result is kept for a day.",
   queued: "In the queue: {{n}} ahead of you",
   stage: { queued: "Waiting", pitch: "Finding the pitch, the players and the ball", mistakes: "Looking for the mistake", film: "Drawing the film", done: "Done" },
   down: {
@@ -33,6 +33,7 @@ const en = {
   },
   film: {
     k: "The move",
+    again: "Another angle",
     move: "The clip, as the model read it",
     moveBody: "Every player is followed through the clip. {{n}} call(s) follow, each frozen at the moment it went wrong.",
     share: "{{p}}% of the blame (estimate)",
@@ -51,10 +52,16 @@ const en = {
     none: "Nobody was clearly off his man or out of line at the shot. That can be right (a great finish), or the clip didn't show enough of the defence.",
     est: "Estimates from a simple shot model (distance and angle to goal, and how close the nearest defender who could block is), not a full replay of the move.",
     read: "What the model saw",
+    angles: "{{n}} of {{m}} camera angle(s) show the shot",
+    seen: "seen from {{n}} angles",
     placed: "The pitch was found in {{a}} of {{b}} sampled frames",
     tracks: "{{n}} people followed (players come and go as the camera moves)",
     took: "Took {{s}} s",
     ids: "Players are numbered by the tracker (#7 is the seventh person it followed), not by shirt number.",
+  },
+  guess: {
+    title: "The model couldn't see the shot.",
+    body: "No camera angle showed the ball going in (a header or a volley can't be placed from one camera), so these calls are a guess. Play your clip, pause at the moment of the shot, press Mark the shot here, and upload it again.",
   },
   err: { type: "That file isn't a video.", size: "The clip is over {{mb}} MB." },
 };
@@ -62,7 +69,7 @@ const en = {
 const hi: typeof en = {
   eyebrow: "आपकी क्लिप",
   title: "एक गोल अपलोड करें। मॉडल बताएगा कि किसने किसे छोड़ा।",
-  lead: "किसी गोल की ब्रॉडकास्ट क्लिप भेजें, 25 सेकंड तक। पिच मॉडल कैमरा पहचानता है, डिटेक्टर हर खिलाड़ी और गेंद ढूँढता है, और विश्लेषक शॉट के समय स्कोरर के मार्कर को जाँचता है। गलती आपकी फ़ुटेज पर ही बनकर लौटती है: वह कौन था, और उसे कहाँ होना चाहिए था।",
+  lead: "किसी गोल की ब्रॉडकास्ट क्लिप भेजें, दो मिनट तक, दूसरे कैमरों के रीप्ले समेत। पिच मॉडल कैमरा पहचानता है, डिटेक्टर हर खिलाड़ी और गेंद ढूँढता है, और विश्लेषक शॉट के समय स्कोरर के मार्कर को जाँचता है। हर कैमरा एंगल अलग पढ़ा जाता है और उनकी गलतियाँ आपस में मिलाई जाती हैं। गलती आपकी फ़ुटेज पर ही बनकर लौटती है: वह कौन था, और उसे कहाँ होना चाहिए था।",
   drop: "क्लिप यहाँ छोड़ें, या चुनें",
   limits: "ब्रॉडकास्ट तस्वीर, लैंडस्केप, {{s}} सेकंड और {{mb}} MB तक",
   markShot: "शॉट यहाँ चिह्नित करें",
@@ -73,7 +80,7 @@ const hi: typeof en = {
   sending: "अपलोड हो रहा है…",
   again: "दूसरी क्लिप आज़माएँ",
   failed: "क्लिप का विश्लेषण नहीं हो सका",
-  wait: "ग्राफ़िक्स कार्ड पर ज़्यादातर क्लिप एक मिनट से कम लेती हैं। पेज खुला रहने दें; नतीजा एक दिन रखा जाता है।",
+  wait: "ग्राफ़िक्स कार्ड पर क्लिप के हर सेकंड पर लगभग दो सेकंड लगते हैं (एक मिनट की फ़ुटेज में दो-तीन मिनट)। पेज खुला रहने दें; नतीजा एक दिन रखा जाता है।",
   queued: "कतार में: आपसे पहले {{n}}",
   stage: { queued: "इंतज़ार", pitch: "पिच, खिलाड़ी और गेंद ढूँढ रहे हैं", mistakes: "गलती ढूँढ रहे हैं", film: "फ़िल्म बना रहे हैं", done: "हो गया" },
   down: {
@@ -91,6 +98,7 @@ const hi: typeof en = {
   },
   film: {
     k: "मूव",
+    again: "दूसरा एंगल",
     move: "क्लिप, जैसे मॉडल ने पढ़ी",
     moveBody: "हर खिलाड़ी पूरी क्लिप में फ़ॉलो होता है। आगे {{n}} गलती, हर एक उस पल रुकी जब वह हुई।",
     share: "{{p}}% दोष (अनुमान)",
@@ -109,10 +117,16 @@ const hi: typeof en = {
     none: "शॉट के समय कोई साफ़ तौर पर अपने आदमी से दूर या लाइन से बाहर नहीं था। यह सही हो सकता है (शानदार फ़िनिश), या क्लिप में डिफ़ेंस पूरा नहीं दिखा।",
     est: "एक सरल शॉट मॉडल से अनुमान (गोल से दूरी और कोण, और ब्लॉक कर सकने वाला सबसे पास का डिफ़ेंडर), पूरे मूव का रीप्ले नहीं।",
     read: "मॉडल ने क्या देखा",
+    angles: "{{m}} में से {{n}} कैमरा एंगल में शॉट दिखता है",
+    seen: "{{n}} एंगल से दिखा",
     placed: "{{b}} में से {{a}} फ़्रेम में पिच मिली",
     tracks: "{{n}} लोग फ़ॉलो हुए (कैमरा घूमने पर खिलाड़ी आते-जाते हैं)",
     took: "{{s}} सेकंड लगे",
     ids: "खिलाड़ियों के नंबर ट्रैकर के हैं (#7 यानी सातवाँ व्यक्ति जिसे उसने फ़ॉलो किया), शर्ट नंबर नहीं।",
+  },
+  guess: {
+    title: "मॉडल को शॉट नहीं दिखा।",
+    body: "किसी भी कैमरा एंगल में गेंद अंदर जाती नहीं दिखी (हेडर या वॉली एक कैमरे से नहीं रखी जा सकती), इसलिए ये नतीजे अंदाज़ा हैं। क्लिप चलाएँ, शॉट के पल पर रोकें, शॉट यहाँ चिह्नित करें दबाएँ, और फिर से अपलोड करें।",
   },
   err: { type: "यह फ़ाइल वीडियो नहीं है।", size: "क्लिप {{mb}} MB से बड़ी है।" },
 };
@@ -120,7 +134,7 @@ const hi: typeof en = {
 const es: typeof en = {
   eyebrow: "Tu clip",
   title: "Sube un gol. El modelo encuentra quién perdió a quién.",
-  lead: "Envía un clip de televisión de un gol, de hasta 25 segundos. Un modelo del campo encuentra la cámara, un detector encuentra a cada jugador y el balón, y el analista revisa al marcador del goleador en el disparo. El error vuelve dibujado sobre tu vídeo: quién fue y dónde debía estar.",
+  lead: "Envía un clip de televisión de un gol, de hasta dos minutos, con las repeticiones de otras cámaras. Un modelo del campo encuentra la cámara, un detector encuentra a cada jugador y el balón, y el analista revisa al marcador del goleador en el disparo. Cada ángulo de cámara se lee por separado y los errores se cruzan entre ellos. El error vuelve dibujado sobre tu vídeo: quién fue y dónde debía estar.",
   drop: "Suelta un clip aquí o elige uno",
   limits: "Imagen de televisión, horizontal, hasta {{s}} s y {{mb}} MB",
   markShot: "Marcar el disparo aquí",
@@ -131,7 +145,7 @@ const es: typeof en = {
   sending: "Subiendo…",
   again: "Probar otro clip",
   failed: "No se pudo analizar el clip",
-  wait: "La mayoría de los clips tardan menos de un minuto en la tarjeta gráfica. Puedes dejar la página abierta; el resultado se guarda un día.",
+  wait: "Unos dos segundos de trabajo por segundo de clip en la tarjeta gráfica (un minuto de vídeo tarda dos o tres minutos). Puedes dejar la página abierta; el resultado se guarda un día.",
   queued: "En la cola: {{n}} antes que tú",
   stage: { queued: "En espera", pitch: "Buscando el campo, los jugadores y el balón", mistakes: "Buscando el error", film: "Dibujando el vídeo", done: "Listo" },
   down: {
@@ -149,6 +163,7 @@ const es: typeof en = {
   },
   film: {
     k: "La jugada",
+    again: "Otro ángulo",
     move: "El clip, tal como lo leyó el modelo",
     moveBody: "Cada jugador se sigue durante todo el clip. Siguen {{n}} error(es), cada uno congelado en el momento en que ocurrió.",
     share: "{{p}}% de la culpa (estimación)",
@@ -167,10 +182,16 @@ const es: typeof en = {
     none: "Nadie estaba claramente lejos de su hombre o fuera de línea en el disparo. Puede ser cierto (un gran remate) o el clip no mostró bastante de la defensa.",
     est: "Estimaciones de un modelo de disparo sencillo (distancia y ángulo a portería, y lo cerca que está el defensa más próximo que podría bloquear), no una repetición completa de la jugada.",
     read: "Lo que vio el modelo",
+    angles: "{{n}} de {{m}} ángulo(s) de cámara muestran el disparo",
+    seen: "visto desde {{n}} ángulos",
     placed: "El campo se encontró en {{a}} de {{b}} fotogramas",
     tracks: "{{n}} personas seguidas (los jugadores entran y salen al moverse la cámara)",
     took: "Tardó {{s}} s",
     ids: "Los jugadores llevan el número del rastreador (#7 es la séptima persona que siguió), no el dorsal.",
+  },
+  guess: {
+    title: "El modelo no vio el disparo.",
+    body: "Ningún ángulo de cámara mostró el balón entrando (un cabezazo o una volea no se pueden situar con una sola cámara), así que estos errores son una suposición. Reproduce tu clip, páralo en el momento del disparo, pulsa Marcar el disparo aquí y súbelo otra vez.",
   },
   err: { type: "Ese archivo no es un vídeo.", size: "El clip pasa de {{mb}} MB." },
 };

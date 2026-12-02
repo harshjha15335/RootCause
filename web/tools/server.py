@@ -36,8 +36,8 @@ from fastapi.responses import FileResponse
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 JOBS = HERE / "jobs"
-MAX_BYTES = 80 * 1024 * 1024
-MAX_SECONDS = 25.0
+MAX_BYTES = 400 * 1024 * 1024
+MAX_SECONDS = 120.0  # the live picture and two or three replays from other cameras
 MIN_SECONDS = 2.0
 MAX_QUEUE = 6
 KEEP_HOURS = 24
@@ -135,6 +135,10 @@ def work(jid: str) -> None:
         "defending": result["defending"], "goal_x": result["goal_x"], "steps": steps,
         "placed": sum(1 for f in frames if f.get("placed")), "samples": len(frames),
         "tracks": len(placed["tracks"]), "took_s": round(time.time() - started),
+        "angles": [{"seg": a["seg"], "from": a["from"], "to": a["to"], "shot_t": a["shot_t"]} for a in result["angles"]],
+        # flickers between cuts (a sample or two of pitch) aren't angles anyone would count
+        "angles_all": sum(1 for g in placed.get("segments", []) if g["samples"] >= analyst.MIN_ANGLE_SAMPLES) or 1,
+        "shot_guess": result.get("shot_guess", False),
     }
     # the upload itself isn't needed once the film is made
     clip.unlink(missing_ok=True)
@@ -207,7 +211,7 @@ async def create(clip: UploadFile = File(...), shot: str | None = Form(None)) ->
         raise HTTPException(422, str(e))
     problem = None
     if seconds > MAX_SECONDS:
-        problem = f"the clip is {seconds:.0f} s long; trim it to the last {MAX_SECONDS:.0f} s before the goal"
+        problem = f"the clip is {seconds:.0f} s long; trim it to {MAX_SECONDS:.0f} s around the goal (its replays included)"
     elif seconds < MIN_SECONDS:
         problem = "the clip is too short"
     elif h > w:

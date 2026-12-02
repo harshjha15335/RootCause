@@ -25,9 +25,11 @@ type Call = {
   chance?: number;
   chance_fixed?: number;
   shooter?: boolean;
+  angles_seen?: number;
+  angles_total?: number;
 };
-type Step = { id: string; video: string; poster: string; kind: string; seconds: number; pause_at?: number; text?: string | null; share?: number | null; who?: number | null; runner?: number | null };
-type Result = { calls: Call[]; steps: Step[]; how: Record<string, string>; shot_t: number; placed: number; samples: number; tracks: number; took_s: number };
+type Step = { id: string; video: string; poster: string; kind: string; seconds: number; pause_at?: number; text?: string | null; share?: number | null; who?: number | null; runner?: number | null; view?: number };
+type Result = { calls: Call[]; steps: Step[]; how: Record<string, string>; shot_t: number; placed: number; samples: number; tracks: number; took_s: number; angles?: { seg: number | null }[]; angles_all?: number; shot_guess?: boolean };
 type Job = { id: string; state: "queued" | "running" | "done" | "failed"; stage: string; progress: number; position?: number; error?: string; seconds?: number; result?: Result };
 type Health = { ok: boolean; device: string; queue: number; max_seconds: number; max_mb: number };
 
@@ -148,7 +150,7 @@ export function Upload() {
                 <input type="file" accept="video/*" className="sr-only" disabled={down} onChange={(e) => choose(e.target.files?.[0])} />
                 <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 <b>{t("clip.drop")}</b>
-                <span>{t("clip.limits", { s: health && health !== "down" ? health.max_seconds : 25, mb: health && health !== "down" ? health.max_mb : 80 })}</span>
+                <span>{t("clip.limits", { s: health && health !== "down" ? health.max_seconds : 120, mb: health && health !== "down" ? health.max_mb : 400 })}</span>
               </label>
             ) : (
               <div className="clip-preview">
@@ -242,11 +244,18 @@ function Film({ result, api, onAgain }: { result: Result; api: string; onAgain: 
 
   const title = (s: Step) => {
     if (s.kind === "move") return t("clip.film.move");
+    if (s.view) return t("clip.film.again");
     return t(`clip.kind.${s.kind}`, { who: `#${s.who}`, runner: `#${s.runner}` });
   };
 
   return (
     <section className="mt-8">
+      {result.shot_guess && (
+        <div role="status" className="clip-note mb-6">
+          <b>{t("clip.guess.title")}</b>
+          <p>{t("clip.guess.body")}</p>
+        </div>
+      )}
       <div className="clip-film film-room">
         <div className="film-frame clip-frame">
           <video
@@ -295,7 +304,7 @@ function Film({ result, api, onAgain }: { result: Result; api: string; onAgain: 
             <li key={s.id}>
               <button type="button" aria-current={i === n ? "step" : undefined} onClick={() => goTo(i)} className="rc-press">
                 <b className="tabular-nums">{String(i + 1).padStart(2, "0")}</b>
-                <span>{s.kind === "move" ? t("clip.film.k") : `#${s.who}`}</span>
+                <span>{s.kind === "move" ? t("clip.film.k") : s.view ? t("clip.film.again") : `#${s.who}`}</span>
               </button>
             </li>
           ))}
@@ -314,7 +323,7 @@ function Film({ result, api, onAgain }: { result: Result; api: string; onAgain: 
             <ul className="film-shares mt-4">
               {calls.map((c) => (
                 <li key={`${c.kind}-${c.who}-${c.runner}`}>
-                  <span className="film-share-name">#{c.who}<em>{t(`clip.kindShort.${c.kind}`)} · #{c.runner}</em></span>
+                  <span className="film-share-name">#{c.who}<em>{t(`clip.kindShort.${c.kind}`)} · #{c.runner}{(c.angles_seen ?? 1) > 1 && ` · ${t("clip.result.seen", { n: c.angles_seen })}`}</em></span>
                   <span className="film-share-bar"><i className="is-est" style={{ width: `${c.share}%` }} /></span>
                   <b className="tabular-nums">{c.share}%</b>
                 </li>
@@ -328,7 +337,8 @@ function Film({ result, api, onAgain }: { result: Result; api: string; onAgain: 
           <ul className="clip-facts">
             <li>{t("clip.result.placed", { a: result.placed, b: result.samples })}</li>
             <li>{t("clip.result.tracks", { n: result.tracks })}</li>
-            {Object.values(result.how).map((h) => <li key={h}>{h}</li>)}
+            {result.angles && <li>{t("clip.result.angles", { n: result.angles.length, m: result.angles_all ?? result.angles.length })}</li>}
+            {Object.entries(result.how).filter(([k]) => k !== "angles").map(([k, h]) => <li key={k}>{h}</li>)}
             <li>{t("clip.result.took", { s: result.took_s })}</li>
           </ul>
           <p className="clip-small mt-4">{t("clip.result.ids")}</p>

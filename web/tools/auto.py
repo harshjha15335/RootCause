@@ -11,6 +11,8 @@ For each sampled frame:
                   colour, gated by running speed), so a player keeps one id while he is in the picture
   5. sides/roles  per track: two teams from shirt colour, then anyone far from both is a keeper (near a
                   goal) or an official; anyone standing off the pitch (stewards, subs) is "off"
+  6. angles       a broadcast clip often shows the goal several times (live, then replays from other
+                  cameras): each cut starts a new angle, and players are never followed across one
 
     python tools/auto.py "<clip.mp4>" <from_s> <to_s> [--step 0.5] [--name sterling]
 
@@ -133,6 +135,9 @@ COLOUR_M = 0.06  # metres of cost per unit of Lab colour difference, so a shirt 
 # kit's hue lives in a and b. Not used to split the teams (two blues can differ mostly in lightness).
 SHIRT_W = np.array([0.35, 1.0, 1.0])
 OFF_PITCH_M = 0.8  # a track whose middle position is further outside the lines than this is a steward or a sub
+CUT_HIST = 0.6  # colour histograms of two samples correlating less than this: the director cut
+CUT_JUMP_M = 12.0  # the view moving further than this between samples (plus a fast pan): another camera
+SHEET_EVERY = 4  # keep one picture in this many for the check sheet (a long clip can't hold them all)
 FLIPS = [np.diag([1.0, 1.0, 1.0]), np.array([[-1, 0, PX], [0, 1, 0], [0, 0, 1.0]]),
          np.array([[1, 0, 0], [0, -1, PY], [0, 0, 1.0]]), np.array([[-1, 0, PX], [0, -1, PY], [0, 0, 1.0]])]
 
@@ -174,26 +179,47 @@ def ball_candidates(f: np.ndarray) -> list[list[float]]:
             for b, c in zip(res.boxes.xyxy.cpu().numpy(), res.boxes.conf.cpu().numpy())][:8]
 
 
-def keep_one_end(frames: list[dict]) -> int:
-    """The pitch looks the same from both ends, so a calibration can come back mirrored: each frame's
-    homography is turned to whichever mirroring puts the picture's centre nearest the last frame's."""
-    fixed, last = 0, None
+def colour_hist(f: np.ndarray) -> np.ndarray:
+    small = cv2.resize(f, (192, 108), interpolation=cv2.INTER_AREA)
+    h = cv2.calcHist([cv2.cvtColor(small, cv2.COLOR_BGR2HSV)], [0, 1], None, [30, 16], [0, 180, 0, 256])
+    return cv2.normalize(h, h).flatten()
+
+
+def split_angles(frames: list[dict]) -> tuple[int, int]:
+    """Number the camera angles (fr["seg"]) and keep each angle on one end of the pitch. A new angle
+    starts after a sample with no pitch, at a cut (the picture's colours change at once), or where the
+    view jumps further than any pan could move it. The pitch looks the same from both ends, so a
+    calibration can come back mirrored: within an angle each homography is turned to whichever
+    mirroring keeps the view nearest the last sample's. Returns (angles, frames turned)."""
+    seg, fixed, last, last_t, prev_hist, placed_before = -1, 0, None, None, None, False
     for fr in frames:
+        cut = prev_hist is not None and cv2.compareHist(prev_hist, fr["hist"], cv2.HISTCMP_CORREL) < CUT_HIST
+        prev_hist = fr["hist"]
         if fr["H"] is None:
+            fr["seg"] = None
+            placed_before = False
             continue
-        h, w = fr["frame"].shape[:2]
+        w, h = fr["size"]
         # several points across the lower picture: one centre point can't tell the ends apart near halfway
         probe = np.float32([[[w * a, h * b]] for a in (0.2, 0.5, 0.8) for b in (0.6, 0.9)])
         options = [F @ fr["H"] for F in FLIPS]
         spots = [cv2.perspectiveTransform(probe, H)[:, 0] for H in options]
-        if last is not None:
-            k = int(np.argmin([float(np.mean(np.linalg.norm(sp - last, axis=1))) for sp in spots]))
-            if k:
-                fixed += 1
-            fr["H"] = options[k]
-            spots[0] = spots[k]
-        last = spots[0]
-    return fixed
+        new = cut or not placed_before or last is None
+        if not new:
+            moves = [float(np.mean(np.linalg.norm(sp - last, axis=1))) for sp in spots]
+            k = int(np.argmin(moves))
+            if moves[k] > CUT_JUMP_M + 20.0 * (fr["t"] - last_t):
+                new = True
+            else:
+                if k:
+                    fixed += 1
+                fr["H"] = options[k]
+                spots[0] = spots[k]
+        if new:
+            seg += 1
+        fr["seg"] = seg
+        last, last_t, placed_before = spots[0], fr["t"], True
+    return seg + 1, fixed
 
 
 def follow_players(frames: list[dict]) -> list[dict]:
@@ -203,7 +229,7 @@ def follow_players(frames: list[dict]) -> list[dict]:
     for i, fr in enumerate(frames):
         dets = fr.get("dets", [])
         t = fr["t"]
-        open_ = [k for k, tr in enumerate(tracks) if t - tr["seen"] <= LOST_S]
+        open_ = [k for k, tr in enumerate(tracks) if t - tr["seen"] <= LOST_S and tr["seg"] == fr.get("seg")]
         taken = set()
         if open_ and dets:
             C = np.full((len(open_), len(dets)), 1e6)
@@ -233,7 +259,7 @@ def follow_players(frames: list[dict]) -> list[dict]:
                 taken.add(b)
         for b, d in enumerate(dets):
             if b not in taken:
-                tracks.append({"xy": d["xy"], "v": np.zeros(2), "seen": t, "dets": [(i, b)],
+                tracks.append({"xy": d["xy"], "v": np.zeros(2), "seen": t, "dets": [(i, b)], "seg": fr.get("seg"),
                                "cols": [d["col"]] if d["col"] is not None else [],
                                "col": d["col"] if d["col"] is not None else np.array([128.0, 128.0, 128.0])})
     return tracks
@@ -386,27 +412,28 @@ def run(clip_name: str, t0: float, t1: float, step: float, name: str, crop_h: in
         good = H is not None and plausible(H, f.shape[1], f.shape[0])
         boxes = people(f, []) if good else []
         balls = ball_candidates(f) if good else []
-        frames.append({"t": round(t, 2), "frame": f, "H": H if good else None, "boxes": boxes, "balls": balls, "how": how if good else "no pitch"})
+        frames.append({"t": round(t, 2), "frame": f if len(frames) % SHEET_EVERY == 0 else None, "size": (f.shape[1], f.shape[0]),
+                       "hist": colour_hist(f), "H": H if good else None, "boxes": boxes, "balls": balls,
+                       "cols": [shirt_colour(f, b) for b in boxes], "how": how if good else "no pitch"})
         prev = (f, H if good else None)
         print(f"  {t:5.2f} s: {how if good else 'no pitch'}, {len(boxes)} people ({time.time() - s0:.1f} s)")
         if progress:
             progress(len(frames), int((t1 - t0) / step) + 1)
         t += step
 
-    # the same end of the pitch in every frame, then everyone's feet on the pitch
-    flipped = keep_one_end(frames)
-    if flipped:
-        print(f"  {flipped} frames turned to match the others' end of the pitch")
+    # the camera angles, each on one end of the pitch, then everyone's feet on the pitch
+    n_angles, flipped = split_angles(frames)
+    print(f"  {n_angles} camera angle(s)" + (f"; {flipped} frames turned to match their angle's end of the pitch" if flipped else ""))
     for fr in frames:
         fr["dets"] = []
         if fr["H"] is None:
             continue
-        for b in fr["boxes"]:
+        for b, col in zip(fr["boxes"], fr["cols"]):
             foot = ((b[0] + b[2]) / 2, b[3])
             p = cv2.perspectiveTransform(np.float32([[foot]]), fr["H"])[0][0]
             if not (-3 < p[0] < PX + 3 and -3 < p[1] < PY + 3):
                 continue  # the crowd, the bench, a steward behind the line
-            fr["dets"].append({"xy": np.array(p, float), "col": shirt_colour(fr["frame"], b), "px": foot, "box": b})
+            fr["dets"].append({"xy": np.array(p, float), "col": col, "px": foot, "box": b})
 
     # each player followed from sample to sample, then teams and roles per track
     tracks = follow_players(frames)
@@ -425,8 +452,12 @@ def run(clip_name: str, t0: float, t1: float, step: float, name: str, crop_h: in
     print(f"  {len(tracks)} tracks: " + ", ".join(f"{v} {k}" for k, v in roles.items())
           + f"; {sum(1 for tr in tracks if len(tr['dets']) >= 4)} seen in 4 or more samples")
 
-    result = {"clip": clip_name, "from": t0, "to": t1, "step": step, "crop_h": crop_h, "frames": [],
-              "tracks": [{"id": tr["id"], "team": tr["team"], "role": tr["role"], "samples": len(tr["dets"]),
+    segments = []
+    for k in range(n_angles):
+        ts = [fr["t"] for fr in frames if fr.get("seg") == k]
+        segments.append({"id": k, "from": ts[0], "to": ts[-1], "samples": len(ts)})
+    result = {"clip": clip_name, "from": t0, "to": t1, "step": step, "crop_h": crop_h, "segments": segments, "frames": [],
+              "tracks": [{"id": tr["id"], "seg": tr["seg"], "team": tr["team"], "role": tr["role"], "samples": len(tr["dets"]),
                           "colour": [round(float(c), 1) for c in tr["col"]]} for tr in tracks]}
     sheet_rows = []
     for i, fr in enumerate(frames):
@@ -440,13 +471,15 @@ def run(clip_name: str, t0: float, t1: float, step: float, name: str, crop_h: in
                             "x": round(float(d["xy"][0]), 2), "y": round(float(d["xy"][1]), 2),
                             "px": [round(float(d["px"][0]), 1), round(float(d["px"][1]), 1)],
                             "box": [round(float(q), 1) for q in d["box"]]})
-        result["frames"].append({"t": fr["t"], "placed": True, "how": fr["how"], "H": fr["H"].round(8).tolist(), "players": players,
-                                 "ball_candidates": fr["balls"]})
+        result["frames"].append({"t": fr["t"], "placed": True, "seg": fr["seg"], "how": fr["how"], "H": fr["H"].round(8).tolist(),
+                                 "players": players, "ball_candidates": fr["balls"]})
+        if fr["frame"] is None:
+            continue
         on = draw_on_frame(fr["frame"], fr["H"], players)
         td = top_down(players)
         k = on.shape[0] / td.shape[0]
         row = np.hstack([on, cv2.resize(td, (int(td.shape[1] * k), on.shape[0]))])
-        cv2.putText(row, f"{fr['t']:.2f} s  {len(players)} players  {fr['how'].split(' (')[0]}", (20, row.shape[0] - 30), 0, 1.4, (0, 255, 255), 3, cv2.LINE_AA)
+        cv2.putText(row, f"{fr['t']:.2f} s  angle {fr['seg'] + 1}  {len(players)} players  {fr['how'].split(' (')[0]}", (20, row.shape[0] - 30), 0, 1.4, (0, 255, 255), 3, cv2.LINE_AA)
         sheet_rows.append(cv2.resize(row, (1600, int(row.shape[0] * 1600 / row.shape[1]))))
     (out / "positions.json").write_text(json.dumps(result, indent=1), encoding="utf8")
     for n in range(0, len(sheet_rows), 4):
