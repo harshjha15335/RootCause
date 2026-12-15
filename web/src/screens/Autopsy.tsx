@@ -69,7 +69,20 @@ export function Autopsy() {
     queryFn: () => getJson<{ dossier?: StacksDossier }>(`${import.meta.env.BASE_URL}showcase/${id}/stacks.json`).catch((): { dossier?: StacksDossier } => ({})),
   });
   const ready = !!lab.data && !!replays.data && analyses.every((q) => q.data) && !full.loading && !stacks.isPending;
-  const goals = useMemo(() => (ready ? goalsOf(lab.data!, full.traces) : []), [ready, lab.data, full.traces]);
+  // film/index.json lists the goals whose film is finished: the page offers only those, so a goal
+  // still being worked on stays off the site until its film is added there. No list: every goal.
+  const filmed = useQuery({
+    queryKey: ["films", id],
+    enabled: !!id,
+    staleTime: Infinity,
+    queryFn: () => fetch(`${import.meta.env.BASE_URL}showcase/${id}/film/index.json`).then((r) => (r.ok ? r.json() as Promise<string[]> : null)).catch(() => null),
+  });
+  const goals = useMemo(() => {
+    if (!ready || filmed.isPending) return [];
+    const all = goalsOf(lab.data!, full.traces);
+    const only = filmed.data ? all.filter((g) => filmed.data!.includes(g.id)) : [];
+    return only.length ? only : all;
+  }, [ready, lab.data, full.traces, filmed.isPending, filmed.data]);
   // the goal asked for in the link, else the first traced goal, else the first goal
   const goal = useMemo(() => {
     if (!goals.length) return null;
@@ -101,7 +114,7 @@ export function Autopsy() {
     <section className="autopsy-room relative h-[calc(100dvh-var(--header-h))] min-h-[560px] w-full overflow-hidden bg-[#04060f]">
       {failed ? (
         <p className="grid h-full place-items-center px-6 text-center text-[17px] text-chalk-dim">{t("autopsy.failed")}</p>
-      ) : !ready ? (
+      ) : !ready || filmed.isPending ? (
         <div role="status" className="autopsy-fade grid h-full place-items-center px-6">
           <div className="autopsy-loader">
             <span aria-hidden className="autopsy-loader-ring" />
